@@ -88,3 +88,21 @@ Decision (planning): do not wait for the engine fix to restart replay-based sear
    taint check permanently.
 Restart order with this: avoid list + taint check (hours) -> Summit restart and Rewind r3 on the new
 saves -> bench-quota results.
+
+## Update 2026-12-14 (night): load artifact and hop verification
+ROG findings: under heavy CPU load (28 workers) the runner skipped or cut short boss fights (2 of 107 boss
+visits, 3.1% stuck games); quiet it was 0 of 52 and 0%. 21 event options diverge between two plays of the same
+seed (docs/data/replay_unsafe_events.json). Whole-game replays still differ in 5 of 12 pairs.
+Decisions:
+1. **Measure only on a quiet runner.** All gates, baselines and boss numbers use the capped worker count (all runner
+   threads under 20). Each result carries a `load_stamp`; the audit rejects runs above the cap (new check 13) and reports
+   the "fight skipped" count (boss/elite ending within 2 decisions), which must be 0.
+2. **Earlier boss numbers are suspect until re-measured quiet:** the 2 Act 2 boss clears (2/496), Summit's fast Act 3
+   states, and any Act 2+ boss rate measured at 28 workers. Act 1 boss 63% to 73% (elite rule) is not explained by a ~2% artifact
+   present in both arms, so it stands, but is re-confirmed in the quiet baseline below.
+3. **One quiet re-baseline** of the champion and the champion + elite rule on 512 seeds after the quotas land, logged in STATUS.
+4. **Rewind and Summit work from saved pre-room checkpoints only, verified hop by hop** (PLAN.md Summit step 5). No
+   from-seed whole-game replay is used for labels or for verification.
+5. **Training data hygiene:** games with a fight-skipped flag, a load stamp over the cap, or a tainted replay are excluded from
+   every dataset (BC, labels, archive) by a filter, not by hand.
+6. **Bench quotas:** 97 encounters covered, 48 below quota. Fill in this order: boss, elite, Act 2 and 3 hallway, Act 1 hallway.

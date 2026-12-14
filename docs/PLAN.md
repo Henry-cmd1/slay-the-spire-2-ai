@@ -398,3 +398,28 @@ Agreement is not parity (Cadence rule 10), and it is a necessary check only. Ord
    hour; gate each round on the bench, then 512 seeds.
 5. **Use at play time** only after parity: first as a prior and leaf value inside the planner's search (net-guided planner), then alone.
 Data filter: exclude fight-skipped, over-load and tainted games from all of these.
+
+## Plateau response, 2026-12-14 night (24-hour alarm, Cadence rule 4)
+
+Champion gen 60 is flat at 2.128 on the gate; about 62,000 self-play games of the same design did not beat it. By Cadence 8 that run is over
+(late gain per hour = 0): the v7/v8 self-play loop stays **stopped** and its row in the STATUS efficiency table reads "stopped: flat for 18 h". The next
+structural change is **v10: the learned combat player**, fed by every verified line we have. Order, with the compute each part uses:
+
+| # | Work | Compute | Gate / output | Time |
+|---|---|---|---|---|
+| 1 | **Combat net parity** on `bench_set_v2`, split by seed into train fights and **held-out fights** (all numbers on held-out only) | CPU bench, GPU idle ok | HP lost and death rate within the A-vs-A interval of the planner; list the worst encounters | hours |
+| 2 | **Paired-label rounds** on the hard fights (Act 2 hallway, elites, bosses): top-3 net actions, same shuffles, finish with the net, label = HP difference; advantage-weighted update, start from the BC net | CPU rollouts (most of the machine), GPU fit | each round: held-out bench, then 512 seeds when the bench moves | rounds of 3-4 h, first result today |
+| 3 | **Use Summit and Rewind verified lines as labels:** (a) winning boss/elite hops are demonstrations (weighted BC for the net); (b) every lost attempt from the same pre-fight save is a paired negative, giving win-vs-loss labels from the **same state** on boss fights; (c) the decks that won the Act 2 boss are positives for the matchup and deck heads | no new compute; archive reads | boss-fight held-out loss and bench | with 2 |
+| 4 | **Elite readiness replaces the avoid rule** (PRINCIPLES P3; top players take 2x the elites): take an elite when the matchup model's predicted death chance for this deck vs the elite is under a threshold T and HP is above a floor; sweep T in 5, 10, 15, 25% and HP floor 60/70% | CPU gate on a quiet slot, matchup model already fitted | 512 seeds vs rule (a): score, elite death, relics gained | 1 day |
+| 5 | **Macro heads from checkpoint-based seed search** (gold-spending shop head, skip head, rest head; specs/macro_heads.md): labels from branches started at saved pre-reward checkpoints, not whole-game replays | CPU labels | each head alone at 512 seeds | 1 day each, after 2 has the machine's mornings |
+| 6 | **Ablation: draw-pile features** (PRINCIPLES C1) on the BC net, then size sweep S/M/L | GPU only | held-out agreement and bench | parallel, GPU |
+
+Cutover rule (one champion at a time): the net replaces the planner as the champion only after a 512-seed paired win at the gate on a quiet machine; until then it is a
+bench-only candidate. New champion = new row in the efficiency table, and the old champion's checkpoint and code tag are kept (Cadence 10).
+
+Compute split until the first cutover: GPU 100% on the net (steps 1, 6, fits of 2); CPU 70% on step 2 rollouts and Summit's boss-fight attempts (they feed step 3), 30% on gates
+(steps 4 and 5, alternating) so the quiet-runner cap holds. The idle self-play share is gone, which is why the plateau does not return.
+
+Speed thread: switch to the fast runner **only after** its equivalence gate (200 saved fights replayed with the same actions and shuffles, identical states at every step, and bench A-vs-A = 0
+against the old runner). The warm pool for in-process fight reset is the first thing to switch because step 2 is mostly saved-fight rollouts, where exactness is checkable today.
+MacBook: see the work list sent with this plan; it takes work that does not need exactness against the ROG, and any rollout work only after a 50-fight equivalence check against ROG results.

@@ -626,3 +626,12 @@ them. (3) Eval size: AscensionAI estimates 22% standard error on win rate at 20 
 Adopted into the queue (PLAN.md ideas 14-16): BC anchor during PPO, relabel macro heads whenever the combat player changes, per-card deck counts
 and position-invariant item scoring. Not adopted: fictitious play, evolutionary deckbuilding, LLM agents (Orak): no opponent, too slow.
 How graded: ideas 14-16 enter a version and each passes its gate, or the entry is marked wrong here.
+
+## 20. 2026-12-14 night Plateau alarm: gen 60 flat at 2.128 for 18 h
+Alarm per Cadence 4. Diagnosis: the self-play loop trains the same design; the planner's combat (the Act 2 hallway death chance 18% vs humans 2.8%)
+is the limit and the loop has no signal that changes combat. Decision: end the loop (late gain per hour 0), start the v10 combat route with every verified line as labels,
+elite readiness as a one-day gate, macro heads from checkpoint-based branches (PLAN.md "Plateau response"). Prediction to grade: combat net parity today; first paired-label
+round improves held-out bench HP lost by at least 1.5 per hard fight within 24 hours; elite readiness beats rule (a) (2.118) by at least 0.05 at 512 seeds, or the avoid rule stays.
+If neither moves by day 3, the next structural step is layer 1 lookahead (specs/v12_search.md), not more of the same.
+Self-note: I allowed the loop to run 18 hours after the Cadence rule said 24-hour alarm; the alarm worked, but my turning-point numbers (rule 8) were not
+computed live because STATUS efficiency stayed empty. Fix: ROG fills the table at every gate from now on.

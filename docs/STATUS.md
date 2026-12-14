@@ -248,6 +248,29 @@ pairs where either arm errored and reports error counts. Also a stopgap for a ru
 race under full load (found by the optimization thread): bounded waits for background game steps
 are 5x longer. The champion and gates are re-measured on the fixed runner from here on.
 
+## Runner reliability findings (2026-12-15, from the first audit, docs/AUDIT.md)
+
+1. **Event options (determinism).** Playing the same seed twice with the same actions diverges at
+   some event options (21 of 107 tested; list in `docs/data/replay_unsafe_events.json`, e.g. Self-Help
+   Book, Sapphire Seed, Wood Carvings, Field of Man-Sized Holes). Sometimes the card prompt is skipped
+   altogether. `replay_safe` avoids these options in Rewind, Summit and seed search. Even with the list
+   on, about 4 of 8 long replay pairs still diverge somewhere, so whole-game replay is not exact: Summit and
+   Rewind work from saved pre-room checkpoints and verify every hop (3 replays, 5 for boss hops).
+   Fights replayed from saves stay exact (bench A vs A = 0).
+2. **CPU overload (timing race).** With more runner processes than CPU threads the runner returns
+   half-finished states: stuck games rise to about 3%, and boss or elite fights can be cut short with no
+   HP lost. Guards: `full_run.py` raises "fight skipped" for a fight that ends within 2 decisions; every
+   game records `runner_stamp` (build) and a `load_start/load_end` stamp (CPU, runner count); background
+   workers are capped at 10 + 8. Gates and boss numbers run at the cap. The earlier 2 Act 2 boss clears
+   in 496 games and Summit's first Act 3 states are suspect.
+3. **Event wait patch.** `setup_headless.py` waits until an event option's action queue is quiet before
+   returning (stuck games 2.1% -> 0.0% on a quiet machine).
+4. **Bench coverage.** True encounters from the assemblies (`docs/data/encounters.json`): hallway/elite/boss
+   Act 1 Overgrowth 15/3/3, Underdocks 14/3/3, Act 2 Hive 14/3/3, Act 3 Glory 12/3/3. Quota collection
+   (`gym.py saves2`: 60 elite/boss, 40 Act 2-3 hallway, 30 Act 1 hallway) went from 39 to 122
+   encounters; 30 are still below quota.
+5. **Combat net.** The imitation net of the planner reached 87.4% top-1 on held-out decisions (target 85%).
+
 ## v9 progress (Survive Act 2, docs/PLAN.md)
 
 | Step | Change | Result | Decision |

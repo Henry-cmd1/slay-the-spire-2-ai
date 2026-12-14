@@ -107,6 +107,28 @@ average and maximum floor are reported every time.
 Total v9 compute: about 1 day of the ROG. The rest of the 4-5 days is building. The loop keeps
 the CPU busy with Rewind runs between gates so nothing idles.
 
+### Infrastructure moved forward into v9 (decided 2026-12-14 15:30 UTC)
+
+Infrastructure changes do not change what the agent decides, so they are gated by equivalence,
+not by score, and they do not count as the "one unproven change" of a step.
+
+1. **Warm runner pool with in-process fight reset (sts2-fastsim): adopt in v9 now.** Rewind
+   Doctor, the bench and the gym are all limited by 0.9-5 s per reload. Equivalence gate before
+   switching: (a) 200 saved fights replayed with the same actions and shuffles in a fresh runner
+   and in the warm pool must give identical states at every step; (b) bench A-vs-A with the old
+   runner as A and the warm pool as B must show no difference (death rate and HP lost within
+   the A-vs-A interval). Behind a config flag so it can be switched off.
+2. **Batched GPU inference server: not in v9's play path.** v9's networks (value ensemble,
+   matchup model, rest/path heads) are small; numpy on the CPU costs far less than the game
+   engine, so moving them to the GPU would not speed games up. The server becomes the play path
+   in v10, when the combat network is large enough for batching to matter. Before then: measure
+   its latency and throughput with a v10-sized network (e.g. 4-layer, width 256) and 48 clients.
+3. **Use the idle GPU now for v10 pre-training.** Log every planner combat decision (state,
+   legal actions, chosen action, planner scores) from all v9 games; train a v10 combat network by
+   behaviour cloning of the planner on the GPU in the background. This costs no v9 gate time and
+   gives v10 a network that already ties the planner on day one. Report its agreement with the
+   planner on held-out decisions (target > 85% top-1) and run it on the bench as a side check.
+
 ### Stop rule
 
 If after steps 1-4 the Act 2 boss count has not risen by at least 10 of 128 and the score by

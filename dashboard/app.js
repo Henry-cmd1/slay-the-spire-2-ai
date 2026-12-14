@@ -198,7 +198,7 @@ function renderNow() {
   const note = versionsNote;
   if (note && s.state !== "training") {
     light.className = "light warn";
-    text = "Switching models: " + note.text.split(". ")[0] + ".";
+    text = note.text.split(". ")[0] + ".";
     detail = note.text.split(". ").slice(1).join(". ");
   }
   $("now-text").textContent = text;

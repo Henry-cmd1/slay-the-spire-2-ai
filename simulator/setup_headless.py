@@ -112,6 +112,20 @@ def stage_runner():
         '            case "get_map":\n',
         '            case "get_state":\n                return sim.CurrentState();\n\n            case "get_map":\n',
     )])
+    # Godot members the game calls that the upstream stubs lack. Without them the Kaiser Crab boss
+    # (its Crusher part calls SetVisible) failed to start its fight and the runner went straight
+    # to the boss reward: a free Act 2 boss kill (found 2026-12-14).
+    patch_source(BUILD / "src/GodotStubs/UI.cs", [(
+        "    public bool IsVisibleInTree() => Visible;\n",
+        "    public bool IsVisibleInTree() => Visible;\n"
+        "    public void SetVisible(bool visible) => Visible = visible;\n"
+        "    public bool IsVisible() => Visible;\n",
+    )])
+    patch_source(BUILD / "src/GodotStubs/Math.cs", [(
+        "    public static Vector2I Zero { get; } = new(0, 0);\n",
+        "    public static Vector2I Zero { get; } = new(0, 0);\n"
+        "    public static Vector2I One { get; } = new(1, 1);\n",
+    )])
     simulator = BUILD / "src/Sts2Headless/RunSimulator.cs"
     patch_source(simulator, [
         (

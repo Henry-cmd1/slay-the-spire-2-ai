@@ -285,6 +285,13 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                     break
                 fights = summary.setdefault("fights", [])
                 where = [context.get("act"), context.get("floor")]
+                # Guard: a fight room must show a fight. A runner that jumps from the map straight to
+                # the reward (seen with the Kaiser Crab boss) is an error, not a win.
+                if (state.get("decision") == "card_reward" and not state.get("from_event")
+                        and context.get("room_type") in ("Monster", "Elite", "Boss")
+                        and not any(f["at"] == where for f in fights)):
+                    raise RuntimeError(f"fight skipped: {context.get('room_type')} at act {where[0]} floor {where[1]}"
+                                       f" ({(context.get('boss') or {}).get('id', '')})")
                 if state.get("decision") == "combat_play" and (not fights or fights[-1]["at"] != where):
                     fights.append({"at": where, "room": context.get("room_type"), "hp_start": player.get("hp"),
                                    "max_hp": player.get("max_hp")})

@@ -44,7 +44,7 @@ def play(seed, overrides):
             fs = fight_search.FightSearch(make, shuffles=int(search))
         run = practice(seed, 6000, policy="ab-test", decide=fs.decide, persist=False, keep_trace=False,
                        fetch_map=True, fight_search=fs)
-        return game_score(run), run.get("acts_cleared", 0)
+        return game_score(run), run.get("acts_cleared", 0), run.get("status")
     agent = agent_v6.Agent({**params, **overrides}, learned, 0.0, net=_state["net"])
     run = practice(seed, 6000, policy="ab-test", decide=agent.decide, persist=False, keep_trace=False,
                    fetch_map=True)
@@ -66,13 +66,19 @@ def main():
                              initargs=(train_v6.base_policy(), str(champion) if champion.exists() else None)) as ex:
         ra = list(ex.map(play, seeds, [a] * len(seeds)))
         rb = list(ex.map(play, seeds, [b] * len(seeds)))
+    errors_a = sum(x[2] not in ("defeat", "victory") for x in ra)
+    errors_b = sum(y[2] not in ("defeat", "victory") for y in rb)
+    # Pairs where either arm errored (timeouts, runner crashes) are left out: an error is not a loss.
+    pairs = [(x, y) for x, y in zip(ra, rb) if x[2] in ("defeat", "victory") and y[2] in ("defeat", "victory")]
+    ra, rb = [x for x, _ in pairs], [y for _, y in pairs]
     diffs = [y[0] - x[0] for x, y in zip(ra, rb)]
     se = stdev(diffs) / math.sqrt(len(diffs))
     print(json.dumps({"a": a, "b": b, "seeds": len(seeds), "score_a": round(mean(x[0] for x in ra), 3),
                       "score_b": round(mean(x[0] for x in rb), 3), "mean_diff": round(mean(diffs), 3),
                       "t": round(mean(diffs) / se, 2), "act1_a": sum(x[1] >= 1 for x in ra),
                       "act1_b": sum(x[1] >= 1 for x in rb), "act2_a": sum(x[1] >= 2 for x in ra),
-                      "act2_b": sum(x[1] >= 2 for x in rb)}))
+                      "act2_b": sum(x[1] >= 2 for x in rb),
+                      "errors_a": errors_a, "errors_b": errors_b, "pairs": len(pairs)}))
 
 
 if __name__ == "__main__":

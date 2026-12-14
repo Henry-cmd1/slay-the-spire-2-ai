@@ -4,20 +4,39 @@ An agent that learns to play Slay the Spire 2 as Ironclad (single player, Ascens
 against the real game engine running headless, built from the game files of your own Steam install.
 **Goal: beat the Act 3 boss.** Long-term: a companion that reads your screen and recommends moves.
 
-Current state and the full experiment log: [docs/STATUS.md](docs/STATUS.md). Research notes and the
-ranked list of next changes: [docs/RESEARCH.md](docs/RESEARCH.md).
+## Documents
+
+| File | What it is |
+|---|---|
+| [docs/STATUS.md](docs/STATUS.md) | Experiment log and current state (ROG thread) |
+| [docs/PLAN.md](docs/PLAN.md) | The plan: roadmap, v9, summit sprint, seed ladder, cadence rules, ranked idea queue |
+| [docs/PLANNING_LOG.md](docs/PLANNING_LOG.md) | Dated research and decisions, each graded later |
+| [docs/RESEARCH.md](docs/RESEARCH.md) | First survey of other Slay the Spire AIs |
+| [docs/SUGGESTIONS.md](docs/SUGGESTIONS.md) | Henry's suggestions and how each was handled |
+| [docs/PRO_DATA.md](docs/PRO_DATA.md) | Design of the pro-play dataset from Spire Codex |
+| [docs/ARCHIVE.md](docs/ARCHIVE.md) | What the learners need from the play archive |
+| [docs/BACKLOG.md](docs/BACKLOG.md) | Low-priority work done between ROG results |
+| [docs/specs/](docs/specs/) | Ready-to-build specs for queued ideas |
 
 ## Where it stands (2026-12-14)
 
-| Version | What changed | Ceiling (game score: ~1 per act climbed) |
+Measured on the fixed runner (512 seeds, after the Kaiser Crab fix; earlier Act 2 numbers were inflated):
+
+| Version | What changed | Result |
 |---|---|---|
 | v4 | Turn planner with ~20 tuned weights | Act 1 boss 7/64 |
-| v5/v6 | Card values, shop/rest rules, small value network for card choices | 1.86 |
-| v7 | Deep ensemble value network (GPU) for card rewards and shops | **2.12**: Act 1 boss 72%, Act 2 boss 4%, Act 3 boss not yet |
-| v8 (building) | Separate play and deck models linked by a matchup evaluator; fight gym, fight bench, per-seed deck search | in progress |
+| v5/v6 | Card values, shop/rest rules, small value network for card choices | score 1.86 |
+| v7 | Deep ensemble value network (GPU) for card rewards and shops | score 1.899, Act 1 boss 63%, Act 2 boss 0/496 |
+| v7 + elite avoidance (current default) | Path rule: avoid elites, prefer ? rooms and shops | score **2.118**, Act 1 boss 73%, Act 2 boss 2/496 |
+| v9 (in progress) | Rewind Doctor death analysis, pick/skip/shop/rest heads, HP budget | target: Act 2 hallway death 18% to 12% |
+| Summit sprint | Search for a first verified Act 3 boss kill (Go-Explore on saved states) | target within about a week |
 
-Rule since v8: a version that stops improving at its gate for a few cycles is replaced by a
-fundamental change, not trained longer. Each change is tested on its own.
+Reference: average human Ironclad A0 players die in 2.8% of Act 2 hallway fights (we: 18%); the best
+human players win about 90% at Ascension 10. Long-term target: 90% at Ascension 10.
+
+Rules: one unproven change at a time, gated on 512 paired seeds or the fight bench; a change is
+adopted or dropped within a day; no training on an unchanged design; each version changes
+something structural.
 
 ## How it works
 

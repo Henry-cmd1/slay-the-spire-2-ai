@@ -1,5 +1,7 @@
 # Monster book and exact memory (Henry, Dec 14)
 
+Part of the larger game book (docs/specs/game_book.md): same extraction job, same verification harness.
+
 Henry: the model should see everything a human can see, and use what a machine does better: it **remembers everything**. (1) It knows exactly what is
 in the deck and the exact probability of each card next turn, where a human has a vague feeling. (2) It knows every monster: first attack, the next
 one, the effect, so it plans ahead, **especially for bosses**. Look up the wiki and tutorials to make sure it "knows" them.

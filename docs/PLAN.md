@@ -433,3 +433,7 @@ learned multi-turn value head, risk-sensitive objective, run-level macro value. 
 **Monster book (Henry, Dec 14; docs/specs/monster_book.md):** the model must know every monster's move table and transition rules (not the hidden roll), so it plans for the next 2-3 turns,
 bosses first. Built from the assemblies, checked against our logs' observed intent sequences and the wiki/tutorials. First ROG job together with the enemy-table extraction; inputs go into the
 net as ablations, the planner's enemy side uses the book's expected damage over the next 2-3 turns. Exact probabilities (at-least-one-of-a-set, next-turn best play) are computed, not estimated.
+
+**Game book (Henry, Dec 14; docs/specs/game_book.md):** the monster book generalises to every game table (cards x upgraded, relics, potions, powers/statuses, events, rooms, ascension
+rules), extracted from the assemblies, verified row by row against the live engine, cross-checked with the wiki, and fed to the nets as numeric row vectors plus id embeddings (v10), relic/power/card
+attention (v11). One extraction job and one verification harness serve the monster book, engine-exact numbers (idea 6), audit check 11, and later the app.

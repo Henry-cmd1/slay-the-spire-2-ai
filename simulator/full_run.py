@@ -158,7 +158,8 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
     with keep_trace=False only its summary is kept."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     run_id = f"{stamp}-{uuid4().hex[:8]}"
-    folder = RECORDS / run_id
+    # Throwaway runs stay in a local scratch folder so they never touch a synced records folder.
+    folder = (RECORDS if persist else ROOT / ".scratch/runs") / run_id
     folder.mkdir(parents=True)
     summary = {"schema_version": 1, "id": run_id, "seed": seed, "policy": policy,
                "character": "Ironclad", "ascension": 0, "status": "running", "steps": 0,

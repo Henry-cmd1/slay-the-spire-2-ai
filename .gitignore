@@ -42,3 +42,4 @@ records/baselines/
 # Per-machine settings (results folder, compute mode)
 config.json
 records/**/samples.json
+.scratch/

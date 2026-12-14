@@ -6,6 +6,67 @@ the decision was right, so later entries can grade earlier ones.
 
 ---
 
+## 2026-12-14 (6): the human benchmark, and a large human dataset
+
+### Top human players (Spire Codex top-100, solo Ascension 10, read 2026-12-14)
+
+| Player | A10 runs | Wins | Win rate |
+|---|---|---|---|
+| NPC | 143 | 143 | 100.0% |
+| YukiSky | 100 | 98 | 98.0% |
+| saenn | 684 | 616 | 90.1% |
+| COLD RAIN | 295 | 264 | 89.5% |
+| tall_strong_guy2014 | 673 | 540 | 80.2% |
+| An | 710 | 551 | 77.6% |
+| Buswangc | 927 | 644 | 69.5% |
+
+Ranks 10-100 sit at 30-60%. All players at A10: about 17% (Gamemeca, 240 M sessions);
+Ironclad at A10 about 9% (STS Tracker, 297 runs).
+
+"NOSL" (Henry heard of 90% players there): I could not find a platform by that name. My best
+reading is "No Save/Load", a label for runs played without reloading saves; StS2 allows
+save-and-quit reloads, and 100% over 143 runs suggests some records use them. Treat ~90% over
+hundreds of runs (saenn, COLD RAIN) as the honest human ceiling. If Henry has a link, it goes
+here.
+
+AI reference points: AlphaDefect 68-73% A10 Ironclad (80-85% for other characters, the team
+expects 99% possible with more compute); a bilibili AI (fosk5) 998/1,000 at A10 with the Defect,
+but it reloads saves during fights, so it is not comparable.
+
+What the AlphaDefect researcher says their agent does differently from humans: it **fights
+elites aggressively for relics** and **rests more than humans** (resting keeps HP for more elite
+kills). This is the opposite of Henry's elite-avoidance rule. Both get tested: the gate decides
+(step 1b), and Rewind's path branches will show at which acts and HP levels elites pay.
+
+### Spire Codex run export: 3.68 M human runs
+
+Spire Codex publishes every submitted run as JSONL (`/exports/runs-latest.jsonl.gz`, 12.8 GB;
+per-patch files of 0.1-2 GB, e.g. v0.113.1 129 k runs, v0.114.0 154 k runs), with a stable
+pseudonymous `player_token` per account. Free, documented API; the bulk file is the intended
+route. Not reachable from the cloud container; the ROG can download it.
+
+This changes what human data can do for us. Doron Singer's warning was about imitating average
+players. With player tokens we can compute each player's A10 win rate from the export itself
+and keep only the 70%+ players: thousands of runs by people who win 3 of 4.
+
+Plan for it:
+1. **Top-player profile (v9, data only, cheap):** from 70%+ players' Ironclad runs vs our agent:
+   deck size by act, removals and upgrades by act, cards skipped per reward, elites per act,
+   rest vs smith by HP, shop spending, potion use. Each large gap is a candidate change, tested
+   alone. This is "human advice" measured instead of read.
+2. **Skill-weighted priors (v9 step 2b):** top-player pick rate for a card given act and deck
+   size as an input feature to the pick head.
+3. **Macro warm start (v11):** behaviour cloning of non-combat decisions from top players,
+   weighted by player skill, then RL. Combat is not in run histories, so combat still comes from
+   our planner and the fight gym.
+
+### Roadmap targets
+
+Long-term target: 90% at Ascension 10 (top human level). Intermediate: beat the Act 3 boss at
+A0 (Henry's goal), then A0 80% (the published search-free AI), then raise the ascension.
+
+---
+
 ## 2026-12-14 (5): Henry's routing rule, and new headroom numbers
 
 ### Henry's rule: avoid elites, prefer ? rooms and shops

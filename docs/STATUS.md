@@ -166,7 +166,49 @@ the limit, not capacity).
 |---|---|---|
 | v5/v6 | hand-tuned planner, tuned weights | 1.86 |
 | v7 | + deep ensemble for cards and shops | 2.11-2.12 (Act 1 72%, Act 2 4%) |
-| v8 round 0 | + learned Q from 3,000 exploratory games | (running) |
+| v8 round 0 | + learned Q from 3,000 exploratory games (230k decisions, fits 77% of variance) | worse: -0.14 / -0.18 / -0.06 at q_weight 1 / 3 / 0.4 |
+
+v8 round 0 lesson: Monte Carlo labels from single trajectories teach which cards and states go
+with good outcomes, not what a play causes (it agrees with the planner 49% of the time and
+prefers Defend with no attack incoming). Same-state comparisons are needed: save replays
+(same fight, each candidate, same shuffles) or same-seed branches.
+
+### v8 plan after Henry's direction (2026-12-14 14:20 UTC)
+
+Henry stopped the v6 run (57 generations without improvement). Rule from now: when a version
+stops improving for a few generations, change the design; record each version's ceiling.
+
+Two separate models, linked by a matchup evaluator:
+1. **Matchup evaluator** (`simulator/matchup.py`): for a deck (cards, upgrades, HP, relics,
+   potions) against an encounter (enemy identities, act, room), predict P(death) and HP lost.
+   Trained on every fight of champion games (~15 per game). `deck_score(snap)` averages it over
+   the encounters still possible in the act (weighted by how often each appears) plus the act
+   boss. It is the shared language of the other two models.
+2. **Deck model**: card picks, removals and shop buys scored by how much they improve the
+   matchup against what is ahead (low-noise per-fight labels) instead of only the whole-run
+   value network (noisy). Fed with **per-seed search** (`simulator/seed_search.py`, Henry's
+   idea): replay one seed with every option at each card reward (the game is deterministic per
+   seed and action sequence, checked), keep the best, so each seed gives same-seed comparisons
+   and a measured ceiling for "better picks alone".
+3. **Play model**: per-encounter play styles. Fights are replayed from saves with several
+   styles (aggressive, defensive, scaling, burst, potions early); a fight lost with every style
+   is a deck problem, a fight one style wins is a playing problem. The best style per
+   encounter becomes the default for that monster.
+4. **Map reading** (Henry, 14:22): path choice by projection: fights, elites, card rewards,
+   shops, rests and events on each path, the HP each fight costs (from the matchup model) and
+   how much the deck can improve before the boss; pick the path with the best projected boss
+   matchup.
+
+Thinner decks (Henry's suggestion), 192 paired seeds each:
+
+| Change | Score A -> B | t |
+|---|---|---|
+| Skip more card rewards (`skip_margin` 0.03) | 1.983 -> 1.963 | -0.53 |
+| Remove more at shops (`remove_bonus` 0.05) | 2.002 -> 1.971 | -0.92 |
+| Both, plus the pick bar rising faster with deck size (`pick_bar_growth` 0.3) | 1.967 -> 2.025 | +1.21 |
+
+The combination is the best result of the day (Act 1 clears 124 -> 130); it gets a larger
+check before adoption.
 
 ## Next steps
 

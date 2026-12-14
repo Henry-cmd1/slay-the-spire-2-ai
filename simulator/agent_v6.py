@@ -19,7 +19,8 @@ from full_run import action
 DEFAULTS = {
     "value_weight": 1.0,       # how much the network's opinion counts against the v5 prior
     "prior_weight": 0.02,      # tie-breaker from v5's card value (score units per value point)
-    "skip_margin": 0.0,        # a card must beat skipping by this much (score units)
+    "skip_margin": 0.0,
+    "remove_bonus": 0.0,       # extra score for removing a card at a shop        # a card must beat skipping by this much (score units)
     "shop_margin": 0.01,       # a purchase must beat keeping the gold by this much
     "heal_amount": 0.3,        # rest heals this share of max HP
     # The network overrides v5's choice only when it expects at least this much more
@@ -135,6 +136,8 @@ class Agent(agent_v5.Agent):
                 elif kind == "relic" and ("r:" + item["name"]) not in self.net.index:
                     # Unknown relic to the network: fall back to the prior.
                     bonus = 0.01 * (RELIC_PRIOR.get(item["name"], 4.5) - 4)
+                if kind == "remove":
+                    bonus += self.p["remove_bonus"]  # thinner decks (Henry's suggestion)
                 margin = 0.0 if kind == "leave" else self.p["shop_margin"]
                 scored.append(v + bonus - margin)
             choice = options[max(range(len(options)), key=scored.__getitem__)]

@@ -8,6 +8,9 @@ against the real game engine running headless, built from the game files of your
 
 | File | What it is |
 |---|---|
+| [docs/README.md](docs/README.md) | **Index of all documents; start here** |
+| [docs/PRINCIPLES.md](docs/PRINCIPLES.md) | Human decision principles mapped to features and checks |
+| [docs/specs/repo_layout.md](docs/specs/repo_layout.md) | Branch cleanup and proposed code layout |
 | [docs/STATUS.md](docs/STATUS.md) | Experiment log and current state (ROG thread) |
 | [docs/PLAN.md](docs/PLAN.md) | The plan: roadmap, v9, summit sprint, seed ladder, cadence rules, ranked idea queue |
 | [docs/PLANNING_LOG.md](docs/PLANNING_LOG.md) | Dated research and decisions, each graded later |

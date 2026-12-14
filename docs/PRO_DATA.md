@@ -55,6 +55,14 @@ some runs will fail verification; those fall back to summary-level labels.
 
 ## 3. Format (schema v1)
 
+Alignment with the play archive (`docs/ARCHIVE.md`): the canonical pro record is the action list
+`(build, seed, actions)`, so a pro run is one more path in the per-seed prefix tree. The `macro` and
+`combat` blocks below are a **readable view** that the converter writes next to the actions, so the
+cloning code can read decisions with their options without replaying; if the archive and the view
+disagree, the actions win. When the archive format exists, `codex_convert.py` writes the actions in
+its encoding and the view is regenerated from them.
+
+
 One line per run, JSON, compressed in shards (`*.jsonl.zst`). Small: actions, not states.
 
 ```

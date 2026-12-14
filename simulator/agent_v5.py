@@ -66,6 +66,9 @@ DEFAULTS = {
     "buy_potions": 1.0, "heal_fraction": 0.55, "boss_heal_fraction": 0.8, "elite_hp_fraction": 0.7,
     "elite_bonus": 3.0, "potion_danger": 0.35, "potion_elite": 1.0,
     "power_default": 5.0, "power_length": 1.0,
+    # Fight-length scoring (see turn_planner.fight_outcome)
+    "fight_model": 1.0, "future_weight": 1.6, "future_block": 0.4, "intent_weight": 0.5,
+    "dpt_scale": 1.0, "hit_base": 9.0, "hit_per_act": 5.0,
 }
 
 
@@ -161,13 +164,31 @@ class Agent:
                 return request
         return None
 
+    def fight_estimates(self, state):
+        """Expected damage per turn from the deck, and a typical enemy hit for this act."""
+        deck = state["player"].get("deck") or []
+        total = 0.0
+        for card in deck:
+            stats = card.get("stats") or {}
+            if card.get("type") == "Attack":
+                total += stats.get("damage", stats.get("calculateddamage", 6)) * max(1, stats.get("repeat", 1))
+        per_card = total / max(1, len(deck))
+        strength = sum(x.get("amount", 0) for x in state.get("player_powers") or [] if x.get("name") == "Strength")
+        dpt = self.p["dpt_scale"] * (5 * per_card + 2.5 * strength)
+        act = state["context"].get("act", 1)
+        return {"fight_model": True, "dpt": max(4.0, dpt),
+                "typical_hit": self.p["hit_base"] + self.p["hit_per_act"] * (act - 1)}
+
     def combat(self, state, rng):
         potion = self.potion(state)
         if potion:
             self.purpose = "best"
             return potion
         options = self.legal_actions(state)
-        scores = turn_planner.rank_turn(state, options, self.p)
+        p = self.p
+        if p["fight_model"] >= 0.5:
+            p = {**p, **self.fight_estimates(state)}
+        scores = turn_planner.rank_turn(state, options, p)
         choice = options[max(range(len(options)), key=scores.__getitem__)]
         if choice["action"] == "play_card":
             card = next(c for c in state["hand"] if c["index"] == choice["args"]["card_index"])

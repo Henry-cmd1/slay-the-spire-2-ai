@@ -57,6 +57,9 @@ SPACE = {
     "elite_bonus": (1.5, -5.0, 10.0, False), "potion_danger": (0.08, 0.05, 1.0, False),
     "potion_elite": (0.3, 0.0, 1.0, False),
     "power_default": (1.5, 0.0, 15.0, False), "power_length": (0.3, 0.0, 2.5, False),
+    "future_weight": (0.3, 0.0, 5.0, False), "future_block": (0.1, 0.0, 0.9, False),
+    "intent_weight": (0.15, 0.0, 1.0, False), "dpt_scale": (0.2, 0.3, 3.0, False),
+    "hit_base": (2.0, 0.0, 30.0, False), "hit_per_act": (1.5, 0.0, 20.0, False),
 }
 MIN_SPREAD = 0.15
 SMOOTHING = 0.6
@@ -103,12 +106,16 @@ def learn_cards(samples):
     return learned, table
 
 
-def sample(model, rng):
-    params = {}
+def sample_pair(model, rng):
+    """Two mirrored candidates (mean + noise, mean - noise). Mirroring cancels much of
+    the sampling noise in the mean update."""
+    plus, minus = {}, {}
     for name, (_, low, high, whole) in SPACE.items():
-        value = min(high, max(low, rng.gauss(model["mean"][name], model["spread"][name])))
-        params[name] = round(value) if whole else round(value, 3)
-    return params
+        center, step = model["mean"][name], rng.gauss(0, model["spread"][name])
+        for target, value in ((plus, center + step), (minus, center - step)):
+            value = min(high, max(low, value))
+            target[name] = round(value) if whole else round(value, 3)
+    return plus, minus
 
 
 def summarize(runs):
@@ -175,7 +182,10 @@ def evaluate(executor, model, learned, label):
 def generation(executor, model, samples, population, seeds_per_generation, batch):
     rng = random.Random(f"v5-{model['generation']}-{model['attempts']}")
     learned = model.get("learned", {})
-    candidates = [dict(model["mean"])] + [sample(model, rng) for _ in range(population - 1)]
+    candidates = [dict(model["mean"])]
+    while len(candidates) < population:
+        candidates.extend(sample_pair(model, rng))
+    candidates = candidates[:population]
     seeds = [f"FULLTRAIN{model['generation']:05d}S{i:03d}" for i in range(seeds_per_generation)]
     jobs = [(c, s) for c in range(len(candidates)) for s in seeds]
     scores = [[] for _ in candidates]
@@ -197,7 +207,7 @@ def generation(executor, model, samples, population, seeds_per_generation, batch
     del samples[:-MAX_SAMPLES]
     fitness = [mean(values) for values in scores]
     order = sorted(range(len(candidates)), key=fitness.__getitem__, reverse=True)
-    elites = [candidates[i] for i in order[:max(2, population // 4)]]
+    elites = [candidates[i] for i in order[:max(2, population // 3)]]
     for name, (spread, low, high, whole) in SPACE.items():
         values = [elite[name] for elite in elites]
         value = min(high, max(low, (1 - SMOOTHING) * model["mean"][name] + SMOOTHING * mean(values)))
@@ -225,8 +235,10 @@ def generation(executor, model, samples, population, seeds_per_generation, batch
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--generations", type=int, default=1)
-    parser.add_argument("--population", type=int, default=10)
-    parser.add_argument("--seeds", type=int, default=16, help="Training seeds per generation.")
+    # Measured noise: one full-game run's score has a standard deviation of about 0.8, so
+    # 24 shared seeds per candidate keep the comparison error near 0.1 after pairing.
+    parser.add_argument("--population", type=int, default=9, help="Current weights plus mirrored pairs.")
+    parser.add_argument("--seeds", type=int, default=24, help="Training seeds per generation.")
     parser.add_argument("--workers", type=int, default=max(2, min(6, (os.cpu_count() or 4) - 2)))
     args = parser.parse_args()
     if min(args.generations, args.seeds, args.workers) < 1 or args.population < 4:

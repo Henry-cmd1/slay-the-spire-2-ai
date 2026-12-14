@@ -42,7 +42,34 @@ class Turn:
     self_loss: int = 0
 
 
+def fight_outcome(turn, start, enemies, hp, p):
+    """Full-game scoring: HP lost this turn plus the HP the rest of the fight should cost.
+
+    Remaining fight length is the enemies' remaining HP over our expected damage per
+    turn; every turn costs the surviving enemies' expected hits, less what we block.
+    """
+    loss_now = turn.self_loss
+    incoming = 0
+    threat = 0.0
+    for i, enemy in enumerate(enemies):
+        if turn.health[i] <= 0:
+            continue
+        hit = incoming_damage(enemy) * (0.75 if turn.weak[i] else 1)
+        incoming += int(hit)
+        threat += p["intent_weight"] * hit + (1 - p["intent_weight"]) * p["typical_hit"]
+    loss_now += max(0, incoming - turn.block)
+    remaining = sum(h + s for h, s in zip(turn.health, turn.shields) if h > 0)
+    turns_left = remaining / max(4.0, p["dpt"])
+    future = turns_left * threat * (1 - p["future_block"])
+    lethal = 100 if loss_now >= hp else 0
+    kills = sum(final <= 0 < initial for initial, final in zip(start.health, turn.health))
+    return (-p["risk"] * loss_now - p["future_weight"] * future - lethal
+            + p["kill_bonus"] * kills + turn.bonus)
+
+
 def outcome(turn, start, enemies, hp, p=DEFAULTS):
+    if p.get("fight_model"):
+        return fight_outcome(turn, start, enemies, hp, p)
     incoming = sum(int(incoming_damage(enemy) * (0.75 if turn.weak[i] else 1))
                    for i, enemy in enumerate(enemies) if turn.health[i] > 0)
     loss = turn.self_loss + max(0, incoming - turn.block)

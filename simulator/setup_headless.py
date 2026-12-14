@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import tarfile
@@ -32,12 +33,36 @@ SOURCE_URL = "https://codeload.github.com/aAltria/sts2-cli-update/zip/refs/heads
 EXE = "dotnet.exe" if WINDOWS else "dotnet"
 
 
+def steam_libraries():
+    """Steam library folders on Windows: the install from the registry plus libraryfolders.vdf."""
+    roots = []
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as key:
+            roots.append(Path(winreg.QueryValueEx(key, "SteamPath")[0]))
+    except OSError:
+        pass
+    roots.append(Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) / "Steam")
+    for root in list(roots):
+        try:
+            text = (root / "steamapps/libraryfolders.vdf").read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for match in re.finditer(r'"path"\s+"([^"]+)"', text):
+            roots.append(Path(match.group(1).replace("\\\\", "\\")))
+    seen, unique = set(), []
+    for root in roots:
+        if str(root).lower() not in seen:
+            seen.add(str(root).lower())
+            unique.append(root)
+    return unique
+
+
 def find_game():
     if CONFIG.get("game_dir"):
         return Path(os.path.expanduser(CONFIG["game_dir"]))
     if WINDOWS:
-        roots = [Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) / "Steam",
-                 Path(r"C:\Program Files\Steam"), Path(r"D:\SteamLibrary"), Path(r"E:\SteamLibrary")]
+        roots = steam_libraries()
         for root in roots:
             folder = root / "steamapps/common/Slay the Spire 2"
             for data in sorted(folder.glob("data_sts2_windows_*")):

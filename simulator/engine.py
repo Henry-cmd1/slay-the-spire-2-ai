@@ -3,6 +3,7 @@ import json
 import queue
 import subprocess
 import threading
+import time
 
 from first_fight import read_output
 from paths import NO_WINDOW, unthrottle
@@ -24,8 +25,14 @@ class Engine:
         self.ready = self.read()
 
     def read(self, timeout=60):
+        deadline = time.monotonic() + 2 * timeout  # total, even if the runner keeps printing non-JSON lines
         while True:
-            line = self.messages.get(timeout=timeout)
+            try:
+                line = self.messages.get(timeout=max(0.1, min(timeout, deadline - time.monotonic())))
+            except queue.Empty:
+                raise RuntimeError("runner timed out") from None
+            if time.monotonic() > deadline:
+                raise RuntimeError("runner timed out")
             if line is None:
                 raise RuntimeError("runner closed")
             try:

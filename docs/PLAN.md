@@ -14,7 +14,7 @@ Updated 2026-12-14, before v9. Champion: v7 (score 2.12, Act 1 boss 72%, Act 2 b
 | v8 (now) | Instruments | Fight gym, fight bench, matchup evaluator, per-seed card search | Gate tools that see 0.05 changes | finishing |
 | **v9** | **Survive Act 2** | **Rewind Doctor**: every death is rewound to its macro decisions (path, rest, shop, removal, events, picks), each branch replayed, and the earliest decision that would have prevented the death becomes a causal label. Plus an HP budget that treats HP as a currency spent along the map. | Act 1 boss 85%, Act 2 boss 20%, score 2.5 | 4-5 days |
 | v10 | Learned combat | Combat policy network trained in the fight gym: BC from the planner, then policy improvement on saved fights with paired rollouts, focused where runs die (failure-driven restarts). Batched GPU inference server. | Act 2 boss 40%, first Act 3 boss wins | 1-2 weeks |
-| v11 | One learned agent | Entity transformer for the whole run (combat and macro heads), PPO with half the workers on fight practice and half on full runs restarted at Rewind Doctor's failure points. The v9 labels and v10 network warm-start it. | Act 3 boss 30%+ | 3-4 weeks of training |
+| v11 | One learned agent | Entity transformer (content-table rows, engine-computed consequences, action pointer scorer, separate combat/macro heads). Warm start: behaviour cloning of top-player macro decisions (Spire Codex, 70%+ players) and of the planner's combat. Then PPO with failure-driven restarts and fight practice from saves. | A0 Act 3 boss 30%+, then toward 80% | 3-4 weeks of training, then continuous |
 | v12 | Search at the hard fights | Information-set search at elites and bosses (hidden draws resampled), using the v11 value head. | Act 3 boss 50%+ at A0 | 1 week |
 | App | Advisor | Screen reading into the same state format; the v11/v12 policy recommends moves. | | after v11 |
 
@@ -98,7 +98,7 @@ The matchup evaluator predicts HP lost per encounter. Use it to plan HP like mon
 | 4 | Path head / HP budget | 512 seeds, plus HP at Act 2 floor 6 |
 | 5 | (moved up to 2b) | |
 
-Primary metrics: Act 2 boss beaten (count), HP entering Act 2 floors 4-8, score. Minimum,
+Primary metrics: death chance per visit by act and room (Act 2 hallway: ours 16.2%, average human 2.6%, top player 0.14%), Act 2 boss beaten (count), HP entering Act 2 floors 4-8, score. Minimum,
 average and maximum floor are reported every time.
 
 ### v9 budget (ROG: 14C/20T, RTX 4060, ~4.3 games/s with 48 workers)

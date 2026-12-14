@@ -6,6 +6,111 @@ the decision was right, so later entries can grade earlier ones.
 
 ---
 
+## 2026-12-14 (7): how the two winning AIs are built, what top humans do, and can we get there
+
+### AlphaDefect (arXiv 2611.31076), as built
+
+- **State:** typed entity records (player, enemies, cards, relics, potions, powers, map nodes,
+  event options). Each: kind, vocabulary ID, zone, owner, plus numeric features. Every ID also
+  gets a learned projection of its **content-table row** (cost, type, rarity, keywords, numbers,
+  effect signature), so rare cards are understood from what they do. **Engine-computed
+  consequences** per card: damage and block after modifiers, HP lost if the turn ends now, HP
+  left after this action then ending the turn. Draw pile given sorted (order hidden). Enemy
+  moves beyond the current intent given as probabilities from move patterns, not from RNG.
+- **Network:** 6-layer pre-norm transformer, width 256, 4 heads; piles pooled into slots.
+  Legal actions are candidates pointing at up to 2 records; an MLP scores each; softmax. Separate
+  combat / non-combat heads. Ironclad runs the encoder twice (second pass sees the first pass's
+  policy). A future-readout head predicts the next 12 decisions' outcome and corrects combat scores.
+- **Reward:** +0.02/floor, boss bonuses (Act 1 +0.1-0.5, Act 2 +0.5, Act 3 +1.5), +4 win; no HP
+  shaping. Practice fights: +-1 win/loss + HP fraction change + partial credit for damage dealt.
+- **PPO:** clip 0.2, 2 epochs, gamma 1, GAE 0.95 (separate lambda over non-combat decisions),
+  entropy 0.01 combat / 0.05 non-combat, Muon + Adam, EMA 0.999. Batch doubles at plateaus up
+  to 131,072 decisions, learning rate halves. Stale data (> 6 updates old) dropped.
+- **Practice:** half the engines replay upcoming fights from states saved at map decisions, with
+  fresh randomness. Act 3 boss states sampled by [p(1-p)]^3 (fights near 50% win chance). At the
+  end 52-55% of practice is boss fights.
+- **Compute:** a few hundred CPU engines on 1-2 machines, one RTX learner GPU, 5-10k decisions/s,
+  1.3-6.7 billion decisions per character, 25 days total for six characters. No human data.
+- **Result:** A10 Ironclad 67.9% greedy, 73.1% with search at elites/bosses.
+
+### HalfVulpes zero-search (arXiv 2611.12088), as built
+
+- Up to 192 entity tokens (5 categorical IDs + 32 numbers each) + 8 memory tokens; 6 blocks,
+  width 256, 8 heads, 6.57 M parameters. Each legal action is a token pointing at up to 2
+  entities; 3-layer MLP scorer. Auxiliary heads: win probability, floors remaining, end-of-fight
+  HP. Note: it sees each enemy's internal next-move ID (more than a human sees).
+- Reward: +0.01/floor, +0.02/elite, +0.1/boss, +1 win, -0.1 death, potential-based HP term.
+- PPO: gamma 0.9998, GAE 0.99, 65,536 samples per update, 2 epochs, minibatch 4,096, lr 1e-4.
+- **Failure-driven restarts:** 12 situations (start of each act; first decision of monster,
+  elite, boss fights per act). Half the episodes restart from a stored state; situations
+  weighted by recent losses (a fight loss credits 0.65 to the fight, 0.35 to the act start);
+  states within a situation weighted by 0.1 + 4q(1-q). +3.6 points on Regent; not significant
+  on Silent.
+- Compute: several hundred simulator processes, two GPU servers. Restart study: 50 M decisions
+  per run; release continuation 118 M; long A10 runs 201 M (after an unreported base history).
+- **Result at A0: Ironclad 89.8%** (mean 80.2% over five characters); A10 Ironclad 15.6%.
+- What failed: search distillation, second-boss practice, longer continuations (no significant
+  gains).
+
+### Best human records (Spire Codex, saenn: 882 runs, 86.8% overall, Ironclad 83.4%, A10 Ironclad 86.7%)
+
+Death chance per visit, our agent (48 recent evaluation runs) vs all submitted human runs vs saenn:
+
+| Room | Our agent | All humans | saenn |
+|---|---|---|---|
+| Act 1 hallway | 2.4% | 0.98% | 0.09% |
+| Act 1 elite | 0% (38 fights; we mostly avoid them) | 7.4% | 0.84% |
+| Act 1 boss | 20% | 15.3% | 1.9% |
+| **Act 2 hallway** | **16.2%** | **2.6%** | **0.14%** |
+| Act 2 elite | 29% (7 fights) | 9.0% | 0.33% |
+
+- The single biggest gap: we die in 1 of 6 Act 2 hallway fights; an average human in 1 of 40,
+  saenn in 1 of 700. That is the v9/v10 target in one number.
+- saenn **smiths at 76% of campfires** (community 53%, heal 20% vs 42%). Top players can upgrade
+  instead of healing because they lose little HP per fight. For us, smithing more would be
+  wrong until fights cost less HP (v6 showed it: the network smithed too often and died).
+- saenn takes cards very selectively (large take-rate differences per card vs the community)
+  and differs at events (e.g. takes risky high-value options more often).
+
+### What to learn or imitate
+
+1. Adopt from both papers for v11: entity tokens with content-table rows, engine-computed
+   consequence features, action tokens with a pointer scorer, separate combat/non-combat heads,
+   floor-progress rewards with boss bonuses, failure-driven restarts, practice from saved fights.
+   Do not give the agent enemy RNG or internal move IDs (the advisor app cannot see them).
+2. **Top-player behaviour cloning for non-combat decisions** (card picks, skips, shop, campfire,
+   events, path) as v11's warm start, filtered to players at 70%+ win rate and weighted by skill.
+   Run histories have no combat actions, so combat is cloned from our planner instead, then
+   PPO improves both. This replaces months of RL exploration of macro play with human data.
+3. Track "death chance per visit by act and room" as a standing metric beside the score, with
+   the human and top-player columns above as the benchmark.
+
+### Honest assessment: can the ROG get there?
+
+Our throughput: ~4.3 games/s, ~300 decisions per game, so ~1,300 decisions/s or ~110 M per
+day, CPU-bound on 20 threads. The fast runner (optimization thread) would make it ~3x if it
+passes exactness. Learner: a 6.6 M-parameter transformer update of 65k samples takes about a
+minute on the 4060; a smaller one (4 layers, width 192) is 3-4x cheaper and fits our data rate.
+
+| Goal | Published compute | On the ROG | My estimate |
+|---|---|---|---|
+| Beat the Act 3 boss at A0 (Henry's first goal) | small | v10-v11 | **likely within 3-6 weeks** |
+| ~80-90% at A0 (HalfVulpes level) | ~10^8-10^9 decisions plus base history | 1-9 days of collection per 10^8-10^9, plus engineering | **plausible in 2-3 months**, about even odds |
+| AlphaDefect level, ~70% at A10 Ironclad | 1.3-6.7 B decisions, hundreds of engines | 2-8 months at today's speed, 1-3 with the fast runner | **possible but uncertain**; needs the fast runner and v11 to work first time |
+| 90% at A10 (top humans) | no published AI has reached it with Ironclad | | **not realistic on one laptop in the next 6 months**; keep it as the direction, not a date |
+
+Where we can beat the compute gap: the game replays exactly from a seed (Rewind Doctor,
+same-seed branches, restarts), top-human behaviour cloning for macro play, and focusing practice
+on where runs die. These are data-efficiency levers the big systems did not need.
+
+### Roadmap change
+
+- v11's start becomes: BC of top-player macro decisions + BC of planner combat, then PPO with
+  failure-driven restarts and fight practice. v11 is the real "AlphaDefect-style" version.
+- Standing metric: death chance per visit (act x room), compared with humans.
+
+---
+
 ## 2026-12-14 (6): the human benchmark, and a large human dataset
 
 ### Top human players (Spire Codex top-100, solo Ascension 10, read 2026-12-14)

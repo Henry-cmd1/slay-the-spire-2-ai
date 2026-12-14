@@ -449,3 +449,5 @@ Planning review of the ROG's DAgger fix (planner and net play half each, planner
 5. **Time box: 6 hours.** The imitation net's only value is as a base; the improvement comes from the paired-label rounds, so do not tune imitation further than needed.
 
 **Ascension note (final target A10):** the monster and game books are A0 values. Before any A1+ work, extract per-ascension columns (HP, damage, move changes and the ascension that triggers each) and add `ascension` as an input; never reuse A0 numbers for A10. Doormaker is not in this build; Act 3 bosses are Aeonglass, Queen, Test Subject.
+
+**Portability (Henry, Dec 14; docs/specs/portability.md):** v11 and later are designed so they can move to a Linux GPU cluster (Ohio Supercomputer Center, if access comes): config-driven runs, container recipe, game files mounted not bundled, a Linux-runner equivalence gate (50 saved fights identical to the ROG), actor/learner split through columnar shards, checkpoints and resume that fit batch walltimes. Nothing is ported now. The cluster would lift both game rate and training throughput 10-50x, which matters from v11.

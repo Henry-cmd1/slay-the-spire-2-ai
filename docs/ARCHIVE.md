@@ -1,5 +1,9 @@
 # Play archive: requirements from the planning side
 
+Engineering design: `sts2-fastsim/docs/ARCHIVE.md` (optimization thread). This file is the learning-side
+requirement list. Where they differ, the engineering design wins, except that all action lists are kept
+(they are tiny) and the tiers apply to derived tables only.
+
 Henry (Dec 14): reorganize the "play archive" so much more play can be stored efficiently; think about
 what is worth storing from how we learn from it; later the model should read the archive fast and learn
 from it; and the archive should make simulation faster. The **optimization thread designs and builds**

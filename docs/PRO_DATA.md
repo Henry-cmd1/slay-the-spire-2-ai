@@ -69,6 +69,7 @@ One line per run, JSON, compressed in shards (`*.jsonl.zst`). Small: actions, no
 {"v": 1, "run": "<run_hash>", "tok": "<player_token or sha256(username)[:16]>",
  "seed": "5PWUUA9XF27S", "build": "v0.115.0", "char": "IRONCLAD", "asc": 10,
  "mode": "standard", "win": true, "reloads": 0, "src": "replay" | "summary",
+ "replay_level": "full" | "macro" | "none", "build_label": "v0.115.0+5b7e59a8",
  "verified": null | true | false, "diverged_at_floor": null | 23,
  "skill": 0.90,                       # the player's A10 win rate at ingest time
  "macro": [                           # one entry per non-combat decision, in order
@@ -84,8 +85,8 @@ One line per run, JSON, compressed in shards (`*.jsonl.zst`). Small: actions, no
        "plays": [["STRIKE_IRONCLAD", 0, "SHRINKER_BEETLE"], ...], "hp_lost": 5}], "result": "victory"}]}
 ```
 Decision kinds: `ancient`, `event`, `map`, `card_reward`, `skip`, `shop_buy`, `shop_remove`, `rest`,
-`upgrade_pick`, `remove_pick`, `potion_use`, `boss_relic`. Card IDs are the game ids with the
-`CARD.` prefix removed. Size: summary runs ~3 KB, replay runs ~25 KB per run after zstd (a few
+`upgrade_pick`, `remove_pick`, `potion_use`, `boss_relic`. Card, relic and potion ids are the game ids **with** their category prefix (`CARD.STRIKE_IRONCLAD`,
+`RELIC.BURNING_BLOOD`), the same as the play archive; the replay files omit the prefix and the converter adds it. Size: summary runs ~3 KB, replay runs ~25 KB per run after zstd (a few
 thousand pro runs fit in well under 100 MB). If `verified` is true, a second file type holds
 the exact states:
 
@@ -144,3 +145,30 @@ combat imitation needs verified states or it learns from a different game build.
 4. Replay-verify 20 replays of our build; report the verified fraction and the first-divergence
    reasons.
 5. Create `spire-pro-data` repo, first release, `codex_sync.py --pull/--push`.
+
+## 8. Answers to the archive design's five questions (sts2-fastsim/docs/ARCHIVE.md)
+
+1. **Seeds and action lists?** Pro **replays** carry the seed and every decision's chosen option index
+   and every card play (card id, upgrade, target): full. Pro **summaries** carry the seed and every
+   non-combat decision with its options, but no combat plays. So three levels: `replay_level =
+   full`, `macro` (decision rows with a seed, not replayable end to end) and `none`. Combat plays are
+   symbolic (card id, upgrade, target id), so a full pro trace is stored as a **symbolic action
+   stream** and resolved to option indices by replaying in our runner of the same build; the trace is
+   marked `resolved: false` until then.
+2. **Scope.** Mostly Ironclad, Ascension 10 standard, but store every character and ascension; the
+   columns are generic. Note the mismatch: our agent trains at A0 while pro data is mostly A10 (different
+   enemy numbers), so cloning macro choices from A10 transfers with a risk, and `ascension` is always a column.
+3. **Build.** Codex runs span builds v0.109 to v0.115 and are labelled with version strings like
+   `v0.115.0+5b7e59a8`, not dll hashes. Store `build_label` next to the dll sha prefix, and record our
+   own label from the game files. Pro traces with a different build are `replayable = false`.
+4. **Ids.** Game ids with category prefix (`CARD.STRIKE_IRONCLAD`), as the archive does; the replay
+   stream omits the prefix and the converter adds it.
+5. **Outcome.** Pros have win/loss, floors reached, killed-by and run time, not `game_score`. The
+   converter derives `score = floors/17 + acts_cleared + 3*win` from them (flag `score_derived`).
+   Extra pro fields to keep as tags: `no_reload` (`reloads == 0`), the player's skill (A10 win rate)
+   in a side table, and `source = pro`.
+
+Other points for the archive: add a `forks` table (parent trace and step, two child traces, outcome
+difference) because contrastive labels are what the heads train on; keep **all** action lists (they are
+tiny) and apply the tiers only to derived tables, which supersedes the "recipe only" tier in
+`docs/ARCHIVE.md`; mark every game from a runner before commit c53901e as invalid.

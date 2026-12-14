@@ -43,3 +43,4 @@ records/baselines/
 config.json
 records/**/samples.json
 .scratch/
+.data/

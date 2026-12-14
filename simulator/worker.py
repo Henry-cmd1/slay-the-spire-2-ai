@@ -18,9 +18,8 @@ import subprocess
 import sys
 import time
 
-from paths import JOBS, RECORDS, ROOT, WORKER_STATUS
+from paths import ACTIVE_MODEL, JOBS, MODELS, RECORDS, ROOT, WORKER_STATUS
 
-TRAINER = ROOT / "simulator/train_v5.py"
 STARTED_WITH = Path(__file__).read_bytes()
 
 
@@ -33,7 +32,17 @@ def restart_if_updated():
     if os.name == "nt":
         sys.exit(3)  # the scheduled task restarts the worker a minute later
     os.execv(sys.executable, [sys.executable] + sys.argv)
-LOG = RECORDS / "v5/dashboard-training.log"
+LOG_LIMIT = 2_000_000        # bytes; older log lines are dropped so the shared folder stays small
+
+
+def trim_log(log_path):
+    """Keep only the newest part of a long training log."""
+    try:
+        if log_path.stat().st_size > LOG_LIMIT:
+            tail = log_path.read_bytes()[-LOG_LIMIT // 4:]
+            log_path.write_bytes(tail[tail.find(b"\n") + 1:])
+    except OSError:
+        pass
 
 
 def now():
@@ -87,21 +96,25 @@ def run_job(path, job, no_pull):
     stop_file.unlink(missing_ok=True)
     generations = 0
     message = ""
+    model = job.get("model") or ACTIVE_MODEL
+    trainer = ROOT / "simulator" / MODELS.get(model, MODELS[ACTIVE_MODEL])
+    LOG = RECORDS / model / "dashboard-training.log"
     LOG.parent.mkdir(parents=True, exist_ok=True)
     while True:
-        heartbeat("training", job=job.get("id"), generations=generations)
+        heartbeat("training", job=job.get("id"), model=model, generations=generations)
         with LOG.open("a", encoding="utf-8") as log:
             if not no_pull:
                 pull_code(log)
         restart_if_updated()
+        trim_log(LOG)
         with LOG.open("a", encoding="utf-8") as log:
             rebuild_if_needed(log)
             log.write(f"[worker {now()}] starting a generation on {socket.gethostname()}\n")
             log.flush()
-            process = subprocess.Popen([sys.executable, "-u", str(TRAINER), "--generations", "1"],
+            process = subprocess.Popen([sys.executable, "-u", str(trainer), "--generations", "1"],
                                        cwd=ROOT / "simulator", stdout=log, stderr=subprocess.STDOUT)
             while process.poll() is None:
-                heartbeat("training", job=job.get("id"), generations=generations)
+                heartbeat("training", job=job.get("id"), model=model, generations=generations)
                 time.sleep(10)
         generations += 1
         if process.returncode:

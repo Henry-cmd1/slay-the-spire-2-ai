@@ -17,19 +17,20 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "simulator"))
-from paths import COMPUTE, JOBS, RECORDS, WORKER_STATUS, is_locked  # noqa: E402
+from paths import ACTIVE_MODEL, COMPUTE, JOBS, MODELS, RECORDS, WORKER_STATUS, is_locked  # noqa: E402
 
 RUNS = RECORDS / "training"
 BOSS_TRAINING = RECORDS / "boss-training"
 COMBAT_TRAINING = RECORDS / "combat-training"
 PLANNER_TRAINING = RECORDS / "planner-training"
 TUNED_V4 = RECORDS / "planner-v4"
-TUNER = RECORDS / "v5"
-TRAINER = ROOT / "simulator/train_v5.py"
+TUNER = RECORDS / ACTIVE_MODEL
+TRAINER = ROOT / "simulator" / MODELS[ACTIVE_MODEL]
 TRAINER_LOCK = RECORDS / "trainer.lock"
 WORKER_TIMEOUT = 90  # seconds without a heartbeat before the remote worker counts as offline
 TRAINING_LOG = TUNER / "dashboard-training.log"
-POLICY = "ironclad-full-v5"
+POLICY = f"ironclad-full-{ACTIVE_MODEL}"
+MODEL_NOTES = ROOT / "simulator/model_notes.json"
 
 
 def read_json(path, default=None):
@@ -84,7 +85,7 @@ class RemoteControl:
         if self.status()["running"]:
             return False
         JOBS.mkdir(parents=True, exist_ok=True)
-        job = {"id": uuid4().hex[:12], "continuous": continuous,
+        job = {"id": uuid4().hex[:12], "continuous": continuous, "model": ACTIVE_MODEL,
                "created": datetime.now(timezone.utc).isoformat()}
         (JOBS / f"{job['created'][:19].replace(':', '')}-{job['id']}.job.json").write_text(
             json.dumps(job), encoding="utf-8")
@@ -187,7 +188,7 @@ def load_checkpoints():
         for row in planner:
             row["retained"] = row["training_runs"] == champion["result"]["training_runs"]
     tuned = []
-    for folder in (TUNED_V4, TUNER):
+    for folder in (TUNED_V4, RECORDS / "v5", RECORDS / "v6"):
         rows = load_records((folder / "checkpoints").glob("*.json"))
         champion = read_json(folder / "champion.json")
         for row in rows:
@@ -199,7 +200,70 @@ def load_checkpoints():
 
 
 def load_model():
-    """Current and champion v4 weights next to the v3 defaults they started from."""
+    notes = read_json(MODEL_NOTES, [])
+    if ACTIVE_MODEL == "v6":
+        return {**load_model_v6(), "model": ACTIVE_MODEL, "notes": notes}
+    return {**load_model_v5(), "model": ACTIVE_MODEL, "notes": notes}
+
+
+_card_cache = {}
+
+
+def load_model_v6():
+    """v6: the value network's view of cards, its fit quality, and the evaluation history."""
+    from agent_v6 import DEFAULTS
+    model = read_json(TUNER / "model.json", {})
+    champion = read_json(TUNER / "champion.json", {})
+    result = dict(champion.get("result") or {})
+    result.pop("seed_scores", None)
+    checkpoints = sorted(load_records((TUNER / "checkpoints").glob("*.json")),
+                         key=lambda row: row["training_runs"])
+    history, best = [], None
+    for row in checkpoints:
+        if best is None or not row.get("vs_champion") or row["vs_champion"]["mean_diff"] > 0:
+            best = row["score"]  # this checkpoint became the champion
+        history.append({"generation": row.get("generation"), "training_runs": row["training_runs"],
+                        "mean_fitness": row["score"], "best_fitness": best})
+    net_path = TUNER / "champion_net.json"
+    cards = []
+    try:
+        stamp = net_path.stat().st_mtime
+        if _card_cache.get("stamp") != stamp:
+            _card_cache.update(stamp=stamp, rows=card_worth(net_path))
+        cards = _card_cache["rows"]
+    except (OSError, ValueError, ImportError):
+        pass
+    fit = (model.get("last_fit") or {})
+    return {"defaults": DEFAULTS, "current": None, "champion": None, "champion_result": result or None,
+            "history": history, "generation": model.get("generation", 0), "cards": cards,
+            "card_samples": fit.get("samples", 0), "fit": fit,
+            "fitness_labels": ["Champion so far", "This generation"]}
+
+
+def card_worth(net_path):
+    """How many floors the champion network expects each card to add to a starter deck."""
+    from features import snapshot, with_card
+    from value_net import ValueNet
+    net = ValueNet.load(net_path)
+    starter = [{"name": "Strike", "type": "Attack", "cost": 1}] * 5 + [{"name": "Defend", "type": "Skill", "cost": 1}] * 4 \
+        + [{"name": "Bash", "type": "Attack", "cost": 2}]
+    rows = []
+    names = sorted(v[2:] for v in net.vocab if v.startswith("c:"))
+    for act in (1, 2):
+        state = {"context": {"act": act, "floor": 5, "boss": {}},
+                 "player": {"hp": 60, "max_hp": 80, "gold": 100, "potions": [], "relics": [{"name": "Burning Blood"}],
+                            "deck": starter + ([{"name": "Pommel Strike", "type": "Attack", "cost": 1},
+                                                {"name": "Shrug It Off", "type": "Skill", "cost": 1}] * 2 if act == 2 else [])}}
+        base = snapshot(state)
+        values = net.predict([base] + [with_card(base, {"name": n, "type": "", "cost": 1}) for n in names])
+        rows.append({n: (v - values[0]) * 17 for n, v in zip(names, values[1:])})
+    ranked = sorted(names, key=lambda n: rows[0][n] + rows[1][n])
+    pick = ranked[-12:][::-1] + ranked[:8]
+    return [{"name": n, "learned": round(rows[0][n], 2), "samples": round(rows[1][n], 2)} for n in pick]
+
+
+def load_model_v5():
+    """Current and champion v5 weights next to the v3 defaults they started from."""
     sys.path.insert(0, str(ROOT / "simulator"))
     try:
         from agent_v5 import DEFAULTS

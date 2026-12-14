@@ -19,6 +19,7 @@ import json
 import math
 import os
 import random
+import shutil
 from statistics import mean, pstdev, stdev
 
 import agent_v5
@@ -131,20 +132,14 @@ def summarize(runs):
 
 
 def prune_traces(keep_checkpoints):
-    """Delete replays of older v5 evaluations, keeping recent and champion checkpoints."""
+    """Delete stored evaluation runs of older v5 checkpoints; the checkpoint file keeps their totals."""
     for path in RECORDS.glob("*/summary.json"):
         try:
             run = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if run.get("policy") != POLICY or run.get("checkpoint") in keep_checkpoints or run.get("trace") is False:
-            continue
-        if run.get("status") == "error":
-            continue
-        for name in ("trace.jsonl", "engine.log"):
-            (path.parent / name).unlink(missing_ok=True)
-        run["trace"] = False
-        path.write_text(json.dumps(run), encoding="utf-8")
+        if run.get("policy") == POLICY and run.get("checkpoint") not in keep_checkpoints:
+            shutil.rmtree(path.parent, ignore_errors=True)
 
 
 def evaluate(executor, model, learned, label):

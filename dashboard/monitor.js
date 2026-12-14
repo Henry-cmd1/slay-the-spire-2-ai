@@ -24,6 +24,9 @@ function showTraining(status) {
   if (status?.running && status.phase === "evaluating") {
     progress.removeAttribute("value");
     put("training-status", `Evaluating the new weights on the fixed seeds… (${recorded})`);
+  } else if (status?.running && status.phase === "fitting") {
+    progress.removeAttribute("value");
+    put("training-status", `Training the value network on the newest self-play runs… (${recorded})`);
   } else if (status?.running && status.phase === "training" && status.batch_target > status.batch_start) {
     const total = status.batch_target - status.batch_start;
     const completed = Math.min(total, Math.max(0, (status.progress_attempts ?? status.attempts) - status.batch_start));
@@ -111,7 +114,9 @@ function drawCheckpoints(checkpoints) {
     const details = document.createElement("span");
     if (full) {
       const versus = result.vs_champion ? ` · vs champion ${result.vs_champion.mean_diff >= 0 ? "+" : ""}${result.vs_champion.mean_diff.toFixed(3)} (t ${result.vs_champion.t})` : "";
-      details.textContent = `Floor ${result.mean_floor.toFixed(1)}/51 · Act 1 boss ${result.act1_clears}/${result.evaluated_runs} · Act 2 boss ${result.act2_clears} · Act 3 wins ${result.victories} · score ${result.score.toFixed(3)}${versus}`;
+      const spread = result.worst_floor != null ? ` (worst ${result.worst_floor}, 10% ≤ ${result.p10_floor}, median ${result.median_floor}, best ${result.best_floor})` : "";
+      const model = (result.policy ?? "").replace("ironclad-full-", "");
+      details.textContent = `${model ? model + " · " : ""}Floor ${result.mean_floor.toFixed(1)}/51${spread} · Act 1 boss ${result.act1_clears}/${result.evaluated_runs} · Act 2 boss ${result.act2_clears} · Act 3 wins ${result.victories} · score ${result.score.toFixed(3)}${versus}`;
     } else {
       details.textContent = `Floor ${result.mean_floor.toFixed(2)} · ${result.boss_clears}/${result.evaluated_runs} cleared · ${result.boss_reaches} reached · ${result.interruptions} interrupted`;
     }
@@ -238,7 +243,7 @@ function renderHistory(runs) {
   }
 }
 
-function drawFitness(history) {
+function drawFitness(history, labels) {
   const holder = element("fitness");
   holder.replaceChildren();
   if (!history?.length) {
@@ -261,7 +266,8 @@ function drawFitness(history) {
   const x = index => 30 + index * 440 / Math.max(1, history.length - 1);
   const y = value => 145 - 110 * (value - low) / (high - low);
   add("line", {x1: 30, y1: 145, x2: 470, y2: 145, class: "chart-axis"});
-  for (const [key, color, label] of [["best_fitness", "#93d2b0", "Best candidate"], ["mean_fitness", "#efc384", "Current weights"]]) {
+  const [bestLabel, meanLabel] = labels ?? ["Best candidate", "Current weights"];
+  for (const [key, color, label] of [["best_fitness", "#93d2b0", bestLabel], ["mean_fitness", "#efc384", meanLabel]]) {
     add("polyline", {points: history.map((row, i) => `${x(i)},${y(row[key])}`).join(" "), fill: "none", stroke: color, "stroke-width": 2});
     history.forEach((row, i) => add("circle", {cx: x(i), cy: y(row[key]), r: history.length > 40 ? 1.5 : 3.5, fill: color}));
     add("text", {x: key === "best_fitness" ? 30 : 160, y: 18, fill: color, "font-size": 12}, `● ${label}`);
@@ -300,6 +306,29 @@ function drawWeights(model) {
     value.className = row.learned >= 0 ? "changed" : "error-note";
     line.insertCell().textContent = row.samples;
   }
+  if (model.model === "v6") {
+    put("training-heading", "Full-game training · v6 (deck-aware value network) · goal: beat the Act 3 boss");
+    put("cards-col2", "Floors added (Act 1 deck)");
+    put("cards-col3", "Floors added (Act 2 deck)");
+    const fit = model.fit ?? {};
+    put("cards-note", fit.samples
+      ? `How many floors the champion network expects one more copy of each card to add, to a starter deck in Act 1 and a slightly built deck in Act 2. Its last fit used ${fit.samples} states from ${fit.runs} runs (prediction error ${fit.held_out_mse} vs ${fit.held_out_var} for guessing the average).`
+      : "Appears once the first value network is trained.");
+    put("weights-note", champ
+      ? `Champion (${champ.label ?? `${champ.training_runs} runs`}): average floor ${champ.mean_floor}/51 (worst ${champ.worst_floor ?? "—"}, median ${champ.median_floor ?? "—"}, best ${champ.best_floor ?? "—"}), Act 1 boss ${champ.act1_clears}/${champ.evaluated_runs}, Act 2 boss ${champ.act2_clears}, wins ${champ.victories}. v6 settings below; combat and map weights come from the v5 champion.`
+      : "v6 settings; combat and map weights come from the v5 champion.");
+  } else {
+    put("training-heading", `Full-game training · ${model.model ?? "v5"} · goal: beat the Act 3 boss`);
+  }
+  const notes = element("notes");
+  notes.replaceChildren();
+  for (const note of model.notes ?? []) {
+    const line = notes.insertRow();
+    for (const key of ["version", "what", "ceiling", "next"]) {
+      line.insertCell().textContent = key === "version" ? `${note.version} (${note.status})` : note[key];
+    }
+  }
+  if (model.model === "v6") return;
   put("cards-note", `Training measures how much each card pick changes the final result, from ${model.card_samples ?? 0} random exploratory picks. Shown: most and least valuable cards with 20+ samples. Positive values make the agent take the card more often.`);
 }
 
@@ -308,7 +337,7 @@ async function refreshExtras() {
     const [model, log] = await Promise.all([fetch("/api/model", {cache: "no-store"}), fetch("/api/log", {cache: "no-store"})]);
     if (model.ok) {
       const data = await model.json();
-      drawFitness(data.history);
+      drawFitness(data.history, data.fitness_labels);
       drawWeights(data);
     }
     if (log.ok) {

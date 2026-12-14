@@ -25,6 +25,9 @@ RECORDS = Path(os.path.expanduser(os.environ.get("SPIRE_RECORDS") or CONFIG.get(
 # "local": the monitor's Train button runs training on this computer.
 # "remote": it leaves a job in RECORDS/jobs for a worker on another computer.
 COMPUTE = os.environ.get("SPIRE_COMPUTE") or CONFIG.get("compute", "local")
+# Which model the Train button trains. Each has a trainer script and a folder in RECORDS.
+MODELS = {"v5": "train_v5.py", "v6": "train_v6.py"}
+ACTIVE_MODEL = os.environ.get("SPIRE_MODEL") or CONFIG.get("model") or "v6"
 JOBS = RECORDS / "jobs"
 WORKER_STATUS = JOBS / "worker.json"
 

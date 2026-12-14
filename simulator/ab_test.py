@@ -44,11 +44,30 @@ def play(seed, overrides):
             fs = fight_search.FightSearch(make, shuffles=int(search))
         run = practice(seed, 6000, policy="ab-test", decide=fs.decide, persist=False, keep_trace=False,
                        fetch_map=True, fight_search=fs)
-        return game_score(run), run.get("acts_cleared", 0), run.get("status")
+        return game_score(run), run.get("acts_cleared", 0), run.get("status"), visits(run)
     agent = agent_v6.Agent({**params, **overrides}, learned, 0.0, net=_state["net"])
     run = practice(seed, 6000, policy="ab-test", decide=agent.decide, persist=False, keep_trace=False,
                    fetch_map=True)
-    return game_score(run), run.get("acts_cleared", 0)
+    return game_score(run), run.get("acts_cleared", 0), run.get("status"), visits(run)
+
+
+def visits(run):
+    """(act, room, died) per fight, for death chance per visit (docs/PLAN.md primary metric)."""
+    fights = run.get("fights") or []
+    out = [(f["at"][0], f.get("room"), 0) for f in fights]
+    if run.get("status") == "defeat" and out:
+        out[-1] = (out[-1][0], out[-1][1], 1)
+    return out
+
+
+def death_rates(results):
+    rows = {}
+    for r in results:
+        for act, room, died in r[3]:
+            key = f"a{act} {room}"
+            n, d = rows.get(key, (0, 0))
+            rows[key] = (n + 1, d + died)
+    return {k: round(100 * d / n, 1) for k, (n, d) in sorted(rows.items()) if n >= 20}
 
 
 def main():
@@ -78,7 +97,8 @@ def main():
                       "t": round(mean(diffs) / se, 2), "act1_a": sum(x[1] >= 1 for x in ra),
                       "act1_b": sum(x[1] >= 1 for x in rb), "act2_a": sum(x[1] >= 2 for x in ra),
                       "act2_b": sum(x[1] >= 2 for x in rb),
-                      "errors_a": errors_a, "errors_b": errors_b, "pairs": len(pairs)}))
+                      "errors_a": errors_a, "errors_b": errors_b, "pairs": len(pairs),
+                      "death_pct_a": death_rates(ra), "death_pct_b": death_rates(rb)}))
 
 
 if __name__ == "__main__":

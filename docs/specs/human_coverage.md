@@ -51,4 +51,4 @@ piles' contents). Never the hidden next move of a random-move enemy, never draw 
 - **v11:** relic and deck attention (transformer), learned 2-turn+ value head, risk-sensitive objective, run-level macro value, combo awareness.
 - **Later:** recurrent memory, explicit archetype planning, opponent modelling beyond intent.
 - **Not allowed ever (not human information):** the hidden next move of random-move enemies, the draw order, the RNG state.
-Extraction jobs that unblock the cheap items: enemy move tables from the assemblies (also audit check 11), which events/options exist (`events` list), potion effects.
+See also `docs/specs/monster_book.md` (monster knowledge and exact probabilities, Henry's follow-up). Extraction jobs that unblock the cheap items: enemy move tables from the assemblies (also audit check 11), which events/options exist (`events` list), potion effects.

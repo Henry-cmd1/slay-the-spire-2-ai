@@ -429,3 +429,7 @@ The coverage audit found six gaps. Scheduled into v10 as inputs and heads on the
 id embedding, last 4 moves seen, deterministic-cycle table, never the hidden roll), (2) deck-need features and the per-boss matchup (the deck's win condition), (3) potion inputs and
 actions, (4) event option head from same-seed branches, (5) HP-fraction and risk inputs with the style selector, (6) boss id of the current act as a feature. v11: relic/deck attention,
 learned multi-turn value head, risk-sensitive objective, run-level macro value. The first job: extract the enemy move tables from the assemblies (also audit check 11).
+
+**Monster book (Henry, Dec 14; docs/specs/monster_book.md):** the model must know every monster's move table and transition rules (not the hidden roll), so it plans for the next 2-3 turns,
+bosses first. Built from the assemblies, checked against our logs' observed intent sequences and the wiki/tutorials. First ROG job together with the enemy-table extraction; inputs go into the
+net as ablations, the planner's enemy side uses the book's expected damage over the next 2-3 turns. Exact probabilities (at-least-one-of-a-set, next-turn best play) are computed, not estimated.

@@ -1,0 +1,250 @@
+{
+ "_note": "Wiki numbers are base/A0 first, then A8-9+ in 'asc'. Source: community guide, EA v1.0 data (unverified; game files win). Bosses only so far; elites and hallway monsters still to collect.",
+ "source": "https://slay-the-spire-2.pages.dev/guides/bosses",
+ "monsters": {
+  "CeremonialBeast": {
+   "hp": 252,
+   "hp_asc8": 262,
+   "opening": "Stamp",
+   "cycle": [
+    "Stamp",
+    "Plow",
+    "Plow (loops)"
+   ],
+   "phases": "Plow stun at 150 Plow; then Ringing/Beast Cry phase",
+   "moves": {
+    "Stamp": "gain Plow 150 (160 A9+)",
+    "Plow": "18 dmg (20 A9+), +2 Str",
+    "Beast Cry": "Ringing 1 on player",
+    "Stomp": "15 (17 A9+)"
+   }
+  },
+  "Vantom": {
+   "hp": 173,
+   "hp_asc8": 183,
+   "opening": "Ink Blot",
+   "cycle": [
+    "Ink Blot",
+    "Inky Lance",
+    "Dismember",
+    "Prepare"
+   ],
+   "start_powers": "Slippery 9",
+   "moves": {
+    "Ink Blot": "7 (8 A8+)",
+    "Inky Lance": "6x2 (7x2 A8+)",
+    "Dismember": "27 (30 A8+) + 3 Wound to discard",
+    "Prepare": "+2 Str"
+   }
+  },
+  "KinPriest": {
+   "hp": 190,
+   "hp_asc8": 199,
+   "opening": "Orb of Frailty",
+   "cycle": [
+    "Orb of Frailty",
+    "Orb of Weakness",
+    "Soul Beam",
+    "Dark Ritual"
+   ],
+   "moves": {
+    "Orb of Frailty": "8 (9) + Frail 1",
+    "Orb of Weakness": "8 (9) + Weak 1",
+    "Soul Beam": "3x3",
+    "Dark Ritual": "+2 Str (3 A8+)"
+   }
+  },
+  "KinFollower": {
+   "hp": "58-59",
+   "hp_asc8": "62-63",
+   "power": "Minion 1 (dies with Priest)",
+   "moves": {
+    "Quick Slash": "5",
+    "Boomerang": "2x2"
+   }
+  },
+  "LagavulinMatriarch": {
+   "hp": 222,
+   "hp_asc8": 233,
+   "opening": "Sleep (Asleep 3, Plating 12)",
+   "phases": "phase 2 at 50% HP",
+   "moves": {
+    "Slash": "19 (21)",
+    "Slash2": "12 (14)",
+    "Disembowel": "9x2 (10x2)",
+    "Soul Siphon": "-2 Str, -2 Dex on player, +2 Str self"
+   }
+  },
+  "SoulFysh": {
+   "hp": 211,
+   "hp_asc8": 221,
+   "opening": "Beckon",
+   "cycle": [
+    "Beckon",
+    "De-Gas",
+    "Gaze",
+    "Fade",
+    "Scream"
+   ],
+   "moves": {
+    "De-Gas": "16 (17 A9+)",
+    "Gaze": "7 (8) + status",
+    "Fade": "Intangible 2",
+    "Scream": "11 (12) + Vulnerable 3"
+   }
+  },
+  "WaterfallGiant": {
+   "hp": 250,
+   "hp_asc8": 260,
+   "opening": "Pressurize",
+   "cycle": [
+    "Pressurize",
+    "Stomp",
+    "Ram",
+    "Siphon",
+    "Pressure Gun",
+    "Pressure Up",
+    "(loops to Stomp)"
+   ],
+   "moves": {
+    "Pressurize": "Steam Eruption 15 (20 A9+)",
+    "Stomp": "15 (16) + Weak 1, +3 SE",
+    "Ram": "10 (11), +3 SE",
+    "Siphon": "heal, +3 SE",
+    "Pressure Gun": "13 (14), +3 SE",
+    "Pressure Up": "13 (14), +3 SE"
+   },
+   "phases": "stuns itself ('About to Blow') at high Steam Eruption"
+  },
+  "Crusher": {
+   "hp": 199,
+   "hp_asc8": 209,
+   "cycle": [
+    "Thrash",
+    "Enlarging Strike",
+    "Bug Sting",
+    "Adapt",
+    "Guarded Strike"
+   ],
+   "moves": {
+    "Thrash": "12 (14)",
+    "Bug Sting": "6x2 (7x2) + Weak 2 + Frail 2",
+    "Adapt": "+2 Str"
+   }
+  },
+  "Rocket": {
+   "hp": 189,
+   "hp_asc8": 199,
+   "cycle": [
+    "Targeting Reticle",
+    "Precision Beam",
+    "Charge Up",
+    "Laser",
+    "Recharge"
+   ],
+   "moves": {
+    "Targeting Reticle": "3 (4)",
+    "Precision Beam": "18 (20)",
+    "Laser": "31 (35 A9+)",
+    "Charge Up": "+2 Str"
+   }
+  },
+  "KnowledgeDemon": {
+   "hp": 379,
+   "hp_asc8": 399,
+   "cycle": [
+    "Curse of Knowledge",
+    "Slap",
+    "Knowledge Overwhelming",
+    "Ponder"
+   ],
+   "moves": {
+    "Slap": "17 (18)",
+    "Knowledge Overwhelming": "8x3 (9x3)",
+    "Ponder": "11 (13), +2 Str (3), heal 30"
+   }
+  },
+  "TheInsatiable": {
+   "hp": 321,
+   "hp_asc8": 341,
+   "cycle": [
+    "Liquify Ground",
+    "Thrash 1",
+    "Lunging Bite",
+    "Salivate",
+    "Thrash 2"
+   ],
+   "moves": {
+    "Liquify Ground": "Sandpit 4",
+    "Thrash": "8x2 (9x2)",
+    "Lunging Bite": "28 (31)",
+    "Salivate": "+2 Str (3)"
+   }
+  },
+  "Doormaker+Door": {
+   "hp": "489 + 155",
+   "hp_asc8": "512 + 165",
+   "note": "not in our book or encounters.json (Act 3 bosses there: Aeonglass, Queen, TestSubject)",
+   "moves": {
+    "Beam": "31 (34)",
+    "Get Back In": "40 (45) +5 Str, loops",
+    "Dramatic Open": "25 (28)",
+    "Enforce": "20, +3 Str",
+    "Door Slam": "15x2"
+   }
+  },
+  "Queen": {
+   "hp": 400,
+   "hp_asc8": 419,
+   "cycle": [
+    "Puppet Strings",
+    "Your Mine",
+    "Burn Bright for Me",
+    "Off with Your Head",
+    "Execution",
+    "Enrage"
+   ],
+   "moves": {
+    "Puppet Strings": "Chains of Binding 3",
+    "Your Mine": "Frail/Weak/Vulnerable 99",
+    "Off with Your Head": "3x5 (4x5)",
+    "Execution": "15 (18)"
+   }
+  },
+  "TorchHeadAmalgam": {
+   "hp": 199,
+   "hp_asc8": 211,
+   "power": "Minion 1",
+   "cycle": [
+    "Tackle 1",
+    "Tackle 2",
+    "Beam",
+    "Tackle 3",
+    "Tackle 4",
+    "(loop to Beam)"
+   ],
+   "moves": {
+    "Tackle": "14-18 (15-19)",
+    "Beam": "8x3"
+   }
+  },
+  "TestSubject": {
+   "hp": 100,
+   "hp_asc8": 111,
+   "start_powers": "Adaptable 1, Enrage 2",
+   "cycle": [
+    "Bite",
+    "Skull Bash"
+   ],
+   "moves": {
+    "Bite": "20 (22)",
+    "Skull Bash": "14 (16) + Vulnerable 1",
+    "Pounce": "30 (32)",
+    "Big Pounce": "45 post-revive",
+    "Lacerate": "10x3 (11x3)",
+    "Burning Growl": "+2 Str (3)",
+    "Respawn": "revive, Painful Stabs 1, Nemesis 1"
+   }
+  }
+ }
+}

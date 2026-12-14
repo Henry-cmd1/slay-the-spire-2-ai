@@ -1,0 +1,21 @@
+# Monster book vs community wiki (bosses; elites and hallway monsters still to do)
+
+Book = `docs/data/monster_book.json` (game assemblies, ascension 0). Wiki = https://slay-the-spire-2.pages.dev/guides/bosses ("EA v1.0 data").
+Assemblies and logs win; items below are for the ROG to check against logs. mobalytics.gg's boss page has only names and images (no numbers);
+bloxodes.com, metabot.gg and untapped.gg gave no usable fetch (403/404/DNS) so far; sts2.untapped.gg/guides/bosses-intro is the next page to read.
+Everything else in the boss tables matches (Ceremonial Beast, Kin Priest/Follower, Lagavulin Matriarch, Knowledge Demon, The Insatiable,
+Crusher/Rocket moves, Queen moves, Test Subject, Waterfall Giant moves).
+
+| Monster | Move / field | Book | Wiki |
+|---|---|---|---|
+| Vantom | Dismember damage | 26 | 27 (30 at A8+) |
+| Soul Fysh | Scream damage | 13 | 11 (12 at A9+) |
+| Waterfall Giant | HP | 240 | 250 (260 at A8+) |
+| Crusher / Rocket (Kaiser Crab) | HP | 209 / 199 | 199 / 189 (209 / 199 at A8+); the book's numbers equal the wiki's ascension values |
+| Torch Head Amalgam | first move | STRONG_TACKLE 26, then Tackle 18, Beam 8x3, Tackle 14, Tackle 14 | Tackle 14-18 (15-19); no 26 hit |
+| Queen | Burn Bright for Me | +1 Strength on player, 20 block | not described on the wiki page |
+| Doormaker + Door (Act 3) | whole boss | missing from book and encounters.json | listed, HP 489+155, Beam 31, Get Back In 40 |
+| Aeonglass (Act 3) | whole boss | in book | not on the wiki page |
+| Boss pool | Act 1b | Lagavulin Matriarch, Soul Fysh?, Waterfall Giant | mobalytics lists Soul Fysh, Waterfall Giant, Lagavulin Matriarch; Act 1a Kin Priest listed as boss "Kin Priest" (= The Kin) |
+
+Open: the wiki numbers may be a different build (Doormaker, Soul Fysh Scream). Check each row against logged fights before changing the book.

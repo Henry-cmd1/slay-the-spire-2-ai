@@ -423,3 +423,9 @@ Compute split until the first cutover: GPU 100% on the net (steps 1, 6, fits of 
 Speed thread: switch to the fast runner **only after** its equivalence gate (200 saved fights replayed with the same actions and shuffles, identical states at every step, and bench A-vs-A = 0
 against the old runner). The warm pool for in-process fight reset is the first thing to switch because step 2 is mostly saved-fight rollouts, where exactness is checkable today.
 MacBook: see the work list sent with this plan; it takes work that does not need exactness against the ROG, and any rollout work only after a 50-fight equivalence check against ROG results.
+
+### Human-coverage additions to v10 (2026-12-14, Henry: "is that all a human considers?"; docs/specs/human_coverage.md)
+The coverage audit found six gaps. Scheduled into v10 as inputs and heads on the same BC-then-paired-labels recipe, each its own ablation: (1) monster history and patterns (enemy
+id embedding, last 4 moves seen, deterministic-cycle table, never the hidden roll), (2) deck-need features and the per-boss matchup (the deck's win condition), (3) potion inputs and
+actions, (4) event option head from same-seed branches, (5) HP-fraction and risk inputs with the style selector, (6) boss id of the current act as a feature. v11: relic/deck attention,
+learned multi-turn value head, risk-sensitive objective, run-level macro value. The first job: extract the enemy move tables from the assemblies (also audit check 11).

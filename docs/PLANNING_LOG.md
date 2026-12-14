@@ -635,3 +635,8 @@ round improves held-out bench HP lost by at least 1.5 per hard fight within 24 h
 If neither moves by day 3, the next structural step is layer 1 lookahead (specs/v12_search.md), not more of the same.
 Self-note: I allowed the loop to run 18 hours after the Cadence rule said 24-hour alarm; the alarm worked, but my turning-point numbers (rule 8) were not
 computed live because STATUS efficiency stayed empty. Fix: ROG fills the table at every gate from now on.
+
+## 21. 2026-12-14 night Human-coverage audit
+Henry asked whether our inputs cover what a human weighs. They do not. Biggest gaps by expected effect: monster patterns and move history (Act 2 hallway deaths come from
+mis-timed blocks), potion timing, and the deck's win condition vs the next boss. Reflection: my PRINCIPLES list was built from guides about decisions, and under-weighted
+*information a human holds in memory* (patterns, history). Graded later: each added input gets a held-out ablation; any input with no gain is dropped here.

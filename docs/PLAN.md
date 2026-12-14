@@ -16,6 +16,7 @@ Updated 2026-12-14. Champion on the fixed runner (512 seeds): v7 with the elite-
 | v10 | Learned combat | Combat policy network trained in the fight gym: BC from the planner, then policy improvement on saved fights with paired rollouts, focused where runs die (failure-driven restarts). Batched GPU inference server. | Act 2 boss 40%, first Act 3 boss wins | 1-2 weeks |
 | v11 | One learned agent | Entity transformer (content-table rows, engine-computed consequences, action pointer scorer, separate combat/macro heads). Warm start: behaviour cloning of top-player macro decisions (Spire Codex, 70%+ players) and of the planner's combat. Then PPO with failure-driven restarts and fight practice from saves. | A0 Act 3 boss 30%+, then toward 80% | 3-4 weeks of training, then continuous |
 | v12 | Search at the hard fights | Information-set search at elites and bosses (hidden draws resampled), using the v11 value head. | Act 3 boss 50%+ at A0 | 1 week |
+| (sprint) | **Summit sprint** | Go-Explore search for a first verified Act 3 boss kill | one verified kill | target 3-7 days, in parallel with v9 |
 | App | Advisor | Screen reading into the same state format; the v11/v12 policy recommends moves. | | after v11 |
 
 **Final target: 90% win rate at Ascension 10**, the level of the best human players on
@@ -25,6 +26,72 @@ the Act 3 boss at A0; 80% at A0; then climb the ascensions.
 Reference points from published StS2 agents: a search-free learned policy reaches 80% at A0
 (HalfVulpes, arXiv 2611.12088); AlphaDefect reaches 68% greedy and 73% with search at A10 with
 Ironclad. These are on the same headless engine we use, so the targets above are reachable.
+
+## Summit sprint: a first Act 3 boss kill within about a week (added 2026-12-14, Henry)
+
+Two different goals, planned separately:
+
+| Goal | Meaning | Route | Time |
+|---|---|---|---|
+| **First verified Act 3 boss kill** | One seed, one recorded action list, replayed in a fresh runner, ends with the Act 3 boss dead | Search: go-with-the-winners over saved states, fight retries, the champion as the default player | **Target 3-7 days** (about 60% chance within 7 days; I will say after day 2 if the Act 2 boss stage shows no chance) |
+| **Regularly beats Act 3** (a win rate you can quote) | The agent does it live on unseen seeds | v10/v11 | 6-10 weeks |
+
+**What a sprint kill is and is not.** It is a real game won with legal moves, replayable and checked.
+It is not the agent playing blind: the search tried many lines on the same seed and kept the one
+that worked, so it uses knowledge of random outcomes that a live player does not have. It proves the
+game can be beaten with this engine and deck-building, and it gives winning lines to learn from. The
+win rate of the live agent is a separate number, and the sprint will not change it by itself.
+
+### Method: Go-Explore on the real game
+
+1. **Archive of states.** Every game writes a pre-room checkpoint (`write_continue_save`) at each
+   room entry. Each checkpoint is a cell keyed by (act, floor, HP fraction bucket, deck-size bucket,
+   relic count bucket), storing the full action list from the seed, and the best checkpoint per cell.
+2. **Pick a cell to restart from.** Weights favour deep cells and cells with high HP (so Act 2 and 3
+   boss cells), plus a bonus for cells not tried recently. One in four restarts goes to the deepest
+   cell regardless.
+3. **Explore from the cell.** Load the save, play on with the champion plus randomness: a policy
+   variant from `fight_search.VARIANTS` (five play styles), different draw-pile shuffles, and with a
+   small chance a different macro choice (rest vs smith, path, skip vs pick). Every room entered
+   writes a new checkpoint; a cell is replaced when a run reaches it with more HP or a better deck.
+4. **Boss and elite fights get many tries.** A fight cell is retried with 20-50 variant/shuffle
+   combinations (the same rollout search `fight_search.py` and the bench already do), because
+   one lost fight costs only seconds when the pre-fight save exists.
+5. **Finish and verify.** When any run kills the Act 3 boss, take its full action list from the
+   seed, replay it start to finish in a fresh runner three times, and require the same result at
+   least twice (the runner is not fully deterministic at event card rewards; an unverifiable line is
+   not counted). Report the seed, the list, the final deck and relics, and a replay video/log.
+
+### Budget and order (without derailing v9)
+
+- CPU split while the sprint runs: **60% sprint, 40% v9** (Rewind round 2, A/Bs). The GPU stays on the
+  v10 behaviour-cloning job. Games at the full machine: ~4.3 per second; the sprint's expected cost is
+  ~1M game-equivalents spread over the week, so it is likely to run mostly on reload speed: **the
+  warm runner pool (optimization thread) is worth more to the sprint than anything else.**
+- Stages (each has a decision point, so the sprint does not run blind):
+  1. Day 1: build `simulator/summit.py` (archive, cell choice, restart, verification). Run on 32 seeds.
+  2. Days 2-3: first **Act 2 boss kill**. Today's rate is 2 in 496 plain runs, so this stage shows
+     whether search can lift a 0.4% event to routine. Stop rule: if no Act 2 boss kill after
+     ~300k game-equivalents, the sprint is re-planned (e.g. a fight search over a bigger variant set,
+     or a deck search first) rather than left running.
+  3. Days 3-7: Act 3 floors and the Act 3 boss (the Doormaker may be removed in newer patches; use
+     whatever boss the current build presents). Repeat on the seeds that reached furthest.
+- Seeds: start from the 512 fixed gate seeds plus fresh ones, favouring seeds where plain play already
+  reached the Act 2 boss.
+
+### By-products that feed v9 to v11
+
+- Every cell is a same-state branch, so the archive adds Rewind-style labels for free.
+- Winning and near-winning lines are demonstrations for the v10 combat network and v11's macro
+  warm start (the per-seed "learn from the winning decks" idea, at full depth).
+- Cells at the Act 2 and Act 3 bosses are the practice states v10/v11 need (failure-driven restarts).
+
+### Risks
+
+- Reload cost: 0.9-5 s per load can make a boss cell cost minutes per 50 tries.
+- Runner non-determinism makes a found line fail verification; mitigated by checking the line early
+  (replay from the seed whenever a cell is first reached) and discarding the cells that do not replay.
+- Search may find that the Act 2 boss is not beatable by this deck pool at all; the Act 2 stage tells us in two days.
 
 ## v9: Survive Act 2
 

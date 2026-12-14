@@ -41,7 +41,7 @@ def prepare_results():
     if not (RESULTS / ".git").exists():
         subprocess.run(["git", "clone", "--depth", "1", "--single-branch", "--branch", "main", REMOTE, str(RESULTS)], check=True)
     if git("ls-remote", "--heads", "origin", "mac-results").stdout.strip():
-        git("fetch", "origin", "mac-results")
+        git("fetch", "origin", "+mac-results:refs/remotes/origin/mac-results")
         git("checkout", "-B", "mac-results", "origin/mac-results")
     else:
         git("checkout", "--orphan", "mac-results")

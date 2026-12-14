@@ -234,6 +234,20 @@ No part helps alone; only the combination looks positive, and at t 1.21 it may b
 (192 seeds cannot see changes under ~0.1, docs/RESEARCH.md). It gets a 512-seed check before
 adoption. From now on each unproven change is gated alone.
 
+## Runner bug: free Act 2 boss kills (fixed 2026-12-14)
+
+Henry spotted that the best games beat the Act 2 boss without playing a card. The boss was
+always Kaiser Crab. Its Crusher part calls two Godot members the headless stubs lacked
+(`CanvasItem.SetVisible`, `Vector2I.One`), so the fight failed to start and the runner went
+straight to the boss reward. Every Kaiser Crab run got a free Act 2 boss kill (one of the
+three Act 2 bosses). Every Act 2 boss count, every Act 3 score and the best replays before
+commit c53901e are inflated; relative A/B results are less affected because both arms got the
+same free kills. Fixes: the stubs are added in `setup_headless.py`; `full_run.py` now raises
+"fight skipped" for a fight room that reaches its reward without a fight; `ab_test.py` drops
+pairs where either arm errored and reports error counts. Also a stopgap for a runner timing
+race under full load (found by the optimization thread): bounded waits for background game steps
+are 5x longer. The champion and gates are re-measured on the fixed runner from here on.
+
 ## v9 progress (Survive Act 2, docs/PLAN.md)
 
 | Step | Change | Result | Decision |

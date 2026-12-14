@@ -27,6 +27,47 @@ Reference points from published StS2 agents: a search-free learned policy reache
 (HalfVulpes, arXiv 2611.12088); AlphaDefect reaches 68% greedy and 73% with search at A10 with
 Ironclad. These are on the same headless engine we use, so the targets above are reachable.
 
+## Cadence: faster and faster (added 2026-12-14, Henry)
+
+Henry's expectation: progress speeds up as new methods land, and no compute goes into training an
+unchanged design. Rules from now on:
+
+1. **Short cycles.** A change is built in at most 1 day and gated within 4 hours (512 paired seeds, or the
+   fight bench for combat). It passes (adopted as the default that day) or fails (written to the log,
+   removed from the loop that day). No change stays "in testing" for a second day.
+2. **No self-play on an unchanged design.** CPU goes only to: gates, search and label generation
+   (Rewind Doctor, the summit sprint, seed search), data for new heads, and benchmarks. More v8
+   self-play generations are stopped.
+3. **An idea queue is never empty.** At least five untested ideas are ranked below. When one fails or
+   passes, the next starts the same day, and the planning thread adds new ideas from research,
+   top-player data and each failure's lesson.
+4. **Plateau alarm: 24 hours.** If no change has passed a gate in 24 hours, the planning thread is woken
+   and re-ranks the queue with a bigger, structurally different step.
+5. **Each version must change something structural**, not a parameter: a new model, a new label source, a
+   new search, or a new data source. A version that only retunes is rejected at planning.
+6. **Speed metrics** kept in PLANNING_LOG: gates passed per day, score gained per week (so far: +0.22 from
+   the elite rule on day 1), and days from idea to verdict.
+
+### Idea queue (ranked by expected gain per day of work)
+
+| # | Idea | Why now | Build | Gate |
+|---|---|---|---|---|
+| 1 | **Summit sprint** (above): Go-Explore search for a first Act 3 boss kill | Henry's goal; also makes labels | 1 day | verified replay |
+| 2 | **Gold-spending shop head**: buy and remove together, trained on same-seed labels | Humans spend ~260 gold per shop; we hold ~255 at Act 2 entry | 1 day | 512 seeds + gold at Act 2 entry |
+| 3 | **Skip head** from seed-search labels (39 of 129 changed picks were skips) | +0.34 upper bound | 1 day | 512 seeds |
+| 4 | **Rest head** (heal vs smith by HP and next fight): humans heal at 76-85% below half HP | Rewind labels in progress | 1 day | 512 seeds, Act 2 entry HP |
+| 5 | **Per-encounter play style** from bench results | Act 2 hallway death 18% | 0.5 day | fight bench |
+| 6 | **Engine-exact numbers for the planner** (damage, block after modifiers, HP lost if the turn ends) | AlphaDefect: -8 points without them | 1-2 days | fight bench |
+| 7 | **Two-turn lookahead at bosses and elites** (planner depth 2) | Act 2 elite death 50% | 1 day | fight bench |
+| 8 | **Potion saving** for hard fights (runs carry 2-3 unused potions) | Plain rule, cheap | 0.5 day | 512 seeds |
+| 9 | **Content-table features** (card numbers and text) in the matchup and pick nets | Rare cards are guesses today | 1 day | held-out error, 512 seeds |
+| 10 | **Learned combat network** (v10; behaviour cloning already training) | The main structural step | 3 days | fight bench |
+| 11 | **Top-player cloning** for non-combat choices (v11 start) | 3.68 M runs; cohort via API | 2 days | 512 seeds |
+| 12 | **Reopen elites** with the path head once combat improves | Rule (a) helps only while combat is weak | 1 day | 512 seeds |
+
+Adding unproven changes still happens one at a time. Items 2, 3 and 4 touch different decisions, so
+they can be built in parallel and gated one after another within a day each.
+
 ## Summit sprint: a first Act 3 boss kill within about a week (added 2026-12-14, Henry)
 
 Two different goals, planned separately:

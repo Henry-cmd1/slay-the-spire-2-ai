@@ -6,6 +6,22 @@ the decision was right, so later entries can grade earlier ones.
 
 ---
 
+## 2026-12-14 (12): faster cadence
+
+Henry: progress should accelerate, not repeat the same design. Changes:
+- PLAN.md has a Cadence section: 1-day builds, 4-hour gates, a verdict each day, no self-play on an
+  unchanged design, a 24-hour plateau alarm, and at least five ranked ideas always queued (12 are).
+- Evidence the cadence is possible: on day 1 we ran 6 gated changes; two passed (elite rule +0.22,
+  card-pick headroom measured) and four failed (thin deck, Strike-first, potions, learned combat
+  net v1) without any of them holding up the next one.
+- What was slow today: each 512-seed gate took 1-2 hours on a shared CPU, and the runner bug cost
+  half a day of invalid results. The fast runner and the equivalence tests are the leverage, so the
+  optimization thread's work is on the critical path of this cadence.
+- Self-critique: my plan for v9 had 5 steps over 4-5 days. At the new cadence it should have three
+  gated changes a day. The ranked queue fixes that.
+
+---
+
 ## 2026-12-14 (11): Henry is right to push on the timeline; summit sprint
 
 Henry thought "6 to 10 weeks to beat the Act 3 boss" was too pessimistic. He is right that I

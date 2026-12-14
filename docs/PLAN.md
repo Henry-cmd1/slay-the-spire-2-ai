@@ -18,6 +18,10 @@ Updated 2026-12-14, before v9. Champion: v7 (score 2.12, Act 1 boss 72%, Act 2 b
 | v12 | Search at the hard fights | Information-set search at elites and bosses (hidden draws resampled), using the v11 value head. | Act 3 boss 50%+ at A0 | 1 week |
 | App | Advisor | Screen reading into the same state format; the v11/v12 policy recommends moves. | | after v11 |
 
+**Final target: 90% win rate at Ascension 10**, the level of the best human players on
+Spire Codex (saenn 90.1% over 684 runs, COLD RAIN 89.5% over 295). Milestones on the way: beat
+the Act 3 boss at A0; 80% at A0; then climb the ascensions.
+
 Reference points from published StS2 agents: a search-free learned policy reaches 80% at A0
 (HalfVulpes, arXiv 2611.12088); AlphaDefect reaches 68% greedy and 73% with search at A10 with
 Ironclad. These are on the same headless engine we use, so the targets above are reachable.
@@ -88,6 +92,7 @@ The matchup evaluator predicts HP lost per encounter. Use it to plan HP like mon
 | 1 | Strike-first removal rule alone | **lost: 2.07 -> 2.00 (512 seeds), dropped** |
 | 1b | Henry's routing rule: avoid elites, prefer ? and shops; variants (a) all acts, (b) Act 2+ only | 512 seeds; also Act 1 boss clears and relics at the Act 1 boss |
 | 2 | Rewind Doctor data run (no policy change): cause report | report only |
+| 2a | Top-player profile from the Spire Codex export (players with 70%+ A10 win rate, Ironclad) vs our agent: deck size, removals, upgrades, skips, elites, rest vs smith, shop spend | report only; each big gap becomes a candidate change |
 | 2b (moved up) | Pick/shop heads on same-seed labels (seed search +0.34 upper bound, mostly more skips) plus Rewind labels, pairwise ranking loss | 512 seeds |
 | 3 | Rest-site head trained on Rewind labels | 512 seeds |
 | 4 | Path head / HP budget | 512 seeds, plus HP at Act 2 floor 6 |

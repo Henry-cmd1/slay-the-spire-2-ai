@@ -92,3 +92,25 @@ def move_folder(source, target):
                 raise
             time.sleep(0.25)
     shutil.rmtree(source, ignore_errors=True)
+
+
+def unthrottle(pid=None):
+    """Opt a process out of Windows power throttling (EcoQoS). Windows 11 runs windowless
+    background processes on efficiency cores at low clock speed, which made the game runners
+    sit mostly idle; with this a training run is about 4x faster. No-op elsewhere."""
+    if os.name != "nt":
+        return
+    import ctypes
+    from ctypes import wintypes
+
+    class State(ctypes.Structure):
+        _fields_ = [("Version", wintypes.ULONG), ("ControlMask", wintypes.ULONG),
+                    ("StateMask", wintypes.ULONG)]
+
+    kernel = ctypes.WinDLL("kernel32")
+    handle = kernel.OpenProcess(0x0200 | 0x1000, False, pid or os.getpid())
+    if not handle:
+        return
+    state = State(1, 0x1 | 0x4, 0)  # execution speed and timer resolution: not throttled
+    kernel.SetProcessInformation(handle, 4, ctypes.byref(state), ctypes.sizeof(state))
+    kernel.CloseHandle(handle)

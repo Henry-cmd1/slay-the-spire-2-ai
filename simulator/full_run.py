@@ -12,7 +12,7 @@ import time
 from uuid import uuid4
 
 from first_fight import read_output
-from paths import NO_WINDOW, RECORDS as RECORDS_ROOT, move_folder, replace_retry
+from paths import NO_WINDOW, RECORDS as RECORDS_ROOT, move_folder, replace_retry, unthrottle
 from setup_headless import DOTNET, GAME_SHA256, OUTPUT, ROOT, STEAM_BUILD
 
 POLICY = "ironclad-heuristic-v1"
@@ -186,6 +186,7 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
             child = subprocess.Popen([DOTNET, OUTPUT / "Sts2Headless.dll"],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                      stderr=diagnostics, text=True, encoding="utf-8", bufsize=1, **NO_WINDOW)
+            unthrottle(child.pid)
             messages = queue.Queue()
             threading.Thread(target=read_output, args=(child.stdout, messages), daemon=True).start()
             ready = read_response(messages, log)

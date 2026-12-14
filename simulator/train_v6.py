@@ -27,7 +27,7 @@ from statistics import mean, median, stdev
 import agent_v6
 from compare import game_score
 from full_run import RECORDS, TRAINER_LOCK, practice
-from paths import CONFIG, RECORDS as RECORDS_ROOT, ROOT, try_lock
+from paths import CONFIG, RECORDS as RECORDS_ROOT, ROOT, try_lock, unthrottle
 from setup_headless import DOTNET
 from train_boss import save
 import value_net
@@ -65,6 +65,7 @@ def init_worker(policy):
     is not limited to one core by Python's global interpreter lock)."""
     global base_policy_cache
     base_policy_cache = policy
+    unthrottle()
 
 
 def play(seed, net, explore, phase, checkpoint, persist, keep_trace=False, record=False):

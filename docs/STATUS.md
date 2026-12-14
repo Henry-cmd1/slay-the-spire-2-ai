@@ -288,3 +288,11 @@ Mac reads from GitHub.
    whether the next boss is beaten) as extra targets, or use TD(λ) targets.
 3. v7: a learned combat evaluation, map choice by the value network, and card
    features from card text so rare cards generalise.
+
+## Efficiency (per version; rule in PLAN.md Cadence 7-9)
+
+| Version | Build time | Training hours (wall) | CPU/GPU hours | Score start -> end | Gain per training hour | Gain per hour, last 25% | Stopped because |
+|---|---|---|---|---|---|---|---|
+| v7 (champion) | n/a | n/a | n/a | n/a | n/a | n/a | fill in from the log |
+| v8 | | | | | | | |
+| v9 | | | | | | | |

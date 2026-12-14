@@ -73,6 +73,24 @@ unchanged design. Rules from now on:
    new search, or a new data source. A version that only retunes is rejected at planning.
 6. **Speed metrics** kept in PLANNING_LOG: gates passed per day, score gained per week (so far: +0.22 from
    the elite rule on day 1), and days from idea to verdict.
+7. **Training efficiency report (Henry, Dec 14).** After every training run, and in every version
+   report, state: build time (first commit of the version to first training start), training
+   wall-clock hours, CPU/GPU hours, score at the start and end, **score gain per training hour**, and
+   the gain per hour of the last 25% of training. Kept as a table in STATUS.md ("Efficiency") and
+   PLANNING_LOG.
+8. **Turning-point rule (planning decides the training amount).** Each version gets a budget set at
+   planning (the "ceiling guess" and a maximum of hours). Training stops, and the next version takes
+   the compute, when either (a) the gain per hour over the last 25% of training (measured on
+   512-seed gates every ~4 h) falls below **one third of the gain per hour of the first 25%**, or
+   below the gain per day the next queued structural change is expected to deliver, whichever is
+   higher; or (b) two consecutive gates show no gain (paired t < 1); or (c) the hour budget is
+   spent. A model that is flat while a better design is available is stopped, never extended.
+   Gate checks are the only thing that decide this, not a feeling.
+9. **Pipelining.** Version N+1 is built and tested on a small slice of compute (fight bench, 512-seed
+   gates, short smoke runs) *while N trains*. The moment N hits the turning point, N+1's full
+   training starts with no idle gap, and N's best checkpoint stays as the champion until N+1 beats
+   it at a gate. The planning thread therefore wakes for the N+1 plan when N reaches about 50% of
+   its budget, not after it ends.
 
 ### Idea queue (ranked by expected gain per day of work)
 

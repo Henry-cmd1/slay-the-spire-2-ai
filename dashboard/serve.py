@@ -85,6 +85,7 @@ class RemoteControl:
         if self.status()["running"]:
             return False
         JOBS.mkdir(parents=True, exist_ok=True)
+        (JOBS / "stop.request").unlink(missing_ok=True)
         job = {"id": uuid4().hex[:12], "continuous": continuous, "model": ACTIVE_MODEL,
                "created": datetime.now(timezone.utc).isoformat()}
         (JOBS / f"{job['created'][:19].replace(':', '')}-{job['id']}.job.json").write_text(

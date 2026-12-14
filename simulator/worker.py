@@ -92,8 +92,8 @@ def pending_job():
 
 
 def run_job(path, job, no_pull):
+    # A stop pressed before the job started still counts; the monitor clears it when it creates a job.
     stop_file = JOBS / "stop.request"
-    stop_file.unlink(missing_ok=True)
     generations = 0
     message = ""
     model = job.get("model") or ACTIVE_MODEL

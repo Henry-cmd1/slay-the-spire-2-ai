@@ -1,0 +1,7193 @@
+{
+ "ascension": 0,
+ "monsters": {
+  "Aeonglass": {
+   "name": "Aeonglass",
+   "hp_min": 512,
+   "hp_max": 512,
+   "initial": "EBB_MOVE",
+   "moves": {
+    "EBB_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 22,
+       "hits": 1
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 33
+      }
+     ],
+     "follow": "EYE_LASERS_MOVE"
+    },
+    "EYE_LASERS_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 11,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "INCREASING_INTENSITY_MOVE"
+    },
+    "INCREASING_INTENSITY_MOVE": {
+     "intents": [
+      {
+       "type": "Status",
+       "arg": [
+        1
+       ]
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": "IncreasingIntensityTotalStrength",
+       "on": "self"
+      },
+      {
+       "adds_card": "Wither",
+       "count": 1,
+       "to": "Discard"
+      }
+     ],
+     "follow": "EBB_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Architect": {
+   "name": "Architect",
+   "hp_min": 9999,
+   "hp_max": 9999,
+   "initial": "moveState",
+   "moves": {},
+   "branches": {}
+  },
+  "AssassinRubyRaider": {
+   "name": "AssassinRubyRaider",
+   "hp_min": 18,
+   "hp_max": 23,
+   "initial": "KILLSHOT_MOVE",
+   "moves": {
+    "KILLSHOT_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 10,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "KILLSHOT_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Axebot": {
+   "name": "Axebot",
+   "hp_min": 70,
+   "hp_max": 78,
+   "initial": "BOOT_UP_MOVE",
+   "moves": {
+    "BOOT_UP_MOVE": {
+     "intents": [
+      {
+       "type": "Defend"
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": "BootUpStrGain * RespawnCount",
+       "on": "self"
+      },
+      {
+       "gains_block": 10
+      }
+     ],
+     "follow": "HAMMER_UPPERCUT_MOVE"
+    },
+    "ONE_TWO_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 10,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "HAMMER_UPPERCUT_MOVE"
+    },
+    "HAMMER_UPPERCUT_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      },
+      {
+       "type": "new DebuffIntent("
+      }
+     ],
+     "effects": [
+      {
+       "power": "WeakPower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "power": "FrailPower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ONE_TWO_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "AxeRubyRaider": {
+   "name": "AxeRubyRaider",
+   "hp_min": 20,
+   "hp_max": 22,
+   "initial": "SWING_1",
+   "moves": {
+    "SWING_1": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 5,
+       "hits": 1
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 5
+      }
+     ],
+     "follow": "SWING_2"
+    },
+    "SWING_2": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 5,
+       "hits": 1
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 5
+      }
+     ],
+     "follow": "BIG_SWING"
+    },
+    "BIG_SWING": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 12,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SWING_1"
+    }
+   },
+   "branches": {}
+  },
+  "BattleFriendV1": {
+   "name": "BattleFriendV1",
+   "hp_min": 75,
+   "hp_max": 75,
+   "initial": null,
+   "moves": {},
+   "branches": {}
+  },
+  "BattleFriendV2": {
+   "name": "BattleFriendV2",
+   "hp_min": 150,
+   "hp_max": 150,
+   "initial": null,
+   "moves": {},
+   "branches": {}
+  },
+  "BattleFriendV3": {
+   "name": "BattleFriendV3",
+   "hp_min": 300,
+   "hp_max": 300,
+   "initial": null,
+   "moves": {},
+   "branches": {}
+  },
+  "BigDummy": {
+   "name": "BigDummy",
+   "hp_min": 9999,
+   "hp_max": 9999,
+   "initial": "NOTHING",
+   "moves": {
+    "NOTHING": {
+     "intents": [
+      {
+       "type": "Hidden"
+      }
+     ],
+     "effects": [],
+     "follow": "NOTHING"
+    }
+   },
+   "branches": {}
+  },
+  "BowlbugEgg": {
+   "name": "BowlbugEgg",
+   "hp_min": 21,
+   "hp_max": 22,
+   "initial": "BITE_MOVE",
+   "moves": {
+    "BITE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 7,
+       "hits": 1
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 7
+      }
+     ],
+     "follow": "BITE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "BowlbugNectar": {
+   "name": "BowlbugNectar",
+   "hp_min": 35,
+   "hp_max": 38,
+   "initial": "THRASH_MOVE",
+   "moves": {
+    "THRASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 3,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BUFF_MOVE"
+    },
+    "BUFF_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 15,
+       "on": "self"
+      }
+     ],
+     "follow": "THRASH2_MOVE"
+    },
+    "THRASH2_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 3,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "THRASH2_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "BowlbugRock": {
+   "name": "BowlbugRock",
+   "hp_min": 45,
+   "hp_max": 48,
+   "initial": "HEADBUTT_MOVE",
+   "moves": {
+    "HEADBUTT_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 15,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "POST_HEADBUTT"
+    },
+    "DIZZY_MOVE": {
+     "intents": [
+      {
+       "type": "Stun"
+      }
+     ],
+     "effects": [],
+     "follow": "HEADBUTT_MOVE"
+    }
+   },
+   "branches": {
+    "POST_HEADBUTT": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "DIZZY_MOVE",
+       "if": "IsOffBalance"
+      },
+      {
+       "to": "HEADBUTT_MOVE",
+       "if": "!IsOffBalance"
+      }
+     ]
+    }
+   }
+  },
+  "BowlbugSilk": {
+   "name": "BowlbugSilk",
+   "hp_min": 40,
+   "hp_max": 43,
+   "initial": "TOXIC_SPIT_MOVE",
+   "moves": {
+    "THRASH_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 4,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "TOXIC_SPIT_MOVE"
+    },
+    "TOXIC_SPIT_MOVE": {
+     "intents": [
+      {
+       "type": "new DebuffIntent("
+      }
+     ],
+     "effects": [
+      {
+       "power": "WeakPower",
+       "amount": 1,
+       "on": "player"
+      }
+     ],
+     "follow": "THRASH_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "BruteRubyRaider": {
+   "name": "BruteRubyRaider",
+   "hp_min": 30,
+   "hp_max": 33,
+   "initial": "BEAT_MOVE",
+   "moves": {
+    "BEAT_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 7,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ROAR_MOVE"
+    },
+    "ROAR_MOVE": {
+     "intents": [
+      {
+       "type": "new BuffIntent("
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 3,
+       "on": "self"
+      }
+     ],
+     "follow": "BEAT_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "BygoneEffigy": {
+   "name": "BygoneEffigy",
+   "hp_min": 127,
+   "hp_max": 127,
+   "initial": "SLEEP_MOVE",
+   "moves": {
+    "SLEEP_MOVE": {
+     "intents": [
+      {
+       "type": "Sleep"
+      }
+     ],
+     "effects": [],
+     "follow": "WAKE_MOVE"
+    },
+    "WAKE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 10,
+       "on": "self"
+      }
+     ],
+     "follow": "SLASHES_MOVE"
+    },
+    "SLEEP_MOVE_2": {
+     "intents": [
+      {
+       "type": "Sleep"
+      }
+     ],
+     "effects": [],
+     "follow": "SLASHES_MOVE"
+    },
+    "SLASHES_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 13,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SLASHES_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Byrdonis": {
+   "name": "Byrdonis",
+   "hp_min": 81,
+   "hp_max": 84,
+   "initial": "SWOOP_MOVE",
+   "moves": {
+    "PECK_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 3,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SWOOP_MOVE"
+    },
+    "SWOOP_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 17,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": null
+    }
+   },
+   "branches": {}
+  },
+  "Byrdpip": {
+   "name": "Byrdpip",
+   "hp_min": 9999,
+   "hp_max": 9999,
+   "initial": null,
+   "moves": {},
+   "branches": {}
+  },
+  "CalcifiedCultist": {
+   "name": "CalcifiedCultist",
+   "hp_min": 38,
+   "hp_max": 41,
+   "initial": "INCANTATION_MOVE",
+   "moves": {
+    "INCANTATION_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "RitualPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "DARK_STRIKE_MOVE"
+    },
+    "DARK_STRIKE_MOVE": {
+     "intents": [
+      {
+       "type": "new SingleAttackIntent(DarkStrikeDamage"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "DARK_STRIKE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "CeremonialBeast": {
+   "name": "CeremonialBeast",
+   "hp_min": 252,
+   "hp_max": 252,
+   "initial": "STAMP_MOVE",
+   "moves": {
+    "STAMP_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "PlowPower",
+       "amount": 150,
+       "on": "self"
+      }
+     ],
+     "follow": "PLOW_MOVE"
+    },
+    "PLOW_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 18,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PLOW_MOVE"
+    },
+    "STUN_MOVE": {
+     "intents": [
+      {
+       "type": "Stun"
+      }
+     ],
+     "effects": [],
+     "follow": "BEAST_CRY_MOVE"
+    },
+    "BEAST_CRY_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "RingingPower",
+       "amount": 1,
+       "on": "player"
+      }
+     ],
+     "follow": "STOMP_MOVE"
+    },
+    "STOMP_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 15,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "CRUSH_MOVE"
+    },
+    "CRUSH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 17,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 3,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BEAST_CRY_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Chomper": {
+   "name": "Chomper",
+   "hp_min": 60,
+   "hp_max": 64,
+   "initial": "_screamFirst ? SCREECH_MOVE : CLAMP_MOVE",
+   "moves": {
+    "CLAMP_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 8,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SCREECH_MOVE"
+    },
+    "SCREECH_MOVE": {
+     "intents": [
+      {
+       "type": "new StatusIntent(3"
+      }
+     ],
+     "effects": [
+      {
+       "adds_card": "Dazed",
+       "count": 3,
+       "to": "Discard"
+      }
+     ],
+     "follow": "CLAMP_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "CorpseSlug": {
+   "name": "CorpseSlug",
+   "hp_min": 25,
+   "hp_max": 27,
+   "initial": null,
+   "moves": {
+    "WHIP_SLAP_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 3,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "GLOMP_MOVE"
+    },
+    "GLOMP_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "GOOP_MOVE"
+    },
+    "GOOP_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 2,
+       "on": "player"
+      }
+     ],
+     "follow": "WHIP_SLAP_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "CrossbowRubyRaider": {
+   "name": "CrossbowRubyRaider",
+   "hp_min": 18,
+   "hp_max": 21,
+   "initial": "RELOAD_MOVE",
+   "moves": {
+    "FIRE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RELOAD_MOVE"
+    },
+    "RELOAD_MOVE": {
+     "intents": [
+      {
+       "type": "new DefendIntent("
+      }
+     ],
+     "effects": [
+      {
+       "gains_block": 3
+      }
+     ],
+     "follow": "FIRE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Crusher": {
+   "name": "Crusher",
+   "hp_min": 209,
+   "hp_max": 209,
+   "initial": "THRASH_MOVE",
+   "moves": {
+    "THRASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 12,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ENLARGING_STRIKE_MOVE"
+    },
+    "ENLARGING_STRIKE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 4,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "summons": true
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BUG_STING_MOVE"
+    },
+    "BUG_STING_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 6,
+       "hits": 2
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "WeakPower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "power": "FrailPower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ADAPT_MOVE"
+    },
+    "ADAPT_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "GUARDED_STRIKE_MOVE"
+    },
+    "GUARDED_STRIKE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 12,
+       "hits": 1
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "summons": true
+      },
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 18
+      }
+     ],
+     "follow": "THRASH_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "CubexConstruct": {
+   "name": "CubexConstruct",
+   "hp_min": 65,
+   "hp_max": 65,
+   "initial": "CHARGE_UP_MOVE",
+   "moves": {
+    "CHARGE_UP_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "REPEATER_BLAST_MOVE"
+    },
+    "REPEATER_BLAST_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 7,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "REPEATER_BLAST_MOVE_2"
+    },
+    "REPEATER_BLAST_MOVE_2": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 7,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "EXPEL_MOVE"
+    },
+    "EXPEL_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 5,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "REPEATER_BLAST_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "DampCultist": {
+   "name": "DampCultist",
+   "hp_min": 51,
+   "hp_max": 53,
+   "initial": "INCANTATION_MOVE",
+   "moves": {
+    "INCANTATION_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "RitualPower",
+       "amount": 5,
+       "on": "self"
+      }
+     ],
+     "follow": "DARK_STRIKE_MOVE"
+    },
+    "DARK_STRIKE_MOVE": {
+     "intents": [
+      {
+       "type": "new SingleAttackIntent(DarkStrikeDamage"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "DARK_STRIKE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "DecimillipedeSegment": {
+   "name": "DecimillipedeSegment",
+   "hp_min": 40,
+   "hp_max": 46,
+   "initial": null,
+   "moves": {
+    "WRITHE_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 5,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "CONSTRICT_MOVE"
+    },
+    "BULK_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 6,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "WRITHE_MOVE"
+    },
+    "CONSTRICT_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "WeakPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BULK_MOVE"
+    },
+    "REATTACH_MOVE": {
+     "intents": [
+      {
+       "type": "Heal"
+      }
+     ],
+     "effects": [],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "WRITHE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "BULK_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "CONSTRICT_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "DecimillipedeSegmentBack": {
+   "name": "DecimillipedeSegmentBack",
+   "note": "no move state machine"
+  },
+  "DecimillipedeSegmentFront": {
+   "name": "DecimillipedeSegmentFront",
+   "note": "no move state machine"
+  },
+  "DecimillipedeSegmentMiddle": {
+   "name": "DecimillipedeSegmentMiddle",
+   "note": "no move state machine"
+  },
+  "DeprecatedMonster": {
+   "name": "DeprecatedMonster",
+   "hp_min": 0,
+   "hp_max": 0,
+   "initial": null,
+   "moves": {},
+   "branches": {}
+  },
+  "DevotedSculptor": {
+   "name": "DevotedSculptor",
+   "hp_min": 162,
+   "hp_max": 162,
+   "initial": "FORBIDDEN_INCANTATION_MOVE",
+   "moves": {
+    "FORBIDDEN_INCANTATION_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "RitualPower",
+       "amount": 9,
+       "on": "self"
+      }
+     ],
+     "follow": "SAVAGE_MOVE"
+    },
+    "SAVAGE_MOVE": {
+     "intents": [
+      {
+       "type": "new SingleAttackIntent(SavageDamage"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SAVAGE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Entomancer": {
+   "name": "Entomancer",
+   "hp_min": 145,
+   "hp_max": 145,
+   "initial": "BEES_MOVE",
+   "moves": {
+    "PHEROMONE_SPIT_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "power": "PersonalHivePower",
+       "amount": 1,
+       "on": "self"
+      },
+      {
+       "power": "StrengthPower",
+       "amount": 1,
+       "on": "self"
+      }
+     ],
+     "follow": "BEES_MOVE"
+    },
+    "BEES_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 3,
+       "hits": 7
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SPEAR_MOVE"
+    },
+    "SPEAR_MOVE": {
+     "intents": [
+      {
+       "type": "new SingleAttackIntent(SpearMoveDamage"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PHEROMONE_SPIT_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Exoskeleton": {
+   "name": "Exoskeleton",
+   "hp_min": 24,
+   "hp_max": 28,
+   "initial": "INIT_MOVE",
+   "moves": {
+    "SKITTER_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 1,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "MANDIBLES_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ENRAGE_MOVE"
+    },
+    "ENRAGE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "SKITTER_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "MANDIBLES_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    },
+    "INIT_MOVE": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "SKITTER_MOVE",
+       "if": "Creature.SlotName == \"first\""
+      },
+      {
+       "to": "MANDIBLES_MOVE",
+       "if": "Creature.SlotName == \"second\""
+      },
+      {
+       "to": "ENRAGE_MOVE",
+       "if": "Creature.SlotName == \"third\""
+      },
+      {
+       "to": "RAND",
+       "if": "Creature.SlotName == \"fourth\""
+      }
+     ]
+    }
+   }
+  },
+  "EyeWithTeeth": {
+   "name": "EyeWithTeeth",
+   "hp_min": 6,
+   "hp_max": 6,
+   "initial": "DISTRACT_MOVE",
+   "moves": {
+    "DISTRACT_MOVE": {
+     "intents": [
+      {
+       "type": "Status",
+       "arg": [
+        3
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "adds_card": "Dazed",
+       "count": 3,
+       "to": "Discard"
+      }
+     ],
+     "follow": "DISTRACT_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Fabricator": {
+   "name": "Fabricator",
+   "hp_min": 150,
+   "hp_max": 150,
+   "initial": "fabricateBranch",
+   "moves": {
+    "FABRICATE_MOVE": {
+     "intents": [
+      {
+       "type": "Summon"
+      }
+     ],
+     "effects": [
+      {
+       "summons": true
+      }
+     ],
+     "follow": "fabricateBranch"
+    },
+    "FABRICATING_STRIKE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 18,
+       "hits": 1
+      },
+      {
+       "type": "Summon"
+      }
+     ],
+     "effects": [
+      {
+       "summons": true
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "fabricateBranch"
+    },
+    "DISINTEGRATE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 11,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "fabricateBranch"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "FABRICATE_MOVE",
+       "repeat": "CanRepeatForever",
+       "weight": 1.0
+      },
+      {
+       "to": "FABRICATING_STRIKE_MOVE",
+       "repeat": "CanRepeatForever",
+       "weight": 1.0
+      }
+     ]
+    },
+    "fabricateBranch": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "RAND",
+       "if": "CanFabricate"
+      },
+      {
+       "to": "DISINTEGRATE_MOVE",
+       "if": "!CanFabricate"
+      }
+     ]
+    }
+   }
+  },
+  "FakeMerchantMonster": {
+   "name": "FakeMerchantMonster",
+   "hp_min": 165,
+   "hp_max": 165,
+   "initial": "SWIPE_MOVE",
+   "moves": {
+    "SWIPE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 13,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND_MOVE"
+    },
+    "SPEW_COINS_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 2,
+       "hits": 8
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND_MOVE"
+    },
+    "THROW_RELIC_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 9,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND_ATTACK_MOVE"
+    },
+    "ENRAGE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "RAND_MOVE"
+    }
+   },
+   "branches": {
+    "RAND_MOVE": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "SWIPE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "SPEW_COINS_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "THROW_RELIC_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "ENRAGE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 3.0
+      }
+     ]
+    },
+    "RAND_ATTACK_MOVE": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "SWIPE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "SPEW_COINS_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "THROW_RELIC_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "FatGremlin": {
+   "name": "FatGremlin",
+   "hp_min": 13,
+   "hp_max": 17,
+   "initial": "SPAWNED_MOVE",
+   "moves": {
+    "SPAWNED_MOVE": {
+     "intents": [
+      {
+       "type": "Stun"
+      }
+     ],
+     "effects": [],
+     "follow": "FLEE_MOVE"
+    },
+    "FLEE_MOVE": {
+     "intents": [
+      {
+       "type": "new EscapeIntent("
+      }
+     ],
+     "effects": [],
+     "follow": "FLEE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "FlailKnight": {
+   "name": "FlailKnight",
+   "hp_min": 101,
+   "hp_max": 101,
+   "initial": "RAM_MOVE",
+   "moves": {
+    "WAR_CHANT": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 3,
+       "on": "self"
+      }
+     ],
+     "follow": "RAND"
+    },
+    "FLAIL_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 9,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "RAM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 15,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "WAR_CHANT",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "FLAIL_MOVE",
+       "repeat": null,
+       "weight": 2.0
+      },
+      {
+       "to": "RAM_MOVE",
+       "repeat": null,
+       "weight": 2.0
+      }
+     ]
+    }
+   }
+  },
+  "Flyconid": {
+   "name": "Flyconid",
+   "hp_min": 47,
+   "hp_max": 49,
+   "initial": "INITIAL",
+   "moves": {
+    "VULNERABLE_SPORES_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "VulnerablePower",
+       "amount": 2,
+       "on": "player"
+      }
+     ],
+     "follow": "RAND"
+    },
+    "FRAIL_SPORES_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "SMASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 11,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "VULNERABLE_SPORES_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 3.0
+      },
+      {
+       "to": "FRAIL_SPORES_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 2.0
+      },
+      {
+       "to": "SMASH_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    },
+    "INITIAL": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "FRAIL_SPORES_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 2.0
+      },
+      {
+       "to": "SMASH_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "Fogmog": {
+   "name": "Fogmog",
+   "hp_min": 74,
+   "hp_max": 74,
+   "initial": "ILLUSION_MOVE",
+   "moves": {
+    "ILLUSION_MOVE": {
+     "intents": [
+      {
+       "type": "Summon"
+      }
+     ],
+     "effects": [
+      {
+       "summons": true
+      }
+     ],
+     "follow": "SWIPE_MOVE"
+    },
+    "SWIPE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 1,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BRANCH"
+    },
+    "SWIPE_RANDOM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 1,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "HEADBUTT_MOVE"
+    },
+    "HEADBUTT_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SWIPE_MOVE"
+    }
+   },
+   "branches": {
+    "BRANCH": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "SWIPE_RANDOM_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "HEADBUTT_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "FossilStalker": {
+   "name": "FossilStalker",
+   "hp_min": 51,
+   "hp_max": 53,
+   "initial": "LATCH_MOVE",
+   "moves": {
+    "TACKLE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 9,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "LATCH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 12,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "LASH_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 3,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "LATCH_MOVE",
+       "repeat": null,
+       "weight": 2.0
+      },
+      {
+       "to": "TACKLE_MOVE",
+       "repeat": null,
+       "weight": 2.0
+      },
+      {
+       "to": "LASH_MOVE",
+       "repeat": null,
+       "weight": 2.0
+      }
+     ]
+    }
+   }
+  },
+  "FrogKnight": {
+   "name": "FrogKnight",
+   "hp_min": 191,
+   "hp_max": 191,
+   "initial": "TONGUE_LASH",
+   "moves": {
+    "FOR_THE_QUEEN": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 5,
+       "on": "self"
+      }
+     ],
+     "follow": "HALF_HEALTH"
+    },
+    "STRIKE_DOWN_EVIL": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 21,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "FOR_THE_QUEEN"
+    },
+    "TONGUE_LASH": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 13,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "STRIKE_DOWN_EVIL"
+    },
+    "BEETLE_CHARGE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 35,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "TONGUE_LASH"
+    }
+   },
+   "branches": {
+    "HALF_HEALTH": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "TONGUE_LASH",
+       "if": "HasBeetleCharged || Creature.CurrentHp >= Creature.MaxHp / 2"
+      },
+      {
+       "to": "BEETLE_CHARGE",
+       "if": "!HasBeetleCharged && Creature.CurrentHp < Creature.MaxHp / 2"
+      }
+     ]
+    }
+   }
+  },
+  "FuzzyWurmCrawler": {
+   "name": "FuzzyWurmCrawler",
+   "hp_min": 55,
+   "hp_max": 57,
+   "initial": "FIRST_ACID_GOOP",
+   "moves": {
+    "FIRST_ACID_GOOP": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 4,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "INHALE"
+    },
+    "ACID_GOOP": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 4,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "FIRST_ACID_GOOP"
+    },
+    "INHALE": {
+     "intents": [
+      {
+       "type": "new BuffIntent("
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 7,
+       "on": "self"
+      }
+     ],
+     "follow": "ACID_GOOP"
+    }
+   },
+   "branches": {}
+  },
+  "GasBomb": {
+   "name": "GasBomb",
+   "hp_min": 7,
+   "hp_max": 7,
+   "initial": "EXPLODE_MOVE",
+   "moves": {
+    "EXPLODE_MOVE": {
+     "intents": [
+      {
+       "type": "DeathBlow",
+       "arg": [
+        "() => ExplodeDamage"
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": null
+    }
+   },
+   "branches": {}
+  },
+  "GlobeHead": {
+   "name": "GlobeHead",
+   "hp_min": 148,
+   "hp_max": 148,
+   "initial": "SHOCKING_SLAP",
+   "moves": {
+    "THUNDER_STRIKE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 6,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "GALVANIC_BURST"
+    },
+    "SHOCKING_SLAP": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 13,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "THUNDER_STRIKE"
+    },
+    "GALVANIC_BURST": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 16,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SHOCKING_SLAP"
+    }
+   },
+   "branches": {}
+  },
+  "GremlinMerc": {
+   "name": "GremlinMerc",
+   "hp_min": 47,
+   "hp_max": 49,
+   "initial": "GIMME_MOVE",
+   "moves": {
+    "GIMME_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 7,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "DOUBLE_SMASH_MOVE"
+    },
+    "DOUBLE_SMASH_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 6,
+       "hits": 2
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "WeakPower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "HEHE_MOVE"
+    },
+    "HEHE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "GIMME_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Guardbot": {
+   "name": "Guardbot",
+   "hp_min": 16,
+   "hp_max": 20,
+   "initial": "GUARD_MOVE",
+   "moves": {
+    "GUARD_MOVE": {
+     "intents": [
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "gains_block": 15
+      }
+     ],
+     "follow": "GUARD_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "HauntedShip": {
+   "name": "HauntedShip",
+   "hp_min": 63,
+   "hp_max": 63,
+   "initial": "HAUNT_MOVE",
+   "moves": {
+    "SWIPE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 13,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "STOMP_MOVE"
+    },
+    "STOMP_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 4,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SWIPE_MOVE"
+    },
+    "HAUNT_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      },
+      {
+       "type": "Status",
+       "arg": [
+        5
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "power": "WeakPower",
+       "amount": 3,
+       "on": "player"
+      },
+      {
+       "adds_card": "Dazed",
+       "count": 5,
+       "to": "Discard"
+      }
+     ],
+     "follow": null
+    }
+   },
+   "branches": {}
+  },
+  "HunterKiller": {
+   "name": "HunterKiller",
+   "hp_min": 121,
+   "hp_max": 121,
+   "initial": "TENDERIZING_GOOP_MOVE",
+   "moves": {
+    "TENDERIZING_GOOP_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "TenderPower",
+       "amount": 1,
+       "on": "player"
+      }
+     ],
+     "follow": "RAND"
+    },
+    "BITE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 17,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "PUNCTURE_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 7,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "BITE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "PUNCTURE_MOVE",
+       "repeat": null,
+       "weight": 2.0
+      }
+     ]
+    }
+   }
+  },
+  "InfestedPrism": {
+   "name": "InfestedPrism",
+   "hp_min": 161,
+   "hp_max": 161,
+   "initial": "JAB_MOVE",
+   "moves": {
+    "JAB_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 15,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RADIATE_MOVE"
+    },
+    "RADIATE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 11,
+       "hits": 1
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 11
+      }
+     ],
+     "follow": "WHIRLWIND_MOVE"
+    },
+    "WHIRLWIND_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 5,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PULSATE_MOVE"
+    },
+    "PULSATE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "power": "VitalSparkPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 20
+      }
+     ],
+     "follow": "JAB_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Inklet": {
+   "name": "Inklet",
+   "hp_min": 11,
+   "hp_max": 17,
+   "initial": "_middleInklet ? WHIRLWIND_MOVE : JAB_MOVE",
+   "moves": {
+    "JAB_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 3,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "WHIRLWIND_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 2,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "JAB_MOVE"
+    },
+    "PIERCING_GAZE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 10,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "JAB_MOVE"
+    }
+   },
+   "branches": {
+    "INIT_RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "JAB_MOVE",
+       "repeat": null,
+       "weight": 2.0
+      },
+      {
+       "to": "WHIRLWIND_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    },
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "PIERCING_GAZE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "WHIRLWIND_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "KinFollower": {
+   "name": "KinFollower",
+   "hp_min": 58,
+   "hp_max": 59,
+   "initial": "StartsWithDance ? POWER_DANCE_MOVE : QUICK_SLASH_MOVE",
+   "moves": {
+    "QUICK_SLASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 5,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BOOMERANG_MOVE"
+    },
+    "BOOMERANG_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 2,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "POWER_DANCE_MOVE"
+    },
+    "POWER_DANCE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "QUICK_SLASH_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "KinPriest": {
+   "name": "KinPriest",
+   "hp_min": 190,
+   "hp_max": 190,
+   "initial": "ORB_OF_FRAILTY_MOVE",
+   "moves": {
+    "ORB_OF_FRAILTY_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ORB_OF_WEAKNESS_MOVE"
+    },
+    "ORB_OF_WEAKNESS_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "WeakPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BEAM_MOVE"
+    },
+    "BEAM_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 3,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RITUAL_MOVE"
+    },
+    "RITUAL_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "ORB_OF_FRAILTY_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "KnowledgeDemon": {
+   "name": "KnowledgeDemon",
+   "hp_min": 379,
+   "hp_max": 379,
+   "initial": "CURSE_OF_KNOWLEDGE_MOVE",
+   "moves": {
+    "CURSE_OF_KNOWLEDGE_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [],
+     "follow": "SLAP_MOVE"
+    },
+    "SLAP_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 17,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "KNOWLEDGE_OVERWHELMING_MOVE"
+    },
+    "KNOWLEDGE_OVERWHELMING_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 8,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PONDER_MOVE"
+    },
+    "PONDER_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 11,
+       "hits": 1
+      },
+      {
+       "type": "Heal"
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "heals": true
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "CurseOfKnowledgeBranch"
+    }
+   },
+   "branches": {
+    "CurseOfKnowledgeBranch": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "CURSE_OF_KNOWLEDGE_MOVE",
+       "if": "_curseOfKnowledgeCounter < 3"
+      },
+      {
+       "to": "SLAP_MOVE",
+       "if": "_curseOfKnowledgeCounter >= 3"
+      }
+     ]
+    }
+   }
+  },
+  "LagavulinMatriarch": {
+   "name": "LagavulinMatriarch",
+   "hp_min": 222,
+   "hp_max": 222,
+   "initial": "SLEEP_MOVE",
+   "moves": {
+    "SLEEP_MOVE": {
+     "intents": [
+      {
+       "type": "Sleep"
+      }
+     ],
+     "effects": [],
+     "follow": "SLEEP_BRANCH"
+    },
+    "SLASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 19,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "DISEMBOWEL_MOVE"
+    },
+    "SLASH2_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 12,
+       "hits": 1
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 12
+      }
+     ],
+     "follow": "SOUL_SIPHON_MOVE"
+    },
+    "DISEMBOWEL_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 9,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SLASH2_MOVE"
+    },
+    "SOUL_SIPHON_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": -2,
+       "on": "player"
+      },
+      {
+       "power": "DexterityPower",
+       "amount": -2,
+       "on": "player"
+      },
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "SLASH_MOVE"
+    }
+   },
+   "branches": {
+    "SLEEP_BRANCH": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "SLEEP_MOVE",
+       "if": "Creature.HasPower<AsleepPower>()"
+      },
+      {
+       "to": "SLASH_MOVE",
+       "if": "!Creature.HasPower<AsleepPower>()"
+      }
+     ]
+    }
+   }
+  },
+  "LeafSlimeM": {
+   "name": "LeafSlimeM",
+   "hp_min": 32,
+   "hp_max": 35,
+   "initial": "STICKY_SHOT",
+   "moves": {
+    "CLUMP_SHOT": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "STICKY_SHOT"
+    },
+    "STICKY_SHOT": {
+     "intents": [
+      {
+       "type": "Status",
+       "arg": [
+        2
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "adds_card": "Slimed",
+       "count": 2,
+       "to": "Discard"
+      }
+     ],
+     "follow": null
+    }
+   },
+   "branches": {}
+  },
+  "LeafSlimeS": {
+   "name": "LeafSlimeS",
+   "hp_min": 11,
+   "hp_max": 15,
+   "initial": "RAND",
+   "moves": {
+    "TACKLE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 3,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "GOOP_MOVE": {
+     "intents": [
+      {
+       "type": "Status",
+       "arg": [
+        1
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "adds_card": "Slimed",
+       "count": 1,
+       "to": "Discard"
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "TACKLE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "GOOP_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "LivingFog": {
+   "name": "LivingFog",
+   "hp_min": 80,
+   "hp_max": 80,
+   "initial": "ADVANCED_GAS_MOVE",
+   "moves": {
+    "ADVANCED_GAS_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "CardDebuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "SmoggyPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BLOAT_MOVE"
+    },
+    "BLOAT_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 5,
+       "hits": 1
+      },
+      {
+       "type": "Summon"
+      }
+     ],
+     "effects": [
+      {
+       "summons": true
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SUPER_GAS_BLAST_MOVE"
+    },
+    "SUPER_GAS_BLAST_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BLOAT_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "LivingShield": {
+   "name": "LivingShield",
+   "hp_min": 55,
+   "hp_max": 55,
+   "initial": "SHIELD_SLAM_MOVE",
+   "moves": {
+    "SHIELD_SLAM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 6,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SHIELD_SLAM_BRANCH"
+    },
+    "SMASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 16,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 3,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SMASH_MOVE"
+    }
+   },
+   "branches": {
+    "SHIELD_SLAM_BRANCH": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "SHIELD_SLAM_MOVE",
+       "if": "GetAllyCount() > 0"
+      },
+      {
+       "to": "SMASH_MOVE",
+       "if": "GetAllyCount() == 0"
+      }
+     ]
+    }
+   }
+  },
+  "LouseProgenitor": {
+   "name": "LouseProgenitor",
+   "hp_min": 134,
+   "hp_max": 136,
+   "initial": "WEB_CANNON_MOVE",
+   "moves": {
+    "WEB_CANNON_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 9,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "CURL_AND_GROW_MOVE"
+    },
+    "POUNCE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "WEB_CANNON_MOVE"
+    },
+    "CURL_AND_GROW_MOVE": {
+     "intents": [
+      {
+       "type": "Defend"
+      },
+      {
+       "type": "new BuffIntent("
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 5,
+       "on": "self"
+      },
+      {
+       "gains_block": 14
+      }
+     ],
+     "follow": "POUNCE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "MagiKnight": {
+   "name": "MagiKnight",
+   "hp_min": 82,
+   "hp_max": 82,
+   "initial": "POWER_SHIELD_MOVE",
+   "moves": {
+    "POWER_SHIELD_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 6,
+       "hits": 1
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 5
+      }
+     ],
+     "follow": "DAMPEN_MOVE"
+    },
+    "DAMPEN_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [],
+     "follow": "RAM_MOVE"
+    },
+    "PREP_MOVE": {
+     "intents": [
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "gains_block": 5
+      }
+     ],
+     "follow": "MAGIC_BOMB"
+    },
+    "MAGIC_BOMB": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 35,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAM_MOVE"
+    },
+    "RAM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 10,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PREP_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Mawler": {
+   "name": "Mawler",
+   "hp_min": 72,
+   "hp_max": 72,
+   "initial": "CLAW_MOVE",
+   "moves": {
+    "RIP_AND_TEAR_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "ROAR_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "VulnerablePower",
+       "amount": 3,
+       "on": "player"
+      }
+     ],
+     "follow": "RAND"
+    },
+    "CLAW_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 4,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "RIP_AND_TEAR_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "ROAR_MOVE",
+       "repeat": "UseOnlyOnce",
+       "weight": 1.0
+      },
+      {
+       "to": "CLAW_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "MechaKnight": {
+   "name": "MechaKnight",
+   "hp_min": 300,
+   "hp_max": 300,
+   "initial": "CHARGE_MOVE",
+   "moves": {
+    "CHARGE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 25,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "FLAMETHROWER_MOVE"
+    },
+    "FLAMETHROWER_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "Status",
+       "arg": [
+        4
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "adds_card": "Burn",
+       "count": 4,
+       "to": "Hand"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "WINDUP_MOVE"
+    },
+    "WINDUP_MOVE": {
+     "intents": [
+      {
+       "type": "Defend"
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 5,
+       "on": "self"
+      },
+      {
+       "gains_block": 15
+      }
+     ],
+     "follow": "HEAVY_CLEAVE_MOVE"
+    },
+    "HEAVY_CLEAVE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 35,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "FLAMETHROWER_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "MultiAttackMoveMonster": {
+   "name": "MultiAttackMoveMonster",
+   "hp_min": 999,
+   "hp_max": 999,
+   "initial": "POKE",
+   "moves": {
+    "POKE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 1,
+       "hits": 5
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "POKE"
+    }
+   },
+   "branches": {}
+  },
+  "MysteriousKnight": {
+   "name": "MysteriousKnight",
+   "note": "no move state machine"
+  },
+  "Myte": {
+   "name": "Myte",
+   "hp_min": 61,
+   "hp_max": 67,
+   "initial": "INIT_MOVE",
+   "moves": {
+    "TOXIC_MOVE": {
+     "intents": [
+      {
+       "type": "Status",
+       "arg": [
+        2
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "adds_card": "Toxic",
+       "count": 2,
+       "to": "Hand"
+      }
+     ],
+     "follow": "BITE_MOVE"
+    },
+    "BITE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 13,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SUCK_MOVE"
+    },
+    "SUCK_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 4,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "TOXIC_MOVE"
+    }
+   },
+   "branches": {
+    "INIT_MOVE": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "TOXIC_MOVE",
+       "if": "Creature.SlotName == \"first\""
+      },
+      {
+       "to": "SUCK_MOVE",
+       "if": "Creature.SlotName == \"second\""
+      }
+     ]
+    }
+   }
+  },
+  "Nibbit": {
+   "name": "Nibbit",
+   "hp_min": 42,
+   "hp_max": 46,
+   "initial": "INIT_MOVE",
+   "moves": {
+    "BUTT_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 12,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SLICE_MOVE"
+    },
+    "SLICE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 6,
+       "hits": 1
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 5
+      }
+     ],
+     "follow": "HISS_MOVE"
+    },
+    "HISS_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "BUTT_MOVE"
+    }
+   },
+   "branches": {
+    "INIT_MOVE": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "BUTT_MOVE",
+       "if": "((Nibbit)Creature.Monster).IsAlone"
+      },
+      {
+       "to": "HISS_MOVE",
+       "if": "!((Nibbit)Creature.Monster).IsFront"
+      },
+      {
+       "to": "SLICE_MOVE",
+       "if": "((Nibbit)Creature.Monster).IsFront"
+      }
+     ]
+    }
+   }
+  },
+  "Noisebot": {
+   "name": "Noisebot",
+   "hp_min": 18,
+   "hp_max": 23,
+   "initial": "NOISE_MOVE",
+   "moves": {
+    "NOISE_MOVE": {
+     "intents": [
+      {
+       "type": "Status",
+       "arg": [
+        2
+       ]
+      }
+     ],
+     "effects": [],
+     "follow": "NOISE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "OneHpMonster": {
+   "name": "OneHpMonster",
+   "hp_min": 1,
+   "hp_max": 1,
+   "initial": "NOTHING",
+   "moves": {
+    "NOTHING": {
+     "intents": [
+      {
+       "type": "Hidden"
+      }
+     ],
+     "effects": [],
+     "follow": "NOTHING"
+    }
+   },
+   "branches": {}
+  },
+  "Osty": {
+   "name": "Osty",
+   "hp_min": 1,
+   "hp_max": 1,
+   "initial": null,
+   "moves": {},
+   "branches": {}
+  },
+  "Ovicopter": {
+   "name": "Ovicopter",
+   "hp_min": 124,
+   "hp_max": 130,
+   "initial": "LAY_EGGS_MOVE",
+   "moves": {
+    "LAY_EGGS_MOVE": {
+     "intents": [
+      {
+       "type": "Summon"
+      }
+     ],
+     "effects": [
+      {
+       "power": "MinionPower",
+       "amount": 1,
+       "on": "player"
+      }
+     ],
+     "follow": "SMASH_MOVE"
+    },
+    "SMASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 16,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "TENDERIZER_MOVE"
+    },
+    "TENDERIZER_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 7,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "VulnerablePower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SUMMON_BRANCH_STATE"
+    },
+    "NUTRITIONAL_PASTE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 3,
+       "on": "self"
+      }
+     ],
+     "follow": "SMASH_MOVE"
+    }
+   },
+   "branches": {
+    "SUMMON_BRANCH_STATE": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "LAY_EGGS_MOVE",
+       "if": "CanLay"
+      },
+      {
+       "to": "NUTRITIONAL_PASTE_MOVE",
+       "if": "!CanLay"
+      }
+     ]
+    }
+   }
+  },
+  "OwlMagistrate": {
+   "name": "OwlMagistrate",
+   "hp_min": 231,
+   "hp_max": 231,
+   "initial": "MAGISTRATE_SCRUTINY",
+   "moves": {
+    "MAGISTRATE_SCRUTINY": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 16,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PECK_ASSAULT"
+    },
+    "PECK_ASSAULT": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 4,
+       "hits": 6
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "JUDICIAL_FLIGHT"
+    },
+    "JUDICIAL_FLIGHT": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "SoarPower",
+       "amount": 1,
+       "on": "self"
+      }
+     ],
+     "follow": "VERDICT"
+    },
+    "VERDICT": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 33,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "VulnerablePower",
+       "amount": 4,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "MAGISTRATE_SCRUTINY"
+    }
+   },
+   "branches": {}
+  },
+  "PaelsLegion": {
+   "name": "PaelsLegion",
+   "hp_min": 9999,
+   "hp_max": 9999,
+   "initial": null,
+   "moves": {},
+   "branches": {}
+  },
+  "Parafright": {
+   "name": "Parafright",
+   "hp_min": 21,
+   "hp_max": 21,
+   "initial": "SLAM_MOVE",
+   "moves": {
+    "SLAM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 16,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SLAM_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "PhantasmalGardener": {
+   "name": "PhantasmalGardener",
+   "hp_min": 26,
+   "hp_max": 31,
+   "initial": "INIT_MOVE",
+   "moves": {
+    "BITE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 5,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "LASH_MOVE"
+    },
+    "LASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 7,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "FLAIL_MOVE"
+    },
+    "FLAIL_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 1,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ENLARGE_MOVE"
+    },
+    "ENLARGE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "BITE_MOVE"
+    }
+   },
+   "branches": {
+    "INIT_MOVE": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "FLAIL_MOVE",
+       "if": "Creature.SlotName == \"first\""
+      },
+      {
+       "to": "BITE_MOVE",
+       "if": "Creature.SlotName == \"second\""
+      },
+      {
+       "to": "LASH_MOVE",
+       "if": "Creature.SlotName == \"third\""
+      },
+      {
+       "to": "ENLARGE_MOVE",
+       "if": "Creature.SlotName == \"fourth\""
+      }
+     ]
+    }
+   }
+  },
+  "PhrogParasite": {
+   "name": "PhrogParasite",
+   "hp_min": 61,
+   "hp_max": 64,
+   "initial": "INFECT_MOVE",
+   "moves": {
+    "INFECT_MOVE": {
+     "intents": [
+      {
+       "type": "Status",
+       "arg": [
+        3
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "adds_card": "Infection",
+       "count": 3,
+       "to": "Discard"
+      }
+     ],
+     "follow": "LASH_MOVE"
+    },
+    "LASH_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 4,
+       "hits": 4
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "INFECT_MOVE"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "INFECT_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "LASH_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "PunchConstruct": {
+   "name": "PunchConstruct",
+   "hp_min": 55,
+   "hp_max": 55,
+   "initial": null,
+   "moves": {
+    "READY_MOVE": {
+     "intents": [
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "gains_block": 10
+      }
+     ],
+     "follow": "FAST_PUNCH_MOVE"
+    },
+    "STRONG_PUNCH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "READY_MOVE"
+    },
+    "FAST_PUNCH_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 5,
+       "hits": 2
+      },
+      {
+       "type": "new DebuffIntent("
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "STRONG_PUNCH_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Queen": {
+   "name": "Queen",
+   "hp_min": 400,
+   "hp_max": 400,
+   "initial": "PUPPET_STRINGS_MOVE",
+   "moves": {
+    "PUPPET_STRINGS_MOVE": {
+     "intents": [
+      {
+       "type": "CardDebuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "ChainsOfBindingPower",
+       "amount": 3,
+       "on": "player"
+      }
+     ],
+     "follow": "YOU_ARE_MINE_MOVE"
+    },
+    "YOU_ARE_MINE_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 99,
+       "on": "player"
+      },
+      {
+       "power": "WeakPower",
+       "amount": 99,
+       "on": "player"
+      },
+      {
+       "power": "VulnerablePower",
+       "amount": 99,
+       "on": "player"
+      }
+     ],
+     "follow": "YOURE_MINE_NOW_BRANCH"
+    },
+    "BURN_BRIGHT_FOR_ME_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "gains_block": 20
+      }
+     ],
+     "follow": "BURN_BRIGHT_FOR_ME_BRANCH"
+    },
+    "OFF_WITH_YOUR_HEAD_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 3,
+       "hits": 5
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "EXECUTION_MOVE"
+    },
+    "EXECUTION_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 15,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ENRAGE_MOVE"
+    },
+    "ENRAGE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "OFF_WITH_YOUR_HEAD_MOVE"
+    }
+   },
+   "branches": {
+    "YOURE_MINE_NOW_BRANCH": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "BURN_BRIGHT_FOR_ME_MOVE",
+       "if": "!HasAmalgamDied"
+      },
+      {
+       "to": "OFF_WITH_YOUR_HEAD_MOVE",
+       "if": "HasAmalgamDied"
+      }
+     ]
+    },
+    "BURN_BRIGHT_FOR_ME_BRANCH": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "BURN_BRIGHT_FOR_ME_MOVE",
+       "if": "!HasAmalgamDied"
+      },
+      {
+       "to": "OFF_WITH_YOUR_HEAD_MOVE",
+       "if": "HasAmalgamDied"
+      }
+     ]
+    }
+   }
+  },
+  "Rocket": {
+   "name": "Rocket",
+   "hp_min": 199,
+   "hp_max": 199,
+   "initial": "TARGETING_RETICLE_MOVE",
+   "moves": {
+    "TARGETING_RETICLE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 3,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PRECISION_BEAM_MOVE"
+    },
+    "PRECISION_BEAM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 18,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "summons": true
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "CHARGE_UP_MOVE"
+    },
+    "CHARGE_UP_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "LASER_MOVE"
+    },
+    "LASER_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 31,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RECHARGE_MOVE"
+    },
+    "RECHARGE_MOVE": {
+     "intents": [
+      {
+       "type": "Sleep"
+      }
+     ],
+     "effects": [],
+     "follow": "TARGETING_RETICLE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "ScrollOfBiting": {
+   "name": "ScrollOfBiting",
+   "hp_min": 30,
+   "hp_max": 37,
+   "initial": null,
+   "moves": {
+    "CHOMP": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "MORE_TEETH"
+    },
+    "CHEW": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 5,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "rand"
+    },
+    "MORE_TEETH": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "CHEW"
+    }
+   },
+   "branches": {
+    "rand": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "CHOMP",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "CHEW",
+       "repeat": null,
+       "weight": 2.0
+      }
+     ]
+    }
+   }
+  },
+  "Seapunk": {
+   "name": "Seapunk",
+   "hp_min": 44,
+   "hp_max": 46,
+   "initial": "SEA_KICK_MOVE",
+   "moves": {
+    "SEA_KICK_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 11,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SPINNING_KICK_MOVE"
+    },
+    "SPINNING_KICK_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 2,
+       "hits": 4
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BUBBLE_BURP_MOVE"
+    },
+    "BUBBLE_BURP_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 1,
+       "on": "self"
+      },
+      {
+       "gains_block": 7
+      }
+     ],
+     "follow": "SEA_KICK_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "SewerClam": {
+   "name": "SewerClam",
+   "hp_min": 56,
+   "hp_max": 56,
+   "initial": "JET_MOVE",
+   "moves": {
+    "PRESSURIZE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 4,
+       "on": "self"
+      }
+     ],
+     "follow": "JET_MOVE"
+    },
+    "JET_MOVE": {
+     "intents": [
+      {
+       "type": "new SingleAttackIntent(JetDamage"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PRESSURIZE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "ShrinkerBeetle": {
+   "name": "ShrinkerBeetle",
+   "hp_min": 38,
+   "hp_max": 40,
+   "initial": "SHRINKER_MOVE",
+   "moves": {
+    "SHRINKER_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff",
+       "arg": [
+        "strong: true"
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "power": "ShrinkPower",
+       "amount": -1,
+       "on": "player"
+      }
+     ],
+     "follow": "CHOMP_MOVE"
+    },
+    "CHOMP_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 7,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "STOMP_MOVE"
+    },
+    "STOMP_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 13,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "CHOMP_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "SingleAttackMoveMonster": {
+   "name": "SingleAttackMoveMonster",
+   "hp_min": 999,
+   "hp_max": 999,
+   "initial": "POKE",
+   "moves": {
+    "POKE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 1,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "POKE"
+    }
+   },
+   "branches": {}
+  },
+  "SkulkingColony": {
+   "name": "SkulkingColony",
+   "hp_min": 75,
+   "hp_max": 75,
+   "initial": "ZOOM_MOVE",
+   "moves": {
+    "ZOOM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ZOOM_MOVE_2"
+    },
+    "ZOOM_MOVE_2": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "INERTIA_MOVE"
+    },
+    "INERTIA_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 9,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PIERCING_STABS_MOVE"
+    },
+    "PIERCING_STABS_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 7,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ZOOM_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "SlimedBerserker": {
+   "name": "SlimedBerserker",
+   "hp_min": 261,
+   "hp_max": 261,
+   "initial": "VOMIT_ICHOR_MOVE",
+   "moves": {
+    "VOMIT_ICHOR_MOVE": {
+     "intents": [
+      {
+       "type": "Status",
+       "arg": [
+        10
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "adds_card": "Slimed",
+       "count": 10,
+       "to": "Discard"
+      }
+     ],
+     "follow": "FURIOUS_PUMMELING_MOVE"
+    },
+    "LEECHING_HUG_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "WeakPower",
+       "amount": 3,
+       "on": "player"
+      },
+      {
+       "power": "StrengthPower",
+       "amount": 3,
+       "on": "self"
+      }
+     ],
+     "follow": "SMOTHER_MOVE"
+    },
+    "SMOTHER_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 30,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "VOMIT_ICHOR_MOVE"
+    },
+    "FURIOUS_PUMMELING_MOVE": {
+     "intents": [
+      {
+       "type": "new MultiAttackIntent(PummelingDamage, 4"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "LEECHING_HUG_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "SlitheringStrangler": {
+   "name": "SlitheringStrangler",
+   "hp_min": 53,
+   "hp_max": 55,
+   "initial": "CONSTRICT",
+   "moves": {
+    "CONSTRICT": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "ConstrictPower",
+       "amount": 3,
+       "on": "player"
+      }
+     ],
+     "follow": "rand"
+    },
+    "THWACK": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 7,
+       "hits": 1
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 5
+      }
+     ],
+     "follow": "CONSTRICT"
+    },
+    "LASH": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 12,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "CONSTRICT"
+    }
+   },
+   "branches": {
+    "rand": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "THWACK",
+       "repeat": "CanRepeatForever",
+       "weight": 1.0
+      },
+      {
+       "to": "LASH",
+       "repeat": "CanRepeatForever",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "SludgeSpinner": {
+   "name": "SludgeSpinner",
+   "hp_min": 37,
+   "hp_max": 39,
+   "initial": "OIL_SPRAY_MOVE",
+   "moves": {
+    "OIL_SPRAY_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "WeakPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "SLAM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 11,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "RAGE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 6,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 3,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "OIL_SPRAY_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "SLAM_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "RAGE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "SlumberingBeetle": {
+   "name": "SlumberingBeetle",
+   "hp_min": 86,
+   "hp_max": 86,
+   "initial": "SNORE_MOVE",
+   "moves": {
+    "SNORE_MOVE": {
+     "intents": [
+      {
+       "type": "Sleep"
+      }
+     ],
+     "effects": [],
+     "follow": "SNORE_NEXT"
+    },
+    "ROLL_OUT_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 16,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ROLL_OUT_MOVE"
+    }
+   },
+   "branches": {
+    "SNORE_NEXT": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "SNORE_MOVE",
+       "if": "Creature.HasPower<SlumberPower>()"
+      },
+      {
+       "to": "ROLL_OUT_MOVE",
+       "if": "!Creature.HasPower<SlumberPower>()"
+      }
+     ]
+    }
+   }
+  },
+  "SnappingJaxfruit": {
+   "name": "SnappingJaxfruit",
+   "hp_min": 31,
+   "hp_max": 33,
+   "initial": "ENERGY_ORB_MOVE",
+   "moves": {
+    "ENERGY_ORB_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 3,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ENERGY_ORB_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "SneakyGremlin": {
+   "name": "SneakyGremlin",
+   "hp_min": 10,
+   "hp_max": 14,
+   "initial": "SPAWNED_MOVE",
+   "moves": {
+    "SPAWNED_MOVE": {
+     "intents": [
+      {
+       "type": "Stun"
+      }
+     ],
+     "effects": [],
+     "follow": "TACKLE_MOVE"
+    },
+    "TACKLE_MOVE": {
+     "intents": [
+      {
+       "type": "new SingleAttackIntent(TackleDamage"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "TACKLE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "SoulFysh": {
+   "name": "SoulFysh",
+   "hp_min": 211,
+   "hp_max": 211,
+   "initial": "BECKON_MOVE",
+   "moves": {
+    "BECKON_MOVE": {
+     "intents": [
+      {
+       "type": "Status",
+       "arg": [
+        2
+       ]
+      }
+     ],
+     "effects": [],
+     "follow": "DE_GAS_MOVE"
+    },
+    "DE_GAS_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 16,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "GAZE_MOVE"
+    },
+    "GAZE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 7,
+       "hits": 1
+      },
+      {
+       "type": "Status",
+       "arg": [
+        1
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "FADE_MOVE"
+    },
+    "FADE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "IntangiblePower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "SCREAM_MOVE"
+    },
+    "SCREAM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 13,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "VulnerablePower",
+       "amount": 3,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BECKON_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "SoulNexus": {
+   "name": "SoulNexus",
+   "hp_min": 234,
+   "hp_max": 234,
+   "initial": "SOUL_BURN_MOVE",
+   "moves": {
+    "SOUL_BURN_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 29,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "MAELSTROM_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 6,
+       "hits": 4
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "DRAIN_LIFE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 18,
+       "hits": 1
+      },
+      {
+       "type": "Debuff",
+       "arg": [
+        "strong: true"
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "power": "VulnerablePower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "power": "WeakPower",
+       "amount": 2,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "SOUL_BURN_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "MAELSTROM_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "DRAIN_LIFE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "SpectralKnight": {
+   "name": "SpectralKnight",
+   "hp_min": 93,
+   "hp_max": 93,
+   "initial": "HEX",
+   "moves": {
+    "HEX": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "HexPower",
+       "amount": 2,
+       "on": "player"
+      }
+     ],
+     "follow": "SOUL_SLASH"
+    },
+    "SOUL_SLASH": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 15,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "SOUL_FLAME": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 3,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "SOUL_SLASH",
+       "repeat": null,
+       "weight": 2.0
+      },
+      {
+       "to": "SOUL_FLAME",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "SpinyToad": {
+   "name": "SpinyToad",
+   "hp_min": 116,
+   "hp_max": 119,
+   "initial": "PROTRUDING_SPIKES_MOVE",
+   "moves": {
+    "PROTRUDING_SPIKES_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "ThornsPower",
+       "amount": 5,
+       "on": "self"
+      }
+     ],
+     "follow": "SPIKE_EXPLOSION_MOVE"
+    },
+    "SPIKE_EXPLOSION_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 23,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "power": "ThornsPower",
+       "amount": -5,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "TONGUE_LASH_MOVE"
+    },
+    "TONGUE_LASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 17,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PROTRUDING_SPIKES_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Stabbot": {
+   "name": "Stabbot",
+   "hp_min": 18,
+   "hp_max": 23,
+   "initial": "STAB_MOVE",
+   "moves": {
+    "STAB_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 11,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "STAB_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "TenHpMonster": {
+   "name": "TenHpMonster",
+   "hp_min": 10,
+   "hp_max": 10,
+   "initial": "NOTHING",
+   "moves": {
+    "NOTHING": {
+     "intents": [
+      {
+       "type": "Hidden"
+      }
+     ],
+     "effects": [],
+     "follow": "NOTHING"
+    }
+   },
+   "branches": {}
+  },
+  "TerrorEel": {
+   "name": "TerrorEel",
+   "hp_min": 140,
+   "hp_max": 140,
+   "initial": "CRASH_MOVE",
+   "moves": {
+    "CRASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 16,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "THRASH_MOVE"
+    },
+    "THRASH_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 3,
+       "hits": 3
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "VigorPower",
+       "amount": 6,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "CRASH_MOVE"
+    },
+    "STUN_MOVE": {
+     "intents": [
+      {
+       "type": "Stun"
+      }
+     ],
+     "effects": [],
+     "follow": "TERROR_MOVE"
+    },
+    "TERROR_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "VulnerablePower",
+       "amount": 99,
+       "on": "player"
+      }
+     ],
+     "follow": "CRASH_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "TestSubject": {
+   "name": "TestSubject",
+   "hp_min": 100,
+   "hp_max": 100,
+   "initial": "BITE_MOVE",
+   "moves": {
+    "RESPAWN_MOVE": {
+     "intents": [
+      {
+       "type": "Heal"
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "PainfulStabsPower",
+       "amount": 1,
+       "on": "self"
+      },
+      {
+       "power": "NemesisPower",
+       "amount": 1,
+       "on": "self"
+      }
+     ],
+     "follow": "REVIVE_BRANCH"
+    },
+    "BITE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 20,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SKULL_BASH_MOVE"
+    },
+    "SKULL_BASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "VulnerablePower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BITE_MOVE"
+    },
+    "MULTI_CLAW_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 10,
+       "hits": "() => MultiClawTotalCount"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "MULTI_CLAW_MOVE"
+    },
+    "PHASE3_LACERATE_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 10,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BIG_POUNCE"
+    },
+    "BIG_POUNCE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 45,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BURNING_GROWL_MOVE"
+    },
+    "BURNING_GROWL_MOVE": {
+     "intents": [
+      {
+       "type": "Status",
+       "arg": [
+        3
+       ]
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "adds_card": "Burn",
+       "count": 3,
+       "to": "Discard"
+      }
+     ],
+     "follow": "PHASE3_LACERATE_MOVE"
+    }
+   },
+   "branches": {
+    "REVIVE_BRANCH": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "MULTI_CLAW_MOVE",
+       "if": "Respawns < 2"
+      },
+      {
+       "to": "PHASE3_LACERATE_MOVE",
+       "if": "Respawns >= 2"
+      }
+     ]
+    }
+   }
+  },
+  "TheAdversaryMkOne": {
+   "name": "TheAdversaryMkOne",
+   "hp_min": 100,
+   "hp_max": 100,
+   "initial": "SMASH_MOVE",
+   "moves": {
+    "SMASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 12,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BEAM_MOVE"
+    },
+    "BEAM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 15,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BARRAGE_MOVE"
+    },
+    "BARRAGE_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 8,
+       "hits": 2
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SMASH_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "TheAdversaryMkThree": {
+   "name": "TheAdversaryMkThree",
+   "hp_min": 300,
+   "hp_max": 300,
+   "initial": "CRASH_MOVE",
+   "moves": {
+    "CRASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 15,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "FLAME_BEAM_MOVE"
+    },
+    "FLAME_BEAM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 18,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BARRAGE_MOVE"
+    },
+    "BARRAGE_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 10,
+       "hits": 2
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 4,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "CRASH_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "TheAdversaryMkTwo": {
+   "name": "TheAdversaryMkTwo",
+   "hp_min": 200,
+   "hp_max": 200,
+   "initial": "BASH_MOVE",
+   "moves": {
+    "BASH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 13,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "FLAME_BEAM_MOVE"
+    },
+    "FLAME_BEAM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 16,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BARRAGE_MOVE"
+    },
+    "BARRAGE_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 9,
+       "hits": 2
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 3,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BASH_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "TheForgotten": {
+   "name": "TheForgotten",
+   "hp_min": 106,
+   "hp_max": 106,
+   "initial": "MIASMA",
+   "moves": {
+    "MIASMA": {
+     "intents": [
+      {
+       "type": "Debuff"
+      },
+      {
+       "type": "Defend"
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "DexterityPower",
+       "amount": "-DebilitatingSmogDexStealAmount",
+       "on": "player"
+      },
+      {
+       "power": "DexterityPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "gains_block": 8
+      }
+     ],
+     "follow": "DREAD"
+    },
+    "DREAD": {
+     "intents": [
+      {
+       "type": "new SingleAttackIntent(() => DreadDamage"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "MIASMA"
+    }
+   },
+   "branches": {}
+  },
+  "TheInsatiable": {
+   "name": "TheInsatiable",
+   "hp_min": 321,
+   "hp_max": 321,
+   "initial": "LIQUIFY_GROUND_MOVE",
+   "moves": {
+    "LIQUIFY_GROUND_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      },
+      {
+       "type": "Status",
+       "arg": [
+        6
+       ]
+      }
+     ],
+     "effects": [],
+     "follow": "THRASH_MOVE"
+    },
+    "THRASH_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 8,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "LUNGING_BITE_MOVE"
+    },
+    "THRASH_MOVE_2": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 8,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "THRASH_MOVE"
+    },
+    "LUNGING_BITE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 28,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SALIVATE_MOVE"
+    },
+    "SALIVATE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "THRASH_MOVE_2"
+    }
+   },
+   "branches": {}
+  },
+  "TheLost": {
+   "name": "TheLost",
+   "hp_min": 93,
+   "hp_max": 93,
+   "initial": "DEBILITATING_SMOG",
+   "moves": {
+    "DEBILITATING_SMOG": {
+     "intents": [
+      {
+       "type": "Debuff"
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": "-DebilitatingSmogStrengthStealAmount",
+       "on": "player"
+      },
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "EYE_LASERS"
+    },
+    "EYE_LASERS": {
+     "intents": [
+      {
+       "type": "new MultiAttackIntent(EyeLasersDamage, 2"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "DEBILITATING_SMOG"
+    }
+   },
+   "branches": {}
+  },
+  "TheObscura": {
+   "name": "TheObscura",
+   "hp_min": 123,
+   "hp_max": 123,
+   "initial": "ILLUSION_MOVE",
+   "moves": {
+    "ILLUSION_MOVE": {
+     "intents": [
+      {
+       "type": "Summon"
+      }
+     ],
+     "effects": [
+      {
+       "summons": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "PIERCING_GAZE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 10,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "SAIL_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 3,
+       "on": "player"
+      }
+     ],
+     "follow": "RAND"
+    },
+    "HARDENING_STRIKE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 6,
+       "hits": 1
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      },
+      {
+       "gains_block": 6
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "PIERCING_GAZE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "SAIL_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "HARDENING_STRIKE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "ThievingHopper": {
+   "name": "ThievingHopper",
+   "hp_min": 79,
+   "hp_max": 79,
+   "initial": "THIEVERY_MOVE",
+   "moves": {
+    "THIEVERY_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 17,
+       "hits": 1
+      },
+      {
+       "type": "CardDebuff"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "FLUTTER_MOVE"
+    },
+    "NAB_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ESCAPE_MOVE"
+    },
+    "HAT_TRICK_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 21,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "NAB_MOVE"
+    },
+    "FLUTTER_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FlutterPower",
+       "amount": 5,
+       "on": "self"
+      }
+     ],
+     "follow": "HAT_TRICK_MOVE"
+    },
+    "ESCAPE_MOVE": {
+     "intents": [
+      {
+       "type": "Escape"
+      }
+     ],
+     "effects": [],
+     "follow": "ESCAPE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Toadpole": {
+   "name": "Toadpole",
+   "hp_min": 21,
+   "hp_max": 25,
+   "initial": "INIT_MOVE",
+   "moves": {
+    "SPIKE_SPIT_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 3,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "power": "ThornsPower",
+       "amount": "-SpikenAmount",
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "WHIRL_MOVE"
+    },
+    "WHIRL_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 7,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SPIKEN_MOVE"
+    },
+    "SPIKEN_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "ThornsPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "SPIKE_SPIT_MOVE"
+    }
+   },
+   "branches": {
+    "INIT_MOVE": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "WHIRL_MOVE",
+       "if": "!((Toadpole)Creature.Monster).IsFront"
+      },
+      {
+       "to": "SPIKEN_MOVE",
+       "if": "((Toadpole)Creature.Monster).IsFront"
+      }
+     ]
+    }
+   }
+  },
+  "TorchHeadAmalgam": {
+   "name": "TorchHeadAmalgam",
+   "hp_min": 199,
+   "hp_max": 199,
+   "initial": "STRONG_TACKLE_MOVE",
+   "moves": {
+    "STRONG_TACKLE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 26,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "TACKLE_2_MOVE"
+    },
+    "TACKLE_2_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 18,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BEAM_MOVE"
+    },
+    "BEAM_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 8,
+       "hits": 3
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "TACKLE_3_MOVE"
+    },
+    "TACKLE_3_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "TACKLE_4_MOVE"
+    },
+    "TACKLE_4_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BEAM_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "ToughEgg": {
+   "name": "ToughEgg",
+   "hp_min": 14,
+   "hp_max": 18,
+   "initial": "HATCH_MOVE",
+   "moves": {
+    "HATCH_MOVE": {
+     "intents": [
+      {
+       "type": "Summon"
+      }
+     ],
+     "effects": [],
+     "follow": "NIBBLE_MOVE"
+    },
+    "NIBBLE_MOVE": {
+     "intents": [
+      {
+       "type": "new SingleAttackIntent(NibbleDamage"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "NIBBLE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "TrackerRubyRaider": {
+   "name": "TrackerRubyRaider",
+   "hp_min": 21,
+   "hp_max": 25,
+   "initial": "TRACK_MOVE",
+   "moves": {
+    "TRACK_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 2,
+       "on": "player"
+      }
+     ],
+     "follow": "HOUNDS_MOVE"
+    },
+    "HOUNDS_MOVE": {
+     "intents": [
+      {
+       "type": "new MultiAttackIntent(HoundsDamage, HoundsRepeat"
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "HOUNDS_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Tunneler": {
+   "name": "Tunneler",
+   "hp_min": 87,
+   "hp_max": 87,
+   "initial": "BITE_MOVE",
+   "moves": {
+    "BITE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 13,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BURROW_MOVE"
+    },
+    "BURROW_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      },
+      {
+       "type": "Defend"
+      }
+     ],
+     "effects": [
+      {
+       "power": "BurrowedPower",
+       "amount": 1,
+       "on": "self"
+      },
+      {
+       "gains_block": 32
+      }
+     ],
+     "follow": "BELOW_MOVE"
+    },
+    "BELOW_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 23,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "BELOW_MOVE"
+    },
+    "DIZZY_MOVE": {
+     "intents": [
+      {
+       "type": "Stun"
+      }
+     ],
+     "effects": [],
+     "follow": "BITE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "TurretOperator": {
+   "name": "TurretOperator",
+   "hp_min": 41,
+   "hp_max": 41,
+   "initial": "UNLOAD_MOVE",
+   "moves": {
+    "UNLOAD_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 3,
+       "hits": 5
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "UNLOAD_MOVE_2"
+    },
+    "UNLOAD_MOVE_2": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 3,
+       "hits": 5
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RELOAD_MOVE"
+    },
+    "RELOAD_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 1,
+       "on": "self"
+      }
+     ],
+     "follow": "UNLOAD_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "TwigSlimeM": {
+   "name": "TwigSlimeM",
+   "hp_min": 26,
+   "hp_max": 28,
+   "initial": "STICKY_SHOT_MOVE",
+   "moves": {
+    "POKEY_POUNCE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 11,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "STICKY_SHOT_MOVE": {
+     "intents": [
+      {
+       "type": "Status",
+       "arg": [
+        1
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "adds_card": "Slimed",
+       "count": 1,
+       "to": "Discard"
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "POKEY_POUNCE_MOVE",
+       "repeat": null,
+       "weight": 2.0
+      },
+      {
+       "to": "STICKY_SHOT_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "TwigSlimeS": {
+   "name": "TwigSlimeS",
+   "hp_min": 7,
+   "hp_max": 11,
+   "initial": "TACKLE_MOVE",
+   "moves": {
+    "TACKLE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 4,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "TACKLE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "TwoTailedRat": {
+   "name": "TwoTailedRat",
+   "hp_min": 17,
+   "hp_max": 21,
+   "initial": "RAND",
+   "moves": {
+    "SCRATCH_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "summons": true
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "DISEASE_BITE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 6,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "summons": true
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "SCREECH_MOVE": {
+     "intents": [
+      {
+       "type": "Debuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "FrailPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "summons": true
+      }
+     ],
+     "follow": "RAND"
+    },
+    "CALL_FOR_BACKUP_MOVE": {
+     "intents": [
+      {
+       "type": "Summon"
+      }
+     ],
+     "effects": [
+      {
+       "summons": true
+      }
+     ],
+     "follow": "RAND"
+    }
+   },
+   "branches": {
+    "RAND": {
+     "kind": "random",
+     "options": [
+      {
+       "to": "SCRATCH_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "DISEASE_BITE_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 1.0
+      },
+      {
+       "to": "SCREECH_MOVE",
+       "repeat": "CannotRepeat",
+       "weight": 3.0
+      },
+      {
+       "to": "CALL_FOR_BACKUP_MOVE",
+       "repeat": "UseOnlyOnce",
+       "weight": 1.0
+      }
+     ]
+    }
+   }
+  },
+  "Vantom": {
+   "name": "Vantom",
+   "hp_min": 173,
+   "hp_max": 173,
+   "initial": "INK_BLOT_MOVE",
+   "moves": {
+    "INK_BLOT_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 7,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "INKY_LANCE_MOVE"
+    },
+    "INKY_LANCE_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 6,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "DISMEMBER_MOVE"
+    },
+    "DISMEMBER_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 26,
+       "hits": 1
+      },
+      {
+       "type": "Status",
+       "arg": [
+        3
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "adds_card": "Wound",
+       "count": 3,
+       "to": "Discard"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PREPARE_MOVE"
+    },
+    "PREPARE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      }
+     ],
+     "follow": "INK_BLOT_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "VineShambler": {
+   "name": "VineShambler",
+   "hp_min": 61,
+   "hp_max": 61,
+   "initial": "SWIPE_MOVE",
+   "moves": {
+    "GRASPING_VINES_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 8,
+       "hits": 1
+      },
+      {
+       "type": "CardDebuff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "TangledPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "summons": true
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "CHOMP_MOVE"
+    },
+    "SWIPE_MOVE": {
+     "intents": [
+      {
+       "type": "MultiAttack",
+       "damage": 6,
+       "hits": 2
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "GRASPING_VINES_MOVE"
+    },
+    "CHOMP_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 16,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SWIPE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "WaterfallGiant": {
+   "name": "WaterfallGiant",
+   "hp_min": 240,
+   "hp_max": 240,
+   "initial": "PRESSURIZE_MOVE",
+   "moves": {
+    "PRESSURIZE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "SteamEruptionPower",
+       "amount": 15,
+       "on": "self"
+      }
+     ],
+     "follow": "STOMP_MOVE"
+    },
+    "STOMP_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 15,
+       "hits": 1
+      },
+      {
+       "type": "Debuff"
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "WeakPower",
+       "amount": 1,
+       "on": "player"
+      },
+      {
+       "power": "SteamEruptionPower",
+       "amount": 3,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "RAM_MOVE"
+    },
+    "RAM_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 10,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "SteamEruptionPower",
+       "amount": 3,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "SIPHON_MOVE"
+    },
+    "SIPHON_MOVE": {
+     "intents": [
+      {
+       "type": "Heal"
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "SteamEruptionPower",
+       "amount": 3,
+       "on": "self"
+      },
+      {
+       "heals": true
+      }
+     ],
+     "follow": "PRESSURE_GUN_MOVE"
+    },
+    "PRESSURE_GUN_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": "() => CurrentPressureGunDamage), new BuffIntent(",
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "power": "SteamEruptionPower",
+       "amount": 3,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "PRESSURE_UP_MOVE"
+    },
+    "PRESSURE_UP_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 13,
+       "hits": 1
+      },
+      {
+       "type": "Buff"
+      }
+     ],
+     "effects": [
+      {
+       "power": "SteamEruptionPower",
+       "amount": 3,
+       "on": "self"
+      },
+      {
+       "attack": true
+      }
+     ],
+     "follow": "STOMP_MOVE"
+    },
+    "ABOUT_TO_BLOW_MOVE": {
+     "intents": [
+      {
+       "type": "Stun"
+      }
+     ],
+     "effects": [],
+     "follow": "EXPLODE_MOVE"
+    },
+    "EXPLODE_MOVE": {
+     "intents": [
+      {
+       "type": "DeathBlow",
+       "arg": [
+        "() => SteamEruptionDamage"
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "EXPLODE_MOVE"
+    }
+   },
+   "branches": {}
+  },
+  "Wriggler": {
+   "name": "Wriggler",
+   "hp_min": 17,
+   "hp_max": 21,
+   "initial": "StartStunned ? ((MonsterState)SPAWNED_MOVE) : ((MonsterState)INIT_MOVE",
+   "moves": {
+    "NASTY_BITE_MOVE": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 6,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "WRIGGLE_MOVE"
+    },
+    "WRIGGLE_MOVE": {
+     "intents": [
+      {
+       "type": "Buff"
+      },
+      {
+       "type": "Status",
+       "arg": [
+        1
+       ]
+      }
+     ],
+     "effects": [
+      {
+       "power": "StrengthPower",
+       "amount": 2,
+       "on": "self"
+      },
+      {
+       "adds_card": "Infection",
+       "count": 1,
+       "to": "Discard"
+      }
+     ],
+     "follow": "NASTY_BITE_MOVE"
+    },
+    "SPAWNED_MOVE": {
+     "intents": [
+      {
+       "type": "Stun"
+      }
+     ],
+     "effects": [],
+     "follow": "INIT_MOVE"
+    }
+   },
+   "branches": {
+    "INIT_MOVE": {
+     "kind": "conditional",
+     "options": [
+      {
+       "to": "NASTY_BITE_MOVE",
+       "if": "Creature.SlotName == \"wriggler1\""
+      },
+      {
+       "to": "WRIGGLE_MOVE",
+       "if": "Creature.SlotName == \"wriggler2\""
+      },
+      {
+       "to": "NASTY_BITE_MOVE",
+       "if": "Creature.SlotName == \"wriggler3\""
+      },
+      {
+       "to": "WRIGGLE_MOVE",
+       "if": "Creature.SlotName == \"wriggler4\""
+      }
+     ]
+    }
+   }
+  },
+  "Zapbot": {
+   "name": "Zapbot",
+   "hp_min": 18,
+   "hp_max": 23,
+   "initial": "ZAP",
+   "moves": {
+    "ZAP": {
+     "intents": [
+      {
+       "type": "SingleAttack",
+       "damage": 14,
+       "hits": 1
+      }
+     ],
+     "effects": [
+      {
+       "attack": true
+      }
+     ],
+     "follow": "ZAP"
+    }
+   },
+   "branches": {}
+  }
+ }
+}

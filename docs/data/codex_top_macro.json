@@ -1,0 +1,151 @@
+{
+ "runs": 658,
+ "elite_share_of_elite_or_monster": {
+  "act1 hp_before <0.5": {
+   "elite": 320,
+   "fights": 610,
+   "pct": 52.5
+  },
+  "act1 hp_before <0.7": {
+   "elite": 598,
+   "fights": 1176,
+   "pct": 50.9
+  },
+  "act1 hp_before <0.85": {
+   "elite": 481,
+   "fights": 2076,
+   "pct": 23.2
+  },
+  "act1 hp_before >=0.85": {
+   "elite": 320,
+   "fights": 879,
+   "pct": 36.4
+  },
+  "act2 hp_before <0.5": {
+   "elite": 160,
+   "fights": 317,
+   "pct": 50.5
+  },
+  "act2 hp_before <0.7": {
+   "elite": 384,
+   "fights": 692,
+   "pct": 55.5
+  },
+  "act2 hp_before <0.85": {
+   "elite": 444,
+   "fights": 1186,
+   "pct": 37.4
+  },
+  "act2 hp_before >=0.85": {
+   "elite": 528,
+   "fights": 1738,
+   "pct": 30.4
+  },
+  "act3 hp_before <0.5": {
+   "elite": 43,
+   "fights": 99,
+   "pct": 43.4
+  },
+  "act3 hp_before <0.7": {
+   "elite": 162,
+   "fights": 315,
+   "pct": 51.4
+  },
+  "act3 hp_before <0.85": {
+   "elite": 222,
+   "fights": 683,
+   "pct": 32.5
+  },
+  "act3 hp_before >=0.85": {
+   "elite": 724,
+   "fights": 2168,
+   "pct": 33.4
+  }
+ },
+ "rest_choice": {
+  "act1 hp <0.4": {
+   "rests": 406,
+   "heal": 258,
+   "smith": 147,
+   "heal_pct": 63.5,
+   "smith_pct": 36.2
+  },
+  "act1 hp <0.6": {
+   "rests": 606,
+   "heal": 90,
+   "smith": 507,
+   "heal_pct": 14.9,
+   "smith_pct": 83.7
+  },
+  "act1 hp <0.8": {
+   "rests": 645,
+   "heal": 9,
+   "smith": 637,
+   "heal_pct": 1.4,
+   "smith_pct": 98.8
+  },
+  "act1 hp >=0.8": {
+   "rests": 437,
+   "heal": 7,
+   "smith": 424,
+   "heal_pct": 1.6,
+   "smith_pct": 97.0
+  },
+  "act2 hp <0.4": {
+   "rests": 302,
+   "heal": 206,
+   "smith": 104,
+   "heal_pct": 68.2,
+   "smith_pct": 34.4
+  },
+  "act2 hp <0.6": {
+   "rests": 412,
+   "heal": 113,
+   "smith": 297,
+   "heal_pct": 27.4,
+   "smith_pct": 72.1
+  },
+  "act2 hp <0.8": {
+   "rests": 521,
+   "heal": 25,
+   "smith": 490,
+   "heal_pct": 4.8,
+   "smith_pct": 94.0
+  },
+  "act2 hp >=0.8": {
+   "rests": 587,
+   "heal": 15,
+   "smith": 571,
+   "heal_pct": 2.6,
+   "smith_pct": 97.3
+  },
+  "act3 hp <0.4": {
+   "rests": 89,
+   "heal": 74,
+   "smith": 18,
+   "heal_pct": 83.1,
+   "smith_pct": 20.2
+  },
+  "act3 hp <0.6": {
+   "rests": 190,
+   "heal": 116,
+   "smith": 74,
+   "heal_pct": 61.1,
+   "smith_pct": 38.9
+  },
+  "act3 hp <0.8": {
+   "rests": 357,
+   "heal": 109,
+   "smith": 237,
+   "heal_pct": 30.5,
+   "smith_pct": 66.4
+  },
+  "act3 hp >=0.8": {
+   "rests": 873,
+   "heal": 59,
+   "smith": 811,
+   "heal_pct": 6.8,
+   "smith_pct": 92.9
+  }
+ }
+}

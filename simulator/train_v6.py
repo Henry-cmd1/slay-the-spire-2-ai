@@ -59,7 +59,9 @@ def write_progress(**values):
 def base_policy():
     """Combat, map and event weights come from the v5 champion."""
     champion = read_json(RECORDS_ROOT / "v5" / "champion.json", {})
-    return champion.get("params", {}), champion.get("learned", {})
+    # Weights re-tuned under the v7 deck builder (tune_v7.py) and adopted after a paired test.
+    override = read_json(DIRECTORY / "params_override.json", {})
+    return {**champion.get("params", {}), **override}, champion.get("learned", {})
 
 
 def init_worker(policy):

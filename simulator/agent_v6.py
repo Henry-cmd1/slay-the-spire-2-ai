@@ -25,6 +25,11 @@ DEFAULTS = {
     # The network overrides v5's choice only when it expects at least this much more
     # final score (0.03 is about half a floor). Guards against acting on noise.
     "trust_margin": 0.03,
+    # Ablation (96 paired seeds): the network helps on card rewards (+0.14) and shops (+0.05)
+    # but hurts at rest sites (-0.29, smiths too often) and on upgrade/remove screens (-0.03).
+    # Those two stay with v5 until a better network earns them back.
+    "net_rest": 0,
+    "net_card_select": 0,
 }
 
 
@@ -154,7 +159,7 @@ class Agent(agent_v5.Agent):
 
     # ----- rest sites -----
     def rest(self, state):
-        if self.net is None:
+        if self.net is None or not self.p["net_rest"]:
             return super().rest(state)
         player = state["player"]
         options = [o for o in state["options"] if o.get("is_enabled", True) and not o.get("is_locked")]
@@ -184,7 +189,7 @@ class Agent(agent_v5.Agent):
             purpose = "upgrade"
         cards = state.get("cards") or []
         low, high = state.get("min_select", 1), state.get("max_select", 1)
-        if self.net is None or purpose not in ("upgrade", "remove") or not cards or max(low, min(high, 1)) != 1:
+        if self.net is None or not self.p["net_card_select"] or purpose not in ("upgrade", "remove") or not cards or max(low, min(high, 1)) != 1:
             return super().card_select(state)
         base = snapshot(state)
         if purpose == "upgrade":

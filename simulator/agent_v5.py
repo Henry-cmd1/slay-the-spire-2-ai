@@ -103,6 +103,10 @@ DEFAULTS = {
     "path_gain_monster": 1.0, "path_gain_elite": 3.0, "path_gain_unknown": 1.2, "path_gain_treasure": 2.5,
     "path_gain_shop": 1.5, "path_gain_smith": 1.5, "path_rest_heal": 0.5, "path_death": 20.0,
     "path_boss_hp": 8.0,
+    # Henry's rule (2026-12-14): route around elites, through ? rooms and shops. Looks ahead on
+    # the whole act map: each elite on the best remaining path costs avoid_elite_cost.
+    "avoid_elites": 0.0, "avoid_elite_cost": 6.0, "avoid_unknown_gain": 1.0, "avoid_shop_gain": 1.0,
+    "avoid_from_act": 1,
 }
 
 
@@ -428,8 +432,41 @@ class Agent:
                     "Shop": p["map_shop"] if player["gold"] >= p["shop_gold"] else 0,
                     "Monster": p["map_monster"], "Unknown": p["map_unknown"],
                     "Elite": p["map_elite"] + (p["elite_bonus"] if healthy else 0)}
-        node = max(state["choices"], key=lambda row: (priority.get(row["type"], 0), rng.random()))
+        avoid = p["avoid_elites"] >= 0.5 and state["context"].get("act", 1) >= p["avoid_from_act"]
+        ahead = self.elite_free_paths(state) if avoid and state.get("map") else {}
+        node = max(state["choices"], key=lambda row: (priority.get(row["type"], 0) + ahead.get((row["col"], row["row"]), 0),
+                                                      rng.random()))
         return action("select_map_node", col=node["col"], row=node["row"])
+
+    def elite_free_paths(self, state):
+        """Best remaining-path value from each choice: elites cost, ? rooms and shops gain."""
+        p = self.p
+        try:
+            nodes = {(n["col"], n["row"]): n for row in state["map"]["rows"] for n in row}
+        except (KeyError, TypeError):
+            return {}
+        gold = (state.get("player") or {}).get("gold", 0)
+        worth = {"Elite": -p["avoid_elite_cost"], "Unknown": p["avoid_unknown_gain"],
+                 "Shop": p["avoid_shop_gain"] * min(2.0, gold / 100)}
+        memo = {}
+
+        def best(key):
+            if key in memo:
+                return memo[key]
+            node = nodes.get(key)
+            if node is None:
+                return 0.0
+            children = [(c["col"], c["row"]) for c in node.get("children", [])]
+            memo[key] = worth.get(node["type"], 0.0) + (max(map(best, children)) if children else 0.0)
+            return memo[key]
+
+        out = {}
+        for c in state["choices"]:
+            key = (c["col"], c["row"])
+            # The choice's own room is already scored by the greedy priority; add only elites there.
+            own = -p["avoid_elite_cost"] if c["type"] == "Elite" else 0.0
+            out[key] = best(key) - worth.get(c["type"], 0.0) + own
+        return out
 
     def rest(self, state):
         player = state["player"]

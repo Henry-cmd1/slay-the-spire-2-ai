@@ -246,5 +246,20 @@
     "Respawn": "revive, Painful Stabs 1, Nemesis 1"
    }
   }
+ },
+ "elites_qualitative": {
+  "source": "https://slay-the-spire-2.pages.dev/guides/elites (no numbers, mechanics only)",
+  "BygoneEffigy": "starts asleep, free turn 1; card-count damage scaling",
+  "Byrdonis": "gains Strength each turn",
+  "PhrogParasite": "adds Status cards; spawns more enemies after it dies",
+  "PhantasmalGardener": "gains Block the first time it takes damage each turn",
+  "SkulkingColony": "Hardened Shell: HP loss capped per turn; adds Status cards",
+  "TerrorEel": "stunned (loses next action) once when HP drops under a threshold",
+  "Decimillipede": "segments revive while others live",
+  "Entomancer": "adds Dazed when hit by Attacks",
+  "InfestedPrism": "Vital Spark: energy to attacker on first Attack damage each turn",
+  "KnightTrio": "Flail, Spectral and Magi Knight together",
+  "MechaKnight": "starts with Artifact",
+  "SoulNexus": "applies Weak and Vulnerable"
  }
 }

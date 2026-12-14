@@ -19,3 +19,9 @@ Crusher/Rocket moves, Queen moves, Test Subject, Waterfall Giant moves).
 | Boss pool | Act 1b | Lagavulin Matriarch, Soul Fysh?, Waterfall Giant | mobalytics lists Soul Fysh, Waterfall Giant, Lagavulin Matriarch; Act 1a Kin Priest listed as boss "Kin Priest" (= The Kin) |
 
 Open: the wiki numbers may be a different build (Doormaker, Soul Fysh Scream). Check each row against logged fights before changing the book.
+
+## Elites (qualitative only)
+The wiki's elite page has mechanics but no numbers. All 13 elites it names (incl. Phantasmal Gardener, Skulking Colony, Terror Eel) exist in the book
+and encounters.json; the first move of Bygone Effigy (asleep) agrees. To check against the book/logs: Phrog Parasite spawns enemies after death
+(book has only INFECT/LASH), Skulking Colony's per-turn HP cap, Terror Eel's one-time stun, Decimillipede segment revival, Entomancer's Dazed on hit.
+Hallway monsters: not yet collected.

@@ -582,3 +582,11 @@ runner version stamp in logs. How graded: check 4 passes with quotas met; check 
 Rewind r3 and the summit restart run only after both.
 Self-note: the audit paid for itself on its first run (it found a bug class we had not looked
 for); I should have asked for the assembly encounter list in the spec's input section as mandatory.
+
+## 16. 2026-12-14 (night) Event prompt race: avoid and detect, do not wait
+ROG root cause: card prompts after option 1 of two events are sometimes skipped. Decision: put the
+two options on an avoid list for replay-based search, add a taint check that discards any replay whose
+prompt sequence differs from the record, widen the event replay test to every option on 50 seeds, and restart Summit
+and Rewind r3 on that basis. How graded: Summit and Rewind restart within the day; taint rate 0 with
+the avoid list; the share of runs losing the avoided options (expected under 3%) does not move the
+baseline score by more than the gate noise.

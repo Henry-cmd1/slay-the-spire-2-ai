@@ -62,3 +62,29 @@ the source and excluded automatically instead of discovered after the fact.
   report must list the worst 5 encounters by ratio even when nothing is flagged. Check 9 did not run shop prices and rest heals; check 11 not run
   (needs the assemblies' move tables, same extraction as Step 1). Add both to the next ROG round.
 - Sample is 96 games, small for boss/elite rates (boss visits 99). Raise to 512 games for the weekly run.
+
+## Update 2026-12-14 (ROG findings): the race is a skipped card prompt, so replays can avoid it
+Root cause per the ROG: after option 1 at **Self-Help Book** and **Field of Man-Sized Holes**, the same
+seed and action sometimes ends the event with no card prompt (about 1 in 4 runs). Fights from saved
+games are not affected; replays that cross those prompts (Rewind, Summit, seed search) are.
+
+Decision (planning): do not wait for the engine fix to restart replay-based search.
+1. **Avoid list:** a config `replay_unsafe_events = [Self-Help Book option 1, Field of Man-Sized Holes
+   option 1]`; in Rewind, Summit and seed search the agent takes another option at those events (or
+   leaves). Cost: we lose a card removal or enchant at about one event in a few dozen runs, which is
+   small against months of lost search. Play and gates outside search are unchanged, and the bench is
+   not affected.
+2. **Taint check (the real protection):** during any replay from an action list, if the recorded
+   action expects a card prompt and the engine shows none (or the reverse), mark the replay `tainted`
+   and drop it from trees, labels and verification; count the rate. A summit kill is verified by 3 fresh
+   replays from seed with at least 2 agreeing (PLAN.md), so a tainted replay can never count as one.
+3. **Audit:** check 8 gets a new line "replays crossing an event prompt: X of N tainted". It must read
+   0 with the avoid list on; with it off, the audit reports the known race rate as a WARN, not a FAIL,
+   so the engine fix can be proven by it later.
+4. **Other events:** run the same 50-seed twice-replay on every event option once (the first audit
+   checked only 12 seeds). Any other option with a skipped prompt joins the avoid list the same day.
+5. **Engine fix:** the ROG tries forcing the card-selection call; ask the optimization thread if its
+   runner has the race. When fixed, remove the avoid list, rerun the 50-seed event test, and keep the
+   taint check permanently.
+Restart order with this: avoid list + taint check (hours) -> Summit restart and Rewind r3 on the new
+saves -> bench-quota results.

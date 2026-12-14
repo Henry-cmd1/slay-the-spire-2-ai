@@ -91,6 +91,18 @@ unchanged design. Rules from now on:
    training starts with no idle gap, and N's best checkpoint stays as the champion until N+1 beats
    it at a gate. The planning thread therefore wakes for the N+1 plan when N reaches about 50% of
    its budget, not after it ends.
+10. **Never throw away what was learned (Henry, Dec 14).** Improving the model must carry over
+   everything the earlier versions know. (a) *Warm start:* a new component starts from the previous
+   one's behaviour, by weight reuse where the shape allows, otherwise by distillation or behaviour
+   cloning on the old model's logged decisions, and must tie the old model on its bench before any
+   new idea is added (the v10 combat net must match the planner first; v11 must match v10). (b)
+   *Data persists:* every game, decision log, label (Rewind causes, seed-search outcomes, summit
+   cells, matchup data) stays in the archive in the versioned schema, and is relabelled by new
+   labellers instead of regenerated; old data is never deleted for a format change, only
+   converted. (c) *Hand-built rules carry over as teachers or checks:* the planner, the elite rule
+   and PRINCIPLES.md checks stay as baselines and regression tests. (d) *The champion changes only
+   at a gate:* a new version replaces the champion only after a 512-seed paired win, and the old
+   champion's checkpoint, config and code tag are kept so any regression can be bisected.
 
 ### Idea queue (ranked by expected gain per day of work)
 

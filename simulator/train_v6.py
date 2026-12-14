@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 import json
 import math
 import os
+import pathlib
 import shutil
 from statistics import mean, median, stdev
 
@@ -30,6 +31,7 @@ from full_run import RECORDS, TRAINER_LOCK, practice
 from paths import CONFIG, RECORDS as RECORDS_ROOT, ROOT, try_lock, unthrottle
 from setup_headless import DOTNET
 from train_boss import save
+import deep_net
 import value_net
 
 POLICY = "ironclad-full-v6"
@@ -68,8 +70,32 @@ def init_worker(policy):
     unthrottle()
 
 
+_net_cache = {}
+
+
+def shared(net, name):
+    """Pass models to worker processes as a file path: the v7 ensemble is ~20 MB and would
+    otherwise be pickled into every game task."""
+    if net is None:
+        return None
+    path = DIRECTORY / name
+    net.save(path)
+    return str(path)
+
+
+def resolve(net):
+    if not isinstance(net, str):
+        return net
+    key = (net, os.path.getmtime(net))
+    if key not in _net_cache:
+        _net_cache.clear()
+        _net_cache[key] = deep_net.load(pathlib.Path(net))
+    return _net_cache[key]
+
+
 def play(seed, net, explore, phase, checkpoint, persist, keep_trace=False, record=False):
     params, learned = base_policy_cache
+    net = resolve(net)
     agent = agent_v6.Agent(params, learned, explore, net=net, record=record)
     run = practice(seed, 6000, policy=POLICY, decide=agent.decide, persist=persist, keep_trace=keep_trace,
                    fetch_map=True, metadata={"phase": phase, "checkpoint": checkpoint})
@@ -103,7 +129,8 @@ def prune_runs(keep_checkpoints):
 def evaluate(executor, net, model, label):
     write_progress(phase="evaluating", generation=model["generation"], attempts=model["attempts"],
                    batch_start=model["attempts"], batch_target=model["attempts"])
-    jobs = [executor.submit(play, seed, net, 0.0, "evaluation", model["attempts"], i < TRACED_EVAL_SEEDS,
+    ref = shared(net, "candidate_net.json")
+    jobs = [executor.submit(play, seed, ref, 0.0, "evaluation", model["attempts"], i < TRACED_EVAL_SEEDS,
                             i < TRACED_EVAL_SEEDS) for i, seed in enumerate(EVAL_SEEDS)]
     runs = [job.result()[0] for job in jobs]
     scores = [round(game_score(run), 4) for run in runs]
@@ -151,7 +178,8 @@ def load_data():
 def self_play(executor, net, model, runs_per_generation, batch):
     seeds = [f"V6TRAIN{model['generation']:05d}S{i:04d}" for i in range(runs_per_generation)]
     write_progress(phase="training", generation=model["generation"], attempts=model["attempts"], **batch)
-    futures = [executor.submit(play, seed, net, EXPLORE, "training", model["generation"], False, False, True)
+    ref = shared(net, "selfplay_net.json")
+    futures = [executor.submit(play, seed, ref, EXPLORE, "training", model["generation"], False, False, True)
                for seed in seeds]
     DATA.mkdir(parents=True, exist_ok=True)
     statuses, finished = Counter(), []
@@ -183,8 +211,13 @@ def fit(model):
             groups.append(i)
     write_progress(phase="fitting", generation=model["generation"], attempts=model["attempts"],
                    batch_start=model["attempts"], batch_target=model["attempts"])
-    net, report = value_net.train(snaps, scores, groups, hidden=32, epochs=20,
-                                  log=lambda line: print(line, flush=True))
+    if CONFIG.get("v6_net", "deep") == "deep":
+        # v7 value model: GPU-trained ensemble of 2-layer networks, scored pessimistically.
+        net, report = deep_net.train(snaps, scores, groups, hidden=256, members=5, epochs=8, lr=2e-4,
+                                     weight_decay=5e-2, log=lambda line: print(line, flush=True))
+    else:
+        net, report = value_net.train(snaps, scores, groups, hidden=32, epochs=20,
+                                      log=lambda line: print(line, flush=True))
     report["runs"] = len(runs)
     model["last_fit"] = report
     print("Fit", json.dumps(report), flush=True)
@@ -215,7 +248,7 @@ def main():
         model = read_json(model_path, None) or {"version": 1, "policy": POLICY, "generation": 0,
                                                  "attempts": 0, "history": []}
         champion_net = DIRECTORY / "champion_net.json"
-        net = value_net.ValueNet.load(champion_net) if champion_net.exists() else None
+        net = deep_net.load(champion_net) if champion_net.exists() else None
         if not (CHECKPOINTS / f"{model['attempts']:08d}.json").exists():
             evaluate(executor, net, model, "v5 deck building" if net is None else "champion")
         batch = {"batch_start": model["attempts"], "batch_target": model["attempts"] + args.generations * args.runs}

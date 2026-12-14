@@ -4,10 +4,12 @@ Input: the sparse features from features.encode (deck, relics, HP, gold, positio
 Output: the expected final game score (about 1 point per act, +3 for the win).
 It has a linear part (each card's own worth) and one hidden layer (how cards and
 situations combine, such as a scaling card that only pays off with enough block).
-Plain numpy, so it trains on any machine; the data sets here are small enough for a CPU.
+Inference is plain numpy, so it runs in every game process on any machine. Fitting uses
+PyTorch on a CUDA GPU when one is available (the ROG's RTX 4060) and numpy otherwise.
 """
 import json
 import math
+import os
 import random
 
 import numpy as np
@@ -52,18 +54,66 @@ class ValueNet:
 
     # ----- training -----
     def fit(self, x_raw, y, groups, epochs=30, lr=1e-3, l2=1e-3, batch=256, seed=0, log=print):
-        """Fit on encoded features. groups (run ids) keep one run's states on one side of the split."""
+        device = cuda_device()
+        if device is not None:
+            return self.fit_torch(x_raw, y, groups, device, epochs, lr, l2, batch, seed, log)
+        return self.fit_numpy(x_raw, y, groups, epochs, lr, l2, batch, seed, log)
+
+    def split(self, x_raw, y, groups, seed):
         rng = random.Random(seed)
         unique = sorted(set(groups))
         rng.shuffle(unique)
         held = set(unique[:max(1, len(unique) // 10)])
         test = np.array([g in held for g in groups])
         self.mean = x_raw[~test].mean(axis=0)
-        # A floor on the scale keeps rare features (a card seen in few runs) from blowing up.
         self.scale = np.maximum(x_raw[~test].std(axis=0), 0.25)
         x = (x_raw - self.mean) / self.scale
         y = np.asarray(y, dtype=float)
         self.b = float(y[~test].mean())
+        return x, y, test, unique
+
+    def fit_torch(self, x_raw, y, groups, device, epochs, lr, l2, batch, seed, log):
+        """Same model, loss and held-out split as fit_numpy, trained on the GPU."""
+        import torch
+        x, y, test, unique = self.split(x_raw, y, groups, seed)
+        torch.manual_seed(seed)
+        tensor = lambda a: torch.tensor(a, dtype=torch.float32, device=device)
+        xt, yt = tensor(x), tensor(y)
+        train_idx = torch.tensor(np.flatnonzero(~test), device=device)
+        test_idx = torch.tensor(np.flatnonzero(test), device=device)
+        params = [tensor(self.w), tensor(self.w1), tensor(self.b1), tensor(self.w2),
+                  torch.tensor(self.b, dtype=torch.float32, device=device)]
+        for p in params:
+            p.requires_grad_(True)
+        w, w1, b1, w2, b = params
+        forward = lambda xb: xb @ w + torch.relu(xb @ w1 + b1) @ w2 + b
+        optimizer = torch.optim.Adam(params, lr=lr)
+        best = (float("inf"), None)
+        generator = torch.Generator(device=device).manual_seed(seed)
+        for epoch in range(epochs):
+            order = train_idx[torch.randperm(len(train_idx), generator=generator, device=device)]
+            for start in range(0, len(order), batch):
+                idx = order[start:start + batch]
+                loss = 0.5 * ((forward(xt[idx]) - yt[idx]) ** 2).mean()
+                loss = loss + 0.5 * l2 * ((w ** 2).sum() + (w1 ** 2).sum() + (w2 ** 2).sum())
+                optimizer.zero_grad()
+                loss.backward()
+                optimizer.step()
+            with torch.no_grad():
+                test_loss = float(((forward(xt[test_idx]) - yt[test_idx]) ** 2).mean()) if len(test_idx) else 0.0
+            if test_loss < best[0]:
+                best = (test_loss, [p.detach().cpu().numpy().astype(float).copy() for p in params])
+            log(f"  epoch {epoch + 1}: held-out error {test_loss:.4f} (baseline {float(np.var(y[test])):.4f}) [gpu]")
+        if best[1] is not None:
+            self.w, self.w1, self.b1, self.w2, b_value = best[1]
+            self.b = float(b_value)
+        return {"held_out_mse": round(best[0], 4), "held_out_var": round(float(np.var(y[test])), 4),
+                "samples": int(len(y)), "runs": len(unique), "device": torch.cuda.get_device_name(device)}
+
+    def fit_numpy(self, x_raw, y, groups, epochs=30, lr=1e-3, l2=1e-3, batch=256, seed=0, log=print):
+        """Fit on encoded features. groups (run ids) keep one run's states on one side of the split."""
+        # A floor on the scale (in split) keeps rare features from blowing up.
+        x, y, test, unique = self.split(x_raw, y, groups, seed)
         train_idx = np.flatnonzero(~test)
         params = [self.w, self.w1, self.b1, self.w2]
         moments = [(np.zeros_like(p), np.zeros_like(p)) for p in params]
@@ -121,6 +171,17 @@ class ValueNet:
     @classmethod
     def load(cls, path):
         return cls.from_json(json.loads(path.read_text(encoding="utf-8")))
+
+
+def cuda_device():
+    """The CUDA device to fit on, or None. SPIRE_DEVICE=cpu forces numpy."""
+    if os.environ.get("SPIRE_DEVICE", "").lower() == "cpu":
+        return None
+    try:
+        import torch
+    except ImportError:
+        return None
+    return torch.device("cuda", 0) if torch.cuda.is_available() else None
 
 
 def build_vocab(feature_dicts, min_count=30):

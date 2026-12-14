@@ -6,6 +6,38 @@ the decision was right, so later entries can grade earlier ones.
 
 ---
 
+## 2026-12-14 (10): fixed-runner baseline, elite rule adopted, and a correction to my own timeline
+
+512 seeds, 496 valid pairs (10 errored per arm):
+
+| | Old champion | Elite rule (a), all acts |
+|---|---|---|
+| Score | 1.899 | **2.118** (+0.219, t 5.09) |
+| Act 1 boss beaten | 314/496 (63%) | 361/496 (73%) |
+| Act 2 boss beaten | **0/496** | 2/496 |
+| Death per visit: Act 1 hallway / elite / boss | 1.7 / 7.7 / 24.7 % | n.a. / 4.2 / 20.3 % |
+| Death per visit: Act 2 hallway / elite / boss | 18.1 / 50.6 / 100 % | 18.7 / n.a. / n.a. % |
+
+- **Adopted:** Henry's rule (a) is the new default; variant (b) skipped. Rewind round 2 runs on
+  the new routing; round 1 discarded. The gain is real (t 5.09) and survived the runner fix, and
+  it comes from Act 1: fewer elite deaths and more Act 1 bosses reached and beaten.
+- **It did nothing for Act 2 hallway deaths (18.1 to 18.7%).** So the elite rule helps get to
+  Act 2, not survive it. v9's main target is unchanged.
+- **Correction.** On the real runner the champion has **never beaten the Act 2 boss** (0/496; the
+  earlier 5/128 came from skipped Kaiser Crab fights) and dies to Act 2 elites half the time. The
+  honest ceiling today is: Act 1 boss 73%, Act 2 boss about 0.4%. My feasibility estimate for
+  "beat the Act 3 boss in 3 to 6 weeks" (entry 7) assumed the inflated Act 2 numbers. I now put
+  it at **6 to 10 weeks**, still likely, because it needs v10/v11 to work. Targets for v10 ("Act 2
+  boss 40%") stay as the aim but are unproven. The lesson for planning: check a baseline's
+  validity before building a timeline on it.
+- Death-chance gaps vs average humans (A0): Act 2 hallway 18.1% vs 2.8%; Act 2 elite 50.6%
+  vs 8.6%; Act 1 boss 20-25% vs 16.7%. Act 1 is close to human level; Act 2 is not.
+- Open: ~2.5% of games end in "Repeated unchanged state: combat_play" (probably the runner race).
+  Those games undercount the agent; the ROG is investigating. New in A/B reports: Act 2 entry
+  mean HP fraction, gold, deck size, basics held.
+
+---
+
 ## 2026-12-14 (9): first human profile, and how to reach the top-player cohort
 
 ### Reference cohort: all non-abandoned Ironclad A0 runs (1,307 runs, 23.8% wins)

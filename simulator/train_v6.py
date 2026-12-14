@@ -16,7 +16,7 @@ progress and the replays of 16 evaluation runs.
 """
 import argparse
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 import json
 import math
@@ -27,7 +27,7 @@ from statistics import mean, median, stdev
 import agent_v6
 from compare import game_score
 from full_run import RECORDS, TRAINER_LOCK, practice
-from paths import RECORDS as RECORDS_ROOT, ROOT, try_lock
+from paths import CONFIG, RECORDS as RECORDS_ROOT, ROOT, try_lock
 from setup_headless import DOTNET
 from train_boss import save
 import value_net
@@ -60,12 +60,19 @@ def base_policy():
     return champion.get("params", {}), champion.get("learned", {})
 
 
+def init_worker(policy):
+    """Runs once in each worker process (games run in separate processes so the planner
+    is not limited to one core by Python's global interpreter lock)."""
+    global base_policy_cache
+    base_policy_cache = policy
+
+
 def play(seed, net, explore, phase, checkpoint, persist, keep_trace=False, record=False):
     params, learned = base_policy_cache
     agent = agent_v6.Agent(params, learned, explore, net=net, record=record)
     run = practice(seed, 6000, policy=POLICY, decide=agent.decide, persist=persist, keep_trace=keep_trace,
                    fetch_map=True, metadata={"phase": phase, "checkpoint": checkpoint})
-    return run, agent
+    return run, agent.snapshots
 
 
 def floor_stats(runs):
@@ -149,12 +156,12 @@ def self_play(executor, net, model, runs_per_generation, batch):
     statuses, finished = Counter(), []
     with (DATA / f"gen{model['generation']:05d}.jsonl").open("w", encoding="utf-8") as out:
         for done, future in enumerate(futures, 1):
-            run, agent = future.result()
+            run, snapshots = future.result()
             statuses[run["status"]] += 1
             if run["status"] in ("defeat", "victory"):
                 score = round(game_score(run), 4)
                 finished.append(run)
-                out.write(json.dumps({"seed": run["seed"], "score": score, "snaps": agent.snapshots}) + "\n")
+                out.write(json.dumps({"seed": run["seed"], "score": score, "snaps": snapshots}) + "\n")
             if done % 16 == 0 or done == len(futures):
                 write_progress(phase="training", generation=model["generation"],
                                attempts=model["attempts"] + done, **batch)
@@ -189,14 +196,19 @@ def main():
     parser.add_argument("--generations", type=int, default=1)
     # About 1000 runs give ~25,000 states per generation; the fit uses the latest 12,000 runs.
     parser.add_argument("--runs", type=int, default=1000, help="Self-play runs per generation.")
-    parser.add_argument("--workers", type=int, default=max(2, min(16, (os.cpu_count() or 4) - 2)))
+    # Each game runner waits on the planner about half the time, so more runners than cores keeps
+    # the CPU busy. Override with "workers" in config.json or SPIRE_WORKERS.
+    default_workers = int(os.environ.get("SPIRE_WORKERS") or CONFIG.get("workers")
+                          or max(2, (os.cpu_count() or 4) - 1))
+    parser.add_argument("--workers", type=int, default=default_workers)
     args = parser.parse_args()
     if not DOTNET.is_file():
         parser.error("First run python3 simulator/setup_headless.py.")
     base_policy_cache = base_policy()
     TRAINER_LOCK.parent.mkdir(parents=True, exist_ok=True)
     model_path = DIRECTORY / "model.json"
-    with TRAINER_LOCK.open("a") as lock, ThreadPoolExecutor(max_workers=args.workers) as executor:
+    with TRAINER_LOCK.open("a") as lock, ProcessPoolExecutor(max_workers=args.workers, initializer=init_worker,
+                                                       initargs=(base_policy_cache,)) as executor:
         if not try_lock(lock):
             parser.error("A trainer is already running.")
         model = read_json(model_path, None) or {"version": 1, "policy": POLICY, "generation": 0,

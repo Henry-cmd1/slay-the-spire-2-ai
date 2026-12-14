@@ -82,6 +82,25 @@ pushes patches the ROG sends, because the ROG has no GitHub credentials.
 - `train_v6.py` uses it when config `v6_net` is "deep" (default); the champion gate on
   the 128 fixed seeds still decides whether it plays.
 - Done: network used for card rewards and shops only (`net_rest`, `net_card_select` = 0).
+- Champion: gen20, 2.113 on the gate (Act 1 92/128, Act 2 5/128). gens 21-23 did not beat it.
+
+### Experiments on the ROG (2026-12-14, paired seeds, `simulator/ab_test.py`)
+
+| Change | Seeds | Score A -> B | t | Result |
+|---|---|---|---|---|
+| Use potions when belt full / HP low (`potion_full`, `potion_low_hp`) | 192 | 2.065 -> 2.076 | +0.22 | no effect, off |
+| Minion-aware targeting (`minion_aware`: focus the leader, minions leave with it) | 192 | 2.015 -> 1.946 | -1.86 | worse, off |
+
+- `simulator/fight_report.py --seeds 128`: HP lost and deaths per fight, by act, room and
+  enemy group. Biggest killers: Act 2 Ovicopter (lays eggs; 10 deaths in 20 fights, -25 HP),
+  Bowlbug packs, The Obscura, Hunter Killer, Act 2 elites (-33 HP). Many Act 2 deaths start
+  the fight below 15 HP: HP drains from 79% (Act 2 floor 2) to 38% (floor 6) with no rest.
+  Deck stats at Act 2 entry barely differ between runs that survive to floor 8 and runs that
+  die, and ~8 Strikes/Defends remain with ~255 gold unspent.
+- `simulator/tune_v7.py`: CEM over 20 combat/healing/routing weights on the v7 champion,
+  adopted only if a 256-seed paired check gives t > 2 (writes `records/v6/params_override.json`,
+  which `train_v6.base_policy()` merges). The first run had a bug that forced `map_elite` to 0
+  (log of a negative weight); fixed and restarted.
 
 ## Next steps
 

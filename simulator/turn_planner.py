@@ -49,20 +49,28 @@ def fight_outcome(turn, start, enemies, hp, p):
     turn; every turn costs the surviving enemies' expected hits, less what we block.
     """
     loss_now = turn.self_loss
+    health = turn.health
+    minion = [any(x.get("name") == "Minion" for x in e.get("powers") or []) for e in enemies]
+    aware = p.get("minion_aware", 0) >= 0.5 and any(minion) and not all(minion)
+    if aware and not any(h > 0 for h, m in zip(health, minion) if not m):
+        # Minions leave combat with their leader, so killing the leader kills them all.
+        health = tuple(0 if m else h for h, m in zip(health, minion))
     incoming = 0
     threat = 0.0
     for i, enemy in enumerate(enemies):
-        if turn.health[i] <= 0:
+        if health[i] <= 0:
             continue
         hit = incoming_damage(enemy) * (0.75 if turn.weak[i] else 1)
         incoming += int(hit)
         threat += p["intent_weight"] * hit + (1 - p["intent_weight"]) * p["typical_hit"]
     loss_now += max(0, incoming - turn.block)
-    remaining = sum(h + s for h, s in zip(turn.health, turn.shields) if h > 0)
+    # The fight ends when the leaders die; minion HP does not need to be chewed through.
+    remaining = sum(h + s for h, s, m in zip(health, turn.shields, minion) if h > 0 and not (aware and m))
     turns_left = remaining / max(4.0, p["dpt"])
     future = turns_left * threat * (1 - p["future_block"])
     lethal = 100 if loss_now >= hp else 0
-    kills = sum(final <= 0 < initial for initial, final in zip(start.health, turn.health))
+    kills = sum((p.get("minion_kill", 0.3) if aware and m else 1.0)
+                for initial, final, m in zip(start.health, health, minion) if final <= 0 < initial)
     return (-p["risk"] * loss_now - p["future_weight"] * future - lethal
             + p["kill_bonus"] * kills + turn.bonus)
 

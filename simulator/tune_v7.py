@@ -55,6 +55,8 @@ def main():
     full = {**train_v6.agent_v6.DEFAULTS, **params}
     start = {k: float(full[k]) for k in TUNED}
     mean_ = dict(start)
+    # Noise is relative, so a negative weight (map_elite) keeps its sign.
+    sign = {k: -1.0 if start[k] < 0 else 1.0 for k in TUNED}
     sigma = {k: args.sigma for k in TUNED}  # relative
     rng = random.Random(7)
     champion = train_v6.DIRECTORY / "champion_net.json"
@@ -71,8 +73,8 @@ def main():
             results.sort(key=lambda r: r[0], reverse=True)
             elite = [c for _, c in results[:max(2, args.population // 4)]]
             for k in TUNED:
-                logs = [math.log(max(1e-6, c[k])) for c in elite]
-                mean_[k] = math.exp(mean(logs))
+                logs = [math.log(max(1e-6, sign[k] * c[k])) for c in elite]
+                mean_[k] = sign[k] * math.exp(mean(logs))
                 sigma[k] = max(0.05, 0.7 * sigma[k] + 0.3 * (stdev(logs) if len(logs) > 1 else sigma[k]))
             log(json.dumps({"iteration": it + 1, "best": round(results[0][0], 3),
                             "current_mean_score": round([s for s, c in results if c is candidates[0]][0], 3),

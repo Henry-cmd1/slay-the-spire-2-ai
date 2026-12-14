@@ -228,9 +228,19 @@ Thinner decks (Henry's suggestion), 192 paired seeds each:
 | Skip more card rewards (`skip_margin` 0.03) | 1.983 -> 1.963 | -0.53 |
 | Remove more at shops (`remove_bonus` 0.05) | 2.002 -> 1.971 | -0.92 |
 | Both, plus the pick bar rising faster with deck size (`pick_bar_growth` 0.3) | 1.967 -> 2.025 | +1.21 |
+| Pick bar growth alone (256 seeds) | 2.129 -> 2.119 | -0.33 |
 
-The combination is the best result of the day (Act 1 clears 124 -> 130); it gets a larger
-check before adoption.
+No part helps alone; only the combination looks positive, and at t 1.21 it may be noise
+(192 seeds cannot see changes under ~0.1, docs/RESEARCH.md). It gets a 512-seed check before
+adoption. From now on each unproven change is gated alone.
+
+## Results without Google Drive
+
+Since 2026-12-14 the training PC force-pushes a ~1 MB snapshot (worker heartbeat, v6 champion,
+progress, checkpoints, log tail, run summaries, bench and seed-search results) to the `live`
+branch every 5 minutes (`simulator/publish_live.py`, called by `v8_loop.py`). The dashboard
+follows it with config `"records_git": true` (see README). Drive sync keeps running until the
+Mac reads from GitHub.
 
 ## Next steps
 

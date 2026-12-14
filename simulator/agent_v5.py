@@ -51,11 +51,12 @@ CARD_PRIOR = {
 # v10 data (docs/PLAN.md): with SPIRE_COMBAT_LOG=<folder>, every planner combat decision is
 # appended to <folder>/<pid>.jsonl (state, legal actions, planner scores, choice).
 COMBAT_LOG = os.environ.get("SPIRE_COMBAT_LOG")
+PILES = bool(COMBAT_LOG) and os.environ.get("SPIRE_PILES", "1") == "1"
 COMBAT_LOG_RATE = float(os.environ.get("SPIRE_COMBAT_LOG_RATE", "0.25"))
 _log_handle = []
 
 
-def log_decision(state, options, scores, choice):
+def log_decision(state, options, scores, choice, pl=None):
     import random as _random
     if len(options) < 2 or _random.random() > COMBAT_LOG_RATE:
         return
@@ -67,6 +68,8 @@ def log_decision(state, options, scores, choice):
             _log_handle.append((folder / f"{os.getpid()}.jsonl").open("a", encoding="utf-8"))
         row = {"s": combat_v8.compact(state), "a": [combat_v8.compact_action(o) for o in options],
                "q": [round(float(x), 4) for x in scores], "c": options.index(choice)}
+        if pl is not None:
+            row["s"]["pl"] = pl
         _log_handle[0].write(json.dumps(row, separators=(",", ":")) + "\n")
     except Exception:  # logging must never break a game
         pass
@@ -93,7 +96,7 @@ DEFAULTS = {
     "buy_potions": 1.0, "heal_fraction": 0.55, "boss_heal_fraction": 0.8, "elite_hp_fraction": 0.7,
     "elite_bonus": 3.0, "potion_danger": 0.35, "potion_elite": 1.0,
     # Use a potion in any fight when the belt is full (a new one would be wasted) or HP is low.
-    "potion_full": 0.0, "minion_aware": 0.0, "q_net": 0.0, "q_weight": 1.0, "combat_model": 0.0, "cm_weight": 1.2, "cm_kill": 0.25, "minion_kill": 0.3, "potion_low_hp": 0.0,
+    "potion_full": 0.0, "minion_aware": 0.0, "q_net": 0.0, "bc_net": 0.0, "q_weight": 1.0, "combat_model": 0.0, "cm_weight": 1.2, "cm_kill": 0.25, "minion_kill": 0.3, "potion_low_hp": 0.0,
     "power_default": 5.0, "power_length": 1.0,
     # Fight-length scoring (see turn_planner.fight_outcome)
     "fight_model": 1.0, "future_weight": 1.6, "future_block": 0.4, "intent_weight": 0.5,
@@ -224,6 +227,21 @@ class Agent:
                 "typical_hit": self.p["hit_base"] + self.p["hit_per_act"] * (act - 1)}
 
     def combat(self, state, rng):
+        choice = self._combat(state, rng)
+        self._last_choice = choice
+        return choice
+
+    def _observe_piles(self, state):
+        import pile_features
+        if getattr(self, "_pt", None) is None:
+            self._pt = pile_features.PileTracker()
+            self._last_choice = None
+        self._pt.observe(state, getattr(self, "_last_choice", None))
+        return [round(float(v), 3) for v in self._pt.features(state)]
+
+    def _combat(self, state, rng):
+        pl = self._observe_piles(state) if (PILES or self.p.get("bc_net", 0) >= 1.5) else None
+        self._pl = pl
         potion = self.potion(state)
         if potion:
             self.purpose = "best"
@@ -232,12 +250,26 @@ class Agent:
         p = self.p
         if p["fight_model"] >= 0.5:
             p = {**p, **self.fight_estimates(state)}
+        if p.get("bc_net", 0) >= 0.5 and len(options) > 1:
+            # v10: the imitation net picks the play (bench parity gate); the planner is not consulted.
+            import combat_bc
+            import combat_v8
+            cs = combat_v8.compact(state)
+            v2 = p.get("bc_net", 0) >= 1.5
+            if v2:
+                cs["pl"] = self._pl
+            lg = combat_bc.load_net(v2=v2).logits(cs, [combat_v8.compact_action(o) for o in options[:48]])
+            choice = options[int(lg.argmax())]
+            if choice["action"] == "play_card":
+                card = next(c for c in state["hand"] if c["index"] == choice["args"]["card_index"])
+                self.purpose = "worst" if base_name(card) in DISCARDING else "best"
+            return choice
         scores = turn_planner.rank_turn(state, options, p)
         if p.get("q_net", 0) >= 0.5:
             scores = self.q_blend(state, options, scores)
         choice = options[max(range(len(options)), key=scores.__getitem__)]
         if COMBAT_LOG:
-            log_decision(state, options, scores, choice)
+            log_decision(state, options, scores, choice, getattr(self, '_pl', None))
         if choice["action"] == "play_card":
             card = next(c for c in state["hand"] if c["index"] == choice["args"]["card_index"])
             self.purpose = "worst" if base_name(card) in DISCARDING else "best"

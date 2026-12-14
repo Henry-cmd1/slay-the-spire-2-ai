@@ -77,11 +77,16 @@ def main():
     parser.add_argument("--a", default="{}")
     parser.add_argument("--b", required=True)
     parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--split", choices=["all", "holdout"], default="all")
     args = parser.parse_args()
     import ab_test
     import train_v6
     rng = random.Random(args.seed)
     fights = [json.loads(l) for l in (GYM / "index.jsonl").read_text(encoding="utf-8").splitlines() if l]
+    if args.split == "holdout":   # fights the imitation nets never trained on (collect_bc2.held_out)
+        import collect_bc2
+        fights = [f for f in fights if collect_bc2.held_out(f["save"])]
+    fights = [f for f in fights if "Knowledge Demon" not in f["enemies"] or True]
     chosen = pick(fights, args.fights, rng)
     a, b = json.loads(args.a), json.loads(args.b)
     jobs = [(f["save"], k) for f in chosen for k in range(args.shuffles)]

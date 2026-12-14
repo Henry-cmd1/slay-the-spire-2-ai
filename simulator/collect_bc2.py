@@ -14,7 +14,8 @@ from gym import GYM
 
 
 def held_out(save):
-    return zlib.crc32(save.encode("utf-8")) % 10 == 0
+    """Split by game (the seed in the save name GY<seed>_<act>_<floor>.json), so no deck is in both sets."""
+    return zlib.crc32(save.split("_")[0].encode("utf-8")) % 10 == 0
 
 
 def init(policy, net):
@@ -36,7 +37,9 @@ def main():
     rows = [json.loads(l) for l in (GYM / "index.jsonl").read_text(encoding="utf-8").splitlines() if l]
     rows = [r for r in rows if not held_out(r["save"]) and "Knowledge Demon" not in r["enemies"]]
     chosen = bench.pick(rows, args.fights, random.Random(5))
-    jobs = [(f["save"], {}, 100 + k) for f in chosen for k in range(args.shuffles)]
+    # even shuffles: the planner plays; odd shuffles: the v1 imitation net plays and the planner labels (DAgger)
+    jobs = [(f["save"], {} if k % 2 == 0 else {"bc_net": 1, "dagger": 1}, 100 + k)
+            for f in chosen for k in range(args.shuffles)]
     champion = train_v6.DIRECTORY / "champion_net.json"
     with ProcessPoolExecutor(args.workers, initializer=init,
                              initargs=(train_v6.base_policy(), str(champion) if champion.exists() else None)) as ex:

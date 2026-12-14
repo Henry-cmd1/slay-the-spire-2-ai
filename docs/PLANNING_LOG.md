@@ -6,6 +6,32 @@ the decision was right, so later entries can grade earlier ones.
 
 ---
 
+## 2026-12-14 (11): Henry is right to push on the timeline; summit sprint
+
+Henry thought "6 to 10 weeks to beat the Act 3 boss" was too pessimistic. He is right that I
+merged two goals. My estimate was for an agent that beats Act 3 regularly, which needs a learned
+combat model and a big training run. A single verified kill is a search problem, and this project
+already has the pieces: exact replays from a seed, saves at every fight start, fight rollout search
+and the bench.
+
+- New plan: **Summit sprint** (PLAN.md): a Go-Explore search over saved states, fight retries with
+  five play styles and many shuffles, on the champion; a kill counts only after three fresh replays
+  from the seed, two of which must agree. Target 3-7 days, about 60% chance within 7 days. It is
+  honest to call it a search-assisted kill: it uses outcomes found by trying many lines, which a
+  live player cannot. The live agent's win rate stays a separate number (6-10 weeks).
+- Why I think it can work: the current agent reaches the Act 2 boss in only about 0.4% of plain runs
+  but gets Act 1 boss 73% of the time, and fights can be retried from a pre-fight save in seconds.
+  Retrying turns a low per-attempt win chance into a near-certain win if the deck can win at all.
+  The two-day Act 2 stage tests exactly that, so the sprint can be re-planned early.
+- Cost: 60% of CPU for a week on the sprint, 40% for v9. The warm runner pool becomes the top
+  optimization item (reload time sets the sprint's speed).
+- What I got wrong: I let one ugly baseline (Act 2 boss 0/496) set the pace for every goal. The right
+  question is "what is the fastest honest route to each milestone", not "how good is the agent now".
+- Grading: first Act 2 boss kill by day 3, first Act 3 boss kill by day 7, a verified line replayed
+  twice. If neither, the log says why.
+
+---
+
 ## 2026-12-14 (10): fixed-runner baseline, elite rule adopted, and a correction to my own timeline
 
 512 seeds, 496 valid pairs (10 errored per arm):

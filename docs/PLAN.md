@@ -103,6 +103,14 @@ unchanged design. Rules from now on:
    and PRINCIPLES.md checks stay as baselines and regression tests. (d) *The champion changes only
    at a gate:* a new version replaces the champion only after a 512-seed paired win, and the old
    champion's checkpoint, config and code tag are kept so any regression can be bisected.
+11. **Pre-training audit gate (Henry, Dec 14).** Before any new version's long training starts,
+   `simulator/audit.py` (spec: docs/specs/audit.md) scans recent logs, replays and the encounter
+   lists for bugs: fights with no combat actions, zero-HP-loss boss rooms, untranslated names,
+   encounters missing from the bench or matchup list, impossible jumps, stuck/error rates,
+   per-encounter outliers against Spire Codex human rates, and determinism. A FAIL blocks
+   training. The planning thread reviews the report and a sample of replays for each version, and
+   every bug found by hand becomes a new automatic check. First task: run it on the current
+   fixed-runner data (it should flag the 2.5% stuck-state games).
 
 ### Idea queue (ranked by expected gain per day of work)
 

@@ -106,6 +106,7 @@ def play_audited(job):
     record["acts_cleared"] = run.get("acts_cleared", 0)
     record["fights_summary"] = run.get("fights") or []
     record["act2_entry"] = run.get("act2_entry")
+    record["load"] = [run.get("load_start") or {}, run.get("load_end") or {}]
     return record
 
 
@@ -239,6 +240,15 @@ def run_checks(records, human):
         "compared in the JSON against the previous audit file when one exists", [])
     add(11, "Enemy behaviour vs assemblies (intent sequences, damage)", "NOT RUN",
         "needs the assemblies' move tables; planned", [])
+
+    cap = 20  # runner processes the machine can run at once without the timing race (20 threads)
+    over = [r["seed"] for r in records if max((l.get("runners", 0) for l in r.get("load", [{}])), default=0) > cap]
+    hot = [r["seed"] for r in records if max((l.get("cpu", 0) for l in r.get("load", [{}])), default=0) > 97]
+    skips = [r["seed"] for r in records if (r["error"] or "").startswith("fight skipped")]
+    add(13, "Quiet runner (runs over the runner cap or at 97%+ CPU are suspect; fight-skipped must be 0)",
+        verdict(skips, bool(over or hot)),
+        f"{len(over)} of {len(records)} games started with more than {cap} runners; {len(hot)} saw CPU above 97%; "
+        f"fight-skipped games: {len(skips)}", skips + over[:3])
 
     endturn = [r for r in records if r["mode"] == "endturn"]
     cleared = [r for r in endturn if r["acts_cleared"] >= 1]

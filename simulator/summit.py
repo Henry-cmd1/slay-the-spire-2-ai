@@ -26,6 +26,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 
 from engine import Engine
+from full_run import RUNNER_STAMP, load_stamp
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / ".data" / "summit"
@@ -59,11 +60,23 @@ def explore(job):
     from gym import shuffled_ids
 
     started = time.time()
+    check = job.get("verify")
+    if check:  # hop check (docs/PLAN.md): replay the hop that made this save; keep it only if every replay agrees
+        agree = 0
+        for _ in range(check["reps"]):
+            got = replay_chain([(check["parent"], check["actions"], check["expected"])])
+            e, g = check["expected"], (got[0] if got else None)
+            agree += bool(g and all(g[k] == e[k] for k in ("act", "floor", "hp", "gold", "deck")))
+        if agree < check["reps"]:
+            return {"checkpoints": [], "actions": [], "source": job.get("save"), "end": None, "job": job,
+                    "error": f"unverified hop {agree}/{check['reps']}", "unverified": job["save"],
+                    "seconds": round(time.time() - started, 1)}
     rng = random.Random(job["rng"])
     params, learned = ab_test._state["policy"]
     agent = agent_v6.Agent({**params, **VARIANTS[job["variant"]], "replay_safe": 1}, learned, 0.0, net=ab_test._state["net"])
     engine = Engine()
-    result = {"checkpoints": [], "actions": [], "source": None, "end": None, "error": None, "job": job}
+    result = {"checkpoints": [], "actions": [], "source": None, "end": None, "error": None, "job": job,
+              "verified": job.get("save") if check else None}
     source = job.get("save")
     actions = []  # every request of this job: a checkpoint is replayed from the job's source, never from
     # an earlier checkpoint of the same job (the live game continuing after a save differs from a reload)
@@ -209,7 +222,7 @@ class Archive:
                "variant": rng.choice([0, 0, 1, 2, 3, 4]), "macro_p": rng.choice([0.0, 0.1, 0.25]),
                "max_rooms": rng.randint(1, 6)}
         if not self.cells or (self.rooted < seeds and rng.random() < 0.4):
-            job.update(seed=f"SUM{self.rooted:04d}", save=None, max_rooms=60, macro_p=0.0, variant=0)
+            job.update(seed=f"SUM{self.rooted:04d}", save=None, max_rooms=6, macro_p=0.0, variant=0)
             self.rooted += 1
             return job
         key, node = self.pick(rng)
@@ -219,12 +232,28 @@ class Archive:
         if fight_next:
             job["max_rooms"] = rng.randint(1, 2)  # many tries at this fight, shuffled and varied
             job["macro_p"] = 0.0
-        job.update(save=self.cells[key] if isinstance(self.cells[key], str) else None, seed=None, cell=key)
+        node_id = self.cells[key]
+        job.update(save=node_id, seed=None, cell=key)
+        record = self.nodes[node_id]
+        if not record.get("verified"):
+            boss_hop = record["summary"]["floor"] >= 15
+            job["verify"] = {"parent": record["parent"], "actions": record["actions"],
+                             "expected": record["summary"], "reps": 5 if boss_hop else 3}
         return job
 
     # --- integrate results
     def integrate(self, res):
         self.counters["jobs"] += 1
+        if res.get("verified") and res["verified"] in self.nodes:
+            self.nodes[res["verified"]]["verified"] = True
+            self.counters["hops_verified"] = self.counters.get("hops_verified", 0) + 1
+        bad = res.get("unverified")
+        if bad:
+            self.counters["hops_rejected"] = self.counters.get("hops_rejected", 0) + 1
+            for key, node_id in list(self.cells.items()):
+                if node_id == bad:
+                    del self.cells[key]  # the cell is empty again; a later checkpoint can fill it
+            return None
         if res["error"]:
             self.counters["errors"] += 1
             kind = "err: " + res["error"][:40].replace(str(SAVES), "")
@@ -352,7 +381,8 @@ def main():
                         last_verify = time.time()
                         if verify(ex, archive, cp["id"], None, f"act2_boss via {cp['id']}", log):
                             archive.milestones["act2_boss"] = {"job": job["id"], "at": time.strftime("%F %T"),
-                                                               "node": cp["id"]}
+                                                               "node": cp["id"], "load": load_stamp(),
+                                                               "runner_stamp": RUNNER_STAMP}
                             archive.pins.append(cp["id"])
                             log("MILESTONE: first verified Act 2 boss kill")
                 if end and end["victory"] and (not res["source"] or res["source"] in archive.nodes):
@@ -360,7 +390,8 @@ def main():
                     if verify(ex, archive, res["source"], final, f"victory {job['id']}", log):
                         name = f"victory_{len(archive.milestones)}"
                         archive.milestones[name] = {"job": job["id"], "at": time.strftime("%F %T"),
-                                                    "node": res["source"]}
+                                                    "node": res["source"], "tier": "A (hop-verified chain)",
+                                                    "load": load_stamp(), "runner_stamp": RUNNER_STAMP}
                         if res["source"]:
                             archive.pins.append(res["source"])
                         hops = archive.chain_of(res["source"]) if res["source"] else []

@@ -15,6 +15,16 @@ from first_fight import read_output
 from paths import NO_WINDOW, RECORDS as RECORDS_ROOT, move_folder, replace_retry, unthrottle
 from setup_headless import DOTNET, GAME_SHA256, OUTPUT, ROOT, STEAM_BUILD
 
+def load_stamp():
+    """CPU use and number of game runners right now, recorded with each game (quiet-runner rule)."""
+    try:
+        import psutil
+        runners = sum(1 for p in psutil.process_iter(["name"]) if (p.info["name"] or "").lower().startswith("dotnet"))
+        return {"cpu": psutil.cpu_percent(interval=0.2), "runners": runners}
+    except Exception:  # never let monitoring stop a game
+        return {}
+
+
 # Marks every log with the runner patches it was played on, so logs from a buggy runner are
 # excluded at the source (docs/specs/bench_coverage.md). Changes whenever setup_headless.py does.
 _stamp_file = ROOT / ".headless" / "setup.sha256"
@@ -170,7 +180,8 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
     folder.mkdir(parents=True)
     summary = {"schema_version": 1, "id": run_id, "seed": seed, "policy": policy,
                "character": "Ironclad", "ascension": 0, "status": "running", "steps": 0,
-               "steam_build": STEAM_BUILD, "assembly_sha256": GAME_SHA256, "runner_stamp": RUNNER_STAMP}
+               "steam_build": STEAM_BUILD, "assembly_sha256": GAME_SHA256, "runner_stamp": RUNNER_STAMP,
+               "load_start": load_stamp()}
     summary.update(metadata or {})
     start_time = time.monotonic()
     rng = random.Random(seed)
@@ -360,6 +371,7 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
         summary["status"] = "stopped"
         raise
     finally:
+        summary["load_end"] = load_stamp()
         if child is not None:
             child.stdin.close()
             try:

@@ -56,3 +56,10 @@ Stop rule: any input with no held-out gain after two rounds is dropped and logge
 Most boss rows match. To resolve against logs and the engine: Vantom Dismember 26 vs 27, Soul Fysh Scream 13 vs 11, Waterfall Giant HP 240 vs 250, Kaiser Crab HP (the book equals the wiki's A8+ values: check which ascension the book extracted),
 Torch Head Amalgam first move (book 26 damage, wiki 14-18). **Important: Doormaker + Door (Act 3 boss, HP 489 + 155) is missing from the book and from `encounters.json`**; Aeonglass is in the book but not on the wiki page. Check whether
 the true Act 3 boss pool is complete in `encounters.json`, the bench saves and the audit's coverage check (the earlier audit saw only 1 of 3 Act 3 bosses in the bench; this may be the reason). The wiki may be a different build: logs and the engine decide.
+
+
+## Resolution of the cross-check (ROG, 2026-12-14 night) and ascension values
+The book is **A0**; every conflict was an ascension or build difference, not a bug: Vantom Dismember 26 at A0 and 30 at A5+ (the wiki's 27 / 30 is a different build for the base), Soul Fysh Scream 13 at A0 and 15 at higher ascensions,
+Waterfall Giant HP 240 at A0 and 250 at A8+, Torch Head Amalgam does open with 26. **Doormaker and Door are not in this build**; the Act 3 boss pool is Aeonglass, Queen and Test Subject, matching `encounters.json`. Kaiser Crab is a two-part class set
+(Crusher and Rocket) and is covered in the log check. **For the A10 target (final goal):** the book must carry per-ascension values (HP, damage, and ascension-gated move changes such as the A5+ Dismember and the A8+ HP rises) as a
+second column for each field, with the ascension that triggers each change, extracted from the assemblies the same way, and a model input `ascension`. Until then all numbers are A0 and the A10 work must not reuse them. Added to the game book's "ascension rules" table.

@@ -20,6 +20,7 @@ DEFAULTS = {
     "value_weight": 1.0,       # how much the network's opinion counts against the v5 prior
     "prior_weight": 0.02,      # tie-breaker from v5's card value (score units per value point)
     "skip_margin": 0.0,
+    "strike_first_removal": 0.0,  # v9 step 1: remove a Strike (then Defend) at every affordable shop
     "remove_bonus": 0.0,       # extra score for removing a card at a shop        # a card must beat skipping by this much (score units)
     "shop_margin": 0.01,       # a purchase must beat keeping the gold by this much
     "heal_amount": 0.3,        # rest heals this share of max HP
@@ -118,7 +119,12 @@ class Agent(agent_v5.Agent):
         for relic in state.get("relics", []):
             if relic.get("is_stocked") and relic["cost"] <= gold:
                 options.append(("relic", relic, with_relic(base, relic["name"], relic["cost"])))
-        if self.explore_deck and rng.random() < self.explore_deck:
+        basics = [e for e in base["deck"] if e[0] in ("Strike", "Defend")]
+        if (self.p["strike_first_removal"] >= 0.5 and removal and not self.removed_here
+                and gold >= removal and basics):
+            choice = next(o for o in options if o[0] == "remove")
+            explored = False
+        elif self.explore_deck and rng.random() < self.explore_deck:
             choice = rng.choice(options)
             explored = True
         else:

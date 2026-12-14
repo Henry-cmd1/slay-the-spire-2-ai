@@ -317,6 +317,10 @@ class Agent:
             purpose = "best"
         if purpose in ("remove", "worst"):
             ranked = sorted(cards, key=lambda c: (self.value(c), c.get("upgraded", False)))
+            if purpose == "remove" and self.p.get("strike_first_removal", 0) >= 0.5:
+                order = {"Strike": 0, "Defend": 1}
+                ranked = sorted(cards, key=lambda c: (order.get(base_name(c), 2), c.get("upgraded", False),
+                                                      self.value(c)))
             count = max(low, min(high, 1)) if purpose == "remove" else max(low, 0)
             if purpose == "worst" and low == 0 and high >= 1:
                 count = sum(1 for c in ranked[:high] if self.value(c) <= 1.0)

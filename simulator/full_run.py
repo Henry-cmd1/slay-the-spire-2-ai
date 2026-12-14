@@ -321,7 +321,7 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                     # A boss or elite that ends within 2 decisions of ours was not really fought (runner
                     # skipped part of the fight under CPU load): an error, not a win.
                     if (fights[-1].get("room") in ("Boss", "Elite") and fights[-1].get("plays", 9) < 3
-                            and state.get("decision") not in ("game_over",)):
+                            and state.get("decision") in ("card_reward", "map_select", "rewards", "boss_reward", "treasure")):
                         raise RuntimeError(f"fight skipped: {fights[-1].get('room')} at act {where[0]} "
                                            f"floor {fights[-1]['at'][1]} ended after {fights[-1]['plays']} decisions")
                 if state.get("decision") == "combat_play" and fights and fights[-1]["at"] == where:

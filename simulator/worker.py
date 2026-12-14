@@ -69,6 +69,24 @@ def pull_code(log):
     log.flush()
 
 
+def install_requirements(log):
+    """Install Python packages listed in requirements.txt when that file changed."""
+    requirements = ROOT / "requirements.txt"
+    if not requirements.exists():
+        return
+    stamp = ROOT / ".headless/requirements.sha256"
+    current = hashlib.sha256(requirements.read_bytes()).hexdigest()
+    if stamp.exists() and stamp.read_text(encoding="utf-8").strip() == current:
+        return
+    log.write(f"[worker {now()}] installing requirements.txt\n")
+    log.flush()
+    result = subprocess.run([sys.executable, "-m", "pip", "install", "--user", "-q", "-r", str(requirements)],
+                            cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+    if result.returncode == 0:
+        stamp.parent.mkdir(parents=True, exist_ok=True)
+        stamp.write_text(current, encoding="utf-8")
+
+
 def rebuild_if_needed(log):
     """Rebuild the game runner when setup_headless.py changed since the last build."""
     stamp = ROOT / ".headless/setup.sha256"
@@ -108,6 +126,7 @@ def run_job(path, job, no_pull):
         restart_if_updated()
         trim_log(LOG)
         with LOG.open("a", encoding="utf-8") as log:
+            install_requirements(log)
             rebuild_if_needed(log)
             log.write(f"[worker {now()}] starting a generation on {socket.gethostname()}\n")
             log.flush()

@@ -20,6 +20,7 @@ An agent that learns to play Slay the Spire 2. It trains against the real game e
 Requirements: macOS on Apple Silicon, Slay the Spire 2 installed through Steam (build `26655341`), Python 3.10+. No Python packages are needed.
 
 ```sh
+python3 -m pip install -r requirements.txt   # numpy, for the v6 value network
 python3 simulator/setup_headless.py          # one-time: downloads the runner source and .NET SDK, then builds
 python3 simulator/first_fight.py --smoke --fights 2   # sanity check: plays two seeded fights
 python3 dashboard/serve.py                   # monitor at http://127.0.0.1:8765

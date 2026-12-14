@@ -131,6 +131,43 @@ fights only, a few policy variants x a few shuffles) and better training targets
   which `train_v6.base_policy()` merges). The first run had a bug that forced `map_elite` to 0
   (log of a negative weight); fixed and restarted.
 
+
+## v8 design (2026-12-14): learn combat, not more knobs
+
+Why: every v5-v7 lever is now flat. The agent's combat is a hand-tuned one-turn planner
+(`turn_planner.py`) and all the weights around it have been searched (CEM, 20 weights, t 0.8).
+The value network only steers card rewards and shops and is limited by label noise (whole-run
+outcome). Act 2 hallway fights drain HP every floor (79% -> 38% over Act 2 floors 2-6), so
+combat play is where the ceiling is. A ceiling-raising change has to let combat decisions be
+learned from data, with a model that sees what a player sees.
+
+What v8 is (`simulator/combat_v8.py`):
+1. A learned action value Q(state, action) = HP change until the fight ends (death = -30 HP
+   below zero). State: HP, block, energy, piles, powers, the hand (each card hashed), the deck,
+   and up to 5 enemies (identity, HP, block, intent type and damage, powers). Action: which card,
+   its cost, type, damage to the chosen target, block, and the target's state; or end turn.
+   Network: 2 x 512 state layers, then 512/256 action layers, trained on the RTX 4060.
+2. Data: games played by the champion with 12% random plays (so alternatives get labelled),
+   half the combat decisions kept, labelled with the fight's outcome. ~90 decisions per game.
+3. Play: the planner's score plus `q_weight` x Q (both in HP units). `q_weight` large = Q
+   decides; small = Q breaks the planner's near-ties. Gate: paired A/B on fresh seeds.
+4. Iterate (policy iteration): collect again with the Q policy on, refit on all rounds, re-gate.
+   Each round is ~3,000 games (~20 min at half the CPU) and a ~5 minute GPU fit.
+5. Later: use save replays (`fight_search.py`) as an improvement operator on close
+   decisions (expert iteration): replace Monte Carlo labels with rollout values where the
+   network is unsure. Rollouts cost ~2 s each, so they are for targeted labels, not for play.
+
+Not chosen: full AlphaZero/MCTS at play time (a rollout costs ~2 s through a fresh runner, so
+a searched game takes ~6 minutes; fine for labels, too slow for play or self-play volume), and
+a bigger run-outcome value network (its error is the same at 64 or 256 units; the labels are
+the limit, not capacity).
+
+| Version | Combat | Ceiling seen (128-192 paired seeds) |
+|---|---|---|
+| v5/v6 | hand-tuned planner, tuned weights | 1.86 |
+| v7 | + deep ensemble for cards and shops | 2.11-2.12 (Act 1 72%, Act 2 4%) |
+| v8 round 0 | + learned Q from 3,000 exploratory games | (running) |
+
 ## Next steps
 
 0. (04:25 UTC handoff) Deaths cluster at the Act 1 boss (~26%) and Act 2 floors 4-7 (~33%);

@@ -136,7 +136,8 @@ def record(handle, **entry):
 
 
 def read_response(messages, log):
-    deadline = time.monotonic() + 35
+    # Generous: under full CPU load a slow decision is not a dead runner.
+    deadline = time.monotonic() + 120
     while True:
         try:
             line = messages.get(timeout=max(0, deadline - time.monotonic()))
@@ -153,7 +154,7 @@ def read_response(messages, log):
 
 
 def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, metadata=None, observe=None,
-             persist=True, keep_trace=True, fetch_map=False):
+             persist=True, keep_trace=True, fetch_map=False, fight_search=None):
     """Play one seeded run. With persist=False the run folder is deleted afterwards;
     with keep_trace=False only its summary is kept."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -183,12 +184,22 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
         with (folder / "trace.jsonl").open("x", encoding="utf-8") as log, \
                 (folder / "engine.log").open("x", encoding="utf-8") as diagnostics:
             record(log, metadata=summary)
-            child = subprocess.Popen([DOTNET, OUTPUT / "Sts2Headless.dll"],
-                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                     stderr=diagnostics, text=True, encoding="utf-8", bufsize=1, **NO_WINDOW)
-            unthrottle(child.pid)
-            messages = queue.Queue()
-            threading.Thread(target=read_output, args=(child.stdout, messages), daemon=True).start()
+            def launch():
+                process = subprocess.Popen([DOTNET, OUTPUT / "Sts2Headless.dll"],
+                                           stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                           stderr=diagnostics, text=True, encoding="utf-8", bufsize=1, **NO_WINDOW)
+                unthrottle(process.pid)
+                queue_ = queue.Queue()
+                threading.Thread(target=read_output, args=(process.stdout, queue_), daemon=True).start()
+                return process, queue_
+
+            def ask(request_):
+                child.stdin.write(json.dumps(request_) + "\n")
+                child.stdin.flush()
+                return read_response(messages, log)
+
+            searched = set()
+            child, messages = launch()
             ready = read_response(messages, log)
             record(log, startup=ready)
             if ready.get("type") != "ready":
@@ -220,6 +231,33 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                     summary["action_errors"] = summary.get("action_errors", 0) + 1
                 if state.get("type") == "error":
                     raise RuntimeError(state.get("message", "Unknown simulator error"))
+                if (fight_search is not None and state.get("decision") == "combat_play"
+                        and fight_search.wants(state)):
+                    ctx_ = state.get("context") or {}
+                    where_ = (ctx_.get("act"), ctx_.get("floor"))
+                    if where_ not in searched:
+                        searched.add(where_)
+                        save_path = folder / "fight_save.json"
+                        saved = ask({"cmd": "write_continue_save", "path": str(save_path)})
+                        if saved.get("success"):
+                            variant = fight_search.search(save_path)
+                            summary.setdefault("searches", []).append({"at": list(where_), "variant": variant})
+                            # Play the real fight from the same checkpoint in a fresh runner.
+                            child.stdin.close()
+                            child.kill()
+                            child.wait()
+                            child, messages = launch()
+                            read_response(messages, log)
+                            state = ask({"cmd": "load_save", "path": str(save_path)})
+                            if state.get("decision") == "map_select" and state.get("choices"):
+                                node = state["choices"][0]
+                                state = ask(action("select_map_node", col=node["col"], row=node["row"]))
+                            for _ in range(20):
+                                if state.get("decision") == "combat_play" or state.get("type") == "error":
+                                    break
+                                state = ask(decide(state, rng))
+                            if state.get("type") == "error":
+                                raise RuntimeError(state.get("message", "fight replay failed"))
                 if observe is not None:
                     observe(state)
                 context = state.get("context") or {}

@@ -31,6 +31,20 @@ def play(seed, overrides):
         # "net_risk" overrides the ensemble's pessimism (mean - risk * spread).
         _state.setdefault("risk", _state["net"].risk)
         _state["net"].risk = overrides.get("net_risk", _state["risk"])
+    search = overrides.get("boss_search")
+    _state["turn_search"] = overrides.get("turn_search")
+    overrides = {k: v for k, v in overrides.items() if k not in ("boss_search", "net_risk", "turn_search")}
+    if search:
+        # Rollout search at boss fights (simulator/fight_search.py); value = shuffles per variant.
+        import fight_search
+        make = lambda v: agent_v6.Agent({**params, **overrides, **v}, learned, 0.0, net=_state["net"])
+        if overrides.get("turn_search") or _state.get("turn_search"):
+            fs = fight_search.TurnSearch(make, shuffles=int(search))
+        else:
+            fs = fight_search.FightSearch(make, shuffles=int(search))
+        run = practice(seed, 6000, policy="ab-test", decide=fs.decide, persist=False, keep_trace=False,
+                       fetch_map=True, fight_search=fs)
+        return game_score(run), run.get("acts_cleared", 0)
     agent = agent_v6.Agent({**params, **overrides}, learned, 0.0, net=_state["net"])
     run = practice(seed, 6000, policy="ab-test", decide=agent.decide, persist=False, keep_trace=False,
                    fetch_map=True)

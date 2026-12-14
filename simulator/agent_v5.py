@@ -66,7 +66,7 @@ DEFAULTS = {
     "buy_potions": 1.0, "heal_fraction": 0.55, "boss_heal_fraction": 0.8, "elite_hp_fraction": 0.7,
     "elite_bonus": 3.0, "potion_danger": 0.35, "potion_elite": 1.0,
     # Use a potion in any fight when the belt is full (a new one would be wasted) or HP is low.
-    "potion_full": 0.0, "minion_aware": 0.0, "combat_model": 0.0, "cm_weight": 1.2, "cm_kill": 0.25, "minion_kill": 0.3, "potion_low_hp": 0.0,
+    "potion_full": 0.0, "minion_aware": 0.0, "q_net": 0.0, "q_weight": 1.0, "combat_model": 0.0, "cm_weight": 1.2, "cm_kill": 0.25, "minion_kill": 0.3, "potion_low_hp": 0.0,
     "power_default": 5.0, "power_length": 1.0,
     # Fight-length scoring (see turn_planner.fight_outcome)
     "fight_model": 1.0, "future_weight": 1.6, "future_block": 0.4, "intent_weight": 0.5,
@@ -202,11 +202,31 @@ class Agent:
         if p["fight_model"] >= 0.5:
             p = {**p, **self.fight_estimates(state)}
         scores = turn_planner.rank_turn(state, options, p)
+        if p.get("q_net", 0) >= 0.5:
+            scores = self.q_blend(state, options, scores)
         choice = options[max(range(len(options)), key=scores.__getitem__)]
         if choice["action"] == "play_card":
             card = next(c for c in state["hand"] if c["index"] == choice["args"]["card_index"])
             self.purpose = "worst" if base_name(card) in DISCARDING else "best"
         return choice
+
+    def q_blend(self, state, options, scores):
+        """v8: add the learned action value (HP until the fight ends) to the planner's score."""
+        import combat_v8
+        model = combat_v8.load(combat_v8.model_path())
+        if model is None:
+            return scores
+        idx = [i for i, o in enumerate(options) if o["action"] in ("play_card", "end_turn")]
+        if len(idx) < 2:
+            return scores
+        compact = combat_v8.compact(state)
+        q = model.q_values(compact, [combat_v8.compact_action(options[i]) for i in idx])
+        top = max(q)
+        out = list(scores)
+        for i, value in zip(idx, q):
+            # Planner scores are in units of ~7 HP (turn_planner.ESTIMATE_SCALE).
+            out[i] = scores[i] + self.p["q_weight"] * (value - top) / 7.0
+        return out
 
     # ----- deck building -----
     def deck_counts(self, player):

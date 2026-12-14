@@ -14,6 +14,7 @@ import sys
 import time
 from datetime import datetime, timezone
 
+import publish_live
 import worker
 from paths import CONFIG, NO_WINDOW
 
@@ -28,6 +29,23 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def share(force=False):
+    """Results to the GitHub `live` branch (every 5 minutes, and after each step)."""
+    try:
+        publish_live.publish(min_interval=0 if force else 300)
+    except Exception:  # publishing must never stop training
+        pass
+
+
+CODE = [ROOT / "simulator" / name for name in ("v8_loop.py", "publish_live.py", "worker.py")]
+STARTED = {path: path.stat().st_mtime for path in CODE}
+
+
+def code_changed():
+    """Exit between steps after an update; the supervisor restarts the loop with the new code."""
+    return any(path.stat().st_mtime != stamp for path, stamp in STARTED.items())
+
+
 def step(name, args, log):
     log.write(f"[v8 loop {now()}] {name}: {' '.join(args)}\n")
     log.flush()
@@ -39,9 +57,11 @@ def step(name, args, log):
         worker.heartbeat("training", model="v8-loop", step=name)
         if time.monotonic() - last > 60:
             worker.mirror(MODEL)
+            share()
             last = time.monotonic()
         time.sleep(10)
     worker.mirror(MODEL)
+    share(force=True)
     log.write(f"[v8 loop {now()}] {name} exited {process.returncode}\n")
     log.flush()
     return process.returncode
@@ -52,7 +72,7 @@ def main():
     log_path = LOCAL / MODEL / "dashboard-training.log"
     log_path.parent.mkdir(parents=True, exist_ok=True)
     cycle = 0
-    while not STOP.exists():
+    while not STOP.exists() and not code_changed():
         cycle += 1
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M")
         with log_path.open("a", encoding="utf-8") as log:
@@ -66,7 +86,7 @@ def main():
                 ("matchup fit", ["matchup.py", "fit"]),
             ]
             for name, args in steps:
-                if STOP.exists():
+                if STOP.exists() or code_changed():
                     break
                 step(name, args, log)
         worker.trim_log(log_path)

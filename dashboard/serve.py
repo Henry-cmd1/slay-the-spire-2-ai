@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -17,7 +18,7 @@ from uuid import uuid4
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "simulator"))
-from paths import ACTIVE_MODEL, COMPUTE, JOBS, MODELS, RECORDS, WORKER_STATUS, is_locked  # noqa: E402
+from paths import CONFIG, ACTIVE_MODEL, COMPUTE, JOBS, MODELS, RECORDS, WORKER_STATUS, is_locked  # noqa: E402
 
 RUNS = RECORDS / "training"
 BOSS_TRAINING = RECORDS / "boss-training"
@@ -434,7 +435,19 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(payload)
 
 
+def follow_live_branch(interval=60):
+    """When config "records_git" is true, RECORDS is a clone of the repo's `live` branch
+    (published by simulator/publish_live.py on the training computer): refresh it."""
+    import subprocess
+    while True:
+        subprocess.run(["git", "fetch", "-q", "origin", "live"], cwd=RECORDS, capture_output=True)
+        subprocess.run(["git", "reset", "-q", "--hard", "origin/live"], cwd=RECORDS, capture_output=True)
+        time.sleep(interval)
+
+
 if __name__ == "__main__":
+    if CONFIG.get("records_git"):
+        threading.Thread(target=follow_live_branch, daemon=True).start()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--snapshot", type=Path, metavar="HTML",

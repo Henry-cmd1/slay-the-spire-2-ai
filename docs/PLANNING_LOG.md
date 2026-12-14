@@ -602,3 +602,12 @@ model's predicted elite death falls below about 5%), not by schedule. My Dec 14 
 is therefore half right in the long run, wrong in the short run (already logged as an error). How graded: after the v10
 combat net, elite death per visit in Act 1 below 5% on the bench and the readiness rule beating the avoid rule at a
 512-seed gate.
+
+## 18. 2026-12-14 (night) Load artifact and hop verification
+The ROG found that heavy CPU load makes the runner cut boss fights short (2 of 107 boss visits at 28 workers; none when quiet), and that
+whole-game replays differ (5 of 12 pairs). Decision: quiet-runner measurement only (load stamp, audit check 13), earlier Act 2+ boss
+numbers marked suspect and re-measured once, Rewind and Summit from pre-room checkpoints with every hop verified 3/3, a two-tier kill
+definition (Tier A hop-verified chain, Tier B continuous game). Combat net: parity on the bench next, then feature ablation, size sweep,
+paired-label improvement. Reflection: my "verified line replays from the seed" criterion assumed a deterministic runner I had not tested;
+the audit's determinism check existed for exactly this and should have been run before I wrote the criterion. How graded: first Tier A kill
+within 7 days of the restart; net parity within noise on the bench; quiet baseline within 0.05 of the loaded one except boss counts.

@@ -16,7 +16,7 @@ Updated 2026-12-14. Champion on the fixed runner (512 seeds): v7 with the elite-
 | v10 | Learned combat | **Principles awareness** (docs/PRINCIPLES.md: draw-pile probabilities, cycle time, HP floor etc. as features, each with a behaviour check) before any pro-replay training. Combat policy network trained in the fight gym: BC from the planner, then policy improvement on saved fights with paired rollouts, focused where runs die (failure-driven restarts). Batched GPU inference server. | Act 2 boss 40%, first Act 3 boss wins | 1-2 weeks |
 | v11 | One learned agent | Entity transformer (content-table rows, engine-computed consequences, action pointer scorer, separate combat/macro heads). Warm start (only after most PRINCIPLES.md checks pass, Henry's sequencing): behaviour cloning of top-player macro decisions (Spire Codex, 70%+ players) and of the planner's combat. Then PPO with failure-driven restarts and fight practice from saves. | A0 Act 3 boss 30%+, then toward 80% | 3-4 weeks of training, then continuous |
 | v12 | Search at the hard fights | Information-set search at elites and bosses (hidden draws resampled), using the v11 value head. | Act 3 boss 50%+ at A0 | 1 week |
-| (sprint) | **Summit sprint** | Go-Explore search for a first verified Act 3 boss kill | one verified kill | target 3-7 days, in parallel with v9 |
+| (sprint) | **Summit sprint** | Go-Explore search for a first verified Act 3 boss kill | one hop-verified kill (Tier A), then a continuous kill (Tier B) | target 3-7 days, in parallel with v9 |
 | App | Advisor | Screen reading into the same state format; the v11/v12 policy recommends moves. | | after v11 |
 
 **Final target: 90% win rate at Ascension 10**, the level of the best human players on
@@ -163,11 +163,22 @@ win rate of the live agent is a separate number, and the sprint will not change 
 4. **Boss and elite fights get many tries.** A fight cell is retried with 20-50 variant/shuffle
    combinations (the same rollout search `fight_search.py` and the bench already do), because
    one lost fight costs only seconds when the pre-fight save exists.
-5. **Finish and verify.** When any run kills the Act 3 boss, take its full action list from the
-   seed, replay it start to finish in a fresh runner three times, and require the same result at
-   least twice (the runner is not fully deterministic at event card rewards; an unverifiable line is
-   not counted). Report the seed, the list, the final deck and relics, and a replay video/log.
-
+5. **Finish and verify (revised 2026-12-14 night, after the ROG found that whole games do not replay exactly).**
+   Saved fights replay exactly; whole games do not (5 of 12 pairs differ even with the avoid list, and
+   under heavy CPU load the runner skipped or cut short 2 of 107 boss visits). So a kill is verified in
+   **hops**, on a quiet machine:
+   - The line is a chain of hops, each from a saved pre-room checkpoint to the next one (room by room;
+     hop = checkpoint + actions). Search (Rewind, Summit) works only from pre-room checkpoints and
+     checks every hop on creation: replay it 3 times from its checkpoint, final state hash identical
+     all 3 times, else the hop is discarded (never "2 of 3").
+   - **Tier A, hop-verified kill:** a chain of hops from a start-of-game state to the Act 3 boss dead,
+     every hop 3/3 identical, the boss fight hop replayed 5 times, the runner commit and load stamp
+     recorded, no fight flagged "skipped" (boss/elite ending within 2 decisions raises), machine load
+     under the cap. This is what the sprint reports.
+   - **Tier B, continuous kill (the real goal):** the agent plays one uninterrupted game, no checkpoint
+     splicing, to the Act 3 boss dead, and the game's own log shows it. A Tier A chain becomes a Tier B
+     target: the learned/search policy is trained on the chain's boss fights and decisions until it
+     reproduces a kill live. Report both, never mix them.
 ### Budget and order (without derailing v9)
 
 - CPU split while the sprint runs: **60% sprint, 40% v9** (Rewind round 2, A/Bs). The GPU stays on the
@@ -368,3 +379,19 @@ What this says:
 First measurement task for the ROG (1 hour, free GPU time): build random-weight networks of sizes S to XL,
 measure forward and training samples per second and peak VRAM at batch 128/512 in fp16, and measure the
 state-encoding cost per decision; overwrite this table with measured values. Then the width sweep on BC.
+
+
+## Combat net (v10) next steps (decided 2026-12-14 night; behaviour cloning reached 87.4% top-1 vs the 85% target)
+Agreement is not parity (Cadence rule 10), and it is a necessary check only. Order, one change at a time, on the idle GPU:
+1. **Parity on the bench.** Play the net as the policy on `bench_set_v2` against the planner, same shuffles: death rate and HP
+   lost per fight, overall and by encounter, within the A-vs-A interval. Also report where it disagrees and which fights it
+   loses. Fail = fix data (hard fights weighted up), not the architecture.
+2. **Feature ablation (PRINCIPLES C1):** train the same net with and without the draw/discard/exhaust counts, probability of each
+   card next turn and reshuffle timing; compare held-out agreement, bench HP lost, and loss on fights with draw-dependent turns.
+3. **Size sweep** (S, M, L from the sizing table) on BC: pick the smallest size within 1 point of the best.
+4. **Improvement by paired labels (the real v10 step):** on hard encounters (Act 2 hallway, elites, bosses), for each decision try
+   the net's top 3 actions with the same shuffles and finish with the net; label = HP difference; train the policy to prefer the
+   better action (advantage-weighted), start from the BC net so it ties first. Rounds of about 3,000 labelled decisions per
+   hour; gate each round on the bench, then 512 seeds.
+5. **Use at play time** only after parity: first as a prior and leaf value inside the planner's search (net-guided planner), then alone.
+Data filter: exclude fight-skipped, over-load and tainted games from all of these.

@@ -1,0 +1,286 @@
+"""Practice seeded runs with a heuristic policy and publish dashboard records."""
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import json
+import queue
+import random
+import shutil
+import subprocess
+import threading
+import time
+from uuid import uuid4
+
+from first_fight import read_output
+from setup_headless import GAME_SHA256, OUTPUT, ROOT, STEAM_BUILD
+
+POLICY = "ironclad-heuristic-v1"
+RECORDS = ROOT / "records/training"
+# One trainer at a time: every trainer and the dashboard share this lock.
+TRAINER_LOCK = ROOT / "records/trainer.lock"
+
+
+def action(name, **args):
+    return {"cmd": "action", "action": name, "args": args}
+
+
+def damage(card, target):
+    preview = next((item for item in card.get("damage_by_target", [])
+                    if item["target_index"] == target["index"]), {})
+    return preview.get("total_damage", preview.get("damage", (card.get("stats") or {}).get("damage", 0)))
+
+
+def combat_action(state):
+    enemies = state["enemies"]
+    cards = [card for card in state["hand"] if card["can_play"]]
+    attacks = [card for card in cards if card["type"] == "Attack"]
+    targets = [(card, enemy) for card in attacks for enemy in enemies]
+    lethal = [(card, enemy) for card, enemy in targets
+              if damage(card, enemy) >= enemy["hp"] + enemy["block"]]
+    if lethal:
+        card, enemy = min(lethal, key=lambda pair: (pair[0]["cost"], -pair[1].get("intends_attack", False)))
+        return action("play_card", card_index=card["index"], target_index=enemy["index"])
+
+    incoming = sum(intent.get("total_damage", intent.get("damage", 0))
+                   for enemy in enemies for intent in enemy.get("intents") or [])
+    needed = max(0, incoming - state["player"]["block"])
+    blocks = [card for card in cards if (card.get("stats") or {}).get("block", 0) > 0]
+    if needed and blocks:
+        card = max(blocks, key=lambda item: (min(needed, item["stats"]["block"]) / max(1, item["cost"]),
+                                            -item["cost"]))
+        args = {"card_index": card["index"]}
+        if card.get("target_type") == "AnyEnemy":
+            args["target_index"] = max(enemies, key=lambda e: sum(i.get("total_damage", i.get("damage", 0))
+                                                                  for i in e.get("intents") or []))["index"]
+        return action("play_card", **args)
+    if targets:
+        card, enemy = max(targets, key=lambda pair: (
+            damage(*pair) / max(1, pair[0]["cost"]), -pair[1]["hp"]))
+        return action("play_card", card_index=card["index"], target_index=enemy["index"])
+    return action("end_turn")
+
+
+def choose(state, rng):
+    decision = state["decision"]
+    player = state.get("player") or {}
+    if decision == "combat_play":
+        return combat_action(state)
+    if decision == "map_select" and state.get("choices"):
+        priority = {"RestSite": 4, "Treasure": 3, "Unknown": 2, "Shop": 1, "Elite": -1}
+        node = max(state["choices"], key=lambda row: (priority.get(row["type"], 0), rng.random()))
+        return action("select_map_node", col=node["col"], row=node["row"])
+    if decision in {"event_choice", "rest_site"}:
+        options = [option for option in state["options"]
+                   if not option.get("is_locked") and option.get("is_enabled", True)]
+        preferred = "HEAL" if player["hp"] < 0.75 * player["max_hp"] else "SMITH"
+        if options:
+            choice = next((option for option in options if option.get("option_id", "").upper() == preferred
+                           or option.get("title") == "Neow's Talisman"), options[0])
+            return action("choose_option", option_index=choice["index"])
+        return action("leave_room")
+    if decision == "card_reward":
+        early_pick = player.get("deck_size", 0) < 15
+        upgrades = [card for card in state["cards"] if
+                    card["type"] == "Attack" and (card.get("stats") or {}).get("damage", 0) >= 8
+                    and (card.get("cost") or 0) <= 2]
+        if early_pick and upgrades:
+            card = max(upgrades, key=lambda item: item["stats"]["damage"] / max(1, item["cost"]))
+            return action("select_card_reward", card_index=card["index"])
+        if state.get("can_skip", True):
+            return action("skip_card_reward")
+        return action("select_card_reward", card_index=state["cards"][0]["index"])
+    if decision == "bundle_select":
+        return action("select_bundle", bundle_index=0)
+    if decision == "card_select":
+        cards = sorted(state["cards"], key=lambda card: (card.get("upgraded", False),
+                                                        card.get("rarity") == "Basic"))
+        count = state["min_select"]
+        if count == 0:
+            return action("skip_select")
+        return action("select_cards", indices=",".join(str(card["index"]) for card in cards[:count]))
+    if decision == "shop":
+        return action("leave_room")
+    if decision == "unknown":
+        return action("proceed")
+    raise RuntimeError(f"Unsupported decision: {decision}")
+
+
+def fallback_actions(state):
+    """Alternatives, in order, for escaping a state that an action did not change."""
+    decision = state.get("decision")
+    options = []
+    if decision in {"event_choice", "rest_site"}:
+        options += [action("choose_option", option_index=o["index"]) for o in state.get("options", [])
+                    if not o.get("is_locked") and o.get("is_enabled", True)]
+    elif decision == "combat_play":
+        options.append(action("end_turn"))
+    elif decision == "card_reward":
+        options.append(action("skip_card_reward"))
+        options += [action("select_card_reward", card_index=c["index"]) for c in state.get("cards", [])]
+    elif decision == "card_select":
+        options.append(action("skip_select"))
+        cards = state.get("cards", [])
+        count = max(1, state.get("min_select", 1))
+        if len(cards) >= count:
+            options.append(action("select_cards", indices=",".join(str(c["index"]) for c in cards[:count])))
+    elif decision == "map_select":
+        options += [action("select_map_node", col=c["col"], row=c["row"]) for c in state.get("choices", [])]
+    options += [action("leave_room"), action("proceed")]
+    return options
+
+
+def record(handle, **entry):
+    handle.write(json.dumps(entry) + "\n")
+    handle.flush()
+
+
+def read_response(messages, log):
+    deadline = time.monotonic() + 35
+    while True:
+        try:
+            line = messages.get(timeout=max(0, deadline - time.monotonic()))
+        except queue.Empty:
+            raise RuntimeError("Runner timed out waiting for a decision") from None
+        if line is None:
+            raise RuntimeError("Runner closed its output")
+        try:
+            response = json.loads(line)
+        except ValueError:
+            record(log, diagnostic=line.rstrip())
+            continue
+        return response
+
+
+def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, metadata=None, observe=None,
+             persist=True):
+    """Play one seeded run. With persist=False the run folder is deleted afterwards."""
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    run_id = f"{stamp}-{uuid4().hex[:8]}"
+    folder = RECORDS / run_id
+    folder.mkdir(parents=True)
+    summary = {"schema_version": 1, "id": run_id, "seed": seed, "policy": policy,
+               "character": "Ironclad", "ascension": 0, "status": "running", "steps": 0,
+               "steam_build": STEAM_BUILD, "assembly_sha256": GAME_SHA256}
+    summary.update(metadata or {})
+    start_time = time.monotonic()
+    rng = random.Random(seed)
+
+    def publish():
+        summary["duration_sec"] = round(time.monotonic() - start_time, 2)
+        tmp = folder / "summary.tmp"
+        tmp.write_text(json.dumps(summary), encoding="utf-8")
+        tmp.replace(folder / "summary.json")
+
+    if persist:
+        publish()
+    child = None
+    fought_boss = False
+    try:
+        with (folder / "trace.jsonl").open("x", encoding="utf-8") as log, \
+                (folder / "engine.log").open("x", encoding="utf-8") as diagnostics:
+            record(log, metadata=summary)
+            child = subprocess.Popen([OUTPUT / "dotnet", OUTPUT / "Sts2Headless.dll"],
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                     stderr=diagnostics, text=True, bufsize=1)
+            messages = queue.Queue()
+            threading.Thread(target=read_output, args=(child.stdout, messages), daemon=True).start()
+            ready = read_response(messages, log)
+            record(log, startup=ready)
+            if ready.get("type") != "ready":
+                raise RuntimeError("Runner did not announce readiness")
+            request = {"cmd": "start_run", "character": "Ironclad", "ascension": 0, "seed": seed}
+            repeated = Counter()
+            tried = {}
+            for step in range(max_steps + 1):
+                record(log, request=request)
+                child.stdin.write(json.dumps(request) + "\n")
+                child.stdin.flush()
+                state = read_response(messages, log)
+                record(log, response=state)
+                summary["steps"] = step
+                if state.get("type") == "error":
+                    raise RuntimeError(state.get("message", "Unknown simulator error"))
+                if observe is not None:
+                    observe(state)
+                context = state.get("context") or {}
+                player = state.get("player") or {}
+                in_first_boss = context.get("act") == 1 and context.get("room_type") == "Boss"
+                if in_first_boss and state.get("decision") == "combat_play":
+                    fought_boss = True
+                    summary["boss_reached"] = True
+                if boss_only and fought_boss and context.get("act", 1) > 1:
+                    summary["status"] = "boss_clear"
+                    break
+                if context.get("act") is not None and context.get("floor") is not None and "deck" in player:
+                    point = {"act": context["act"], "floor": context["floor"], "hp": player.get("hp"),
+                             "max_hp": player.get("max_hp"), "deck": player["deck"]}
+                    previous = summary.get("best", {"act": 0, "floor": 0})
+                    if (point["act"], point["floor"]) >= (previous["act"], previous["floor"]):
+                        summary["best"] = point
+                if boss_only and fought_boss and in_first_boss and state.get("decision") == "card_reward" and not state.get("from_event"):
+                    summary["status"] = "boss_clear"
+                    break
+                if state.get("decision") == "game_over":
+                    summary["status"] = "victory" if state.get("victory") else "defeat"
+                    break
+                if step == max_steps:
+                    summary["status"] = "capped"
+                    break
+                if persist:
+                    publish()
+                signature = json.dumps(state, sort_keys=True)
+                repeated[signature] += 1
+                if repeated[signature] >= 8:
+                    raise RuntimeError(f"Repeated unchanged state: {state.get('decision')}")
+                request = decide(state, rng)
+                # Some engine actions are silently ignored (for example a few event
+                # options). When a state repeats, try an action not yet tried here.
+                attempted = tried.setdefault(signature, set())
+                if repeated[signature] > 1 and json.dumps(request, sort_keys=True) in attempted:
+                    request = next((option for option in fallback_actions(state)
+                                    if json.dumps(option, sort_keys=True) not in attempted), request)
+                    summary["recoveries"] = summary.get("recoveries", 0) + 1
+                attempted.add(json.dumps(request, sort_keys=True))
+    except (OSError, RuntimeError, TypeError, KeyError, ValueError, IndexError) as error:
+        summary.update(status="error", error=str(error))
+    except KeyboardInterrupt:
+        summary["status"] = "stopped"
+        raise
+    finally:
+        if child is not None:
+            child.stdin.close()
+            try:
+                child.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait()
+        if persist:
+            publish()
+        else:
+            shutil.rmtree(folder, ignore_errors=True)
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--seed", action="append", help="Exact seed, repeat for multiple runs.")
+    parser.add_argument("--max-steps", type=int, default=1000)
+    args = parser.parse_args()
+    if args.runs < 1 or args.max_steps < 1:
+        parser.error("Run count and step limit must be positive.")
+    if not (OUTPUT / "dotnet").is_file():
+        parser.error("First run python3 simulator/setup_headless.py.")
+    seeds = args.seed or [f"BASE{uuid4().hex[:10].upper()}" for _ in range(args.runs)]
+    for seed in seeds:
+        result = practice(seed, args.max_steps)
+        point = result.get("best", {})
+        print(f"{seed}: {result['status']} · act {point.get('act', '—')} "
+              f"floor {point.get('floor', '—')} · {result['steps']} decisions "
+              f"· {result['duration_sec']} s", flush=True)
+        if result.get("error"):
+            print(f"  {result['error']}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

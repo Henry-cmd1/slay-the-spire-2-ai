@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "policy": "ironclad-turn-planner-v4",
+  "generation": 1,
+  "attempts": 192,
+  "mean": {
+    "damage_weight": 0.919,
+    "kill_bonus": 5.765,
+    "risk": 1.322,
+    "risk_low_hp": 1.854,
+    "low_hp_line": 35,
+    "vulnerable_bonus": 1.305,
+    "draw_value": 1.469,
+    "power_scale": 0.902,
+    "progress_weight": 0.224,
+    "map_rest": 9.549,
+    "map_treasure": 6.322,
+    "map_shop": 6.11,
+    "map_monster": 3.512,
+    "map_unknown": 0.356,
+    "map_elite": -4.553,
+    "shop_gold": 134,
+    "reward_early": 7.879,
+    "reward_late": 16.594,
+    "reward_deck_cut": 14,
+    "rest_heal_missing": 10
+  },
+  "spread": {
+    "damage_weight": 0.1404,
+    "kill_bonus": 2.3477,
+    "risk": 0.2927,
+    "risk_low_hp": 0.2827,
+    "low_hp_line": 7.1294,
+    "vulnerable_bonus": 0.7312,
+    "draw_value": 0.6052,
+    "power_scale": 0.4191,
+    "progress_weight": 0.1117,
+    "map_rest": 1.758,
+    "map_treasure": 1.2606,
+    "map_shop": 1.3337,
+    "map_monster": 1.3861,
+    "map_unknown": 1.0883,
+    "map_elite": 1.4103,
+    "shop_gold": 24.4226,
+    "reward_early": 2.5919,
+    "reward_late": 2.6779,
+    "reward_deck_cut": 1.2899,
+    "rest_heal_missing": 4.1354
+  },
+  "outcomes": {
+    "defeat": 179,
+    "boss_clear": 13
+  },
+  "history": [
+    {
+      "generation": 1,
+      "training_runs": 192,
+      "mean_fitness": 1.2188,
+      "best_fitness": 1.5083
+    }
+  ]
+}

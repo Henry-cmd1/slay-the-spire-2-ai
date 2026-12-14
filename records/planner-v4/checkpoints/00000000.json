@@ -1,0 +1,13 @@
+{
+  "policy": "ironclad-turn-planner-v4",
+  "training_runs": 0,
+  "generation": 0,
+  "evaluated_runs": 64,
+  "mean_floor": 12.92,
+  "boss_clears": 7,
+  "boss_reaches": 30,
+  "interruptions": 0,
+  "errors": {},
+  "score": 1.4398,
+  "label": "starting weights"
+}

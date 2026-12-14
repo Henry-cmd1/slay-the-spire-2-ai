@@ -1,0 +1,9 @@
+{
+  "policy": "ironclad-action-policy-v2",
+  "training_runs": 0,
+  "evaluated_runs": 32,
+  "mean_floor": 10.97,
+  "boss_clears": 1,
+  "boss_reaches": 7,
+  "interruptions": 4
+}

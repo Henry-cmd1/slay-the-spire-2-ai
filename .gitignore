@@ -1,0 +1,40 @@
+# Game files and anything extracted from them stay local (copyrighted, from your Steam install).
+.headless/
+vendor/*
+!vendor/README.md
+*.dll
+*.pck
+*.mcr
+localization_*/
+
+# .NET SDK and local tool state (downloaded by simulator/setup_headless.py)
+.sdk/
+.dotnet-cli/
+*.tar.gz
+
+# Generated run data. Per-run traces get large quickly; checkpoints and models are kept.
+records/training/
+records/simulator/
+records/replays/
+records/experiments/
+records/*.log
+records/**/dashboard-training.log
+records/**/progress.json
+records/**/*.lock
+records/trainer.lock
+records/**/*.tmp
+
+# Reward baseline outputs are built from your own local run history.
+rewards/reward_model.json
+rewards/reward_review.html
+dashboard/training-monitor.html
+
+# Python and OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+.env
+.claude/settings.local.json
+records/baselines/

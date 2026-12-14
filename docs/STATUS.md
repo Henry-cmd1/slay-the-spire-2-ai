@@ -33,7 +33,9 @@ game runner, and later an app that reads the screen and recommends moves.
 | Version | State | Best result (128 fixed seeds) |
 |---|---|---|
 | v5 | champion for combat, map and events | score 1.71, average floor 20/51, Act 1 boss beaten in 68/128 runs, Act 2 boss in 1 |
-| v6 | training on the ROG | deck building by a value network; must beat v5 head to head before it is used |
+| v7 | champion, gen 3 (2026-12-14) | score 2.10, average floor 22.9, Act 1 boss 92/128, Act 2 boss 5/128 |
+| v6 | retired | best score 1.86, Act 1 boss 77/128 |
+| v6 (old row) | | deck building by a value network; must beat v5 head to head before it is used |
 
 Each version's ceiling and how the next version raises it are listed in
 `simulator/model_notes.json`, which the monitor also shows.

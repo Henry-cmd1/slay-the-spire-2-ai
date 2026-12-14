@@ -1,18 +1,37 @@
 [
-  {"version": "v1–v3", "status": "retired",
-   "what": "Act 1 only. Hand-written combat rules, then a one-turn search planner with policy-gradient weights.",
-   "ceiling": "Only plays Act 1; deck building was a fixed card list.",
-   "next": "Play the whole game and let training change every weight."},
-  {"version": "v4", "status": "retired",
-   "what": "Act 1 turn planner with every weight tuned by the cross-entropy method.",
-   "ceiling": "Cleared the Act 1 boss in about 8 of 96 runs. Card picks, shops and map were fixed rules.",
-   "next": "Full game, learned card values, potions, shops and relics."},
-  {"version": "v5", "status": "champion until v6 wins",
-   "what": "Full-game agent: turn planner with a fight-length model, tuned weights, card values learned from random picks.",
-   "ceiling": "Each card has one value, whatever the deck already holds, so it cannot see synergy, deck size or what the next boss needs. Shops, removals, upgrades and resting follow fixed rules. Average floor about 20 of 51; Act 1 boss beaten in about half of runs, Act 2 boss rarely.",
-   "next": "v6 replaces every deck-building choice with a learned value of the whole run state."},
-  {"version": "v6", "status": "training",
-   "what": "A neural network predicts how far a run will get from its whole state (deck, upgrades, relics, HP, gold, act, floor, next boss). Card rewards, skips, shop buys, removals, relics, upgrades and resting all pick the option the network rates highest. It learns from self-play on the ROG.",
-   "ceiling": "Combat and map still use v5's rules, and the network only sees card names, not what the cards do, so new or rare cards are guesses until it has seen them many times. It also learns only from final results, which are noisy.",
-   "next": "v7: a combat model that learns from the planner's own fights (search with a learned evaluation), map choice from the value network (path lookahead), and card features from card text so rare cards are understood."}
+ {
+  "version": "v1–v3",
+  "status": "retired",
+  "what": "Act 1 only. Hand-written combat rules, then a one-turn search planner with policy-gradient weights.",
+  "ceiling": "Only plays Act 1; deck building was a fixed card list.",
+  "next": "Play the whole game and let training change every weight."
+ },
+ {
+  "version": "v4",
+  "status": "retired",
+  "what": "Act 1 turn planner with every weight tuned by the cross-entropy method.",
+  "ceiling": "Cleared the Act 1 boss in about 8 of 96 runs. Card picks, shops and map were fixed rules.",
+  "next": "Full game, learned card values, potions, shops and relics."
+ },
+ {
+  "version": "v5",
+  "status": "retired (combat, map and events still used by v6/v7)",
+  "what": "Full-game agent: turn planner with a fight-length model, tuned weights, card values learned from random picks.",
+  "ceiling": "Each card has one value, whatever the deck already holds, so it cannot see synergy, deck size or what the next boss needs. Shops, removals, upgrades and resting follow fixed rules. Average floor about 20 of 51; Act 1 boss beaten in about half of runs, Act 2 boss rarely.",
+  "next": "v6 replaces every deck-building choice with a learned value of the whole run state."
+ },
+ {
+  "version": "v6",
+  "status": "retired 2026-12-14",
+  "what": "A neural network predicts how far a run will get from its whole state (deck, upgrades, relics, HP, gold, act, floor, next boss). Card rewards, skips, shop buys, removals, relics, upgrades and resting all pick the option the network rates highest. It learns from self-play on the ROG.",
+  "ceiling": "Combat and map still use v5's rules, and the network only sees card names, not what the cards do, so new or rare cards are guesses until it has seen them many times. It also learns only from final results, which are noisy. Best: score 1.86, Act 1 boss 77/128.",
+  "next": "v7: a combat model that learns from the planner's own fights (search with a learned evaluation), map choice from the value network (path lookahead), and card features from card text so rare cards are understood."
+ },
+ {
+  "version": "v7",
+  "status": "champion (training on the ROG)",
+  "what": "Deck building by an ensemble of five deeper networks (two 256-unit layers each), trained on the ROG's RTX 4060 from about 1,000 self-play runs per generation. A choice counts only by the ensemble's pessimistic value (average minus disagreement), so the agent cannot exploit one network's mistake. Card rewards and shops use it; resting and upgrades keep v5's rules.",
+  "ceiling": "First generation: score 2.10, average floor 22.9 of 51, Act 1 boss beaten in 92/128 runs, Act 2 boss in 5. Combat and map are still v5's hand-tuned planner, which is now the main limit in Acts 2 and 3.",
+  "next": "A learned combat evaluation for the turn planner, map choice by the value model, then the value model for resting once HP is modelled better."
+ }
 ]

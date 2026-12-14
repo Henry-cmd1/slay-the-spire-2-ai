@@ -36,6 +36,22 @@ function agoText(minutes) {
   return `${Math.round(minutes / 1440)} days ago`;
 }
 
+// Inside a private claude.ai page, the data comes from the project's files (copied from the
+// live branch by scripts/sync_monitor_files.sh), because such a page cannot fetch GitHub.
+const FILES_ROOT = "monitor-data/";
+let filesApi;
+async function projectFiles() {
+  if (filesApi !== undefined) return filesApi;
+  filesApi = typeof window.claude?.use === "function" ? await window.claude.use("files").catch(() => null) : null;
+  return filesApi;
+}
+async function readFile(path) {
+  const files = await projectFiles();
+  const result = await files.read(FILES_ROOT + path);
+  return JSON.parse(new TextDecoder().decode(result.bytes));
+}
+window.Monitor.liveJSON = async path => (await projectFiles()) ? readFile(path) : getJSON(LIVE + path);
+
 async function getJSON(url, bust = true) {
   const response = await fetch(bust ? `${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}` : url, {cache: "no-store"});
   if (!response.ok) throw new Error(`${response.status} ${url}`);
@@ -80,11 +96,13 @@ async function load() {
   $("updated").textContent = "Loading…";
   $("load-error").hidden = true;
   try {
-    const versionFile = await getJSON("versions.json").catch(() => getJSON(`${RAW}/main/dashboard/versions.json`));
+    const versionFile = await getJSON("versions.json", false).catch(() => getJSON(`${RAW}/main/dashboard/versions.json`));
     versions = versionFile.versions || [];
   } catch { versions = []; }
   try {
-    data = await getJSON(`${LIVE}monitor/index.json`).catch(() => fallbackIndex());
+    data = (await projectFiles())
+      ? await readFile("monitor/index.json")
+      : await getJSON(`${LIVE}monitor/index.json`).catch(() => fallbackIndex());
   } catch (error) {
     $("load-error").hidden = false;
     $("load-error").textContent = `Could not load the training data from GitHub (${error.message}). Check your connection and press Refresh.`;

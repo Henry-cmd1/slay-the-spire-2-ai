@@ -2,7 +2,7 @@
 // Replay viewer: draws each recorded decision like the game screen.
 
 (() => {
-  const {LIVE, esc} = window.Monitor;
+  const {esc} = window.Monitor;
   const $ = id => document.getElementById(id);
   const dialog = $("replay");
   let game = null, index = 0, loadToken = 0;
@@ -293,13 +293,11 @@
     $("rp-deck-view").hidden = true;
     if (!dialog.open) dialog.showModal();
     try {
-      const response = await fetch(`${LIVE}monitor/replays/${encodeURIComponent(row.id)}.json?t=${Date.now()}`, {cache: "no-store"});
-      if (!response.ok) throw new Error(response.status);
-      const loaded = await response.json();
+      const loaded = await window.Monitor.liveJSON(`monitor/replays/${encodeURIComponent(row.id)}.json`);
       if (token !== loadToken) return;
       game = loaded;
     } catch (error) {
-      $("rp-stage").innerHTML = `<div class="scene-title">Could not load this replay (${esc(error.message)}).</div>`;
+      $("rp-stage").innerHTML = `<div class="scene-title">Could not load this replay (${esc(error.message || error.code)}).</div>`;
       return;
     }
     $("rp-slider").max = game.steps.length - 1;

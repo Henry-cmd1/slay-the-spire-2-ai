@@ -8,7 +8,6 @@ gets a line in the log with the date.
 
 | # | Item | Why | Output |
 |---|---|---|---|
-| 3 | Top-player analysis plan: the questions to ask once `codex_top.py` has run (skip rate, removal timing, elite counts, rest rules, shop spending, potion use, relic preferences) with the expected size of each effect | turns the data into candidate changes quickly | `docs/specs/top_player_questions.md` |
 | 4 | Research: other deck-builder AIs (Monster Train, Hearthstone arena drafting, Balatro-style bots) for ideas to queue | new ideas always queued | entry in PLANNING_LOG |
 | 5 | Research: human Ironclad strategy sources (guides, streamer notes, A20 players) and a table of claims vs our measurements | human advice with critique | PLANNING_LOG |
 | 6 | v12 design: information-set search at elites and bosses (resampling hidden draws), cost per fight | long-term plan | section in `docs/PLAN.md` |
@@ -19,6 +18,7 @@ gets a line in the log with the date.
 
 | Date | Item |
 |---|---|
+| 2026-12-14 | Top-player questions and first answers from `codex_top_ironclad_a10.json` (specs/top_player_questions.md) |
 | 2026-12-14 | v11 network sizing table (PLAN.md, estimates; ROG measures) |
 | 2026-12-14 | Specs for idea 5 (style_selector.md) and idea 6 (exact_numbers.md) |
 | 2026-12-14 | README refreshed (documents table, current results); macro heads spec written |

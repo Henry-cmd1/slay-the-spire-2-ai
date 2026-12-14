@@ -640,3 +640,8 @@ computed live because STATUS efficiency stayed empty. Fix: ROG fills the table a
 Henry asked whether our inputs cover what a human weighs. They do not. Biggest gaps by expected effect: monster patterns and move history (Act 2 hallway deaths come from
 mis-timed blocks), potion timing, and the deck's win condition vs the next boss. Reflection: my PRINCIPLES list was built from guides about decisions, and under-weighted
 *information a human holds in memory* (patterns, history). Graded later: each added input gets a held-out ablation; any input with no gain is dropped here.
+
+## 22. 2026-12-14 night Parity failed: the imitation net loses 5.9 HP per fight
+My own gate (parity before anything else, Cadence 10) did its job: 87.4% top-1 agreement hid a +5.94 HP gap (t 16.9). Lesson: top-1 agreement on planner-visited states is
+the wrong metric for a sequential policy; compounding error dominates (DAgger fix, residual reranker as plan B). Graded: parity gap under +1.0 HP within 6 hours, or the reranker is the v10 path.
+Reflection: I wrote "BC reached 85%" as a green light in the plateau plan; the parity step I had added saved a wasted cutover.

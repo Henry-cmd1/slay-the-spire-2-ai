@@ -85,7 +85,7 @@ The matchup evaluator predicts HP lost per encounter. Use it to plan HP like mon
 | Step | Change | Gate |
 |---|---|---|
 | 0 | Bench A-vs-A sanity, thin-deck combo at 512 seeds (already queued in v8) | as defined |
-| 1 | Strike-first removal rule alone | 512 paired seeds, t > 2 |
+| 1 | Strike-first removal rule alone | **lost: 2.07 -> 2.00 (512 seeds), dropped** |
 | 2 | Rewind Doctor data run (no policy change): cause report | report only |
 | 3 | Rest-site head trained on Rewind labels | 512 seeds |
 | 4 | Path head / HP budget | 512 seeds, plus HP at Act 2 floor 6 |

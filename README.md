@@ -44,18 +44,21 @@ fundamental change, not trained longer. Each change is tested on its own.
   changes under ~0.1) and `bench.py` (paired per-fight HP and deaths on saved fights: the fast,
   precise gate for combat changes).
 
-## Viewing results (no Google Drive needed)
+## Viewing results (any browser or phone)
 
-The training PC force-pushes a small results snapshot (~1 MB) to the `live` branch every five
-minutes (`simulator/publish_live.py`). To watch from any computer:
+**Monitor:** a private claude.ai page built from `dashboard/` (only the owner can open it). It shows
+whether training is running, the training computer's CPU/GPU/memory/temperatures/fans, every model
+version's score, how far the 128 test games get, and game-screen replays of the three best games
+with every card reward, shop and path the AI was offered.
 
-```sh
-git clone -b live --single-branch https://github.com/Henry-cmd1/slay-the-spire-2-ai ~/spire-live
-```
-
-Then set `"records": "~/spire-live"` and `"records_git": true` in `config.json` and run
-`python3 dashboard/serve.py`; the monitor pulls the branch every minute. Raw files are also readable
-directly, e.g. `https://raw.githubusercontent.com/Henry-cmd1/slay-the-spire-2-ai/live/v6/progress.json`.
+The training PC force-pushes a small snapshot (~2 MB) to the `live` branch every few minutes
+(`simulator/publish_live.py`; `simulator/monitor_data.py` builds the monitor's `monitor/` files and
+replays). An hourly scheduled task copies that folder into the Claude project's files
+(`scripts/sync_monitor_files.sh`), where the private page reads it; opened from any static server
+instead, the page reads the branch straight from GitHub. Nothing runs on the Mac. `scripts/health_sampler.py` on the training PC adds the machine readings (CPU temperature and
+fan speed need LibreHardwareMonitor with its web server on). `python3 dashboard/serve.py` serves the
+same page locally if wanted. Only scores, replays and hardware numbers are published: no host
+name, user name or file path.
 
 ## Quick start (training computer)
 
@@ -83,7 +86,7 @@ python simulator/bench.py --fights 600 --b '{"q_net": 1}'            # per-fight
 | `simulator/deep_net.py`, `train_v6.py` | Value ensemble and the self-play trainer with the champion gate. |
 | `simulator/matchup.py`, `seed_search.py`, `gym.py`, `bench.py`, `fight_search.py` | v8 pieces (see above). |
 | `simulator/v8_loop.py`, `publish_live.py`, `worker.py` | Continuous loop, GitHub publishing, older job worker. |
-| `dashboard/` | Monitor (`serve.py`). |
+| `dashboard/`, `simulator/monitor_data.py`, `scripts/health_sampler.py` | Web monitor (GitHub Pages), its data files and the machine-health sampler. |
 | `docs/STATUS.md`, `docs/RESEARCH.md` | Status, experiment log, next steps. |
 
 Game assemblies, the .NET SDK, the built runner, traces, networks and raw training data are never

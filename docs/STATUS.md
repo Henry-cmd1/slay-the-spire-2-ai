@@ -241,6 +241,8 @@ adoption. From now on each unproven change is gated alone.
 | 1 | Strike-first removal at every affordable shop (`strike_first_removal`) | 512 seeds: 2.072 -> 2.000, t -2.26; Act 1 clears 354 -> 339, Act 2 22 -> 19 | Rejected: forced removal costs gold the deck model spends better |
 | 2 | Rewind Doctor (`rewind.py`) on 1,000 seeds | running | cause report next |
 
+Per-seed deck search (240 seeds, 144 Act 2 deaths searched, 8 rewards each, greedy): 2.485 -> 2.827 (+0.34); 28 seeds gain half an act or more. 129 picks changed: 39 to SKIP, 90 to a different card; only 6 turned a skip into a pick. Upper bound for better card picks alone (it sees the future), and it says the champion skips too little.
+
 Fight bench A vs A: 862 valid fight pairs of 1,200 (2 shuffles x 600 fights), difference exactly 0 HP and 0 deaths (230 each), so bench results are fully deterministic and any difference is the change. Mean HP lost 28.1 per hard fight; 27% of bench fights end in death.
 
 Side results: matchup evaluator fitted on 44,859 fights (death Brier 0.033 vs 0.080 baseline;

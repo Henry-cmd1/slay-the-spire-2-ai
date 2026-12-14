@@ -569,3 +569,16 @@ gates, so the measurement advice was taken. Whether it raises the ceiling is not
 Every second version, or when a version misses its target, add a "Reflection" entry: which
 planned changes worked, which predictions failed, what research was missing, and what to
 change in how this thread plans.
+
+## 15. 2026-12-14 (late) First audit review
+
+First `audit.py` run: 8 PASS, 2 FAIL (encounter coverage, determinism), 1 not run. Found by the
+audit, not by hand: 33 encounters seen in games but never saved for the bench (the save catcher skips Act 1
+hallways and rare groups), and an engine race after event options that caused 2.1% stuck games
+(patched; earlier Rewind r2 labels and the first summit archive had to be discarded). Decision:
+plan in `docs/specs/bench_coverage.md`: true encounter list from the assemblies, quota-based saves
+with forced rare encounters, versioned bench set, determinism bug after `card_select` treated as the next bug,
+runner version stamp in logs. How graded: check 4 passes with quotas met; check 8 passes on 50 seeds;
+Rewind r3 and the summit restart run only after both.
+Self-note: the audit paid for itself on its first run (it found a bug class we had not looked
+for); I should have asked for the assembly encounter list in the spec's input section as mandatory.

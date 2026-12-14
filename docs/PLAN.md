@@ -92,7 +92,7 @@ The matchup evaluator predicts HP lost per encounter. Use it to plan HP like mon
 | 1 | Strike-first removal rule alone | **lost: 2.07 -> 2.00 (512 seeds), dropped** |
 | 1b | Henry's routing rule: avoid elites, prefer ? and shops; variants (a) all acts, (b) Act 2+ only | 512 seeds; also Act 1 boss clears and relics at the Act 1 boss |
 | 2 | Rewind Doctor data run (no policy change): cause report | report only |
-| 2a | Top-player profile from the Spire Codex export (players with 70%+ A10 win rate, Ironclad) vs our agent: deck size, removals, upgrades, skips, elites, rest vs smith, shop spend | report only; each big gap becomes a candidate change |
+| 2a | Human profile: reference cohort done (docs/data/codex_profile_v0.113-0.114.json). Top-player cohort via the live API (`/api/runs/list?username=`, `/api/runs/shared/{hash}`, `/api/leaderboards/elo`), script `codex_top.py`; compare top vs average vs our agent | report only; each big gap becomes a candidate change. Known gap: we hoard gold (~255 at Act 2 entry) while humans spend ~260 per shop visit |
 | 2b (moved up) | Pick/shop heads on same-seed labels (seed search +0.34 upper bound, mostly more skips) plus Rewind labels, pairwise ranking loss | 512 seeds |
 | 3 | Rest-site head trained on Rewind labels | 512 seeds |
 | 4 | Path head / HP budget | 512 seeds, plus HP at Act 2 floor 6 |

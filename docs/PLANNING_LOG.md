@@ -6,6 +6,60 @@ the decision was right, so later entries can grade earlier ones.
 
 ---
 
+## 2026-12-14 (9): first human profile, and how to reach the top-player cohort
+
+### Reference cohort: all non-abandoned Ironclad A0 runs (1,307 runs, 23.8% wins)
+
+(Report: `docs/data/codex_profile_v0.113-0.114.json`, script `simulator/codex_profile.py`.)
+
+| Per act (1 / 2 / 3) | Average humans | Our agent (what we know) | Reading |
+|---|---|---|---|
+| Deck size at act end | 19.0 / 25.8 / 32.1 | 23-31 in Act 2 | similar |
+| Removals | 0.5 / 1.56 / 0.9 | ~0-1 per run (8-9 of 9 basics kept) | humans remove ~3 per run, mostly in Act 2 |
+| Cards skipped | 15.7% / 28.3% / 39.5% of rewards | lower (seed search turned 39 picks into skips) | skipping rises by act |
+| Elites | 1.30 / 1.15 / 1.06 per act | few (we avoid them) | humans fight about one per act |
+| Shop gold per visit | 149 / 262 / 255 | ~255 unspent at Act 2 entry | we hoard gold |
+| Hallway death per visit | 0.86 / **2.78** / 1.6 % | 2.4 / **16.2** / n.a. % | Act 2 is the gap |
+| Elite death per visit | 5.3 / 8.6 / 7.0 % | 0 (38) / 29 (7 fights) | too few fights to judge |
+| Boss death per visit | 16.7 / 25.2 / 33.8 % | 20 / 100 (2 fights) | comparable in Act 1 |
+
+Rest sites (average humans): below 50% HP they heal 76-85% of the time, at 80%+ HP they smith
+91-94% of the time. Reading: heal when low, smith when healthy; this is what v9's HP budget should
+learn, and a sanity check on the rest head (saenn smiths 76% of all visits because he arrives
+healthy).
+
+New facts to act on: humans remove about 1.6 cards in Act 2 and skip 28% of rewards there, and
+spend ~260 gold per shop visit. Our agent hoards ~255 gold at Act 2 entry. So the shop/removal
+path is where we differ most from average humans: **spend the gold**. Strike-first removal lost
+because removing starves buying; spending on both (relics, removal, cards) is the unexplored
+combination. This goes to the shop head (v9 step 2b), with gold held at Act 2 entry as a tracked
+metric.
+
+### Top-player cohort: found a way
+
+The export's `player_token` is null in the exported files, so a 70%+ cohort could not be built
+from them. The site's live API does have it: `GET /api/runs/list` filters by `username`,
+`character`, `ascension`, `game_mode`, `winrate_min` and returns run hashes with `player_token`;
+`GET /api/runs/shared/{run_hash}` returns the full run (map point history with every choice,
+players, damage, seed); `GET /api/leaderboards/elo?limit=100&min_runs=50` lists the top players
+with win rates. Rate limit 60 per minute with a free key, so ~300 Ironclad A10 runs by a top
+player take ~10 minutes of paging.
+
+Recipe for the ROG (script `simulator/codex_top.py`, to be written):
+1. Take the top 100 names from `/api/leaderboards/elo` with win rate >= 70% and >= 50 A10 runs.
+2. For each, list A10 Ironclad runs (`game_mode=standard`; note some runs are `dread`, a
+   different mode) and fetch each full run; keep the run hash, seed and map_point_history.
+3. Run the same profile on this cohort vs the reference cohort. Only differences that survive
+   (top vs average, same character and ascension) become candidate changes.
+4. Cache for v11 behaviour cloning of non-combat choices. Saenn alone has 138 Ironclad runs
+   (123 wins).
+
+Caveat for imitation: top players win through combat skill too, which run histories do not
+record; the macro choices they make partly depend on playing well afterwards (smith 76% only
+because HP stays high). Weight imitation by situation and test every cloned rule alone.
+
+---
+
 ## 2026-12-14 (8): runner bug, re-baseline, and Henry's elite rule
 
 - **Bug:** the headless runner lacked two Godot stubs (CanvasItem.SetVisible, Vector2I.One), so

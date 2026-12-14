@@ -65,6 +65,8 @@ DEFAULTS = {
     "learned_scale": 1.0, "remove_bar": 1.5, "shop_card_bar": 5.0, "relic_reserve": 0.0,
     "buy_potions": 1.0, "heal_fraction": 0.55, "boss_heal_fraction": 0.8, "elite_hp_fraction": 0.7,
     "elite_bonus": 3.0, "potion_danger": 0.35, "potion_elite": 1.0,
+    # Use a potion in any fight when the belt is full (a new one would be wasted) or HP is low.
+    "potion_full": 0.0, "potion_low_hp": 0.0,
     "power_default": 5.0, "power_length": 1.0,
     # Fight-length scoring (see turn_planner.fight_outcome)
     "fight_model": 1.0, "future_weight": 1.6, "future_block": 0.4, "intent_weight": 0.5,
@@ -148,7 +150,9 @@ class Agent:
         incoming = max(0, sum(map(incoming_damage, enemies)) - player["block"])
         danger = incoming >= max(1, player["hp"] * self.p["potion_danger"]) or incoming >= player["hp"]
         big_fight = room in ("Boss", "Elite") and self.p["potion_elite"] >= 0.5
-        if not (danger or big_fight):
+        full = self.p["potion_full"] >= 0.5 and len(potions) >= 3
+        low = player["hp"] <= self.p["potion_low_hp"] * player["max_hp"]
+        if not (danger or big_fight or full or low):
             return None
         early = state.get("round", 1) <= 2
         for potion in potions:
@@ -166,6 +170,10 @@ class Agent:
             if name == "Blood Potion" and player["max_hp"] - player["hp"] < 15:
                 continue
             if big_fight and (early or danger):
+                return request
+            if (full or low) and not defensive and early:
+                return request
+            if low and defensive and incoming > 0:
                 return request
         return None
 

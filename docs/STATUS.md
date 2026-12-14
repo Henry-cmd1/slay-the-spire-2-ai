@@ -85,6 +85,13 @@ pushes patches the ROG sends, because the ROG has no GitHub credentials.
 
 ## Next steps
 
+0. (04:25 UTC handoff) Deaths cluster at the Act 1 boss (~26%) and Act 2 floors 4-7 (~33%);
+   many runs carry 2-3 unused potions. `agent_v5.py` has new params `potion_full` and
+   `potion_low_hp` (off by default). Test them with
+   `python simulator/ab_test.py --seeds 192 --b '{"potion_full": 1, "potion_low_hp": 0.4}'`
+   (the first run printed no result; rerun without piping). Fans: GHelper Silent, curve top 51%
+   (~3500 RPM, Henry's cap), 55 W CPU limit.
+
 1. Watch whether the v7 ensemble beats the champion at the gate; tune `risk` and `trust_margin`.
 2. Lower the label noise: predict near-term outcomes (HP lost in the next fights,
    whether the next boss is beaten) as extra targets, or use TD(λ) targets.

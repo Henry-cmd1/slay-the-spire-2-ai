@@ -1,0 +1,61 @@
+"""Paired A/B test of agent parameter changes on the v7 champion (process pool).
+
+    python simulator/ab_test.py --seeds 192 --b '{"potion_full": 1}'
+"""
+import argparse
+import json
+import math
+import pathlib
+from concurrent.futures import ProcessPoolExecutor
+from statistics import mean, stdev
+
+import agent_v6
+import deep_net
+from compare import game_score
+from full_run import practice
+from paths import unthrottle
+import train_v6
+
+_state = {}
+
+
+def init(policy, net_path):
+    unthrottle()
+    _state["policy"] = policy
+    _state["net"] = deep_net.load(pathlib.Path(net_path)) if net_path else None
+
+
+def play(seed, overrides):
+    params, learned = _state["policy"]
+    agent = agent_v6.Agent({**params, **overrides}, learned, 0.0, net=_state["net"])
+    run = practice(seed, 6000, policy="ab-test", decide=agent.decide, persist=False, keep_trace=False,
+                   fetch_map=True)
+    return game_score(run), run.get("acts_cleared", 0)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seeds", type=int, default=192)
+    parser.add_argument("--workers", type=int, default=24)
+    parser.add_argument("--a", default="{}")
+    parser.add_argument("--b", required=True)
+    parser.add_argument("--prefix", default="AB")
+    args = parser.parse_args()
+    a, b = json.loads(args.a), json.loads(args.b)
+    champion = train_v6.DIRECTORY / "champion_net.json"
+    seeds = [f"{args.prefix}{i:04d}" for i in range(args.seeds)]
+    with ProcessPoolExecutor(args.workers, initializer=init,
+                             initargs=(train_v6.base_policy(), str(champion) if champion.exists() else None)) as ex:
+        ra = list(ex.map(play, seeds, [a] * len(seeds)))
+        rb = list(ex.map(play, seeds, [b] * len(seeds)))
+    diffs = [y[0] - x[0] for x, y in zip(ra, rb)]
+    se = stdev(diffs) / math.sqrt(len(diffs))
+    print(json.dumps({"a": a, "b": b, "seeds": len(seeds), "score_a": round(mean(x[0] for x in ra), 3),
+                      "score_b": round(mean(x[0] for x in rb), 3), "mean_diff": round(mean(diffs), 3),
+                      "t": round(mean(diffs) / se, 2), "act1_a": sum(x[1] >= 1 for x in ra),
+                      "act1_b": sum(x[1] >= 1 for x in rb), "act2_a": sum(x[1] >= 2 for x in ra),
+                      "act2_b": sum(x[1] >= 2 for x in rb)}))
+
+
+if __name__ == "__main__":
+    main()

@@ -611,3 +611,18 @@ definition (Tier A hop-verified chain, Tier B continuous game). Combat net: pari
 paired-label improvement. Reflection: my "verified line replays from the seed" criterion assumed a deterministic runner I had not tested;
 the audit's determinism check existed for exactly this and should have been run before I wrote the criterion. How graded: first Tier A kill
 within 7 days of the restart; net parity within noise on the bench; quiet baseline within 0.05 of the loaded one except boss counts.
+
+## 19. 2026-12-14 Other deck-builder AIs (backlog item 4)
+Read: Balatro two-policy PPO (arXiv 2610.39049: blind-play policy with a card-token transformer and an autoregressive action head, shop
+policy with item tokens scored by a shared "intent" dot product, 20.5 M steps on one GPU, plateau at ante 3 of 8, no human comparison);
+AscensionAI (Slay the Spire 1, Ironclad A0: BC from a heuristic then PPO, 717-d vector, 571 K params, 16,900 games, floor 15.1, boss win 21%,
+**no full victory**, PPO about equal to the heuristic: 15.4 vs 15.8); CMcour STS2 showcase (seven separate models per decision, trained in turn, frozen shared
+embedding warm start, 250 K runs, no win rates); Hearthstone BO5 win vs a top-10 streamer (fictitious self-play, abstract only) and evolutionary arena deckbuilding
+(2001.01326, not relevant: no opponent in our game).
+Critique: (1) Dense shaped rewards (AscensionAI: +/- per HP, floor, kill) did not beat the teacher; we use paired same-state outcome
+labels (seed search, Rewind, fight gym), which avoids the shaping problem, and this is where we should stay. (2) Two of three STS projects report
+no wins, and AlphaDefect and HalfVulpes succeed with 1-7 B decisions and failure-driven restarts: scale and restarts, not model tricks, are what separate
+them. (3) Eval size: AscensionAI estimates 22% standard error on win rate at 20 games; our 512 paired seeds are the right order.
+Adopted into the queue (PLAN.md ideas 14-16): BC anchor during PPO, relabel macro heads whenever the combat player changes, per-card deck counts
+and position-invariant item scoring. Not adopted: fictitious play, evolutionary deckbuilding, LLM agents (Orak): no opponent, too slow.
+How graded: ideas 14-16 enter a version and each passes its gate, or the entry is marked wrong here.

@@ -6,6 +6,30 @@ the decision was right, so later entries can grade earlier ones.
 
 ---
 
+## 2026-12-14 (4): first v9 results, and a wrong call graded
+
+- **Strike-first removal: lost.** 2.07 -> 2.00 on 512 paired seeds, beyond chance. Fewer runs
+  cleared Act 1: removals spent the gold that bought better cards and relics. Dropped.
+- **Reflection.** The human advice ("remove Strikes at every chance") was right as a direction
+  but wrong as a fixed rule: humans weigh removal against what else the gold buys, and our rule
+  did not. Same pattern as the thinner-deck parts (nothing helps alone). Lesson for planning:
+  human advice enters as a candidate option scored in context (Rewind labels, value net), not
+  as a rule. I predicted this test as the cheap win of v9; it was not. The data point that
+  deep runs had removed 5-6 basics was correlation (long runs visit more shops).
+- **Fast runner: failed exactness** (state carried between games, fast load_save crashes,
+  4.0 s vs 13.9 s per game). v9 stays on the old runner. The equivalence gate did its job.
+  No change to v9's order: Rewind Doctor does not depend on it, only gets slower.
+- **Rewind Doctor full run** (1,000 seeds) started, ~4-6 h. Now it is also the test of whether
+  removals ever matter: if "remove instead of buy" shows up as a cause, the removal decision
+  goes to a learned shop head that compares the two.
+- **BC combat net** training on the 4060 each cycle (v10 warm start), as planned.
+
+Next decision point: the Rewind cause report. If rest/path dominate, steps 3-4 go ahead. If
+card picks or shops dominate, step 5 moves up. If fewer than 25% of deaths are fixable by one
+macro decision, v10 (learned combat) starts early.
+
+---
+
 ## 2026-12-14 (3): GPU inference and warm pool timing
 
 Question from the ROG: move batched GPU inference and the warm runner pool earlier than v10?

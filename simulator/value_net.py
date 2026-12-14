@@ -51,7 +51,7 @@ class ValueNet:
         return out.tolist()
 
     # ----- training -----
-    def fit(self, x_raw, y, groups, epochs=30, lr=2e-3, l2=1e-4, batch=256, seed=0, log=print):
+    def fit(self, x_raw, y, groups, epochs=30, lr=1e-3, l2=1e-3, batch=256, seed=0, log=print):
         """Fit on encoded features. groups (run ids) keep one run's states on one side of the split."""
         rng = random.Random(seed)
         unique = sorted(set(groups))
@@ -59,7 +59,8 @@ class ValueNet:
         held = set(unique[:max(1, len(unique) // 10)])
         test = np.array([g in held for g in groups])
         self.mean = x_raw[~test].mean(axis=0)
-        self.scale = x_raw[~test].std(axis=0) + 1e-3
+        # A floor on the scale keeps rare features (a card seen in few runs) from blowing up.
+        self.scale = np.maximum(x_raw[~test].std(axis=0), 0.25)
         x = (x_raw - self.mean) / self.scale
         y = np.asarray(y, dtype=float)
         self.b = float(y[~test].mean())

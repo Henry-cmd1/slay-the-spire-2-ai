@@ -175,7 +175,7 @@ def fit(model):
             groups.append(i)
     write_progress(phase="fitting", generation=model["generation"], attempts=model["attempts"],
                    batch_start=model["attempts"], batch_target=model["attempts"])
-    net, report = value_net.train(snaps, scores, groups, hidden=64, epochs=20,
+    net, report = value_net.train(snaps, scores, groups, hidden=32, epochs=20,
                                   log=lambda line: print(line, flush=True))
     report["runs"] = len(runs)
     model["last_fit"] = report

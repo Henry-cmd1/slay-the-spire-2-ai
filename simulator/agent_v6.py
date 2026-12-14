@@ -22,6 +22,9 @@ DEFAULTS = {
     "skip_margin": 0.0,        # a card must beat skipping by this much (score units)
     "shop_margin": 0.01,       # a purchase must beat keeping the gold by this much
     "heal_amount": 0.3,        # rest heals this share of max HP
+    # The network overrides v5's choice only when it expects at least this much more
+    # final score (0.03 is about half a floor). Guards against acting on noise.
+    "trust_margin": 0.03,
 }
 
 
@@ -35,6 +38,15 @@ class Agent(agent_v5.Agent):
         self.record = record
         self.snapshots = []       # (snapshot, exploratory) at each floor, for training
         self.choices = []         # (kind, chosen, options, act, floor, exploratory)
+
+    def v5_choice(self, method, state, rng):
+        """The action v5 would take here, without changing this agent's state."""
+        saved = (self.purpose, self.shop_visit, self.removed_here, len(self.picks))
+        try:
+            return getattr(agent_v5.Agent, method)(self, *((state, rng) if method in ("card_reward", "shop") else (state,)))
+        finally:
+            self.purpose, self.shop_visit, self.removed_here = saved[:3]
+            del self.picks[saved[3]:]
 
     def worth(self, snaps):
         return self.net.predict(snaps)
@@ -58,10 +70,14 @@ class Agent(agent_v5.Agent):
             snaps = [with_card(base, c) if c is not None else base for c in options]
             values = self.worth(snaps)
             counts = self.deck_counts(state["player"])
+            v5 = self.v5_choice("card_reward", state, rng)
+            v5_index = v5["args"].get("card_index") if v5.get("action") == "select_card_reward" else None
             scored = []
             for c, v in zip(options, values):
                 bonus = self.p["prior_weight"] * self.pick_value(c, counts) if c is not None else 0.0
                 margin = 0.0 if c is not None else self.p["skip_margin"]
+                if (c["index"] if c is not None else None) == v5_index:
+                    margin += self.p["trust_margin"]
                 scored.append(self.p["value_weight"] * v + bonus + margin)
             pick = options[max(range(len(options)), key=scored.__getitem__)]
             explored = False
@@ -101,8 +117,13 @@ class Agent(agent_v5.Agent):
             explored = True
         else:
             values = self.worth([o[2] for o in options])
+            v5 = self.v5_choice("shop", state, rng)
+            v5_key = {"remove_card": ("remove", None), "buy_card": ("card", v5["args"].get("card_index")),
+                      "buy_relic": ("relic", v5["args"].get("relic_index"))}.get(v5.get("action"), ("leave", None))
             scored = []
             for (kind, item, _), v in zip(options, values):
+                if (kind, item["index"] if item is not None else None) == v5_key:
+                    v += self.p["trust_margin"]
                 bonus = 0.0
                 if kind == "card":
                     bonus = self.p["prior_weight"] * self.pick_value(item, self.deck_counts(player))
@@ -144,9 +165,14 @@ class Agent(agent_v5.Agent):
             names = sorted({e[0] for e in base["deck"] if not e[1]})
             smiths = [upgraded_card(base, n) for n in names] or [base]
             values = self.worth([heal] + smiths)
-            choice = ids["HEAL"] if values[0] >= max(values[1:]) else ids["SMITH"]
-            if choice is ids["SMITH"]:
-                self.purpose = "upgrade"
+            v5 = self.v5_choice("rest", state, rng)
+            heal_value, smith_value = values[0], max(values[1:])
+            if v5["args"].get("option_index") == ids["HEAL"]["index"]:
+                heal_value += self.p["trust_margin"]
+            else:
+                smith_value += self.p["trust_margin"]
+            choice = ids["HEAL"] if heal_value >= smith_value else ids["SMITH"]
+            self.purpose = "upgrade" if choice is ids["SMITH"] else None
             self.log("rest", choice.get("option_id"), 2, state, False)
             return action("choose_option", option_index=choice["index"])
         return super().rest(state)
@@ -168,6 +194,9 @@ class Agent(agent_v5.Agent):
             candidates = cards
             snaps = [without_card(base, base_name(c), int(bool(c.get("upgraded")))) for c in candidates]
         values = self.worth(snaps)
+        v5 = self.v5_choice("card_select", state, rng=None)
+        v5_index = int(str(v5["args"].get("indices", "-1")).split(",")[0]) if v5.get("action") == "select_cards" else -1
+        values = [v + (self.p["trust_margin"] if c["index"] == v5_index else 0.0) for c, v in zip(candidates, values)]
         best = candidates[max(range(len(candidates)), key=values.__getitem__)]
         self.purpose = None
         return action("select_cards", indices=str(best["index"]))

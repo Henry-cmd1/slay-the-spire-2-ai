@@ -44,11 +44,11 @@ def play(seed, overrides):
             fs = fight_search.FightSearch(make, shuffles=int(search))
         run = practice(seed, 6000, policy="ab-test", decide=fs.decide, persist=False, keep_trace=False,
                        fetch_map=True, fight_search=fs)
-        return game_score(run), run.get("acts_cleared", 0), run.get("status"), visits(run)
+        return game_score(run), run.get("acts_cleared", 0), run.get("status"), visits(run), run.get("act2_entry")
     agent = agent_v6.Agent({**params, **overrides}, learned, 0.0, net=_state["net"])
     run = practice(seed, 6000, policy="ab-test", decide=agent.decide, persist=False, keep_trace=False,
                    fetch_map=True)
-    return game_score(run), run.get("acts_cleared", 0), run.get("status"), visits(run)
+    return game_score(run), run.get("acts_cleared", 0), run.get("status"), visits(run), run.get("act2_entry")
 
 
 def visits(run):
@@ -68,6 +68,17 @@ def death_rates(results):
             n, d = rows.get(key, (0, 0))
             rows[key] = (n + 1, d + died)
     return {k: round(100 * d / n, 1) for k, (n, d) in sorted(rows.items()) if n >= 20}
+
+
+def act2_entry(results):
+    """Mean HP fraction, gold, deck size and basics held when entering Act 2."""
+    rows = [r[4] for r in results if len(r) > 4 and r[4]]
+    if not rows:
+        return {}
+    n = len(rows)
+    return {"n": n, "hp_frac": round(sum(e["hp"] / max(1, e["max_hp"]) for e in rows) / n, 2),
+            "gold": round(sum(e["gold"] for e in rows) / n), "deck": round(sum(e["deck"] for e in rows) / n, 1),
+            "basics": round(sum(e["basics"] for e in rows) / n, 1)}
 
 
 def main():
@@ -98,7 +109,8 @@ def main():
                       "act1_b": sum(x[1] >= 1 for x in rb), "act2_a": sum(x[1] >= 2 for x in ra),
                       "act2_b": sum(x[1] >= 2 for x in rb),
                       "errors_a": errors_a, "errors_b": errors_b, "pairs": len(pairs),
-                      "death_pct_a": death_rates(ra), "death_pct_b": death_rates(rb)}))
+                      "death_pct_a": death_rates(ra), "death_pct_b": death_rates(rb),
+                      "act2_entry_a": act2_entry(ra), "act2_entry_b": act2_entry(rb)}))
 
 
 if __name__ == "__main__":

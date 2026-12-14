@@ -274,6 +274,11 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                     act_floors[context["act"]] = max(act_floors.get(context["act"], 0), context["floor"])
                     summary["acts_cleared"] = max(summary.get("acts_cleared", 0), context["act"] - 1)
                     summary["total_floor"] = sum(act_floors.values())
+                if context.get("act") == 2 and "act2_entry" not in summary and "deck" in player:
+                    names = [c.get("name") for c in player["deck"]]
+                    summary["act2_entry"] = {"hp": player.get("hp"), "max_hp": player.get("max_hp"),
+                                             "gold": player.get("gold"), "deck": len(names),
+                                             "basics": sum(n in ("Strike", "Defend") for n in names)}
                 if context.get("act") is not None and context.get("floor") is not None and "deck" in player:
                     point = {"act": context["act"], "floor": context["floor"], "hp": player.get("hp"),
                              "max_hp": player.get("max_hp"), "deck": player["deck"]}

@@ -239,7 +239,8 @@ adoption. From now on each unproven change is gated alone.
 | Step | Change | Result | Decision |
 |---|---|---|---|
 | 1 | Strike-first removal at every affordable shop (`strike_first_removal`) | 512 seeds: 2.072 -> 2.000, t -2.26; Act 1 clears 354 -> 339, Act 2 22 -> 19 | Rejected: forced removal costs gold the deck model spends better |
-| 2 | Rewind Doctor (`rewind.py`) on 1,000 seeds | running | cause report next |
+| 0 | Thinner-deck combo (skip 0.03, remove bonus 0.05, pick bar growth 0.3) | 512 seeds: 1.950 -> 1.961, t 0.38 | Rejected: the 192-seed +0.058 was noise |
+| 2 | Rewind Doctor (`rewind.py`) on 1,000 seeds | running (~10 h with 12 workers beside the loop) | cause report next |
 
 Per-seed deck search (240 seeds, 144 Act 2 deaths searched, 8 rewards each, greedy): 2.485 -> 2.827 (+0.34); 28 seeds gain half an act or more. 129 picks changed: 39 to SKIP, 90 to a different card; only 6 turned a skip into a pick. Upper bound for better card picks alone (it sees the future), and it says the champion skips too little.
 

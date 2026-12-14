@@ -17,7 +17,7 @@ An agent that learns to play Slay the Spire 2. It trains against the real game e
 
 ## Quick start
 
-Requirements: macOS on Apple Silicon, Slay the Spire 2 installed through Steam (build `26655341`), Python 3.10+. No Python packages are needed.
+Requirements: macOS on Apple Silicon, Slay the Spire 2 installed through Steam (build `26655341`), Python 3.10+ with numpy (requirements.txt).
 
 ```sh
 python3 -m pip install -r requirements.txt   # numpy, for the v6 value network

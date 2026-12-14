@@ -234,6 +234,19 @@ No part helps alone; only the combination looks positive, and at t 1.21 it may b
 (192 seeds cannot see changes under ~0.1, docs/RESEARCH.md). It gets a 512-seed check before
 adoption. From now on each unproven change is gated alone.
 
+## v9 progress (Survive Act 2, docs/PLAN.md)
+
+| Step | Change | Result | Decision |
+|---|---|---|---|
+| 1 | Strike-first removal at every affordable shop (`strike_first_removal`) | 512 seeds: 2.072 -> 2.000, t -2.26; Act 1 clears 354 -> 339, Act 2 22 -> 19 | Rejected: forced removal costs gold the deck model spends better |
+| 2 | Rewind Doctor (`rewind.py`) on 1,000 seeds | running | cause report next |
+
+Side results: matchup evaluator fitted on 44,859 fights (death Brier 0.033 vs 0.080 baseline;
+HP-loss error 65 vs variance 189). Fast runner (sts2-fastsim) is 3.5x faster per game but its
+warm process diverges from step 0 of the second game, so it is not used yet. Self-play now logs
+25% of planner combat decisions to `.data/bc/` and `combat_bc.py` fits an imitation net on the
+GPU each loop cycle (v10 groundwork; target 85% top-1).
+
 ## Results without Google Drive
 
 Since 2026-12-14 the training PC force-pushes a ~1 MB snapshot (worker heartbeat, v6 champion,

@@ -199,6 +199,28 @@ Two separate models, linked by a matchup evaluator:
    how much the deck can improve before the boss; pick the path with the best projected boss
    matchup.
 
+### Continuous loop (from 2026-12-14 14:25 UTC)
+
+The "SpireAI Worker" task now runs `simulator/v8_loop.py` (via `~/spireai_supervisor.pyw`)
+instead of the job-driven v6 worker, so training never idles. Each cycle: one self-play
+generation with a GPU value fit and the champion gate, per-seed deck search on 24 fresh seeds,
+600 games of matchup data, a GPU matchup fit. Everything is mirrored to Drive. Stop it with
+`records-local/v8_loop.stop`.
+
+### Rule and idea queue (Henry, 14:24 UTC)
+
+A version that does not improve at its gate within a few cycles is replaced by a fundamental
+change, not trained longer. Ideas in flight or queued, highest expected ceiling first:
+1. Matchup evaluator plus a deck model driven by it (in flight).
+2. Fight gym: saved states of the hardest fights (Ovicopter, Bowlbug packs, Obscura, bosses).
+   The combat model learns from paired rollouts there (same save, same shuffles, different
+   play), which gives causal action values. This fixes v8 round 0's failure mode.
+3. Per-encounter play styles from fight replays (deck problem vs play problem).
+4. Map projection: paths scored by projected HP at the boss and the projected deck matchup
+   (fights, rewards, shops, rests ahead; rest vs upgrade treated as an investment).
+5. A population of combat styles with a matchup-based selector.
+6. Relic and potion synergy features in the matchup evaluator.
+
 Thinner decks (Henry's suggestion), 192 paired seeds each:
 
 | Change | Score A -> B | t |

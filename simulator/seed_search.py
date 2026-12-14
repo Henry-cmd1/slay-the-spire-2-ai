@@ -10,7 +10,7 @@ with an improved deck path.
 Outputs (in .data/v6/):
 - seedsearch_<tag>.jsonl: every branch as a training run ({"seed", "score", "snaps"}), so the
   value network sees same-seed comparisons of card choices;
-- seedsearch_<tag>_summary.jsonl: per seed, the champion's score, the searched path's score
+- ../seedsearch/<tag>_summary.jsonl: per seed, the champion's score, the searched path's score
   and each reward's option scores.
 
     python simulator/seed_search.py --seeds 200 --rewards 8 --workers 24
@@ -137,7 +137,8 @@ def main():
     seeds = [f"SS{args.tag}{i:05d}" for i in range(args.seeds)]
     DATA.mkdir(parents=True, exist_ok=True)
     runs_path = DATA / f"seedsearch_{args.tag}.jsonl"
-    summary_path = DATA / f"seedsearch_{args.tag}_summary.jsonl"
+    summary_path = DATA.parent / "seedsearch" / f"{args.tag}_summary.jsonl"
+    summary_path.parent.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(args.workers, initializer=ab_test.init,
                              initargs=(train_v6.base_policy(), str(champion) if champion.exists() else None)) as ex, \
             runs_path.open("a", encoding="utf-8") as runs, summary_path.open("a", encoding="utf-8") as summary:

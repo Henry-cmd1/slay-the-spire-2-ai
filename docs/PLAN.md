@@ -27,6 +27,32 @@ Reference points from published StS2 agents: a search-free learned policy reache
 (HalfVulpes, arXiv 2611.12088); AlphaDefect reaches 68% greedy and 73% with search at A10 with
 Ironclad. These are on the same headless engine we use, so the targets above are reachable.
 
+## Seed ladder: replay the same seeds until they are won (added 2026-12-14, Henry)
+
+Today training games use fresh seeds each generation, and the 128/512 gate seeds are fixed only to
+compare versions. Seed search, Rewind Doctor and the summit sprint replay a seed to produce labels
+but stop after one pass. Henry's idea, made a training loop:
+
+1. **Ladder set:** a pool of seeds (start with 64). For each seed keep its prefix tree (archive).
+2. **Play until a win or a budget.** Each attempt forks the best known line (Go-Explore cell,
+   Rewind alternatives, fight retries). A seed is "solved" when a line wins and replays verified.
+3. **Learn from the difference.** At every fork on a winning line, sibling losing branches give
+   advantage labels (win line outcome minus sibling outcome); in solved seeds also the reverse,
+   from the death's last 12 floors back to the first decision that mattered. Heads (pick, skip,
+   shop, rest, path, combat) train with a pairwise ranking loss on these same-state pairs.
+4. **Distil:** re-play the solved seeds with the updated model and **no search**. A seed is
+   "learned" when the model alone wins it. Seeds learned leave the ladder; new unsolved seeds enter,
+   so the difficulty keeps rising.
+5. **Guard against memorising seeds.** The model sees states, not seeds, but fixed seeds repeat
+   decks and enemies. Every cycle measure (a) learned seeds, and (b) the same models on held-out
+   seeds. If (a) rises and (b) does not, rotate seeds faster and add more per cycle. Report the
+   gap in the planning log.
+
+This unifies seed search, Rewind and the summit sprint under one loop: the sprint is the ladder's
+search step for the hardest seeds, Rewind is its death analysis, the heads are its learner. Start:
+after the summit sprint's first stage; the archive's tree and checkpoint cache (ARCHIVE.md) make it
+cheap. Gate: learned-seed count and held-out score, and the ordinary 512-seed gate.
+
 ## Cadence: faster and faster (added 2026-12-14, Henry)
 
 Henry's expectation: progress speeds up as new methods land, and no compute goes into training an
@@ -63,6 +89,7 @@ unchanged design. Rules from now on:
 | 9 | **Content-table features** (card numbers and text) in the matchup and pick nets | Rare cards are guesses today | 1 day | held-out error, 512 seeds |
 | 10 | **Learned combat network** (v10; behaviour cloning already training) | The main structural step | 3 days | fight bench |
 | 11 | **Top-player cloning** for non-combat choices (v11 start) | 3.68 M runs; cohort via API | 2 days | 512 seeds |
+| 13 | **Seed ladder** (above): replay the same seeds until won, learn from paired branches, distil, rotate | Henry's idea; unifies search and learning | 2 days after the summit stage 1 | learned seeds vs held-out seeds, 512 seeds |
 | 12 | **Reopen elites** with the path head once combat improves | Rule (a) helps only while combat is weak | 1 day | 512 seeds |
 
 Adding unproven changes still happens one at a time. Items 2, 3 and 4 touch different decisions, so

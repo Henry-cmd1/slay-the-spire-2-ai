@@ -6,6 +6,22 @@ the decision was right, so later entries can grade earlier ones.
 
 ---
 
+## 2026-12-14 (14): archive requirements and the seed ladder
+
+- **Archive (Henry):** wrote `docs/ARCHIVE.md` for the optimization thread: canonical record =
+  (build, seed, actions); one prefix tree per seed (forks are same-state comparisons); store fully
+  only wins, informative forks, deaths' last floors, pro runs and fight variants; plain self-play as
+  recipes; columnar training shards with priority sampling; a checkpoint cache keyed by prefix hash
+  (and state hash) to speed branches; acceptance tests. PRO_DATA.md now says pro runs are one more
+  path in that tree.
+- **Seed ladder (Henry):** answer to his question: yes, today training generations use fresh seeds
+  (`V6TRAIN<gen>S<i>`), the fixed gate seeds only compare versions, and seed search / Rewind use a seed
+  once for labels. The ladder replays the same seeds until won, learns from the winning-vs-losing
+  forks, distils into the heads and tests without search, then swaps in new seeds. The danger is
+  memorising seeds, so held-out seeds are measured every cycle. In PLAN.md and the idea queue (13).
+
+---
+
 ## 2026-12-14 (13): pro-play dataset
 
 Henry: the model only learns from random trying; build a proper dataset of top players' wins.

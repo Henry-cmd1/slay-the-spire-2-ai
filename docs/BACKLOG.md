@@ -8,7 +8,6 @@ gets a line in the log with the date.
 
 | # | Item | Why | Output |
 |---|---|---|---|
-| 5 | Research: human Ironclad strategy sources (guides, streamer notes, A20 players) and a table of claims vs our measurements | human advice with critique | PLANNING_LOG |
 | 6 | v12 design: information-set search at elites and bosses (resampling hidden draws), cost per fight | long-term plan | section in `docs/PLAN.md` |
 | 7 | A glossary and "how to read the monitor" page for new readers | docs | `docs/GLOSSARY.md` |
 | 8 | Self-review of the last 10 planning decisions (what was right, wrong, missing) | Henry asked for periodic reflection | PLANNING_LOG |
@@ -17,6 +16,7 @@ gets a line in the log with the date.
 
 | Date | Item |
 |---|---|
+| 2026-12-14 | Human strategy claims vs measurements (specs/human_claims.md) |
 | 2026-12-14 | Other deck-builder AIs researched; ideas 14-16 queued (PLANNING_LOG 19) |
 | 2026-12-14 | Top-player questions and first answers from `codex_top_ironclad_a10.json` (specs/top_player_questions.md) |
 | 2026-12-14 | v11 network sizing table (PLAN.md, estimates; ROG measures) |

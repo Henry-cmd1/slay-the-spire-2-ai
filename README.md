@@ -46,15 +46,16 @@ fundamental change, not trained longer. Each change is tested on its own.
 
 ## Viewing results (any browser or phone)
 
-**Monitor: https://henry-cmd1.github.io/slay-the-spire-2-ai/** (source in `dashboard/`). It shows
+**Monitor:** a private claude.ai page built from `dashboard/` (only the owner can open it). It shows
 whether training is running, the training computer's CPU/GPU/memory/temperatures/fans, every model
 version's score, how far the 128 test games get, and game-screen replays of the three best games
 with every card reward, shop and path the AI was offered.
 
 The training PC force-pushes a small snapshot (~2 MB) to the `live` branch every few minutes
 (`simulator/publish_live.py`; `simulator/monitor_data.py` builds the monitor's `monitor/` files and
-replays). The page reads that branch straight from GitHub in the browser, so nothing runs on the
-Mac. `scripts/health_sampler.py` on the training PC adds the machine readings (CPU temperature and
+replays). An hourly scheduled task copies that folder into the Claude project's files
+(`scripts/sync_monitor_files.sh`), where the private page reads it; opened from any static server
+instead, the page reads the branch straight from GitHub. Nothing runs on the Mac. `scripts/health_sampler.py` on the training PC adds the machine readings (CPU temperature and
 fan speed need LibreHardwareMonitor with its web server on). `python3 dashboard/serve.py` serves the
 same page locally if wanted. Only scores, replays and hardware numbers are published: no host
 name, user name or file path.

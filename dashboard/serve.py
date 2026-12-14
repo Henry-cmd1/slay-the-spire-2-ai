@@ -1,6 +1,6 @@
 """Serve the monitor locally: python dashboard/serve.py, then open http://127.0.0.1:8765.
 
-Optional. The same page is hosted on GitHub Pages and reads the training data from the repo's
+Optional. The same page also runs privately on claude.ai. Served here, it reads the training data from the repo's
 `live` branch on GitHub, so it works from any browser or phone without this server.
 """
 import argparse

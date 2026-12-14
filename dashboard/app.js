@@ -1,6 +1,6 @@
 "use strict";
 // Spire AI monitor. Reads the training computer's snapshot from the repo's `live` branch.
-// Works from GitHub Pages, from `python dashboard/serve.py`, or any static file server.
+// Works as a private claude.ai page (project files), from `python dashboard/serve.py`, or any static server.
 
 const REPO = "Henry-cmd1/slay-the-spire-2-ai";
 const RAW = `https://raw.githubusercontent.com/${REPO}`;

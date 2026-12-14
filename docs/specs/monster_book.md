@@ -50,3 +50,9 @@ upgraded flags), already in the net v2 inputs. Check: Monte-Carlo agreement with
    there: measure HP lost and death rate on the boss subset of bench_set_v2.
 4. Matchup head retrained with the boss timelines.
 Stop rule: any input with no held-out gain after two rounds is dropped and logged. Keep the book anyway for the audit and the app (the advisor needs it for the screen reader).
+
+
+## First cross-check result (MacBook thread, PR 43: `docs/data/monster_book_diff.md`, `monster_wiki.json`, bosses only)
+Most boss rows match. To resolve against logs and the engine: Vantom Dismember 26 vs 27, Soul Fysh Scream 13 vs 11, Waterfall Giant HP 240 vs 250, Kaiser Crab HP (the book equals the wiki's A8+ values: check which ascension the book extracted),
+Torch Head Amalgam first move (book 26 damage, wiki 14-18). **Important: Doormaker + Door (Act 3 boss, HP 489 + 155) is missing from the book and from `encounters.json`**; Aeonglass is in the book but not on the wiki page. Check whether
+the true Act 3 boss pool is complete in `encounters.json`, the bench saves and the audit's coverage check (the earlier audit saw only 1 of 3 Act 3 bosses in the bench; this may be the reason). The wiki may be a different build: logs and the engine decide.

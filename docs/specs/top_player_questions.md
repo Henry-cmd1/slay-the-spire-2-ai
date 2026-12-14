@@ -53,3 +53,11 @@ Order = expected size of effect x ease.
   on our logs, so each comparison is like for like).
 - Every answer becomes either a feature/label (e.g. elite readiness), a check (PRINCIPLES.md), or a rejected
   idea with the number that rejected it. No answer becomes a hard-coded rule without a 512-seed gate.
+
+
+## Answers added 2026-12-14 night (MacBook thread, PR 42: `docs/data/codex_top_macro.json`, 658 runs)
+- **Q3 rest rule, answered:** heal / smith by HP before the rest. Act 1: <40% HP heal 63.5%, 40-60% 14.9%, 60-80% 1.4%, 80%+ 1.6%. Act 2: 68 / 27 / 5 / 3%. Act 3: 83 / 61 / 31 / 7%.
+  Rule of thumb: smith when HP is above 40% (Acts 1-2) or above 60% (Act 3), heal below 40% about two thirds of the time. This is **a target distribution for the rest head's check**, not a hard rule; the gate is 512 seeds.
+  (The earlier table's "48% heal below half HP in Act 1" is the same data in a coarser bucket.)
+- **Q2 elite choice, partly answered:** top players fight elites at every HP level (elite share of elite+hallway fights 52 / 51 / 23 / 36% in Act 1 by HP before the fight, no drop at low HP). So elite readiness is **not an HP rule**; it is driven by deck strength and relics. Caveat: the export has the path taken, not the options, so this is a share, not a choice probability. Consequence for plateau step 4: sweep readiness on matchup-predicted death chance, and make the HP floor weak or absent (test floor 0, 40, 60%).
+- Still open: block density, cycle time (need card tables: the game book), Q1, Q4-9.

@@ -6,6 +6,30 @@ the decision was right, so later entries can grade earlier ones.
 
 ---
 
+## 2026-12-14 (8): runner bug, re-baseline, and Henry's elite rule
+
+- **Bug:** the headless runner lacked two Godot stubs (CanvasItem.SetVisible, Vector2I.One), so
+  the Kaiser Crab fight (an Act 2 boss) threw during setup and the runner jumped to the reward.
+  Fixed in c53901e, with a "fight skipped" guard. Every Act 2 boss count, Act 3 score and best
+  replay before it is inflated; the v7 "Act 2 boss 5/128" is partly fights never played. Paired
+  A/Bs are less affected (both arms got the same skips).
+- **Re-baseline:** v9 targets now refer to the champion re-run on the fixed runner, and the
+  primary target is the Act 2 hallway death chance per visit (16.2% on the 48-run sample; that
+  number was measured on hallway fights, which the bug did not skip). PLAN.md updated.
+- **Henry's elite rule, first read (buggy runner, re-running):** variant (a) all acts +0.257
+  (t 5.25), Act 1 boss clears 331 -> 387 of 512; variant (b) Act 2+ only +0.152 (t 5.36). The
+  largest gain of any single change so far. **My concern was wrong in direction:** I expected
+  avoiding Act 1 elites to cost relics and Act 1 boss clears; instead Act 1 clears rose by 11
+  points. Likely reason: our combat is weak enough that elites cost more than their relics give,
+  unlike for AlphaDefect (whose agent fights elites because it wins them) or saenn (0.84% elite
+  death). So the right elite policy depends on combat strength: avoid now, and let the learned
+  path head (and later v11) re-open elites as combat improves. Reflection for my planning: weigh
+  "what fits our agent's current strength" over "what strong players do".
+- Rewind round 1 stopped at 63 seeds (buggy runner); round 2 on the fixed runner, after the elite
+  rule if it is adopted, so the path labels are made with the new routing.
+
+---
+
 ## 2026-12-14 (7): how the two winning AIs are built, what top humans do, and can we get there
 
 ### AlphaDefect (arXiv 2611.31076), as built

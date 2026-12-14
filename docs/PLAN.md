@@ -12,7 +12,7 @@ Updated 2026-12-14, before v9. Champion: v7 (score 2.12, Act 1 boss 72%, Act 2 b
 | Version | Theme | Main new idea | Target on the 128-seed gate | Rough time |
 |---|---|---|---|---|
 | v8 (now) | Instruments | Fight gym, fight bench, matchup evaluator, per-seed card search | Gate tools that see 0.05 changes | finishing |
-| **v9** | **Survive Act 2** | **Rewind Doctor**: every death is rewound to its macro decisions (path, rest, shop, removal, events, picks), each branch replayed, and the earliest decision that would have prevented the death becomes a causal label. Plus an HP budget that treats HP as a currency spent along the map. | Act 1 boss 85%, Act 2 boss 20%, score 2.5 | 4-5 days |
+| **v9** | **Survive Act 2** | **Rewind Doctor**: every death is rewound to its macro decisions (path, rest, shop, removal, events, picks), each branch replayed, and the earliest decision that would have prevented the death becomes a causal label. Plus an HP budget that treats HP as a currency spent along the map. | Act 1 boss 85%; Act 2 hallway death chance per visit halved; Act 2 boss +10/128 over the fixed-runner baseline | 4-5 days |
 | v10 | Learned combat | Combat policy network trained in the fight gym: BC from the planner, then policy improvement on saved fights with paired rollouts, focused where runs die (failure-driven restarts). Batched GPU inference server. | Act 2 boss 40%, first Act 3 boss wins | 1-2 weeks |
 | v11 | One learned agent | Entity transformer (content-table rows, engine-computed consequences, action pointer scorer, separate combat/macro heads). Warm start: behaviour cloning of top-player macro decisions (Spire Codex, 70%+ players) and of the planner's combat. Then PPO with failure-driven restarts and fight practice from saves. | A0 Act 3 boss 30%+, then toward 80% | 3-4 weeks of training, then continuous |
 | v12 | Search at the hard fights | Information-set search at elites and bosses (hidden draws resampled), using the v11 value head. | Act 3 boss 50%+ at A0 | 1 week |
@@ -138,8 +138,14 @@ not by score, and they do not count as the "one unproven change" of a step.
 
 ### Stop rule
 
-If after steps 1-4 the Act 2 boss count has not risen by at least 10 of 128 and the score by
-0.15, v9 stops, the cause report decides whether v10 (learned combat) starts early.
+Baselines before commit c53901e are inflated (Kaiser Crab and possibly other fights were
+skipped by a runner bug, so Act 2 boss counts and Act 3 scores count fights never played). Every
+v9 target is measured against the champion re-run on the fixed runner (512 seeds), recorded
+here when it lands.
+
+If after steps 1-4 the Act 2 boss count has not risen by at least 10 of 128 over that baseline,
+or the Act 2 hallway death chance per visit has not fallen by a third, v9 stops, and the cause
+report decides whether v10 (learned combat) starts early.
 
 ## What the ROG thread should build for v9
 

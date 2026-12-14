@@ -1,0 +1,9 @@
+{
+  "policy": "ironclad-full-v6",
+  "phase": "training",
+  "generation": 61,
+  "attempts": 61416,
+  "batch_start": 61000,
+  "batch_target": 62000,
+  "updated": "2026-12-14T21:17:21.162459+00:00"
+}

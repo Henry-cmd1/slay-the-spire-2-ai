@@ -1,0 +1,3317 @@
+{
+  "version": 1,
+  "policy": "ironclad-full-v6",
+  "generation": 61,
+  "attempts": 61000,
+  "history": [
+    {
+      "generation": 1,
+      "training_runs": 1000,
+      "self_play": {
+        "evaluated_runs": 960,
+        "mean_floor": 19.27,
+        "worst_floor": 5,
+        "p10_floor": 9,
+        "median_floor": 17.0,
+        "best_floor": 48,
+        "early_deaths": 111,
+        "act1_clears": 447,
+        "act2_clears": 24,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 960,
+        "error": 40
+      },
+      "fit": {
+        "held_out_mse": 0.7144,
+        "held_out_var": 0.8272,
+        "samples": 17071,
+        "runs": 960,
+        "features": 333
+      }
+    },
+    {
+      "generation": 2,
+      "training_runs": 2000,
+      "self_play": {
+        "evaluated_runs": 953,
+        "mean_floor": 19.51,
+        "worst_floor": 5,
+        "p10_floor": 11,
+        "median_floor": 17,
+        "best_floor": 48,
+        "early_deaths": 91,
+        "act1_clears": 462,
+        "act2_clears": 16,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 953,
+        "error": 47
+      },
+      "fit": {
+        "held_out_mse": 0.5979,
+        "held_out_var": 0.8695,
+        "samples": 34233,
+        "runs": 1913,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "features": 416
+      }
+    },
+    {
+      "generation": 3,
+      "training_runs": 3000,
+      "self_play": {
+        "evaluated_runs": 951,
+        "mean_floor": 20.52,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 21,
+        "best_floor": 48,
+        "early_deaths": 67,
+        "act1_clears": 538,
+        "act2_clears": 23,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 951,
+        "error": 49
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6266,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6554,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6535,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6393,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6207,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 473,
+        "samples": 52236,
+        "runs": 2864,
+        "held_out_var": 0.8724,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6139,
+        "mean_spread": 0.1443
+      }
+    },
+    {
+      "generation": 4,
+      "training_runs": 4000,
+      "self_play": {
+        "evaluated_runs": 882,
+        "mean_floor": 21.21,
+        "worst_floor": 5,
+        "p10_floor": 11,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 67,
+        "act1_clears": 530,
+        "act2_clears": 33,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 882,
+        "error": 118
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6824,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.659,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6788,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6789,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6618,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 503,
+        "samples": 69499,
+        "runs": 3746,
+        "held_out_var": 0.8783,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6452,
+        "mean_spread": 0.1494
+      }
+    },
+    {
+      "generation": 5,
+      "training_runs": 5000,
+      "self_play": {
+        "evaluated_runs": 930,
+        "mean_floor": 21.11,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 66,
+        "act1_clears": 571,
+        "act2_clears": 29,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 930,
+        "error": 70
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6419,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6478,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6164,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6422,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6569,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 528,
+        "samples": 87601,
+        "runs": 4676,
+        "held_out_var": 0.8548,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6153,
+        "mean_spread": 0.1449
+      }
+    },
+    {
+      "generation": 6,
+      "training_runs": 6000,
+      "self_play": {
+        "evaluated_runs": 927,
+        "mean_floor": 21.28,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 65,
+        "act1_clears": 580,
+        "act2_clears": 28,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 927,
+        "error": 73
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.655,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6649,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.665,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6502,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6273,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 552,
+        "samples": 105790,
+        "runs": 5603,
+        "held_out_var": 0.8599,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6247,
+        "mean_spread": 0.1516
+      }
+    },
+    {
+      "generation": 7,
+      "training_runs": 7000,
+      "self_play": {
+        "evaluated_runs": 936,
+        "mean_floor": 21.15,
+        "worst_floor": 5,
+        "p10_floor": 13,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 69,
+        "act1_clears": 552,
+        "act2_clears": 36,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 936,
+        "error": 64
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6246,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6146,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6072,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6238,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6322,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 572,
+        "samples": 124061,
+        "runs": 6539,
+        "held_out_var": 0.8338,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5914,
+        "mean_spread": 0.1527
+      }
+    },
+    {
+      "generation": 8,
+      "training_runs": 8000,
+      "self_play": {
+        "evaluated_runs": 936,
+        "mean_floor": 21.32,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 73,
+        "act1_clears": 575,
+        "act2_clears": 33,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 936,
+        "error": 64
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6426,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6278,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6445,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6408,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6345,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 586,
+        "samples": 142469,
+        "runs": 7475,
+        "held_out_var": 0.8353,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6034,
+        "mean_spread": 0.1656
+      }
+    },
+    {
+      "generation": 9,
+      "training_runs": 9000,
+      "self_play": {
+        "evaluated_runs": 923,
+        "mean_floor": 21.43,
+        "worst_floor": 5,
+        "p10_floor": 13,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 52,
+        "act1_clears": 569,
+        "act2_clears": 31,
+        "victories": 1,
+        "errors": 0
+      },
+      "statuses": {
+        "error": 77,
+        "defeat": 922,
+        "victory": 1
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.646,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6219,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.619,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6289,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6387,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 598,
+        "samples": 160729,
+        "runs": 8398,
+        "held_out_var": 0.8393,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5951,
+        "mean_spread": 0.1701
+      }
+    },
+    {
+      "generation": 10,
+      "training_runs": 10000,
+      "self_play": {
+        "evaluated_runs": 949,
+        "mean_floor": 21.12,
+        "worst_floor": 6,
+        "p10_floor": 14,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 53,
+        "act1_clears": 584,
+        "act2_clears": 21,
+        "victories": 1,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 948,
+        "error": 51,
+        "victory": 1
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.7039,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7082,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7009,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7113,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7088,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 608,
+        "samples": 179216,
+        "runs": 9347,
+        "held_out_var": 0.9048,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6654,
+        "mean_spread": 0.1829
+      }
+    },
+    {
+      "generation": 11,
+      "training_runs": 11000,
+      "self_play": {
+        "evaluated_runs": 941,
+        "mean_floor": 21.32,
+        "worst_floor": 5,
+        "p10_floor": 13,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 59,
+        "act1_clears": 586,
+        "act2_clears": 29,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 941,
+        "error": 59
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6754,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6631,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6701,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6603,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6525,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 623,
+        "samples": 197725,
+        "runs": 10288,
+        "held_out_var": 0.8667,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6195,
+        "mean_spread": 0.1903
+      }
+    },
+    {
+      "generation": 12,
+      "training_runs": 12000,
+      "self_play": {
+        "evaluated_runs": 922,
+        "mean_floor": 21.49,
+        "worst_floor": 6,
+        "p10_floor": 14,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 44,
+        "act1_clears": 569,
+        "act2_clears": 28,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 922,
+        "error": 78
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.7016,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7292,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7224,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6883,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7076,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 635,
+        "samples": 216019,
+        "runs": 11210,
+        "held_out_var": 0.9099,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6638,
+        "mean_spread": 0.1929
+      }
+    },
+    {
+      "generation": 13,
+      "training_runs": 13000,
+      "self_play": {
+        "evaluated_runs": 939,
+        "mean_floor": 21.4,
+        "worst_floor": 2,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 67,
+        "act1_clears": 585,
+        "act2_clears": 33,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 939,
+        "error": 61
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.638,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6605,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6768,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6416,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6661,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 649,
+        "samples": 231889,
+        "runs": 12000,
+        "held_out_var": 0.8499,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6084,
+        "mean_spread": 0.1973
+      }
+    },
+    {
+      "generation": 14,
+      "training_runs": 14000,
+      "self_play": {
+        "evaluated_runs": 929,
+        "mean_floor": 20.95,
+        "worst_floor": 6,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 59,
+        "act1_clears": 545,
+        "act2_clears": 31,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 929,
+        "error": 71
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6653,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6524,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6448,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6552,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.652,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 645,
+        "samples": 233393,
+        "runs": 12000,
+        "held_out_var": 0.8269,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6045,
+        "mean_spread": 0.2014
+      }
+    },
+    {
+      "generation": 15,
+      "training_runs": 15000,
+      "self_play": {
+        "evaluated_runs": 933,
+        "mean_floor": 20.88,
+        "worst_floor": 6,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 64,
+        "act1_clears": 547,
+        "act2_clears": 23,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 933,
+        "error": 67
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.7017,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.712,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7224,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7071,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6844,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 641,
+        "samples": 234519,
+        "runs": 12000,
+        "held_out_var": 0.9064,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6557,
+        "mean_spread": 0.1991
+      }
+    },
+    {
+      "generation": 16,
+      "training_runs": 16000,
+      "self_play": {
+        "evaluated_runs": 924,
+        "mean_floor": 21.18,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 58,
+        "act1_clears": 559,
+        "act2_clears": 29,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 924,
+        "error": 76
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6359,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6261,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.625,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6282,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6091,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 629,
+        "samples": 234913,
+        "runs": 12000,
+        "held_out_var": 0.7835,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5766,
+        "mean_spread": 0.198
+      }
+    },
+    {
+      "generation": 17,
+      "training_runs": 17000,
+      "self_play": {
+        "evaluated_runs": 935,
+        "mean_floor": 21.16,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 65,
+        "act1_clears": 564,
+        "act2_clears": 30,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 935,
+        "error": 65
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.5943,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5915,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5864,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.597,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5895,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 632,
+        "samples": 234932,
+        "runs": 12000,
+        "held_out_var": 0.7203,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5427,
+        "mean_spread": 0.2001
+      }
+    },
+    {
+      "generation": 18,
+      "training_runs": 18000,
+      "self_play": {
+        "evaluated_runs": 933,
+        "mean_floor": 21.27,
+        "worst_floor": 6,
+        "p10_floor": 13,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 67,
+        "act1_clears": 573,
+        "act2_clears": 26,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 933,
+        "error": 67
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6398,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6488,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6442,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6392,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6541,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 631,
+        "samples": 234925,
+        "runs": 12000,
+        "held_out_var": 0.8348,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5971,
+        "mean_spread": 0.1983
+      }
+    },
+    {
+      "generation": 19,
+      "training_runs": 19000,
+      "self_play": {
+        "evaluated_runs": 944,
+        "mean_floor": 21.67,
+        "worst_floor": 5,
+        "p10_floor": 14,
+        "median_floor": 22.0,
+        "best_floor": 46,
+        "early_deaths": 48,
+        "act1_clears": 603,
+        "act2_clears": 33,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 944,
+        "error": 56
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.7291,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7277,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7522,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7105,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7329,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 635,
+        "samples": 235344,
+        "runs": 12000,
+        "held_out_var": 0.9215,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6819,
+        "mean_spread": 0.1987
+      }
+    },
+    {
+      "generation": 20,
+      "training_runs": 20000,
+      "self_play": {
+        "evaluated_runs": 924,
+        "mean_floor": 21.54,
+        "worst_floor": 5,
+        "p10_floor": 14,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 56,
+        "act1_clears": 575,
+        "act2_clears": 28,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 924,
+        "error": 76
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.605,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6262,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6332,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6301,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6322,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 644,
+        "samples": 235592,
+        "runs": 12000,
+        "held_out_var": 0.7756,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5777,
+        "mean_spread": 0.1969
+      }
+    },
+    {
+      "generation": 21,
+      "training_runs": 21000,
+      "self_play": {
+        "evaluated_runs": 929,
+        "mean_floor": 21.07,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 71,
+        "act1_clears": 562,
+        "act2_clears": 29,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 929,
+        "error": 71
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.7099,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7107,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7046,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6913,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7008,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 649,
+        "samples": 235432,
+        "runs": 12000,
+        "held_out_var": 0.9185,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.657,
+        "mean_spread": 0.194
+      }
+    },
+    {
+      "generation": 22,
+      "training_runs": 22000,
+      "self_play": {
+        "evaluated_runs": 943,
+        "mean_floor": 21.28,
+        "worst_floor": 2,
+        "p10_floor": 13,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 64,
+        "act1_clears": 580,
+        "act2_clears": 36,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 943,
+        "error": 57
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6636,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6723,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6863,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6868,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6756,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 647,
+        "samples": 235374,
+        "runs": 12000,
+        "held_out_var": 0.8438,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6303,
+        "mean_spread": 0.1936
+      }
+    },
+    {
+      "generation": 23,
+      "training_runs": 23000,
+      "self_play": {
+        "evaluated_runs": 939,
+        "mean_floor": 21.38,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 75,
+        "act1_clears": 590,
+        "act2_clears": 30,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 939,
+        "error": 61
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.7124,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6784,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6824,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6719,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6845,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 644,
+        "samples": 235599,
+        "runs": 12000,
+        "held_out_var": 0.8593,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6408,
+        "mean_spread": 0.1908
+      }
+    },
+    {
+      "generation": 24,
+      "training_runs": 24000,
+      "self_play": {
+        "evaluated_runs": 929,
+        "mean_floor": 21.46,
+        "worst_floor": 5,
+        "p10_floor": 14,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 47,
+        "act1_clears": 571,
+        "act2_clears": 37,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 929,
+        "error": 71
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6607,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6436,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6593,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6661,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.669,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 646,
+        "samples": 235776,
+        "runs": 12000,
+        "held_out_var": 0.8694,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6134,
+        "mean_spread": 0.1945
+      }
+    },
+    {
+      "generation": 25,
+      "training_runs": 25000,
+      "self_play": {
+        "evaluated_runs": 491,
+        "mean_floor": 21.79,
+        "worst_floor": 2,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 33,
+        "act1_clears": 311,
+        "act2_clears": 16,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 491,
+        "error": 509
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6921,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7048,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6862,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6892,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6736,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 648,
+        "samples": 235771,
+        "runs": 12000,
+        "held_out_var": 0.8799,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6388,
+        "mean_spread": 0.2007
+      }
+    },
+    {
+      "generation": 26,
+      "training_runs": 26000,
+      "self_play": {
+        "evaluated_runs": 938,
+        "mean_floor": 21.5,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 64,
+        "act1_clears": 586,
+        "act2_clears": 38,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 938,
+        "error": 62
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.677,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6592,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6564,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6724,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6814,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 658,
+        "samples": 236035,
+        "runs": 12000,
+        "held_out_var": 0.8852,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6228,
+        "mean_spread": 0.1944
+      }
+    },
+    {
+      "generation": 27,
+      "training_runs": 27000,
+      "self_play": {
+        "evaluated_runs": 955,
+        "mean_floor": 21.86,
+        "worst_floor": 5,
+        "p10_floor": 14,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 46,
+        "act1_clears": 616,
+        "act2_clears": 37,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 955,
+        "error": 45
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6611,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6483,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6611,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6589,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6573,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 657,
+        "samples": 236582,
+        "runs": 12000,
+        "held_out_var": 0.849,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6112,
+        "mean_spread": 0.1949
+      }
+    },
+    {
+      "generation": 28,
+      "training_runs": 28000,
+      "self_play": {
+        "evaluated_runs": 943,
+        "mean_floor": 21.45,
+        "worst_floor": 5,
+        "p10_floor": 13,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 61,
+        "act1_clears": 598,
+        "act2_clears": 27,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 943,
+        "error": 57
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6824,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6704,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6649,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6657,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6747,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 648,
+        "samples": 237009,
+        "runs": 12000,
+        "held_out_var": 0.9079,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6243,
+        "mean_spread": 0.1953
+      }
+    },
+    {
+      "generation": 29,
+      "training_runs": 29000,
+      "self_play": {
+        "evaluated_runs": 939,
+        "mean_floor": 21.34,
+        "worst_floor": 6,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 58,
+        "act1_clears": 567,
+        "act2_clears": 32,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 939,
+        "error": 61
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6408,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6417,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6335,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6267,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6258,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 649,
+        "samples": 237357,
+        "runs": 12000,
+        "held_out_var": 0.795,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5874,
+        "mean_spread": 0.1922
+      }
+    },
+    {
+      "generation": 30,
+      "training_runs": 30000,
+      "self_play": {
+        "evaluated_runs": 948,
+        "mean_floor": 21.3,
+        "worst_floor": 4,
+        "p10_floor": 14,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 60,
+        "act1_clears": 577,
+        "act2_clears": 24,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 948,
+        "error": 52
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6449,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6708,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6382,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6492,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6485,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 639,
+        "samples": 237409,
+        "runs": 12000,
+        "held_out_var": 0.8356,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.601,
+        "mean_spread": 0.1981
+      }
+    },
+    {
+      "generation": 31,
+      "training_runs": 31000,
+      "self_play": {
+        "evaluated_runs": 910,
+        "mean_floor": 21.42,
+        "worst_floor": 6,
+        "p10_floor": 14,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 59,
+        "act1_clears": 561,
+        "act2_clears": 27,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 910,
+        "error": 90
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6748,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6651,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6716,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6786,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6677,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 639,
+        "samples": 237699,
+        "runs": 12000,
+        "held_out_var": 0.8705,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.626,
+        "mean_spread": 0.1912
+      }
+    },
+    {
+      "generation": 32,
+      "training_runs": 32000,
+      "self_play": {
+        "evaluated_runs": 943,
+        "mean_floor": 21.21,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 70,
+        "act1_clears": 586,
+        "act2_clears": 24,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 943,
+        "error": 57
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6932,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7003,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6857,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6923,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6807,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 630,
+        "samples": 237376,
+        "runs": 12000,
+        "held_out_var": 0.9041,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6474,
+        "mean_spread": 0.1873
+      }
+    },
+    {
+      "generation": 33,
+      "training_runs": 33000,
+      "self_play": {
+        "evaluated_runs": 928,
+        "mean_floor": 21.91,
+        "worst_floor": 5,
+        "p10_floor": 13,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 54,
+        "act1_clears": 600,
+        "act2_clears": 44,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 928,
+        "error": 72
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.647,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6451,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6736,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6403,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6469,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 624,
+        "samples": 237509,
+        "runs": 12000,
+        "held_out_var": 0.8686,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6031,
+        "mean_spread": 0.1962
+      }
+    },
+    {
+      "generation": 34,
+      "training_runs": 34000,
+      "self_play": {
+        "evaluated_runs": 922,
+        "mean_floor": 21.62,
+        "worst_floor": 2,
+        "p10_floor": 12,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 67,
+        "act1_clears": 586,
+        "act2_clears": 38,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 922,
+        "error": 78
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6938,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.691,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6811,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6761,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6841,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 621,
+        "samples": 237930,
+        "runs": 12000,
+        "held_out_var": 0.8756,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.633,
+        "mean_spread": 0.2065
+      }
+    },
+    {
+      "generation": 35,
+      "training_runs": 35000,
+      "self_play": {
+        "evaluated_runs": 936,
+        "mean_floor": 21.12,
+        "worst_floor": 4,
+        "p10_floor": 12,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 60,
+        "act1_clears": 561,
+        "act2_clears": 27,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 936,
+        "error": 64
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6293,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6423,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6414,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6334,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6354,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 627,
+        "samples": 237874,
+        "runs": 12000,
+        "held_out_var": 0.7848,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5898,
+        "mean_spread": 0.1938
+      }
+    },
+    {
+      "generation": 36,
+      "training_runs": 36000,
+      "self_play": {
+        "evaluated_runs": 935,
+        "mean_floor": 21.56,
+        "worst_floor": 5,
+        "p10_floor": 14,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 55,
+        "act1_clears": 593,
+        "act2_clears": 36,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 935,
+        "error": 65
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6696,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6394,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6762,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6851,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6614,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 622,
+        "samples": 238003,
+        "runs": 12000,
+        "held_out_var": 0.8729,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6192,
+        "mean_spread": 0.1978
+      }
+    },
+    {
+      "generation": 37,
+      "training_runs": 37000,
+      "self_play": {
+        "evaluated_runs": 948,
+        "mean_floor": 21.29,
+        "worst_floor": 5,
+        "p10_floor": 13,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 52,
+        "act1_clears": 577,
+        "act2_clears": 26,
+        "victories": 1,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 947,
+        "error": 52,
+        "victory": 1
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6062,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6235,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.618,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6225,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6226,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 619,
+        "samples": 238031,
+        "runs": 12000,
+        "held_out_var": 0.7991,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5707,
+        "mean_spread": 0.1951
+      }
+    },
+    {
+      "generation": 38,
+      "training_runs": 38000,
+      "self_play": {
+        "evaluated_runs": 933,
+        "mean_floor": 21.43,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 70,
+        "act1_clears": 578,
+        "act2_clears": 35,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 933,
+        "error": 67
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6766,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6676,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6522,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6813,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6615,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 618,
+        "samples": 237524,
+        "runs": 12000,
+        "held_out_var": 0.8048,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6187,
+        "mean_spread": 0.2002
+      }
+    },
+    {
+      "generation": 39,
+      "training_runs": 39000,
+      "self_play": {
+        "evaluated_runs": 945,
+        "mean_floor": 21.34,
+        "worst_floor": 5,
+        "p10_floor": 11,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 78,
+        "act1_clears": 598,
+        "act2_clears": 40,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 945,
+        "error": 55
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.639,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6408,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6381,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6525,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6249,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 619,
+        "samples": 237347,
+        "runs": 12000,
+        "held_out_var": 0.7933,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5914,
+        "mean_spread": 0.1962
+      }
+    },
+    {
+      "generation": 40,
+      "training_runs": 40000,
+      "self_play": {
+        "evaluated_runs": 941,
+        "mean_floor": 21.45,
+        "worst_floor": 3,
+        "p10_floor": 13,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 58,
+        "act1_clears": 599,
+        "act2_clears": 30,
+        "victories": 1,
+        "errors": 0
+      },
+      "statuses": {
+        "error": 59,
+        "defeat": 940,
+        "victory": 1
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6703,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6698,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6613,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6589,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6671,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 616,
+        "samples": 237030,
+        "runs": 12000,
+        "held_out_var": 0.8261,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6165,
+        "mean_spread": 0.2002
+      }
+    },
+    {
+      "generation": 41,
+      "training_runs": 41000,
+      "self_play": {
+        "evaluated_runs": 927,
+        "mean_floor": 21.36,
+        "worst_floor": 3,
+        "p10_floor": 11,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 74,
+        "act1_clears": 585,
+        "act2_clears": 33,
+        "victories": 1,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 926,
+        "error": 73,
+        "victory": 1
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.767,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7899,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7919,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7819,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7747,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 618,
+        "samples": 237117,
+        "runs": 12000,
+        "held_out_var": 1.0065,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.7319,
+        "mean_spread": 0.1997
+      }
+    },
+    {
+      "generation": 42,
+      "training_runs": 42000,
+      "self_play": {
+        "evaluated_runs": 923,
+        "mean_floor": 21.51,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 63,
+        "act1_clears": 584,
+        "act2_clears": 32,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 923,
+        "error": 77
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.7081,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7189,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7445,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7056,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.706,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 617,
+        "samples": 237151,
+        "runs": 12000,
+        "held_out_var": 0.9158,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6683,
+        "mean_spread": 0.1972
+      }
+    },
+    {
+      "generation": 43,
+      "training_runs": 43000,
+      "self_play": {
+        "evaluated_runs": 928,
+        "mean_floor": 21.13,
+        "worst_floor": 6,
+        "p10_floor": 12,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 73,
+        "act1_clears": 568,
+        "act2_clears": 35,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 928,
+        "error": 72
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.7255,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7266,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7226,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7213,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7467,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 613,
+        "samples": 236963,
+        "runs": 12000,
+        "held_out_var": 0.9264,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6817,
+        "mean_spread": 0.1945
+      }
+    },
+    {
+      "generation": 44,
+      "training_runs": 44000,
+      "self_play": {
+        "evaluated_runs": 933,
+        "mean_floor": 21.56,
+        "worst_floor": 5,
+        "p10_floor": 14,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 49,
+        "act1_clears": 601,
+        "act2_clears": 22,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 933,
+        "error": 67
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.642,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6438,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6676,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6668,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6597,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 622,
+        "samples": 237044,
+        "runs": 12000,
+        "held_out_var": 0.8516,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6056,
+        "mean_spread": 0.201
+      }
+    },
+    {
+      "generation": 45,
+      "training_runs": 45000,
+      "self_play": {
+        "evaluated_runs": 929,
+        "mean_floor": 21.5,
+        "worst_floor": 5,
+        "p10_floor": 13,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 61,
+        "act1_clears": 570,
+        "act2_clears": 34,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 929,
+        "error": 71
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6682,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6796,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6718,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6694,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6512,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 621,
+        "samples": 237327,
+        "runs": 12000,
+        "held_out_var": 0.8662,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6202,
+        "mean_spread": 0.1962
+      }
+    },
+    {
+      "generation": 46,
+      "training_runs": 46000,
+      "self_play": {
+        "evaluated_runs": 934,
+        "mean_floor": 21.66,
+        "worst_floor": 2,
+        "p10_floor": 12,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 61,
+        "act1_clears": 593,
+        "act2_clears": 32,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 934,
+        "error": 66
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.671,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6678,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6673,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6683,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6741,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 616,
+        "samples": 237223,
+        "runs": 12000,
+        "held_out_var": 0.8523,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6209,
+        "mean_spread": 0.1984
+      }
+    },
+    {
+      "generation": 47,
+      "training_runs": 47000,
+      "self_play": {
+        "evaluated_runs": 941,
+        "mean_floor": 21.41,
+        "worst_floor": 3,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 60,
+        "act1_clears": 577,
+        "act2_clears": 34,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 941,
+        "error": 59
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6666,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6537,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6658,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.672,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6422,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 622,
+        "samples": 237019,
+        "runs": 12000,
+        "held_out_var": 0.8412,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6079,
+        "mean_spread": 0.2075
+      }
+    },
+    {
+      "generation": 48,
+      "training_runs": 48000,
+      "self_play": {
+        "evaluated_runs": 925,
+        "mean_floor": 21.07,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 55,
+        "act1_clears": 541,
+        "act2_clears": 25,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 925,
+        "error": 75
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6333,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6185,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6305,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6439,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6274,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 630,
+        "samples": 236982,
+        "runs": 12000,
+        "held_out_var": 0.7925,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5828,
+        "mean_spread": 0.1977
+      }
+    },
+    {
+      "generation": 49,
+      "training_runs": 49000,
+      "self_play": {
+        "evaluated_runs": 930,
+        "mean_floor": 21.68,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22.0,
+        "best_floor": 48,
+        "early_deaths": 56,
+        "act1_clears": 597,
+        "act2_clears": 37,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 930,
+        "error": 70
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6671,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6625,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6694,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6874,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6803,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 635,
+        "samples": 236979,
+        "runs": 12000,
+        "held_out_var": 0.8577,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6228,
+        "mean_spread": 0.2026
+      }
+    },
+    {
+      "generation": 50,
+      "training_runs": 50000,
+      "self_play": {
+        "evaluated_runs": 945,
+        "mean_floor": 21.64,
+        "worst_floor": 5,
+        "p10_floor": 14,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 54,
+        "act1_clears": 602,
+        "act2_clears": 37,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 945,
+        "error": 55
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6148,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6161,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6343,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6125,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6257,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 627,
+        "samples": 237377,
+        "runs": 12000,
+        "held_out_var": 0.7925,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.573,
+        "mean_spread": 0.1953
+      }
+    },
+    {
+      "generation": 51,
+      "training_runs": 51000,
+      "self_play": {
+        "evaluated_runs": 906,
+        "mean_floor": 21.34,
+        "worst_floor": 6,
+        "p10_floor": 12,
+        "median_floor": 22.0,
+        "best_floor": 46,
+        "early_deaths": 66,
+        "act1_clears": 548,
+        "act2_clears": 36,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 906,
+        "error": 94
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6525,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6344,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6564,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6567,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6335,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 643,
+        "samples": 237278,
+        "runs": 12000,
+        "held_out_var": 0.8731,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5989,
+        "mean_spread": 0.1964
+      }
+    },
+    {
+      "generation": 52,
+      "training_runs": 52000,
+      "self_play": {
+        "evaluated_runs": 932,
+        "mean_floor": 20.96,
+        "worst_floor": 6,
+        "p10_floor": 12,
+        "median_floor": 22.0,
+        "best_floor": 45,
+        "early_deaths": 69,
+        "act1_clears": 565,
+        "act2_clears": 23,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 932,
+        "error": 68
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6784,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6935,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7089,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6732,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6789,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 651,
+        "samples": 236902,
+        "runs": 12000,
+        "held_out_var": 0.8654,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6384,
+        "mean_spread": 0.1974
+      }
+    },
+    {
+      "generation": 53,
+      "training_runs": 53000,
+      "self_play": {
+        "evaluated_runs": 465,
+        "mean_floor": 20.87,
+        "worst_floor": 7,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 43,
+        "early_deaths": 39,
+        "act1_clears": 275,
+        "act2_clears": 12,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 465,
+        "error": 535,
+        "error: Runner timed out waiting for a decision": 526,
+        "error: Repeated unchanged state: combat_play": 9
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6234,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6234,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.619,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6173,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6037,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 653,
+        "samples": 236658,
+        "runs": 12000,
+        "held_out_var": 0.7702,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5681,
+        "mean_spread": 0.2011
+      }
+    },
+    {
+      "generation": 54,
+      "training_runs": 54000,
+      "self_play": {
+        "evaluated_runs": 912,
+        "mean_floor": 21.55,
+        "worst_floor": 5,
+        "p10_floor": 14,
+        "median_floor": 22.0,
+        "best_floor": 46,
+        "early_deaths": 49,
+        "act1_clears": 583,
+        "act2_clears": 34,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 912,
+        "error": 88,
+        "error: Runner timed out waiting for a decision": 67,
+        "error: Repeated unchanged state: combat_play": 21
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6923,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6871,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6798,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.699,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6854,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 659,
+        "samples": 236894,
+        "runs": 12000,
+        "held_out_var": 0.9029,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6431,
+        "mean_spread": 0.1944
+      }
+    },
+    {
+      "generation": 55,
+      "training_runs": 55000,
+      "self_play": {
+        "evaluated_runs": 926,
+        "mean_floor": 21.45,
+        "worst_floor": 2,
+        "p10_floor": 13,
+        "median_floor": 22.0,
+        "best_floor": 46,
+        "early_deaths": 59,
+        "act1_clears": 576,
+        "act2_clears": 23,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 926,
+        "error": 74,
+        "error: Runner timed out waiting for a decision": 56,
+        "error: Repeated unchanged state: combat_play": 18
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.5741,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5781,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5762,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5764,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5899,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 669,
+        "samples": 236926,
+        "runs": 12000,
+        "held_out_var": 0.7153,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5325,
+        "mean_spread": 0.1945
+      }
+    },
+    {
+      "generation": 56,
+      "training_runs": 56000,
+      "self_play": {
+        "evaluated_runs": 681,
+        "mean_floor": 21.27,
+        "worst_floor": 5,
+        "p10_floor": 12,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 47,
+        "act1_clears": 416,
+        "act2_clears": 20,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 681,
+        "error": 319,
+        "error: Runner timed out waiting for a decision": 300,
+        "error: Repeated unchanged state: combat_play": 19
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6684,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6543,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6712,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6654,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6688,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 670,
+        "samples": 236826,
+        "runs": 12000,
+        "held_out_var": 0.8518,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6169,
+        "mean_spread": 0.199
+      }
+    },
+    {
+      "generation": 57,
+      "training_runs": 57000,
+      "self_play": {
+        "evaluated_runs": 931,
+        "mean_floor": 21.3,
+        "worst_floor": 2,
+        "p10_floor": 13,
+        "median_floor": 22,
+        "best_floor": 48,
+        "early_deaths": 60,
+        "act1_clears": 570,
+        "act2_clears": 25,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 931,
+        "error": 69,
+        "error: Runner timed out waiting for a decision": 54,
+        "error: Repeated unchanged state: combat_play": 15
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.6599,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6553,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.6826,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.669,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.7041,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 668,
+        "samples": 236981,
+        "runs": 12000,
+        "held_out_var": 0.8896,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.6272,
+        "mean_spread": 0.1948
+      }
+    },
+    {
+      "generation": 58,
+      "training_runs": 58000,
+      "self_play": {
+        "evaluated_runs": 385,
+        "mean_floor": 21.53,
+        "worst_floor": 5,
+        "p10_floor": 14,
+        "median_floor": 22,
+        "best_floor": 44,
+        "early_deaths": 23,
+        "act1_clears": 247,
+        "act2_clears": 8,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "error": 615,
+        "error: Runner timed out waiting for a decision": 608,
+        "defeat": 385,
+        "error: Repeated unchanged state: combat_play": 7
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.5503,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5566,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5484,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5403,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5531,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 640,
+        "samples": 241850,
+        "runs": 12000,
+        "held_out_var": 0.7123,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.5117,
+        "mean_spread": 0.1753
+      }
+    },
+    {
+      "generation": 59,
+      "training_runs": 59000,
+      "self_play": {
+        "evaluated_runs": 971,
+        "mean_floor": 21.79,
+        "worst_floor": 6,
+        "p10_floor": 14,
+        "median_floor": 22,
+        "best_floor": 45,
+        "early_deaths": 57,
+        "act1_clears": 632,
+        "act2_clears": 2,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 971,
+        "error": 29,
+        "error: Repeated unchanged state: combat_play": 29
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.509,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5182,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.4885,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.4989,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.5127,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 631,
+        "samples": 242213,
+        "runs": 12000,
+        "held_out_var": 0.6359,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.4672,
+        "mean_spread": 0.1748
+      }
+    },
+    {
+      "generation": 60,
+      "training_runs": 60000,
+      "self_play": {
+        "evaluated_runs": 993,
+        "mean_floor": 23.46,
+        "worst_floor": 6,
+        "p10_floor": 17,
+        "median_floor": 23,
+        "best_floor": 45,
+        "early_deaths": 27,
+        "act1_clears": 711,
+        "act2_clears": 7,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 993,
+        "error": 7,
+        "error: Repeated unchanged state: combat_play": 7
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.4792,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.481,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.4775,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.4834,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.4818,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 619,
+        "samples": 245485,
+        "runs": 12000,
+        "held_out_var": 0.6151,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.4463,
+        "mean_spread": 0.1647
+      }
+    },
+    {
+      "generation": 61,
+      "training_runs": 61000,
+      "self_play": {
+        "evaluated_runs": 571,
+        "mean_floor": 22.11,
+        "worst_floor": 6,
+        "p10_floor": 14,
+        "median_floor": 23,
+        "best_floor": 48,
+        "early_deaths": 25,
+        "act1_clears": 379,
+        "act2_clears": 3,
+        "victories": 0,
+        "errors": 0
+      },
+      "statuses": {
+        "defeat": 571,
+        "error": 429,
+        "error: fight skipped: Elite at act 1 floor 13 ended aft": 4,
+        "error: fight skipped: Boss at act 1 floor 17 ended afte": 360,
+        "error: fight skipped: Boss at act 2 floor 16 ended afte": 32,
+        "error: fight skipped: Elite at act 1 floor 12 ended aft": 2,
+        "error: fight skipped: Elite at act 1 floor 11 ended aft": 4,
+        "error: fight skipped: Elite at act 1 floor 15 ended aft": 6,
+        "error: Repeated unchanged state: combat_play": 3,
+        "error: fight skipped: Boss at act 3 floor 15 ended afte": 1,
+        "error: fight skipped: Elite at act 1 floor 14 ended aft": 7,
+        "error: fight skipped: Elite at act 1 floor 8 ended afte": 5,
+        "error: fight skipped: Elite at act 2 floor 11 ended aft": 2,
+        "error: fight skipped: Elite at act 2 floor 7 ended afte": 1,
+        "error: fight skipped: Elite at act 2 floor 13 ended aft": 1,
+        "error: fight skipped: Elite at act 2 floor 14 ended aft": 1
+      },
+      "fit": {
+        "kind": "deep_ensemble",
+        "members": [
+          {
+            "held_out_mse": 0.4708,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.4763,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.4755,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.4706,
+            "epoch": 1
+          },
+          {
+            "held_out_mse": 0.4825,
+            "epoch": 1
+          }
+        ],
+        "hidden": 256,
+        "features": 620,
+        "samples": 245953,
+        "runs": 12000,
+        "held_out_var": 0.6023,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "held_out_mse": 0.4406,
+        "mean_spread": 0.1652
+      }
+    }
+  ],
+  "last_fit": {
+    "kind": "deep_ensemble",
+    "members": [
+      {
+        "held_out_mse": 0.4708,
+        "epoch": 1
+      },
+      {
+        "held_out_mse": 0.4763,
+        "epoch": 1
+      },
+      {
+        "held_out_mse": 0.4755,
+        "epoch": 1
+      },
+      {
+        "held_out_mse": 0.4706,
+        "epoch": 1
+      },
+      {
+        "held_out_mse": 0.4825,
+        "epoch": 1
+      }
+    ],
+    "hidden": 256,
+    "features": 620,
+    "samples": 245953,
+    "runs": 12000,
+    "held_out_var": 0.6023,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "held_out_mse": 0.4406,
+    "mean_spread": 0.1652
+  }
+}

@@ -153,7 +153,7 @@ def read_response(messages, log):
 
 
 def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, metadata=None, observe=None,
-             persist=True, keep_trace=True):
+             persist=True, keep_trace=True, fetch_map=False):
     """Play one seeded run. With persist=False the run folder is deleted afterwards;
     with keep_trace=False only its summary is kept."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -266,6 +266,13 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                 repeated[signature] += 1
                 if repeated[signature] >= 8:
                     raise RuntimeError(f"Repeated unchanged state: {state.get('decision')}")
+                if fetch_map and state.get("decision") == "map_select":
+                    # Give the policy the whole act map, not only the next nodes.
+                    child.stdin.write(json.dumps({"cmd": "get_map"}) + "\n")
+                    child.stdin.flush()
+                    full_map = read_response(messages, log)
+                    if full_map.get("type") == "map":
+                        state = {**state, "map": full_map}
                 request = decide(state, rng)
                 # Some engine actions are silently ignored (for example a few event
                 # options). When a state repeats, try an action not yet tried here.

@@ -17,7 +17,7 @@ def game_score(run):
 
 def play_all(make_decide, seeds, workers=6, policy="compare"):
     def one(seed):
-        return practice(seed, 6000, policy=policy, decide=make_decide(), persist=False)
+        return practice(seed, 6000, policy=policy, decide=make_decide(), persist=False, fetch_map=True)
     with ThreadPoolExecutor(workers) as executor:
         return list(executor.map(one, seeds))
 

@@ -37,7 +37,7 @@ def main():
         log.append((state, request))
         return request
 
-    run = practice(args.seed, 6000, policy="inspect", decide=decide, persist=False)
+    run = practice(args.seed, 6000, policy="inspect", decide=decide, persist=False, fetch_map=True)
     for state, request in log:
         context = state.get("context") or {}
         if args.act and context.get("act") != args.act:

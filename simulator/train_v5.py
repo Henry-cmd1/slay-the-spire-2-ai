@@ -80,6 +80,7 @@ def read_json(path, default):
 def play(seed, params, learned, explore, phase, checkpoint, persist, keep_trace=True):
     agent = agent_v5.Agent(params, learned, explore)
     run = practice(seed, 6000, policy=POLICY, decide=agent.decide, persist=persist, keep_trace=keep_trace,
+                   fetch_map=True,
                    metadata={"phase": phase, "checkpoint": checkpoint})
     return run, agent.picks
 

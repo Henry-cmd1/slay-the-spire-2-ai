@@ -69,6 +69,11 @@ DEFAULTS = {
     # Fight-length scoring (see turn_planner.fight_outcome)
     "fight_model": 1.0, "future_weight": 1.6, "future_block": 0.4, "intent_weight": 0.5,
     "dpt_scale": 1.0, "hit_base": 9.0, "hit_per_act": 5.0,
+    # Map path planning (fractions of max HP and value points)
+    "path_planning": 0.0, "path_loss_monster": 0.09, "path_loss_elite": 0.2, "path_act_loss": 0.6,
+    "path_gain_monster": 1.0, "path_gain_elite": 3.0, "path_gain_unknown": 1.2, "path_gain_treasure": 2.5,
+    "path_gain_shop": 1.5, "path_gain_smith": 1.5, "path_rest_heal": 0.5, "path_death": 20.0,
+    "path_boss_hp": 8.0,
 }
 
 
@@ -300,8 +305,62 @@ class Agent:
         return action("select_cards", indices=",".join(str(c["index"]) for c in ranked[:count]))
 
     # ----- map, rests and events -----
+    def plan_path(self, state):
+        """Pick the next node by looking at every path to the boss on the full map.
+
+        Each room changes HP by an expected amount and gives an expected gain (cards,
+        relics, gold, upgrades). A path is worth its gains plus how healthy it reaches the
+        boss, with a large penalty for paths that are expected to run out of HP.
+        """
+        p = self.p
+        player = state["player"]
+        act = state["context"].get("act", 1)
+        max_hp = max(1, player["max_hp"])
+        nodes = {(n["col"], n["row"]): n for row in state["map"]["rows"] for n in row}
+        scale = 1 + p["path_act_loss"] * (act - 1)
+        loss = {"Monster": p["path_loss_monster"] * scale, "Elite": p["path_loss_elite"] * scale,
+                "Unknown": 0.5 * p["path_loss_monster"] * scale}
+        gain = {"Monster": p["path_gain_monster"], "Elite": p["path_gain_elite"],
+                "Unknown": p["path_gain_unknown"], "Treasure": p["path_gain_treasure"],
+                "Shop": p["path_gain_shop"] if player["gold"] >= p["shop_gold"] else 0.0}
+        memo = {}
+
+        def best(key, hp):
+            hp = max(0.0, min(1.0, hp))
+            memo_key = (key, round(hp * 20))
+            if memo_key in memo:
+                return memo[memo_key]
+            node = nodes.get(key)
+            kind = node["type"] if node else "Boss"
+            value = gain.get(kind, 0.0)
+            if kind == "RestSite":
+                if hp < p["heal_fraction"]:
+                    hp += 0.3
+                    value += p["path_rest_heal"]
+                else:
+                    value += p["path_gain_smith"]
+            hp -= loss.get(kind, 0.0)
+            if hp <= 0.05:
+                value -= p["path_death"]
+            children = [(c["col"], c["row"]) for c in (node or {}).get("children", [])]
+            if children:
+                value += max(best(child, hp) for child in children)
+            else:
+                value += p["path_boss_hp"] * hp
+            memo[memo_key] = value
+            return value
+
+        start = player["hp"] / max_hp
+        return max(state["choices"], key=lambda c: best((c["col"], c["row"]), start))
+
     def map_select(self, state, rng):
         player = state["player"]
+        if state.get("map") and self.p["path_planning"] >= 0.5:
+            try:
+                node = self.plan_path(state)
+                return action("select_map_node", col=node["col"], row=node["row"])
+            except (KeyError, TypeError, ValueError, RecursionError):
+                pass
         p = self.p
         healthy = player["hp"] >= p["elite_hp_fraction"] * player["max_hp"]
         priority = {"RestSite": p["map_rest"], "Treasure": p["map_treasure"],

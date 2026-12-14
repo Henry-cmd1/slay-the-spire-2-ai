@@ -189,6 +189,8 @@ def self_play(executor, net, model, runs_per_generation, batch):
         for done, future in enumerate(futures, 1):
             run, snapshots = future.result()
             statuses[run["status"]] += 1
+            if run["status"] == "error":
+                statuses["error: " + (run.get("error") or "")[:48]] += 1
             if run["status"] in ("defeat", "victory"):
                 score = round(game_score(run), 4)
                 finished.append(run)

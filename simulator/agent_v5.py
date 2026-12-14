@@ -66,7 +66,7 @@ DEFAULTS = {
     "buy_potions": 1.0, "heal_fraction": 0.55, "boss_heal_fraction": 0.8, "elite_hp_fraction": 0.7,
     "elite_bonus": 3.0, "potion_danger": 0.35, "potion_elite": 1.0,
     # Use a potion in any fight when the belt is full (a new one would be wasted) or HP is low.
-    "potion_full": 0.0, "minion_aware": 0.0, "minion_kill": 0.3, "potion_low_hp": 0.0,
+    "potion_full": 0.0, "minion_aware": 0.0, "combat_model": 0.0, "cm_weight": 1.2, "cm_kill": 0.25, "minion_kill": 0.3, "potion_low_hp": 0.0,
     "power_default": 5.0, "power_length": 1.0,
     # Fight-length scoring (see turn_planner.fight_outcome)
     "fight_model": 1.0, "future_weight": 1.6, "future_block": 0.4, "intent_weight": 0.5,

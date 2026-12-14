@@ -75,7 +75,25 @@ def fight_outcome(turn, start, enemies, hp, p):
             + p["kill_bonus"] * kills + turn.bonus)
 
 
+def learned_outcome(turn, start, enemies, hp, p, model):
+    """v7: the rest-of-fight HP cost comes from the learned combat model."""
+    import combat_model
+    x = combat_model.features(turn, p["_state"], p)
+    unblocked = x[combat_model.NAMES.index("unblocked")] * 20
+    # A won fight costs nothing more; otherwise at least this turn's unblocked damage.
+    cost = 0.0 if not any(h > 0 for h in turn.health) else max(unblocked, model(x))
+    lethal = 100 if turn.self_loss + unblocked >= hp else 0
+    kills = sum(final <= 0 < initial for initial, final in zip(start.health, turn.health))
+    return -p["cm_weight"] * cost - lethal + p["cm_kill"] * p["kill_bonus"] * kills + turn.bonus
+
+
 def outcome(turn, start, enemies, hp, p=DEFAULTS):
+    if p.get("_combat_model") is not None:
+        learned = learned_outcome(turn, start, enemies, hp, p, p["_combat_model"])
+        blend = p.get("cm_blend", 1.0)
+        if blend >= 1:
+            return learned
+        return blend * learned + (1 - blend) * fight_outcome(turn, start, enemies, hp, p)
     if p.get("fight_model"):
         return fight_outcome(turn, start, enemies, hp, p)
     incoming = sum(int(incoming_damage(enemy) * (0.75 if turn.weak[i] else 1))
@@ -148,6 +166,11 @@ def rank_turn(state, actions, p=DEFAULTS):
     start = Turn(state["energy"], player["block"], tuple(e["hp"] for e in enemies),
                  tuple(e["block"] for e in enemies), (False,) * len(enemies),
                  (False,) * len(enemies), frozenset())
+    if p.get("combat_model", 0) >= 0.5:
+        import combat_model
+        model = combat_model.load(combat_model.model_path())
+        if model is not None:
+            p = {**p, "_state": state, "_combat_model": model}
     initial = outcome(start, start, enemies, player["hp"], p)
     scores = []
     for request in actions:

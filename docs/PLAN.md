@@ -5,7 +5,7 @@ researches, and plans the next one, including its training budget. The ROG threa
 trains what is planned here. The reasoning and history behind this plan are in
 `docs/PLANNING_LOG.md`; sources are in `docs/RESEARCH.md`.
 
-Updated 2026-12-14, before v9. Champion: v7 (score 2.12, Act 1 boss 72%, Act 2 boss 4%).
+Updated 2026-12-14. Champion on the fixed runner (512 seeds): v7 with the elite-avoidance rule, score 2.118, Act 1 boss 73%, Act 2 boss 2/496. (Earlier figures of 2.12 and Act 2 boss 4% came from a runner bug.)
 
 ## Long-term roadmap
 
@@ -137,6 +137,10 @@ not by score, and they do not count as the "one unproven change" of a step.
    planner on held-out decisions (target > 85% top-1) and run it on the bench as a side check.
 
 ### Stop rule
+
+**Fixed-runner baseline (512 seeds):** old champion 1.899, Act 1 boss 63%, Act 2 boss 0/496, Act 2
+hallway death 18.1%, Act 2 elite 50.6%; with the elite rule (adopted) 2.118, Act 1 boss 73%, Act 2
+boss 2/496, Act 2 hallway death 18.7%.
 
 Baselines before commit c53901e are inflated (Kaiser Crab and possibly other fights were
 skipped by a runner bug, so Act 2 boss counts and Act 3 scores count fights never played). Every

@@ -127,6 +127,16 @@ def stage_runner():
         "    public static Vector2I One { get; } = new(1, 1);\n",
     )])
     simulator = BUILD / "src/Sts2Headless/RunSimulator.cs"
+    # Stopgap for a timing race under full CPU load (found by the optimization thread): bounded
+    # waits for background game steps (100 x 10 ms and similar) gave up after 1-3 s and returned a
+    # half-finished state. Every such loop exits early when the step completes, so a 5x larger
+    # bound costs nothing normally and only waits longer when the machine is busy.
+    content = simulator.read_text(encoding="utf-8")
+    pattern = re.compile(r"for \(int i = 0; i < (\d+); i\+\+\)(\s*\{\s*_syncCtx\.Pump\(\);)")
+    content, count = pattern.subn(lambda m: f"for (int i = 0; i < {int(m.group(1)) * 5}; i++){m.group(2)}", content)
+    if count < 8:
+        raise RuntimeError(f"Unexpected upstream source: only {count} pump-wait loops found")
+    simulator.write_text(content, encoding="utf-8")
     patch_source(simulator, [
         (
             "    private Dictionary<string, object?> DetectDecisionPoint()",

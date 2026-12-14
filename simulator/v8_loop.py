@@ -50,6 +50,8 @@ def step(name, args, log):
     log.write(f"[v8 loop {now()}] {name}: {' '.join(args)}\n")
     log.flush()
     env = {**os.environ, "SPIRE_RECORDS": str(LOCAL)}
+    if name == "generation":  # v10 data: the planner's combat decisions in self-play
+        env["SPIRE_COMBAT_LOG"] = str(ROOT / ".data" / "bc")
     process = subprocess.Popen([sys.executable, "-u", *args], cwd=ROOT / "simulator", stdout=log,
                                stderr=subprocess.STDOUT, env=env, **NO_WINDOW)
     last = 0.0
@@ -84,6 +86,7 @@ def main():
                                  "--tag", stamp]),
                 ("matchup data", ["matchup.py", "collect", "--games", "600", "--workers", WORKERS, "--tag", stamp]),
                 ("matchup fit", ["matchup.py", "fit"]),
+                ("combat imitation fit (GPU)", ["combat_bc.py"]),
             ]
             for name, args in steps:
                 if STOP.exists() or code_changed():

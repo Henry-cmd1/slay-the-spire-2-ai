@@ -6,6 +6,9 @@ estimates from exploratory card picks (see train_v5.py). The agent also removes
 cards and buys relics, cards and potions at shops, upgrades its best cards at rest
 sites, uses potions in hard fights, and resolves card selections by purpose.
 """
+import json
+import os
+import pathlib
 import re
 
 from full_run import action
@@ -45,6 +48,30 @@ CARD_PRIOR = {
     # Starters and statuses
     "Strike": 0.5, "Defend": 1.0, "Bash": 5.5,
 }
+# v10 data (docs/PLAN.md): with SPIRE_COMBAT_LOG=<folder>, every planner combat decision is
+# appended to <folder>/<pid>.jsonl (state, legal actions, planner scores, choice).
+COMBAT_LOG = os.environ.get("SPIRE_COMBAT_LOG")
+COMBAT_LOG_RATE = float(os.environ.get("SPIRE_COMBAT_LOG_RATE", "0.25"))
+_log_handle = []
+
+
+def log_decision(state, options, scores, choice):
+    import random as _random
+    if len(options) < 2 or _random.random() > COMBAT_LOG_RATE:
+        return
+    try:
+        import combat_v8
+        if not _log_handle:
+            folder = pathlib.Path(COMBAT_LOG)
+            folder.mkdir(parents=True, exist_ok=True)
+            _log_handle.append((folder / f"{os.getpid()}.jsonl").open("a", encoding="utf-8"))
+        row = {"s": combat_v8.compact(state), "a": [combat_v8.compact_action(o) for o in options],
+               "q": [round(float(x), 4) for x in scores], "c": options.index(choice)}
+        _log_handle[0].write(json.dumps(row, separators=(",", ":")) + "\n")
+    except Exception:  # logging must never break a game
+        pass
+
+
 # Cards worth removing first, from worst to least bad.
 REMOVE_ORDER = ("Curse", "Status", "Strike", "Defend")
 RELIC_PRIOR = {
@@ -205,6 +232,8 @@ class Agent:
         if p.get("q_net", 0) >= 0.5:
             scores = self.q_blend(state, options, scores)
         choice = options[max(range(len(options)), key=scores.__getitem__)]
+        if COMBAT_LOG:
+            log_decision(state, options, scores, choice)
         if choice["action"] == "play_card":
             card = next(c for c in state["hand"] if c["index"] == choice["args"]["card_index"])
             self.purpose = "worst" if base_name(card) in DISCARDING else "best"

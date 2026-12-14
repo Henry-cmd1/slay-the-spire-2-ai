@@ -246,13 +246,13 @@ def fit(paths, out, hidden=512, epochs=30, lr=1e-3, log=print):
             opt.step()
         model.eval()
         with torch.no_grad():
-            loss, out = loss_of(te)
-            p = torch.sigmoid(out[:, 0])
+            loss, pred = loss_of(te)
+            p = torch.sigmoid(pred[:, 0])
             alive = Dt[te] < 0.5
             stats = {"loss": round(float(loss), 4),
                      "death_brier": round(float(((p - Dt[te]) ** 2).mean()), 4),
                      "death_base_brier": round(float(((Dt[tr].mean() - Dt[te]) ** 2).mean()), 4),
-                     "hp_mse": round(float(((out[alive, 1] - Lt[te][alive]) ** 2).mean() * 400), 1),
+                     "hp_mse": round(float(((pred[alive, 1] - Lt[te][alive]) ** 2).mean() * 400), 1),
                      "hp_var": round(float(Lt[te][alive].var() * 400), 1)}
         if float(loss) < best[0]:
             linears = [l for l in model if isinstance(l, torch.nn.Linear)]

@@ -25,3 +25,8 @@ The wiki's elite page has mechanics but no numbers. All 13 elites it names (incl
 and encounters.json; the first move of Bygone Effigy (asleep) agrees. To check against the book/logs: Phrog Parasite spawns enemies after death
 (book has only INFECT/LASH), Skulking Colony's per-turn HP cap, Terror Eel's one-time stun, Decimillipede segment revival, Entomancer's Dazed on hit.
 Hallway monsters: not yet collected.
+
+## ROG notes (ascension explains the boss differences)
+The book is extracted at A0, so wiki conflicts come from ascension or build, not book errors: Vantom Dismember 26 at A0 and 30 at A5+; Soul Fysh Scream
+13 at A0 and 15 at A5+; Waterfall Giant HP 240 at A0 and 250 at A8+; Torch Head Amalgam opens with a 26 hit. Doormaker and Door do not exist in this
+build (Act 3 bosses: Aeonglass, Queen, Test Subject), so the wiki's Doormaker entry is from another build. Compare wiki values against the matching ascension only.

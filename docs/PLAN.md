@@ -128,6 +128,9 @@ unchanged design. Rules from now on:
 | 10 | **Learned combat network** (v10; behaviour cloning already training) | The main structural step | 3 days | fight bench |
 | 11 | **Top-player cloning** for non-combat choices (v11 start) | 3.68 M runs; cohort via API | 2 days | 512 seeds |
 | 13 | **Seed ladder** (above): replay the same seeds until won, learn from paired branches, distil, rotate | Henry's idea; unifies search and learning | 2 days after the summit stage 1 | learned seeds vs held-out seeds, 512 seeds |
+| 14 | **BC anchor loss during PPO** (AscensionAI): keep a KL/CE term toward the BC net (planner) with an auto-tuned weight | Their PPO ended at the heuristic's level (floor 15.4 vs 15.8) and capping the anchor regressed; the anchor is the mechanism behind Cadence rule 10 | 0.5 day inside v11 | bench parity at every round |
+| 15 | **Relabel macro heads when the combat player changes**: deck and shop values depend on how well the deck is played (CMcour: training one decision model against stale versions of the others) | v10 replaces the planner; every pick/shop/rest label (seed search, Rewind) was made with the old player | automatic: rerun labellers on stored seeds | 512 seeds after each combat swap |
+| 16 | **Per-card deck count input and position-invariant item scoring** (AscensionAI: counts needed for deck building; Balatro: item tokens scored by an intent dot product) | Deck-building heads must see exactly which cards are in the deck; shop/pick slots must not matter | in v11 design | held-out pick agreement, ablation |
 | 12 | **Reopen elites** with the path head once combat improves | Rule (a) helps only while combat is weak | 1 day | 512 seeds |
 
 Adding unproven changes still happens one at a time. Items 2, 3 and 4 touch different decisions, so

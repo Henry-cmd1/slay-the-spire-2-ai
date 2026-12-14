@@ -139,6 +139,31 @@ def stage_runner():
     simulator.write_text(content, encoding="utf-8")
     patch_source(simulator, [
         (
+            "                        if (!task.IsCompleted) task.Wait(2000);\n"
+            "                        _syncCtx.Pump();\n"
+            "                    }\n"
+            "                    catch (Exception ex) { Log($\"Event choose: {ex.Message}\"); }",
+            "                        if (!task.IsCompleted) task.Wait(2000);\n"
+            "                        _syncCtx.Pump();\n"
+            "                        // Settle (setup_headless.py): the option's task can finish before its card prompt\n"
+            "                        // is raised; looking too early made the same seed give different events.\n"
+            "                        int quiet = 0;\n"
+            "                        for (int settle = 0; settle < 400 && quiet < 20; settle++)\n"
+            "                        {\n"
+            "                            _syncCtx.Pump();\n"
+            "                            if (_cardSelector.HasPending || _cardSelector.HasPendingReward || _pendingBundles != null) break;\n"
+            "                            if (RunManager.Instance.ActionExecutor.IsRunning || !task.IsCompleted) quiet = 0; else quiet++;\n"
+            "                            Thread.Sleep(5);\n"
+            "                        }\n"
+            "                        if (_cardSelector.HasPending || _cardSelector.HasPendingReward || _pendingBundles != null)\n"
+            "                        {\n"
+            "                            WaitForActionExecutor();\n"
+            "                            return DetectDecisionPoint();\n"
+            "                        }\n"
+            "                    }\n"
+            "                    catch (Exception ex) { Log($\"Event choose: {ex.Message}\"); }",
+        ),
+        (
             "    private Dictionary<string, object?> DetectDecisionPoint()",
             "    // Lets a client re-read the state after a failed action (added by setup_headless.py).\n"
             "    public Dictionary<string, object?> CurrentState() => DetectDecisionPoint();\n\n"

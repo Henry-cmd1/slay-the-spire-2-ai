@@ -91,7 +91,7 @@ def main():
                 ("matchup fit", ["matchup.py", "fit"]),
                 ("combat imitation fit (GPU)", ["combat_bc.py"]),
             ]
-            if cycle % 8 == 1:
+            if cycle % 8 == 0:
                 steps.insert(0, ("generation", ["train_v6.py", "--generations", "1"]))
             for name, args in steps:
                 if STOP.exists() or code_changed():

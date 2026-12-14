@@ -84,12 +84,14 @@ The matchup evaluator predicts HP lost per encounter. Use it to plan HP like mon
 
 | Step | Change | Gate |
 |---|---|---|
-| 0 | Bench A-vs-A sanity, thin-deck combo at 512 seeds (already queued in v8) | as defined |
+| 0 | Bench A-vs-A sanity, thin-deck combo at 512 seeds | **bench exact (0 difference); thin-deck rejected (t 0.38)** |
 | 1 | Strike-first removal rule alone | **lost: 2.07 -> 2.00 (512 seeds), dropped** |
+| 1b | Henry's routing rule: avoid elites, prefer ? and shops; variants (a) all acts, (b) Act 2+ only | 512 seeds; also Act 1 boss clears and relics at the Act 1 boss |
 | 2 | Rewind Doctor data run (no policy change): cause report | report only |
+| 2b (moved up) | Pick/shop heads on same-seed labels (seed search +0.34 upper bound, mostly more skips) plus Rewind labels, pairwise ranking loss | 512 seeds |
 | 3 | Rest-site head trained on Rewind labels | 512 seeds |
 | 4 | Path head / HP budget | 512 seeds, plus HP at Act 2 floor 6 |
-| 5 | Pick/shop heads retrained with Rewind labels added | 512 seeds |
+| 5 | (moved up to 2b) | |
 
 Primary metrics: Act 2 boss beaten (count), HP entering Act 2 floors 4-8, score. Minimum,
 average and maximum floor are reported every time.

@@ -6,6 +6,54 @@ the decision was right, so later entries can grade earlier ones.
 
 ---
 
+## 2026-12-14 (5): Henry's routing rule, and new headroom numbers
+
+### Henry's rule: avoid elites, prefer ? rooms and shops
+
+The ROG is adding it as its own flag with a 512-seed gate. Planning view:
+
+- Today the agent already avoids elites unless healthy: `map_elite` -4, plus `elite_bonus` +3
+  at 70% HP or more. So the rule mostly changes healthy-HP choices.
+- Evidence for it: Act 2 elites cost 18.4 HP per fight, and 18 of 47 deaths start the fatal
+  fight at 15 HP or less. Evidence against it in Act 1: Act 1 elites cost only 7.2 HP, about the
+  same as a hallway fight, and they give relics, which the deck needs for the Act 1 boss (19.4
+  HP per fight, ~28% of runs die there).
+- So the gate runs it in two variants, each alone: (a) all acts, (b) Act 2 and later only.
+  Report Act 1 boss clears and relics held at the Act 1 boss next to the score, so an Act 1
+  relic loss shows up even if Act 2 survival improves.
+- ? rooms and shops: shops only pay with gold to spend (the thinner-deck and removal tests
+  showed gold is already contested), so the shop preference should scale with gold.
+
+Interaction with Rewind Doctor:
+- Rewind's path branches are same-state comparisons, so they test Henry's rule directly at each
+  fork: "elite" vs "?" vs "shop" from the same state, by act and HP. When the cause report lands,
+  the planning log will say at which acts and HP levels avoiding the elite actually saved runs.
+- Rewind labels were made with the old routing finishing each branch. If the rule is adopted,
+  labels from the second Rewind round (run with the new champion) replace the first round's for
+  path decisions; card, rest and shop labels from round one stay valid.
+- If (a) or (b) passes, it becomes the default; the learned path head (step 4) must then beat
+  the rule, not the old weights.
+
+### Other results since the last entry
+
+- Bench A vs A: 0 difference in 862 fight pairs. The bench is fully deterministic, so any
+  difference there is the change. Good: combat changes can now be judged quickly.
+- Thinner-deck combo at 512 seeds: t 0.38. The 192-seed +0.058 was noise, as RESEARCH.md warned.
+- **Per-seed deck search: +0.34** (2.485 -> 2.827 on 240 seeds with Act 2 deaths), 129 picks
+  changed, 39 of them to SKIP and only 6 from skip to a card. This is the largest headroom
+  measured so far. It sees the future, so it is an upper bound, but it says two things: card
+  picks matter a lot, and the champion takes cards it should skip. The global `skip_margin`
+  knob did nothing, so skipping is situational: it needs a learned head, not a threshold.
+
+### Plan change
+
+Step 5 (pick/shop heads trained on same-seed labels) moves up to run right after the Rewind
+cause report, ahead of the path head, because its headroom is now measured (+0.34 upper bound)
+and the path head's is not. Training set: seed-search branches (same-seed, card picks) plus
+Rewind labels. Loss: pairwise ranking between options from the same state.
+
+---
+
 ## 2026-12-14 (4): first v9 results, and a wrong call graded
 
 - **Strike-first removal: lost.** 2.07 -> 2.00 on 512 paired seeds, beyond chance. Fewer runs

@@ -2,17 +2,17 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-import fcntl
 import json
 import math
 from statistics import mean
 
 from full_run import TRAINER_LOCK, action, damage, practice
-from setup_headless import OUTPUT, ROOT
+from paths import RECORDS as RECORDS_ROOT, try_lock
+from setup_headless import DOTNET, OUTPUT, ROOT
 from train_boss import (CHECKPOINT_INTERVAL, DIRECTORY as OLD_DIRECTORY, EVAL_SEEDS,
                         combat, incoming_damage, potion_action, save, strategy)
 
-DIRECTORY = ROOT / "records/combat-training"
+DIRECTORY = RECORDS_ROOT / "combat-training"
 CHECKPOINTS = DIRECTORY / "checkpoints"
 POLICY = "ironclad-action-policy-v2"
 PLANNER = None
@@ -228,19 +228,17 @@ def main():
     if args.planner:
         import turn_planner
         PLANNER = turn_planner
-        DIRECTORY = ROOT / "records/planner-training"
+        DIRECTORY = RECORDS_ROOT / "planner-training"
         CHECKPOINTS = DIRECTORY / "checkpoints"
         POLICY = "ironclad-turn-planner-v3"
     if min(args.runs, args.workers) < 1:
         parser.error("Run and worker counts must be positive.")
-    if not (OUTPUT / "dotnet").is_file():
+    if not (DOTNET).is_file():
         parser.error("First run python3 simulator/setup_headless.py.")
     OLD_DIRECTORY.mkdir(parents=True, exist_ok=True)
     model_path = DIRECTORY / "model.json"
     with TRAINER_LOCK.open("a") as lock, ThreadPoolExecutor(max_workers=args.workers) as executor:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+        if not try_lock(lock):
             parser.error("A trainer is already running.")
         model = json.loads(model_path.read_text()) if model_path.exists() else {
             "version": 1, "attempts": 0, "updates": 0, "policy": {}, "value": {}, "outcomes": {}}

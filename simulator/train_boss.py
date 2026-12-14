@@ -2,17 +2,18 @@
 import argparse
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
-import fcntl
 from functools import partial
 from itertools import combinations, product
 import json
 from math import log, sqrt
 from statistics import mean
+import time
 
 from full_run import TRAINER_LOCK, action, choose, damage, practice
-from setup_headless import OUTPUT, ROOT
+from paths import RECORDS as RECORDS_ROOT, try_lock
+from setup_headless import DOTNET, OUTPUT, ROOT
 
-DIRECTORY = ROOT / "records/boss-training"
+DIRECTORY = RECORDS_ROOT / "boss-training"
 POLICY = "ironclad-boss-bandit-v1"
 CHECKPOINT_INTERVAL = 200
 EVAL_SEEDS = [f"BOSSEVAL{i:04d}" for i in range(32)]
@@ -174,6 +175,12 @@ def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value, indent=2), encoding="utf-8")
+    for attempt in range(20):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:  # a sync client (for example Google Drive) may hold the file briefly
+            time.sleep(0.25)
     temporary.replace(path)
 
 
@@ -248,14 +255,12 @@ def main():
     args = parser.parse_args()
     if args.runs < 1 or args.workers < 1:
         parser.error("Run and worker counts must be positive.")
-    if not (OUTPUT / "dotnet").is_file():
+    if not (DOTNET).is_file():
         parser.error("First run python3 simulator/setup_headless.py.")
     DIRECTORY.mkdir(parents=True, exist_ok=True)
     model_path = DIRECTORY / "model.json"
     with TRAINER_LOCK.open("a") as lock, ThreadPoolExecutor(max_workers=args.workers) as executor:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+        if not try_lock(lock):
             parser.error("A boss trainer is already running.")
         model = json.loads(model_path.read_text()) if model_path.exists() else {
             "version": 1, "attempts": 0, "arms": [{"count": 0, "mean": 0.0} for _ in ARMS], "outcomes": {}}

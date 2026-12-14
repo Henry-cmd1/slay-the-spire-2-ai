@@ -38,3 +38,7 @@ venv/
 .env
 .claude/settings.local.json
 records/baselines/
+
+# Per-machine settings (results folder, compute mode)
+config.json
+records/**/samples.json

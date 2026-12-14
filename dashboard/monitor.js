@@ -16,7 +16,7 @@ function showTraining(status) {
   element("training-start").disabled = !canStart;
   element("training-continuous").disabled = !canStart;
   const stop = element("training-stop");
-  stop.hidden = !status?.running || status.external || !status.continuous;
+  stop.hidden = !status?.running || status.external || !status.continuous || status.stop_requested;
   stop.disabled = sendingControl;
   const progress = element("training-progress");
   progress.hidden = !status?.running;
@@ -36,6 +36,11 @@ function showTraining(status) {
     put("training-status", `Starting the trainer… (${recorded})`);
   } else if (status) {
     put("training-status", status.message ? `${status.message} ${recorded}.` : `${recorded}. Ready to start.`);
+  }
+  if (status?.remote) {
+    const worker = status.worker;
+    const where = worker?.online ? `Compute: ${worker.host} (heartbeat ${worker.age}s ago)` : "Compute machine offline";
+    element("training-status").textContent += ` · ${where}${status.stop_requested ? " · stopping after this generation" : ""}`;
   }
 }
 
@@ -79,8 +84,8 @@ function drawCheckpoints(checkpoints) {
     return;
   }
   let previousPolicy;
-  const priority = {"ironclad-turn-planner-v4": 0, "ironclad-turn-planner-v3": 1, "ironclad-action-policy-v2": 2, "ironclad-boss-bandit-v1": 3};
-  const names = {"ironclad-turn-planner-v4": "Turn planner · v4 tuned weights (64 seeds)", "ironclad-turn-planner-v3": "Turn planner · v3", "ironclad-action-policy-v2": "Action-level policy · v2",
+  const priority = {"ironclad-full-v5": -1, "ironclad-turn-planner-v4": 0, "ironclad-turn-planner-v3": 1, "ironclad-action-policy-v2": 2, "ironclad-boss-bandit-v1": 3};
+  const names = {"ironclad-full-v5": "Full game · v5 (128 seeds)", "ironclad-turn-planner-v4": "Act 1 · turn planner v4 tuned weights (64 seeds)", "ironclad-turn-planner-v3": "Turn planner · v3", "ironclad-action-policy-v2": "Action-level policy · v2",
     "ironclad-boss-bandit-v1": "Strategy-selection baseline · v1"};
   for (const result of [...checkpoints].sort((a, b) =>
     (priority[a.policy] ?? 4) - (priority[b.policy] ?? 4)
@@ -97,13 +102,19 @@ function drawCheckpoints(checkpoints) {
     label.textContent = result.training_runs === 0 ? "Before training"
       : result.generation != null ? `Gen ${result.generation} · ${result.training_runs} runs` : `${result.training_runs} training runs`;
     if (result.retained) label.textContent += " · Retained";
+    const full = result.act1_clears != null;
     const bar = document.createElement("meter");
     bar.min = 0;
-    bar.max = 17;
+    bar.max = full ? 51 : 17;
     bar.value = result.mean_floor;
-    bar.setAttribute("aria-label", `${label.textContent}, average floor ${result.mean_floor} out of 17`);
+    bar.setAttribute("aria-label", `${label.textContent}, average floor ${result.mean_floor} out of ${bar.max}`);
     const details = document.createElement("span");
-    details.textContent = `Floor ${result.mean_floor.toFixed(2)} · ${result.boss_clears}/${result.evaluated_runs} cleared · ${result.boss_reaches} reached · ${result.interruptions} interrupted`;
+    if (full) {
+      const versus = result.vs_champion ? ` · vs champion ${result.vs_champion.mean_diff >= 0 ? "+" : ""}${result.vs_champion.mean_diff.toFixed(3)} (t ${result.vs_champion.t})` : "";
+      details.textContent = `Floor ${result.mean_floor.toFixed(1)}/51 · Act 1 boss ${result.act1_clears}/${result.evaluated_runs} · Act 2 boss ${result.act2_clears} · Act 3 wins ${result.victories} · score ${result.score.toFixed(3)}${versus}`;
+    } else {
+      details.textContent = `Floor ${result.mean_floor.toFixed(2)} · ${result.boss_clears}/${result.evaluated_runs} cleared · ${result.boss_reaches} reached · ${result.interruptions} interrupted`;
+    }
     row.append(label, bar, details);
     holder.append(row);
   }
@@ -175,7 +186,7 @@ function render() {
   const runs = allRuns.filter(run => !filter.value || run.policy === filter.value);
   const best = runs.filter(run => run.best).sort(compare)[0];
   const completed = runs.filter(run => ["defeat", "victory", "boss_clear"].includes(run.status));
-  const fullRuns = completed.filter(run => !run.phase);
+  const fullRuns = completed.filter(run => !run.phase || run.policy === "ironclad-full-v5");
   const wins = fullRuns.filter(run => run.status === "victory").length;
   const finished = runs.filter(run => run.status !== "running" && Number.isFinite(run.duration_sec));
   const activeCount = runs.filter(run => run.status === "running").length;
@@ -219,6 +230,10 @@ function renderHistory(runs) {
     button.textContent = "Replay";
     button.setAttribute("aria-label", `Open replay for ${run.seed}`);
     button.onclick = () => openReplay(run);
+    if (run.trace === false) {
+      button.disabled = true;
+      button.title = "Only some evaluation runs keep a turn-by-turn replay.";
+    }
     row.insertCell().append(button);
   }
 }
@@ -273,8 +288,19 @@ function drawWeights(model) {
   }
   const champ = model.champion_result;
   put("weights-note", champ
-    ? `Champion: ${champ.boss_clears}/${champ.evaluated_runs} Act 1 boss clears, average floor ${champ.mean_floor} (${champ.label ?? `${champ.training_runs} runs`}). Highlighted values differ from v3.`
-    : "The tuner adjusts these values. Starting values are the v3 planner's.");
+    ? `Champion (${champ.label ?? `${champ.training_runs} runs`}): Act 1 boss ${champ.act1_clears}/${champ.evaluated_runs}, Act 2 boss ${champ.act2_clears}, wins ${champ.victories}, average floor ${champ.mean_floor}/51. Highlighted values differ from the start.`
+    : "The tuner adjusts these values.");
+  const cards = element("cards");
+  cards.replaceChildren();
+  for (const row of model.cards ?? []) {
+    const line = cards.insertRow();
+    line.insertCell().textContent = row.name;
+    const value = line.insertCell();
+    value.textContent = `${row.learned >= 0 ? "+" : ""}${row.learned.toFixed(2)}`;
+    value.className = row.learned >= 0 ? "changed" : "error-note";
+    line.insertCell().textContent = row.samples;
+  }
+  put("cards-note", `Training measures how much each card pick changes the final result, from ${model.card_samples ?? 0} random exploratory picks. Shown: most and least valuable cards with 20+ samples. Positive values make the agent take the card more often.`);
 }
 
 async function refreshExtras() {

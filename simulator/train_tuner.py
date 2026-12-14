@@ -9,19 +9,19 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
-import fcntl
 import json
 import os
 import random
 from statistics import mean, pstdev
 
 from full_run import TRAINER_LOCK, action, practice
-from setup_headless import OUTPUT, ROOT
+from paths import RECORDS as RECORDS_ROOT, try_lock
+from setup_headless import DOTNET, OUTPUT, ROOT
 from train_boss import potion_action, save
 import turn_planner
 
 POLICY = "ironclad-turn-planner-v4"
-DIRECTORY = ROOT / "records/planner-v4"
+DIRECTORY = RECORDS_ROOT / "planner-v4"
 CHECKPOINTS = DIRECTORY / "checkpoints"
 EVAL_SEEDS = [f"BOSSEVAL{i:04d}" for i in range(64)]
 
@@ -186,14 +186,12 @@ def main():
     args = parser.parse_args()
     if min(args.generations, args.seeds, args.workers) < 1 or args.population < 4:
         parser.error("Counts must be positive and the population at least 4.")
-    if not (OUTPUT / "dotnet").is_file():
+    if not (DOTNET).is_file():
         parser.error("First run python3 simulator/setup_headless.py.")
     TRAINER_LOCK.parent.mkdir(parents=True, exist_ok=True)
     model_path = DIRECTORY / "model.json"
     with TRAINER_LOCK.open("a") as lock, ThreadPoolExecutor(max_workers=args.workers) as executor:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+        if not try_lock(lock):
             parser.error("A trainer is already running.")
         defaults = {name: turn_planner.DEFAULTS[name] for name in SPACE}
         model = json.loads(model_path.read_text()) if model_path.exists() else {

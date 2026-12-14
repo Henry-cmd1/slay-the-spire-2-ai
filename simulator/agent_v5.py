@@ -1,0 +1,367 @@
+"""Full-game Ironclad agent (policy v5).
+
+Combat uses the turn planner's search. Everything outside combat is driven by a
+card value table: a hand-written prior that training corrects with learned
+estimates from exploratory card picks (see train_v5.py). The agent also removes
+cards and buys relics, cards and potions at shops, upgrades its best cards at rest
+sites, uses potions in hard fights, and resolves card selections by purpose.
+"""
+import re
+
+from full_run import action
+from train_boss import incoming_damage
+import turn_planner
+
+# Ironclad card strength on a 0-10 scale (5 is a solid pick). Unlisted cards use
+# a value estimated from their stats. Training adds learned corrections.
+CARD_PRIOR = {
+    # Commons
+    "Thunderclap": 5.5, "Blood Wall": 4.5, "Havoc": 2.5, "Anger": 4.0, "Cinder": 5.0, "Taunt": 4.5,
+    "Perfected Strike": 4.5, "Tremble": 3.5, "Armaments": 4.5, "Twin Strike": 5.0, "Shrug It Off": 6.5,
+    "True Grit": 5.0, "Setup Strike": 4.5, "Body Slam": 3.5, "Headbutt": 5.0, "Breakthrough": 5.0,
+    "Pommel Strike": 6.0, "Iron Wave": 5.0, "Sword Boomerang": 4.5, "Molten Fist": 5.0,
+    # Uncommons
+    "Rupture": 4.0, "Inferno": 4.0, "Drum of Battle": 5.0, "Rampage": 5.0, "Cruelty": 4.0,
+    "Dismantle": 5.5, "Vicious": 3.5, "Battle Trance": 6.0, "Stone Armor": 5.5, "Rage": 4.0, "Bully": 4.0,
+    "Ashen Strike": 4.0, "Howl from Beyond": 5.5, "Evil Eye": 5.0, "Forgotten Ritual": 3.0,
+    "Colossus": 4.5, "Unrelenting": 5.5, "Inflame": 7.0, "Stomp": 5.0, "Expect a Fight": 3.0,
+    "Juggling": 3.5, "Stampede": 4.0, "Pillage": 4.5, "Whirlwind": 6.0, "Infernal Blade": 4.0,
+    "Spite": 4.0, "Uppercut": 6.5, "Fight Me!": 5.0, "Bloodletting": 4.5, "Feel No Pain": 6.0,
+    "Hemokinesis": 6.0, "Second Wind": 5.0, "Bludgeon": 5.5, "Burning Pact": 5.5, "Flame Barrier": 6.5,
+    "Prolong": 3.0, "The Bomb": 5.0, "Ultimate Strike": 5.0, "Fisticuffs": 5.5, "Stratagem": 3.0,
+    "Prowess": 5.0, "Prep Time": 4.0, "Panic Button": 4.5, "Catastrophe": 3.5, "Thrumming Hatchet": 6.0,
+    "Shockwave": 6.5, "Ultimate Defend": 5.0, "Discovery": 4.5, "Salvo": 5.0, "Dramatic Entrance": 5.0,
+    "Seeker Strike": 5.0, "Omnislice": 5.5, "Fight Through": 5.0, "Dark Shackles": 4.5,
+    "Flash of Steel": 5.0, "Thinking Ahead": 4.0, "Equilibrium": 4.5, "Volley": 5.0,
+    # Rares
+    "Aggression": 5.0, "Brand": 5.5, "Hidden Gem": 3.0, "Mayhem": 4.5, "Thrash": 5.0,
+    "One-Two Punch": 4.5, "Tear Asunder": 5.0, "Dark Embrace": 6.0, "Calamity": 5.0, "Splash": 4.0,
+    "Offering": 8.0, "Alchemize": 3.5, "Conflagration": 6.0, "Fiend Fire": 6.0, "The Gambit": 3.0,
+    "Not Yet": 4.0, "Unmovable": 5.0, "Eternal Armor": 6.5, "Nostalgia": 3.0, "Cascade": 4.0,
+    "Barricade": 5.5, "Demon Form": 8.0, "Dominate": 5.5, "Hellraiser": 3.5, "Jackpot": 5.0,
+    "Mangle": 6.0, "Impervious": 7.5, "Feed": 6.5, "Pyre": 6.5, "Juggernaut": 5.5, "Crimson Mantle": 6.0,
+    "Rend": 5.5, "Pact's End": 4.0, "Stoke": 4.0, "Rolling Boulder": 5.5, "Master of Strategy": 6.0,
+    "Apotheosis": 7.0, "Hand of Greed": 6.0, "Comet": 8.0, "Devastate": 7.0,
+    # Starters and statuses
+    "Strike": 0.5, "Defend": 1.0, "Bash": 5.5,
+}
+# Cards worth removing first, from worst to least bad.
+REMOVE_ORDER = ("Curse", "Status", "Strike", "Defend")
+RELIC_PRIOR = {
+    "Vajra": 7, "Lantern": 8, "Bag of Marbles": 7, "Bag of Preparation": 6, "Anchor": 6, "Strawberry": 6,
+    "Lee's Waffle": 7, "Blood Vial": 6, "Oddly Smooth Stone": 6, "Red Mask": 6, "Festive Popper": 6,
+    "Mercury Hourglass": 7, "Happy Flower": 7, "Pen Nib": 6, "Gorget": 6, "Horn Cleat": 5, "Candelabra": 6,
+    "Orrery": 6, "Brimstone": 6, "Gremlin Horn": 5, "Sling of Courage": 5, "Pantograph": 5, "Meal Ticket": 4,
+    "Regal Pillow": 4, "Bronze Scales": 5, "Vambrace": 5, "Centennial Puzzle": 5, "Pendulum": 5,
+    "Ghost Seed": 2, "Dingy Rug": 2, "Membership Card": 4, "Dolly's Mirror": 5, "Stone Cracker": 5,
+}
+# Cards whose selection screens exhaust or discard, so the worst card should be chosen.
+DISCARDING = {"True Grit", "Burning Pact", "Brand", "Purity", "Second Wind", "Thrash", "Gambler's Brew"}
+
+# Weights tuned by train_v5.py. Turn planner weights come from turn_planner.DEFAULTS.
+DEFAULTS = {
+    **turn_planner.DEFAULTS,
+    "pick_bar": 4.2, "pick_bar_growth": 0.12, "pick_bar_act": 0.3, "duplicate_penalty": 0.8,
+    "learned_scale": 1.0, "remove_bar": 1.5, "shop_card_bar": 5.0, "relic_reserve": 0.0,
+    "buy_potions": 1.0, "heal_fraction": 0.55, "boss_heal_fraction": 0.8, "elite_hp_fraction": 0.7,
+    "elite_bonus": 3.0, "potion_danger": 0.35, "potion_elite": 1.0,
+    "power_default": 5.0, "power_length": 1.0,
+}
+
+
+def base_name(card):
+    return (card.get("name") or "").rstrip("+")
+
+
+def stat_value(card):
+    """Rough value for cards without a prior, from their visible stats."""
+    stats = card.get("stats") or {}
+    cost = card.get("card_cost", card.get("cost", 1))
+    cost = max(0.5, cost if isinstance(cost, (int, float)) and cost >= 0 else 1)
+    effect = (stats.get("damage", 0) * max(1, stats.get("repeat", 1)) + 1.2 * stats.get("block", 0)
+              + 4 * stats.get("cards", 0) + 5 * stats.get("energy", 0) + 4 * stats.get("strengthpower", 0)
+              + 3 * stats.get("vulnerablepower", 0) + 3 * stats.get("weakpower", 0))
+    return max(1.0, min(7.0, 1.5 + effect / (2.6 * cost)))
+
+
+class CardValues:
+    def __init__(self, learned=None, scale=1.0):
+        self.learned = learned or {}
+        self.scale = scale
+
+    def __call__(self, card):
+        name = base_name(card)
+        kind = card.get("type")
+        if kind in ("Curse", "Status"):
+            return -3.0
+        value = CARD_PRIOR.get(name)
+        if value is None:
+            value = stat_value(card)
+        value += self.scale * self.learned.get(name, 0.0)
+        if card.get("upgraded") or (card.get("name") or "").endswith("+"):
+            value += 0.6
+        return value
+
+
+class Agent:
+    """One full-game policy. explore > 0 makes random card picks and logs them for learning."""
+
+    def __init__(self, params=None, learned=None, explore=0.0):
+        self.p = {**DEFAULTS, **(params or {})}
+        self.value = CardValues(learned, self.p["learned_scale"])
+        self.explore = explore
+        self.picks = []          # (option name, act, floor, deck size, exploratory)
+        self.purpose = None      # what the next card_select screen is for
+        self.shop_visit = None
+        self.removed_here = False
+
+    # ----- combat -----
+    def legal_actions(self, state):
+        enemies = state["enemies"]
+        options = []
+        for card in state["hand"]:
+            if not card["can_play"]:
+                continue
+            if card.get("target_type") == "AnyEnemy":
+                options += [action("play_card", card_index=card["index"], target_index=e["index"]) for e in enemies]
+            else:
+                options.append(action("play_card", card_index=card["index"]))
+        options.append(action("end_turn"))
+        return options
+
+    def potion(self, state):
+        """Use potions in elite and boss fights, or when the incoming hit is dangerous."""
+        player = state["player"]
+        potions = player.get("potions") or []
+        if not potions:
+            return None
+        enemies = state["enemies"]
+        room = state["context"].get("room_type")
+        incoming = max(0, sum(map(incoming_damage, enemies)) - player["block"])
+        danger = incoming >= max(1, player["hp"] * self.p["potion_danger"]) or incoming >= player["hp"]
+        big_fight = room in ("Boss", "Elite") and self.p["potion_elite"] >= 0.5
+        if not (danger or big_fight):
+            return None
+        early = state.get("round", 1) <= 2
+        for potion in potions:
+            name, kind = potion["name"], potion.get("target_type")
+            values = potion.get("vars") or {}
+            if name == "Fairy in a Bottle":
+                continue
+            request = action("use_potion", potion_index=potion["index"])
+            if kind == "AnyEnemy":
+                target = max(enemies, key=lambda e: (incoming_damage(e), e["hp"]))
+                request["args"]["target_index"] = target["index"]
+            defensive = "Block" in values or "PlatingPower" in values or "WeakPower" in values or name == "Blood Potion"
+            if danger and defensive:
+                return request
+            if name == "Blood Potion" and player["max_hp"] - player["hp"] < 15:
+                continue
+            if big_fight and (early or danger):
+                return request
+        return None
+
+    def combat(self, state, rng):
+        potion = self.potion(state)
+        if potion:
+            self.purpose = "best"
+            return potion
+        options = self.legal_actions(state)
+        scores = turn_planner.rank_turn(state, options, self.p)
+        choice = options[max(range(len(options)), key=scores.__getitem__)]
+        if choice["action"] == "play_card":
+            card = next(c for c in state["hand"] if c["index"] == choice["args"]["card_index"])
+            self.purpose = "worst" if base_name(card) in DISCARDING else "best"
+        return choice
+
+    # ----- deck building -----
+    def deck_counts(self, player):
+        counts = {}
+        for card in player.get("deck", []):
+            counts[base_name(card)] = counts.get(base_name(card), 0) + 1
+        return counts
+
+    def pick_value(self, card, counts):
+        value = self.value(card)
+        if card.get("type") == "Power" or CARD_PRIOR.get(base_name(card), 0) < 6:
+            value -= self.p["duplicate_penalty"] * counts.get(base_name(card), 0)
+        return value
+
+    def pick_bar(self, state):
+        player = state["player"]
+        act = state["context"].get("act", 1)
+        size = player.get("deck_size", len(player.get("deck", [])))
+        return self.p["pick_bar"] + self.p["pick_bar_growth"] * max(0, size - 12) + self.p["pick_bar_act"] * (act - 1)
+
+    def card_reward(self, state, rng):
+        cards = state.get("cards") or []
+        context = state["context"]
+        player = state["player"]
+        size = player.get("deck_size", 0)
+        counts = self.deck_counts(player)
+        if self.explore and rng.random() < self.explore:
+            choices = cards + ([None] if state.get("can_skip", True) else [])
+            pick = rng.choice(choices)
+            self.picks.append(("SKIP" if pick is None else base_name(pick), context.get("act"), context.get("floor"),
+                               size, True))
+            if pick is None:
+                return action("skip_card_reward")
+            return action("select_card_reward", card_index=pick["index"])
+        best = max(cards, key=lambda c: self.pick_value(c, counts)) if cards else None
+        if best is not None and (self.pick_value(best, counts) >= self.pick_bar(state) or not state.get("can_skip", True)):
+            self.picks.append((base_name(best), context.get("act"), context.get("floor"), size, False))
+            return action("select_card_reward", card_index=best["index"])
+        self.picks.append(("SKIP", context.get("act"), context.get("floor"), size, False))
+        return action("skip_card_reward")
+
+    def removable(self, player):
+        deck = player.get("deck", [])
+        for kind in REMOVE_ORDER:
+            for card in deck:
+                if card.get("type") == kind or base_name(card) == kind:
+                    return card
+        worst = min(deck, key=self.value, default=None)
+        return worst if worst is not None and self.value(worst) < self.p["remove_bar"] else None
+
+    def shop(self, state, rng):
+        player = state["player"]
+        gold = player["gold"]
+        visit = (state["context"].get("act"), state["context"].get("floor"))
+        if visit != self.shop_visit:
+            self.shop_visit, self.removed_here = visit, False
+        counts = self.deck_counts(player)
+        removal = state.get("card_removal_cost")
+        if (removal and not self.removed_here and gold >= removal and self.removable(player) is not None):
+            self.removed_here = True
+            self.purpose = "remove"
+            return action("remove_card")
+        cards = [c for c in state.get("cards", []) if c.get("is_stocked") and c["cost"] <= gold]
+        cards = [c for c in cards if self.pick_value(c, counts) >= max(self.p["shop_card_bar"], self.pick_bar(state))]
+        if cards:
+            card = max(cards, key=lambda c: (self.pick_value(c, counts), -c["cost"]))
+            return action("buy_card", card_index=card["index"])
+        relics = [r for r in state.get("relics", []) if r.get("is_stocked")
+                  and r["cost"] + self.p["relic_reserve"] <= gold]
+        if relics:
+            relic = max(relics, key=lambda r: (RELIC_PRIOR.get(r["name"], 4.5), -r["cost"]))
+            self.purpose = "best"
+            return action("buy_relic", relic_index=relic["index"])
+        slots = 3 - len(player.get("potions") or [])
+        potions = [p for p in state.get("potions", []) if p.get("is_stocked") and p["cost"] <= gold]
+        if potions and slots > 0 and self.p["buy_potions"] >= 0.5:
+            return action("buy_potion", potion_index=min(potions, key=lambda p: p["cost"])["index"])
+        return action("leave_room")
+
+    def card_select(self, state):
+        cards = state.get("cards") or []
+        low, high = state.get("min_select", 1), state.get("max_select", 1)
+        purpose = self.purpose
+        room = state["context"].get("room_type")
+        if room == "RestSite":
+            purpose = "upgrade"
+        if purpose is None:
+            purpose = "best"
+        if purpose in ("remove", "worst"):
+            ranked = sorted(cards, key=lambda c: (self.value(c), c.get("upgraded", False)))
+            count = max(low, min(high, 1)) if purpose == "remove" else max(low, 0)
+            if purpose == "worst" and low == 0 and high >= 1:
+                count = sum(1 for c in ranked[:high] if self.value(c) <= 1.0)
+        elif purpose == "upgrade":
+            candidates = [c for c in cards if not c.get("upgraded")] or cards
+            ranked = sorted(candidates, key=lambda c: -(self.value(c) + (3 if base_name(c) == "Bash" else 0)))
+            count = max(low, min(high, 1))
+        else:
+            ranked = sorted(cards, key=lambda c: -self.value(c))
+            count = max(low, min(high, 1))
+        self.purpose = None
+        if count == 0:
+            return action("skip_select")
+        return action("select_cards", indices=",".join(str(c["index"]) for c in ranked[:count]))
+
+    # ----- map, rests and events -----
+    def map_select(self, state, rng):
+        player = state["player"]
+        p = self.p
+        healthy = player["hp"] >= p["elite_hp_fraction"] * player["max_hp"]
+        priority = {"RestSite": p["map_rest"], "Treasure": p["map_treasure"],
+                    "Shop": p["map_shop"] if player["gold"] >= p["shop_gold"] else 0,
+                    "Monster": p["map_monster"], "Unknown": p["map_unknown"],
+                    "Elite": p["map_elite"] + (p["elite_bonus"] if healthy else 0)}
+        node = max(state["choices"], key=lambda row: (priority.get(row["type"], 0), rng.random()))
+        return action("select_map_node", col=node["col"], row=node["row"])
+
+    def rest(self, state):
+        player = state["player"]
+        boss_next = state["context"].get("floor", 0) >= 15
+        line = self.p["boss_heal_fraction"] if boss_next else self.p["heal_fraction"]
+        desired = "HEAL" if player["hp"] < line * player["max_hp"] else "SMITH"
+        options = [o for o in state["options"] if o.get("is_enabled", True) and not o.get("is_locked")]
+        for option in options:
+            if (option.get("option_id") or "").upper() == desired:
+                self.purpose = "upgrade"
+                return action("choose_option", option_index=option["index"])
+        if options:
+            return action("choose_option", option_index=options[0]["index"])
+        return action("proceed")
+
+    def event(self, state, rng):
+        player = state["player"]
+        options = [o for o in state.get("options", []) if not o.get("is_locked") and o.get("is_enabled", True)]
+        if not options:
+            return action("leave_room")
+        if state.get("event_name") == "Neow":
+            ranked = {"Neow's Talisman": 5, "Small Capsule": 4, "Pomander": 4, "Lead Paperweight": 3,
+                      "Stone Humidifier": 2, "Lost Coffer": -4}
+            choice = max(options, key=lambda o: ranked.get(o.get("title"), 0))
+            return action("choose_option", option_index=choice["index"])
+
+        def score(option):
+            text = f"{option.get('title', '')} {option.get('description') or ''}".lower()
+            value = 0.0
+            if re.search(r"remove", text):
+                value += 3
+            if "upgrade" in text:
+                value += 2
+            if "relic" in text:
+                value += 2.5
+            if "max hp" in text and "lose" not in text:
+                value += 2
+            if "heal" in text:
+                value += 1 + 2 * (player["hp"] < 0.5 * player["max_hp"])
+            if "curse" in text:
+                value -= 4
+            if "lose" in text and "hp" in text:
+                value -= 1.5 if player["hp"] > 0.6 * player["max_hp"] else 4
+            if "gold" in text and "lose" not in text:
+                value += 1
+            if any(word in text for word in ("leave", "ignore", "skip")):
+                value += 0.2
+            return value
+
+        choice = max(options, key=score)
+        text = f"{choice.get('title', '')} {choice.get('description') or ''}".lower()
+        self.purpose = ("remove" if "remove" in text else "upgrade" if "upgrade" in text
+                        else "worst" if "transform" in text else "best")
+        return action("choose_option", option_index=choice["index"])
+
+    def decide(self, state, rng):
+        decision = state["decision"]
+        if decision == "combat_play":
+            return self.combat(state, rng)
+        if decision == "card_reward" and state.get("cards"):
+            return self.card_reward(state, rng)
+        if decision == "card_select":
+            return self.card_select(state)
+        if decision == "shop":
+            return self.shop(state, rng)
+        if decision == "map_select" and state.get("choices"):
+            return self.map_select(state, rng)
+        if decision == "rest_site":
+            return self.rest(state)
+        if decision == "event_choice":
+            return self.event(state, rng)
+        if decision == "bundle_select":
+            return action("select_bundle", bundle_index=0)
+        if decision == "card_reward":
+            return action("skip_card_reward")
+        return action("proceed")

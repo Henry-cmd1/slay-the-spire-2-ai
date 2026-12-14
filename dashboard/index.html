@@ -21,13 +21,13 @@ button,select{font:inherit;color:var(--text);background:#262c36;border:1px solid
 .log{background:#11141a;border:1px solid var(--border);border-radius:8px;padding:10px;max-height:260px;overflow:auto;font:12px/1.45 ui-monospace,Menlo,monospace;color:#d6d0c4;white-space:pre-wrap;margin:10px 0 0}.changed{color:var(--accent)}.training-controls{margin:20px 0 0}.training-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.training-actions label{color:var(--muted)}.training-actions .primary{background:var(--accent);border-color:var(--accent);color:#211b13;font-weight:650}.training-actions button:disabled{opacity:.55;cursor:default}.training-controls progress{width:100%;accent-color:var(--accent)}
 </style>
 <script defer src="artwork.js"></script>
-<script defer src="monitor.js?v=4.0"></script>
+<script defer src="monitor.js?v=5.0"></script>
 <script defer src="replay.js"></script>
 </head>
 <body><main>
-<header><div><h1>Spire Training Monitor</h1><p>Simulator practice and policy evaluation</p></div><div id="connection" role="status">Connecting…</div></header>
+<header><div><h1>Spire Training Monitor</h1><p>Ironclad · Ascension 0 · real game engine, headless</p></div><div id="connection" role="status">Connecting…</div></header>
 <section class="panel training-controls" aria-labelledby="training-heading">
-<div class="section-head"><h2 id="training-heading">Act 1 training · Turn planner v4 (tuned weights)</h2>
+<div class="section-head"><h2 id="training-heading">Full-game training · v5 · goal: beat the Act 3 boss</h2>
 <div class="training-actions"><label><input type="checkbox" id="training-continuous" disabled> Keep training after each generation</label>
 <button type="button" class="primary" id="training-start" disabled>Start training</button>
 <button type="button" id="training-stop" hidden>Stop after this generation</button></div></div>
@@ -44,10 +44,11 @@ button,select{font:inherit;color:var(--text);background:#262c36;border:1px solid
 <div class="content">
 <section class="panel"><div class="section-head"><h2>Progress by run</h2><label>Policy <select id="policy"><option value="">All policies</option></select></label></div><div id="chart"></div></section>
 <section class="panel"><div class="section-head"><h2 id="deck-title">Best-run deck</h2><button id="best-replay" hidden>Open replay</button></div><p id="deck-info"></p><div class="tiles" id="deck"></div></section>
-<section class="panel"><h2>Tuner progress</h2><p>Average score of the current weights and of the best candidate in each generation, on that generation's training seeds. Score = 3 per boss clear + 0.75 per boss reached + floor/17.</p><div id="fitness"></div></section>
+<section class="panel"><h2>Tuner progress</h2><p>Average game score on each generation's training seeds, for the current weights and the best candidate. Score = floors climbed/17 + 1 per act boss beaten + 3 for a win.</p><div id="fitness"></div></section>
 <section class="panel"><div class="section-head"><h2>Training log</h2></div><pre id="training-log" class="log">No training output yet.</pre></section>
-<section class="panel wide"><h2>Planner weights</h2><p id="weights-note">The tuner adjusts these values. Starting values are the v3 planner's.</p><div class="table-wrap"><table><thead><tr><th scope="col">Weight</th><th scope="col">v3 start</th><th scope="col">Current mean</th><th scope="col">Champion</th></tr></thead><tbody id="weights"></tbody></table></div></section>
-<section class="panel wide"><h2>Act 1 training checkpoints</h2><p>Average floor reached on fixed evaluation seeds. Interrupted runs count at their last observed floor.</p><div id="checkpoints"></div></section>
+<section class="panel wide"><h2>Learned card values</h2><p id="cards-note">Training measures how much each card pick changes the final result, from random exploratory picks. Positive values make the agent take the card more often.</p><div class="table-wrap"><table><thead><tr><th scope="col">Card</th><th scope="col">Learned adjustment</th><th scope="col">Exploratory picks</th></tr></thead><tbody id="cards"></tbody></table></div></section>
+<section class="panel wide"><h2>Agent weights</h2><p id="weights-note">The tuner adjusts these values.</p><div class="table-wrap"><table><thead><tr><th scope="col">Weight</th><th scope="col">Start</th><th scope="col">Current mean</th><th scope="col">Champion</th></tr></thead><tbody id="weights"></tbody></table></div></section>
+<section class="panel wide"><h2>Checkpoints</h2><p>Each checkpoint plays fixed evaluation seeds. Full-game (v5) rows show total floors climbed across all acts (51 is the end of Act 3) and how many runs beat each act's boss. Earlier models only played Act 1.</p><div id="checkpoints"></div></section>
 <section class="panel wide"><div class="section-head"><h2>Run history</h2><div><button id="history-newer">Newer runs</button> <button id="history-older">Older runs</button></div></div><p id="history-note" aria-live="polite"></p><div class="table-wrap"><table><thead><tr><th scope="col">Seed</th><th scope="col">Policy</th><th scope="col">Result</th><th scope="col">Best point</th><th scope="col">Decisions</th><th scope="col">Time</th><th scope="col">Replay</th></tr></thead><tbody id="history"></tbody></table></div></section>
 </div>
 <p class="art-credit">Artwork from the <a href="https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Cards_List" target="_blank" rel="noopener noreferrer">Slay the Spire Wiki</a>. Rules and numbers come from the recorded simulator state.</p>

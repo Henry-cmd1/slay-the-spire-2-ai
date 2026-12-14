@@ -1,7 +1,7 @@
 """Serve the training dashboard and local summaries on loopback."""
 import argparse
 import base64
-import fcntl
+from datetime import datetime, timezone
 import gzip
 import json
 import re
@@ -12,18 +12,24 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+from uuid import uuid4
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-RUNS = ROOT / "records/training"
-BOSS_TRAINING = ROOT / "records/boss-training"
-COMBAT_TRAINING = ROOT / "records/combat-training"
-PLANNER_TRAINING = ROOT / "records/planner-training"
-TUNER = ROOT / "records/planner-v4"
-TRAINER = ROOT / "simulator/train_tuner.py"
-TRAINER_LOCK = ROOT / "records/trainer.lock"
+sys.path.insert(0, str(ROOT / "simulator"))
+from paths import COMPUTE, JOBS, RECORDS, WORKER_STATUS, is_locked  # noqa: E402
+
+RUNS = RECORDS / "training"
+BOSS_TRAINING = RECORDS / "boss-training"
+COMBAT_TRAINING = RECORDS / "combat-training"
+PLANNER_TRAINING = RECORDS / "planner-training"
+TUNED_V4 = RECORDS / "planner-v4"
+TUNER = RECORDS / "v5"
+TRAINER = ROOT / "simulator/train_v5.py"
+TRAINER_LOCK = RECORDS / "trainer.lock"
+WORKER_TIMEOUT = 90  # seconds without a heartbeat before the remote worker counts as offline
 TRAINING_LOG = TUNER / "dashboard-training.log"
-POLICY = "ironclad-turn-planner-v4"
+POLICY = "ironclad-full-v5"
 
 
 def read_json(path, default=None):
@@ -42,14 +48,53 @@ def tuner_progress():
 
 
 def trainer_locked():
+    return TRAINER_LOCK.exists() and is_locked(TRAINER_LOCK)
+
+
+def worker_status():
+    """Heartbeat of the remote compute worker, with its age in seconds."""
+    status = read_json(WORKER_STATUS)
+    if not status:
+        return None
     try:
-        with TRAINER_LOCK.open() as lock:
-            fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
-    except FileNotFoundError:
-        return False
-    except BlockingIOError:
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(status["updated"])).total_seconds()
+    except (KeyError, ValueError):
+        return None
+    return {**status, "age": round(age), "online": age < WORKER_TIMEOUT}
+
+
+class RemoteControl:
+    """Start and stop training on another computer through job files in the shared records folder."""
+
+    def status(self):
+        worker = worker_status()
+        jobs = sorted(JOBS.glob("*.job.json")) if JOBS.exists() else []
+        running = bool(worker and worker["online"] and worker.get("state") == "training") or bool(jobs)
+        last = read_json(JOBS / "last_result.json", {})
+        job = read_json(jobs[0], {}) if jobs else {}
+        message = "" if running else last.get("message", "")
+        if not worker or not worker["online"]:
+            message = ("Compute machine is offline: start simulator/worker.py there."
+                       + (" A job is waiting for it." if jobs else ""))
+        return {"policy": POLICY, "running": running, "external": False, "remote": True,
+                "worker": worker, "continuous": bool(job.get("continuous")),
+                "stop_requested": (JOBS / "stop.request").exists(), "message": message, **tuner_progress()}
+
+    def start(self, continuous):
+        if self.status()["running"]:
+            return False
+        JOBS.mkdir(parents=True, exist_ok=True)
+        job = {"id": uuid4().hex[:12], "continuous": continuous,
+               "created": datetime.now(timezone.utc).isoformat()}
+        (JOBS / f"{job['created'][:19].replace(':', '')}-{job['id']}.job.json").write_text(
+            json.dumps(job), encoding="utf-8")
         return True
-    return False
+
+    def stop_after_checkpoint(self):
+        if not self.status()["running"]:
+            return False
+        (JOBS / "stop.request").write_text(datetime.now(timezone.utc).isoformat(), encoding="utf-8")
+        return True
 
 
 class TrainingControl:
@@ -91,7 +136,7 @@ class TrainingControl:
                     log_start = log.tell()
                     result = subprocess.run(
                         [sys.executable, "-u", str(TRAINER), "--generations", "1"],
-                        cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=False,
+                        cwd=ROOT / "simulator", stdout=log, stderr=subprocess.STDOUT, check=False,
                     )
                     if result.returncode:
                         log.seek(log_start)
@@ -141,11 +186,15 @@ def load_checkpoints():
     if champion:
         for row in planner:
             row["retained"] = row["training_runs"] == champion["result"]["training_runs"]
-    tuned = load_records((TUNER / "checkpoints").glob("*.json"))
-    champion = read_json(TUNER / "champion.json")
-    if champion:
-        for row in tuned:
-            row["retained"] = row["training_runs"] == champion["result"]["training_runs"]
+    tuned = []
+    for folder in (TUNED_V4, TUNER):
+        rows = load_records((folder / "checkpoints").glob("*.json"))
+        champion = read_json(folder / "champion.json")
+        for row in rows:
+            row.pop("seed_scores", None)
+            if champion:
+                row["retained"] = row["training_runs"] == champion["result"]["training_runs"]
+        tuned += rows
     return baseline + load_records((COMBAT_TRAINING / "checkpoints").glob("*.json")) + planner + tuned
 
 
@@ -153,14 +202,25 @@ def load_model():
     """Current and champion v4 weights next to the v3 defaults they started from."""
     sys.path.insert(0, str(ROOT / "simulator"))
     try:
-        from turn_planner import DEFAULTS
+        from agent_v5 import DEFAULTS
     finally:
         sys.path.pop(0)
     model = read_json(TUNER / "model.json", {})
     champion = read_json(TUNER / "champion.json", {})
-    return {"defaults": DEFAULTS, "current": model.get("mean"), "champion": champion.get("params"),
-            "champion_result": champion.get("result"), "history": model.get("history", []),
-            "generation": model.get("generation", 0), "outcomes": model.get("outcomes", {})}
+    result = dict(champion.get("result") or {})
+    result.pop("seed_scores", None)
+    current = model.get("mean")
+    defaults = {name: DEFAULTS[name] for name in (current or DEFAULTS)}
+    cards = read_json(TUNER / "card_values.json", {})
+    learned = model.get("learned", {})
+    ranked = sorted(((name, value) for name, value in learned.items() if cards.get(name, {}).get("n", 0) >= 20),
+                    key=lambda item: item[1])
+    card_rows = [{"name": name, "learned": value, "samples": cards[name]["n"]}
+                 for name, value in ranked[-12:][::-1] + ranked[:8]]
+    return {"defaults": defaults, "current": current, "champion": champion.get("params"),
+            "champion_result": result or None, "history": model.get("history", []),
+            "generation": model.get("generation", 0), "outcomes": model.get("outcomes", {}),
+            "cards": card_rows, "card_samples": sum(row.get("n", 0) for row in cards.values())}
 
 
 def tail_log(lines=40):
@@ -242,7 +302,7 @@ def export_snapshot(path):
 
 
 class Handler(SimpleHTTPRequestHandler):
-    training = TrainingControl()
+    training = RemoteControl() if COMPUTE == "remote" else TrainingControl()
 
     def end_headers(self):
         if urlsplit(self.path).path in {"/", "/index.html", "/monitor.js", "/replay.js", "/artwork.js"}:

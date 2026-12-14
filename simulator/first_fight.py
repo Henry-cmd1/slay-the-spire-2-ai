@@ -9,7 +9,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from setup_headless import GAME_SHA256, OUTPUT, ROOT, STEAM_BUILD
+from paths import RECORDS
+from setup_headless import DOTNET, GAME_SHA256, OUTPUT, ROOT, STEAM_BUILD
 
 SMOKE_SEED = "IRONCLADTEST"
 
@@ -84,7 +85,7 @@ def main():
         command = command[1:]
     local_runner = not command
     if local_runner:
-        command = [OUTPUT / "dotnet", OUTPUT / "Sts2Headless.dll"]
+        command = [DOTNET, OUTPUT / "Sts2Headless.dll"]
         if not command[0].is_file():
             parser.error("Run python3 simulator/setup_headless.py first or supply a runner after --.")
     if args.smoke and args.seed != SMOKE_SEED:
@@ -93,7 +94,7 @@ def main():
         parser.error("--fights requires --smoke.")
     if args.log is None:
         timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        args.log = ROOT / "records/simulator" / f"{timestamp}-{uuid4().hex[:12]}.jsonl"
+        args.log = RECORDS / "simulator" / f"{timestamp}-{uuid4().hex[:12]}.jsonl"
     args.log.parent.mkdir(parents=True, exist_ok=True)
 
     with args.log.open("x", encoding="utf-8") as log:
@@ -105,7 +106,7 @@ def main():
         log.flush()
         print(f"Recording to {args.log}", file=sys.stderr)
         child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                 text=True, bufsize=1)
+                                 text=True, encoding="utf-8", bufsize=1)
         output = queue.Queue()
         threading.Thread(target=read_output, args=(child.stdout, output), daemon=True).start()
 

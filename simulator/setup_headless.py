@@ -1,8 +1,15 @@
-"""Build the local Apple Silicon runner for the verified Steam assembly."""
+"""Build the headless game runner against the installed Steam game.
+
+Supports macOS on Apple Silicon (verified) and Windows x64 (for a compute-only
+machine; see docs/REMOTE_COMPUTE.md). Pass --allow-unverified to build against a
+game assembly whose hash differs from the verified Mac build.
+"""
+import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import shutil
 import subprocess
 import tarfile
@@ -11,21 +18,40 @@ import zipfile
 from xml.sax.saxutils import escape
 
 
+from paths import CONFIG
+
 ROOT = Path(__file__).resolve().parents[1]
+WINDOWS = platform.system() == "Windows"
 SOURCE = ROOT / "vendor/sts2-cli-update-main"
 BUILD = ROOT / ".headless"
 SDK = ROOT / ".sdk"
-SDK_ARCHIVE = ROOT / "vendor/dotnet-sdk-10.0.405-osx-arm64.tar.gz"
-SDK_URL = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-osx-arm64.tar.gz"
+SDK_NAME = "dotnet-sdk-10.0.405-win-x64.zip" if WINDOWS else "dotnet-sdk-10.0.405-osx-arm64.tar.gz"
+SDK_ARCHIVE = ROOT / "vendor" / SDK_NAME
+SDK_URL = f"https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/{SDK_NAME}"
 SOURCE_URL = "https://codeload.github.com/aAltria/sts2-cli-update/zip/refs/heads/main"
-GAME = (
-    Path.home()
-    / "Library/Application Support/Steam/steamapps/common/Slay the Spire 2"
-    / "SlayTheSpire2.app/Contents/Resources/data_sts2_macos_arm64"
-)
+EXE = "dotnet.exe" if WINDOWS else "dotnet"
+
+
+def find_game():
+    if CONFIG.get("game_dir"):
+        return Path(os.path.expanduser(CONFIG["game_dir"]))
+    if WINDOWS:
+        roots = [Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) / "Steam",
+                 Path(r"C:\Program Files\Steam"), Path(r"D:\SteamLibrary"), Path(r"E:\SteamLibrary")]
+        for root in roots:
+            folder = root / "steamapps/common/Slay the Spire 2"
+            for data in sorted(folder.glob("data_sts2_windows_*")):
+                return data
+        return roots[0] / "steamapps/common/Slay the Spire 2/data_sts2_windows_x86_64"
+    return (Path.home() / "Library/Application Support/Steam/steamapps/common/Slay the Spire 2"
+            / "SlayTheSpire2.app/Contents/Resources/data_sts2_macos_arm64")
+
+
+GAME = find_game()
 GAME_SHA256 = "0dba5816282c6483d9305032acbe1a9be1e5e31b505421834ef7d1e786c19abf"
 STEAM_BUILD = "26655341"
 OUTPUT = BUILD / "src/Sts2Headless/bin/Debug/net10.0"
+DOTNET = OUTPUT / EXE   # the runner's host executable
 
 DEPENDENCIES = (
     "sts2.dll", "SmartFormat.dll", "SmartFormat.ZString.dll", "Sentry.dll",
@@ -120,7 +146,7 @@ def configure_build():
     log = BUILD / "build.log"
     with log.open("w", encoding="utf-8") as handle:
         result = subprocess.run(
-            [SDK / "dotnet", "build", project, "--configfile", nuget_config,
+            [SDK / EXE, "build", project, "--configfile", nuget_config,
              "-m:1", "-p:UseSharedCompilation=false", "-p:NuGetAudit=false"],
             env=env, cwd=BUILD, stdout=handle, stderr=subprocess.STDOUT, check=False,
         )
@@ -131,13 +157,20 @@ def configure_build():
 def configure_runtime():
     for path in GAME.iterdir():
         # Use the compiled Godot stubs and load the game assembly through lib/.
-        if path.suffix in {".dll", ".dylib"} and path.name not in {"GodotSharp.dll", "sts2.dll"}:
+        if path.suffix in {".dll", ".dylib", ".so"} and path.name not in {"GodotSharp.dll", "sts2.dll"}:
             target = OUTPUT / path.name
             if not target.exists() and not target.is_symlink():
-                target.symlink_to(path)
-    shutil.copy2(SDK / "dotnet", OUTPUT / "dotnet")
-    if not (OUTPUT / "host").is_symlink():
-        (OUTPUT / "host").symlink_to(SDK / "host", target_is_directory=True)
+                if WINDOWS:  # symlinks need admin rights on Windows
+                    shutil.copy2(path, target)
+                else:
+                    target.symlink_to(path)
+    shutil.copy2(SDK / EXE, DOTNET)
+    host = OUTPUT / "host"
+    if not host.exists():
+        if WINDOWS:
+            shutil.copytree(SDK / "host", host)
+        else:
+            host.symlink_to(SDK / "host", target_is_directory=True)
     shutil.copy2(GAME / "sts2.runtimeconfig.json", OUTPUT / "Sts2Headless.runtimeconfig.json")
 
     game_deps = json.loads((GAME / "sts2.deps.json").read_text(encoding="utf-8"))
@@ -169,22 +202,34 @@ def fetch_dependencies():
         with zipfile.ZipFile(archive) as bundle:
             bundle.extractall(ROOT / "vendor")
         archive.unlink()
-    if not (SDK / "dotnet").is_file() and not SDK_ARCHIVE.is_file():
+    if not (SDK / EXE).is_file() and not SDK_ARCHIVE.is_file():
         download(SDK_URL, SDK_ARCHIVE)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-unverified", action="store_true",
+                        help="Build even if sts2.dll differs from the verified Mac build.")
+    args = parser.parse_args()
     if not GAME.is_dir():
-        raise RuntimeError(f"Slay the Spire 2 is not installed at {GAME}.")
+        raise RuntimeError(f"Slay the Spire 2 is not installed at {GAME}. "
+                           'Set "game_dir" in config.json to the folder that holds sts2.dll.')
     assembly_hash = hashlib.sha256((GAME / "sts2.dll").read_bytes()).hexdigest()
     if assembly_hash != GAME_SHA256:
-        raise RuntimeError(f"Installed game assembly is unverified ({assembly_hash}). "
-                           f"This setup targets Steam build {STEAM_BUILD}.")
+        message = (f"Installed game assembly is unverified ({assembly_hash}). "
+                   f"This setup targets Steam build {STEAM_BUILD}.")
+        if not args.allow_unverified:
+            raise RuntimeError(message + " Rerun with --allow-unverified to try anyway.")
+        print("Warning: " + message, flush=True)
     fetch_dependencies()
-    if not (SDK / "dotnet").is_file():
+    if not (SDK / EXE).is_file():
         SDK.mkdir(exist_ok=True)
-        with tarfile.open(SDK_ARCHIVE) as archive:
-            archive.extractall(SDK, filter="data")
+        if SDK_ARCHIVE.suffix == ".zip":
+            with zipfile.ZipFile(SDK_ARCHIVE) as archive:
+                archive.extractall(SDK)
+        else:
+            with tarfile.open(SDK_ARCHIVE) as archive:
+                archive.extractall(SDK, filter="data")
     stage_runner()
     configure_build()
     configure_runtime()

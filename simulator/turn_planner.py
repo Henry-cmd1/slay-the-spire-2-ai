@@ -6,6 +6,13 @@ from train_boss import incoming_damage, reward_value, strategy
 
 POWER_VALUE = {"Inflame": 9, "Demon Form": 19, "Cruelty": 7, "Rupture": 4,
                "Feel No Pain": 6, "Dark Embrace": 5}
+# Extra powers valued by the full-game agent (v5). v3/v4 ignore these.
+EXTRA_POWER_VALUE = {
+    "Pyre": 14, "Barricade": 6, "Juggernaut": 8, "Crimson Mantle": 10, "Eternal Armor": 12, "Stone Armor": 7,
+    "Aggression": 8, "Mayhem": 8, "Calamity": 8, "Rolling Boulder": 12, "Prep Time": 7, "Prowess": 7,
+    "Inferno": 5, "Unmovable": 6, "Stampede": 6, "Juggling": 4, "Vicious": 3, "Hellraiser": 4, "Nostalgia": 2,
+    "Automation": 6, "Friendship": 8, "Stratagem": 3, "Fasten": 4, "Panache": 5, "Void Form": 10,
+}
 ESTIMATE_SCALE = 7.0
 
 # Tunable weights. The defaults reproduce turn planner v3 exactly; the v4 tuner
@@ -81,7 +88,13 @@ def advance(turn, card, target, enemies, p=DEFAULTS):
         shields[i] = max(0, shields[i] - hit)
         vulnerable[i] |= bool(stats.get("vulnerablepower"))
         weak[i] |= bool(stats.get("weakpower"))
-    bonus = turn.bonus + p["power_scale"] * POWER_VALUE.get(name, 0)
+    if card.get("type") == "Power" and "power_default" in p:
+        # Powers pay off every turn, so they are worth more in long fights.
+        worth = POWER_VALUE.get(name) or EXTRA_POWER_VALUE.get(name) or p["power_default"]
+        length = max(0.3, min(3.0, sum(turn.health) / 60)) ** p.get("power_length", 1.0)
+        bonus = turn.bonus + p["power_scale"] * worth * length
+    else:
+        bonus = turn.bonus + p["power_scale"] * POWER_VALUE.get(name, 0)
     bonus += min(3, stats.get("cards", 0)) * p["draw_value"]
     if any(health):
         bonus += p["vulnerable_bonus"] * sum(flag and hp > 0 and not old for flag, hp, old in zip(vulnerable, health, turn.vulnerable))

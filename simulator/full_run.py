@@ -12,12 +12,13 @@ import time
 from uuid import uuid4
 
 from first_fight import read_output
-from setup_headless import GAME_SHA256, OUTPUT, ROOT, STEAM_BUILD
+from paths import RECORDS as RECORDS_ROOT
+from setup_headless import DOTNET, GAME_SHA256, OUTPUT, ROOT, STEAM_BUILD
 
 POLICY = "ironclad-heuristic-v1"
-RECORDS = ROOT / "records/training"
+RECORDS = RECORDS_ROOT / "training"
 # One trainer at a time: every trainer and the dashboard share this lock.
-TRAINER_LOCK = ROOT / "records/trainer.lock"
+TRAINER_LOCK = RECORDS_ROOT / "trainer.lock"
 
 
 def action(name, **args):
@@ -152,8 +153,9 @@ def read_response(messages, log):
 
 
 def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, metadata=None, observe=None,
-             persist=True):
-    """Play one seeded run. With persist=False the run folder is deleted afterwards."""
+             persist=True, keep_trace=True):
+    """Play one seeded run. With persist=False the run folder is deleted afterwards;
+    with keep_trace=False only its summary is kept."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     run_id = f"{stamp}-{uuid4().hex[:8]}"
     folder = RECORDS / run_id
@@ -179,9 +181,9 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
         with (folder / "trace.jsonl").open("x", encoding="utf-8") as log, \
                 (folder / "engine.log").open("x", encoding="utf-8") as diagnostics:
             record(log, metadata=summary)
-            child = subprocess.Popen([OUTPUT / "dotnet", OUTPUT / "Sts2Headless.dll"],
+            child = subprocess.Popen([DOTNET, OUTPUT / "Sts2Headless.dll"],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                     stderr=diagnostics, text=True, bufsize=1)
+                                     stderr=diagnostics, text=True, encoding="utf-8", bufsize=1)
             messages = queue.Queue()
             threading.Thread(target=read_output, args=(child.stdout, messages), daemon=True).start()
             ready = read_response(messages, log)
@@ -191,6 +193,7 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
             request = {"cmd": "start_run", "character": "Ironclad", "ascension": 0, "seed": seed}
             repeated = Counter()
             tried = {}
+            act_floors = {}  # deepest floor seen in each act, for whole-game progress
             for step in range(max_steps + 1):
                 record(log, request=request)
                 child.stdin.write(json.dumps(request) + "\n")
@@ -211,6 +214,10 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                 if boss_only and fought_boss and context.get("act", 1) > 1:
                     summary["status"] = "boss_clear"
                     break
+                if context.get("act") is not None and context.get("floor") is not None:
+                    act_floors[context["act"]] = max(act_floors.get(context["act"], 0), context["floor"])
+                    summary["acts_cleared"] = max(summary.get("acts_cleared", 0), context["act"] - 1)
+                    summary["total_floor"] = sum(act_floors.values())
                 if context.get("act") is not None and context.get("floor") is not None and "deck" in player:
                     point = {"act": context["act"], "floor": context["floor"], "hp": player.get("hp"),
                              "max_hp": player.get("max_hp"), "deck": player["deck"]}
@@ -220,8 +227,14 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                 if boss_only and fought_boss and in_first_boss and state.get("decision") == "card_reward" and not state.get("from_event"):
                     summary["status"] = "boss_clear"
                     break
+                if state.get("decision") == "combat_play" and state.get("enemies"):
+                    summary["last_fight"] = {"act": context.get("act"), "floor": context.get("floor"),
+                                             "room": context.get("room_type"),
+                                             "enemies": sorted({e["name"] for e in state["enemies"]})}
                 if state.get("decision") == "game_over":
                     summary["status"] = "victory" if state.get("victory") else "defeat"
+                    if state.get("victory"):
+                        summary["acts_cleared"] = max(summary.get("acts_cleared", 0), context.get("act", 3))
                     break
                 if step == max_steps:
                     summary["status"] = "capped"
@@ -236,7 +249,8 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                 # Some engine actions are silently ignored (for example a few event
                 # options). When a state repeats, try an action not yet tried here.
                 attempted = tried.setdefault(signature, set())
-                if repeated[signature] > 1 and json.dumps(request, sort_keys=True) in attempted:
+                if repeated[signature] > 1 and (json.dumps(request, sort_keys=True) in attempted
+                                                or repeated[signature] >= 3):
                     request = next((option for option in fallback_actions(state)
                                     if json.dumps(option, sort_keys=True) not in attempted), request)
                     summary["recoveries"] = summary.get("recoveries", 0) + 1
@@ -255,6 +269,10 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                 child.kill()
                 child.wait()
         if persist:
+            if not keep_trace and summary["status"] != "error":
+                summary["trace"] = False
+                for name in ("trace.jsonl", "engine.log"):
+                    (folder / name).unlink(missing_ok=True)
             publish()
         else:
             shutil.rmtree(folder, ignore_errors=True)
@@ -269,7 +287,7 @@ def main():
     args = parser.parse_args()
     if args.runs < 1 or args.max_steps < 1:
         parser.error("Run count and step limit must be positive.")
-    if not (OUTPUT / "dotnet").is_file():
+    if not (DOTNET).is_file():
         parser.error("First run python3 simulator/setup_headless.py.")
     seeds = args.seed or [f"BASE{uuid4().hex[:10].upper()}" for _ in range(args.runs)]
     for seed in seeds:

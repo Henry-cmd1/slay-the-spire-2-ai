@@ -23,3 +23,11 @@ Run 2026-12-15 03:46 on 96 champion games, 12 end-turn-only games and 12 determi
 Summary: PASS 8, FAIL 2, SEE JSON 1, NOT RUN 1
 
 FAIL blocks a new version's long training until fixed or explained in PLANNING_LOG.
+
+## Check 4 against the game assemblies (docs/data/encounters.json, simulator/encounters.py)
+True encounter counts (hallway / elite / boss): Act 1 Overgrowth 15 / 3 / 3 (+1 event fight), Act 1 Underdocks 14 / 3 / 3,
+Act 2 Hive 14 / 3 / 3, Act 3 Glory 12 / 3 / 3. The bench (1,186 saves) holds distinct enemy groups:
+Act 1 hallways 0 of 29, Act 1 elites 3 and bosses 3 (of 6 each over both variants), Act 2 hallways 16 (14 expected, names include variants),
+Act 2 elites 3 and bosses 2 of 3, Act 3 hallways 11 of 12, Act 3 elites 0 of 3, Act 3 bosses 1 of 3.
+Largest gaps: all Act 1 hallways, Act 3 elites, two Act 3 bosses, one Act 2 boss. The game state does not expose
+an encounter id, so matching bench saves to ids needs the quota collector to record the id (planned in bench_coverage.md step 2).

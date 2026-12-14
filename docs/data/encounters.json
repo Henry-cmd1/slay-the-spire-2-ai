@@ -1,0 +1,668 @@
+{
+ "source": "sts2.dll act classes (ModelDb.Encounter<T> calls)",
+ "by_act": {
+  "Glory": [
+   "AeonglassBoss",
+   "AxebotsNormal",
+   "ConstructMenagerieNormal",
+   "DevotedSculptorWeak",
+   "FabricatorNormal",
+   "FrogKnightNormal",
+   "GlobeHeadNormal",
+   "KnightsElite",
+   "MechaKnightElite",
+   "OwlMagistrateNormal",
+   "QueenBoss",
+   "ScrollsOfBitingNormal",
+   "ScrollsOfBitingWeak",
+   "SlimedBerserkerNormal",
+   "SoulNexusElite",
+   "TestSubjectBoss",
+   "TheLostAndForgottenNormal",
+   "TurretOperatorWeak"
+  ],
+  "Hive": [
+   "BowlbugsNormal",
+   "BowlbugsWeak",
+   "ChompersNormal",
+   "DecimillipedeElite",
+   "EntomancerElite",
+   "ExoskeletonsNormal",
+   "ExoskeletonsWeak",
+   "HunterKillerNormal",
+   "InfestedPrismsElite",
+   "KaiserCrabBoss",
+   "KnowledgeDemonBoss",
+   "LouseProgenitorNormal",
+   "MytesNormal",
+   "OvicopterNormal",
+   "SlumberingBeetleNormal",
+   "SpinyToadNormal",
+   "TheInsatiableBoss",
+   "TheObscuraNormal",
+   "ThievingHopperWeak",
+   "TunnelerWeak"
+  ],
+  "Overgrowth": [
+   "BygoneEffigyElite",
+   "ByrdonisElite",
+   "CeremonialBeastBoss",
+   "CubexConstructNormal",
+   "FlyconidNormal",
+   "FogmogNormal",
+   "FuzzyWurmCrawlerWeak",
+   "InkletsNormal",
+   "MawlerNormal",
+   "NibbitsNormal",
+   "NibbitsWeak",
+   "OvergrowthCrawlers",
+   "PhrogParasiteElite",
+   "RubyRaidersNormal",
+   "ShrinkerBeetleWeak",
+   "SlimesNormal",
+   "SlimesWeak",
+   "SlitheringStranglerNormal",
+   "SnappingJaxfruitNormal",
+   "TheKinBoss",
+   "VantomBoss",
+   "VineShamblerNormal"
+  ],
+  "Underdocks": [
+   "CorpseSlugsNormal",
+   "CorpseSlugsWeak",
+   "CultistsNormal",
+   "FossilStalkerNormal",
+   "GremlinMercNormal",
+   "HauntedShipNormal",
+   "LagavulinMatriarchBoss",
+   "LivingFogNormal",
+   "PhantasmalGardenersElite",
+   "PunchConstructNormal",
+   "SeapunkNormal",
+   "SeapunkWeak",
+   "SewerClamNormal",
+   "SkulkingColonyElite",
+   "SludgeSpinnerWeak",
+   "SoulFyshBoss",
+   "TerrorEelElite",
+   "ToadpolesWeak",
+   "TwoTailedRatsNormal",
+   "WaterfallGiantBoss"
+  ]
+ },
+ "encounters": [
+  {
+   "id": "AeonglassBoss",
+   "room": "Boss",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "QueenBoss",
+   "room": "Boss",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "TestSubjectBoss",
+   "room": "Boss",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "KnightsElite",
+   "room": "Elite",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "MechaKnightElite",
+   "room": "Elite",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "SoulNexusElite",
+   "room": "Elite",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "AxebotsNormal",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "ConstructMenagerieNormal",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "DevotedSculptorWeak",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "FabricatorNormal",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "FrogKnightNormal",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "GlobeHeadNormal",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "OwlMagistrateNormal",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "ScrollsOfBitingNormal",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "ScrollsOfBitingWeak",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "SlimedBerserkerNormal",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "TheLostAndForgottenNormal",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "TurretOperatorWeak",
+   "room": "Monster",
+   "acts": [
+    "Glory"
+   ]
+  },
+  {
+   "id": "KaiserCrabBoss",
+   "room": "Boss",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "KnowledgeDemonBoss",
+   "room": "Boss",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "TheInsatiableBoss",
+   "room": "Boss",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "DecimillipedeElite",
+   "room": "Elite",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "EntomancerElite",
+   "room": "Elite",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "InfestedPrismsElite",
+   "room": "Elite",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "BowlbugsNormal",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "BowlbugsWeak",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "ChompersNormal",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "ExoskeletonsNormal",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "ExoskeletonsWeak",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "HunterKillerNormal",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "LouseProgenitorNormal",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "MytesNormal",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "OvicopterNormal",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "SlumberingBeetleNormal",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "SpinyToadNormal",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "TheObscuraNormal",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "ThievingHopperWeak",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "TunnelerWeak",
+   "room": "Monster",
+   "acts": [
+    "Hive"
+   ]
+  },
+  {
+   "id": "CeremonialBeastBoss",
+   "room": "Boss",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "TheKinBoss",
+   "room": "Boss",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "VantomBoss",
+   "room": "Boss",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "BygoneEffigyElite",
+   "room": "Elite",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "ByrdonisElite",
+   "room": "Elite",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "PhrogParasiteElite",
+   "room": "Elite",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "OvergrowthCrawlers",
+   "room": "Event",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "CubexConstructNormal",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "FlyconidNormal",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "FogmogNormal",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "FuzzyWurmCrawlerWeak",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "InkletsNormal",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "MawlerNormal",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "NibbitsNormal",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "NibbitsWeak",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "RubyRaidersNormal",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "ShrinkerBeetleWeak",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "SlimesNormal",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "SlimesWeak",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "SlitheringStranglerNormal",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "SnappingJaxfruitNormal",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "VineShamblerNormal",
+   "room": "Monster",
+   "acts": [
+    "Overgrowth"
+   ]
+  },
+  {
+   "id": "LagavulinMatriarchBoss",
+   "room": "Boss",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "SoulFyshBoss",
+   "room": "Boss",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "WaterfallGiantBoss",
+   "room": "Boss",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "PhantasmalGardenersElite",
+   "room": "Elite",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "SkulkingColonyElite",
+   "room": "Elite",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "TerrorEelElite",
+   "room": "Elite",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "CorpseSlugsNormal",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "CorpseSlugsWeak",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "CultistsNormal",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "FossilStalkerNormal",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "GremlinMercNormal",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "HauntedShipNormal",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "LivingFogNormal",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "PunchConstructNormal",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "SeapunkNormal",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "SeapunkWeak",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "SewerClamNormal",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "SludgeSpinnerWeak",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "ToadpolesWeak",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  },
+  {
+   "id": "TwoTailedRatsNormal",
+   "room": "Monster",
+   "acts": [
+    "Underdocks"
+   ]
+  }
+ ],
+ "not_in_any_act_list": [
+  "BattlewornDummyEventEncounter",
+  "BattlewornDummyEventV1Encounter",
+  "BattlewornDummyEventV2Encounter",
+  "BattlewornDummyEventV3Encounter",
+  "DenseVegetationEventEncounter",
+  "DeprecatedEncounter",
+  "FakeMerchantEventEncounter",
+  "MysteriousKnightEventEncounter",
+  "PunchOffEventEncounter",
+  "TheArchitectEventEncounter",
+  "TunnelerNormal"
+ ]
+}

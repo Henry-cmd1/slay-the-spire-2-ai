@@ -83,16 +83,12 @@ def main():
             # v9 (2026-12-14): compute goes to the new data the plan needs, not to more generations
             # of the old design (it stalled at the same gate for 50+ generations). One old-style
             # generation every 8 cycles keeps the champion gate and value net current.
+            # Until audit check 8 (determinism) passes (docs/specs/bench_coverage.md), only work that
+            # does not depend on exact replay runs: self-play data and the combat imitation net.
             steps = [
-                ("rewind doctor", ["rewind.py", "--seeds", "120", "--workers", WORKERS, "--tag", stamp]),
-                ("seed search", ["seed_search.py", "--seeds", "48", "--rewards", "8", "--workers", WORKERS,
-                                 "--tag", stamp]),
-                ("matchup data", ["matchup.py", "collect", "--games", "300", "--workers", WORKERS, "--tag", stamp]),
-                ("matchup fit", ["matchup.py", "fit"]),
+                ("generation", ["train_v6.py", "--generations", "1"]),
                 ("combat imitation fit (GPU)", ["combat_bc.py"]),
             ]
-            if cycle % 8 == 0:
-                steps.insert(0, ("generation", ["train_v6.py", "--generations", "1"]))
             for name, args in steps:
                 if STOP.exists() or code_changed():
                     break

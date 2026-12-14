@@ -127,7 +127,14 @@ def stage_runner():
         ),
         (
             "RunManager.Instance.SetUpSavedSinglePlayer(_runState, save);",
-            'if (save != null) return Error("Save loading is unavailable in this build.");',
+            # The game renamed SetUpSavedSinglePlayer; call SetUpSavedSingleplayer by reflection
+            # so load_save works (fight replays: a loaded save replays deterministically).
+            '{ var setUp = typeof(RunManager).GetMethod("SetUpSavedSingleplayer", BindingFlags.Instance | '
+            'BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)!; '
+            'var callArgs = setUp.GetParameters().Select(pi => pi.ParameterType.IsInstanceOfType(_runState) ? '
+            '(object?)_runState : pi.ParameterType.IsInstanceOfType(save) ? save : '
+            'pi.ParameterType.IsInstanceOfType(netService) ? netService : pi.HasDefaultValue ? pi.DefaultValue : null).ToArray(); '
+            'setUp.Invoke(setUp.IsStatic ? null : RunManager.Instance, callArgs); }',
         ),
         (
             "card.DynamicVars.Damage.BaseValue,\n"

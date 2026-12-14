@@ -27,6 +27,10 @@ def init(policy, net_path):
 
 def play(seed, overrides):
     params, learned = _state["policy"]
+    if _state["net"] is not None:
+        # "net_risk" overrides the ensemble's pessimism (mean - risk * spread).
+        _state.setdefault("risk", _state["net"].risk)
+        _state["net"].risk = overrides.get("net_risk", _state["risk"])
     agent = agent_v6.Agent({**params, **overrides}, learned, 0.0, net=_state["net"])
     run = practice(seed, 6000, policy="ab-test", decide=agent.decide, persist=False, keep_trace=False,
                    fetch_map=True)

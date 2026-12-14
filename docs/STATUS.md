@@ -90,6 +90,35 @@ pushes patches the ROG sends, because the ROG has no GitHub credentials.
 |---|---|---|---|---|
 | Use potions when belt full / HP low (`potion_full`, `potion_low_hp`) | 192 | 2.065 -> 2.076 | +0.22 | no effect, off |
 | Minion-aware targeting (`minion_aware`: focus the leader, minions leave with it) | 192 | 2.015 -> 1.946 | -1.86 | worse, off |
+| CEM over 20 combat/healing/routing weights (8 x 12 x 48 games), final check | 256 | 1.940 -> 1.976 | +0.80 | not adopted |
+| Learned end-of-turn combat evaluation (`combat_model`, 60k on-policy states) | 192 | 1.993 -> 1.707 | -4.87 | worse, off |
+| Same, plus win-state fix | 128 | 2.088 -> 1.915 | -2.25 | worse, off |
+| Same, blended 40% with the hand-tuned score | 128 | 2.057 -> 1.974 | -1.09 | worse, off |
+| Same, retrained on 70k states with 25% random turns | 192 | 1.993 -> 1.618 | -5.17 | worse, off |
+| More shop visits (`shop_gold` 90, `map_shop` 7) | 192 | 2.066 -> 2.035 | -0.70 | no effect |
+| Trust the value net more (`trust_margin` 0) | 192 | 1.993 -> 2.033 | +0.77 | not significant |
+| More pessimistic value net (`net_risk` 1.0) | 192 | 1.902 -> 1.919 | +0.38 | no effect |
+
+Reading: the hand-tuned agent sits at a local optimum; single-knob changes are within
+noise (the baseline itself moves 1.90-2.09 between 192-seed sets). The learned combat
+evaluation sees only HP, block, intents and enemy HP (not hand, draw pile or powers), so it
+cannot judge trade-offs the hand-tuned planner scores through its card bonuses.
+
+Value-net fit: every setting tried (hidden 64-256, lr 2e-5 to 2e-4, weight decay 0.05-0.2)
+reaches the same held-out error (~0.59 vs variance 0.82) and peaks at epoch 1-3. The limit is
+label noise (whole-run outcome as the label), not the model.
+
+### Fight replays (new capability, 2026-12-14)
+
+The runner's `load_save` was disabled because the game renamed `SetUpSavedSinglePlayer`.
+`setup_headless.py` now calls `SetUpSavedSingleplayer` by reflection. Checked with
+`simulator/engine.py`: `write_continue_save` during a fight writes a pre-room checkpoint; a
+fresh runner loads it in ~0.9 s, and replaying the same actions from it gives identical
+states in every process (replay vs replay: 9/9 steps identical). The live game does not match
+the replay (the reload draws a different encounter), so a search must play the real game
+from loaded saves. `set_draw_order` can shuffle the draw pile per rollout so a search does
+not peek at the real draws. This allows rollout search over whole fights (for example boss
+fights only, a few policy variants x a few shuffles) and better training targets.
 
 - `simulator/fight_report.py --seeds 128`: HP lost and deaths per fight, by act, room and
   enemy group. Biggest killers: Act 2 Ovicopter (lays eggs; 10 deaths in 20 fights, -25 HP),

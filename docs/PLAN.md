@@ -1,0 +1,120 @@
+# Model plan
+
+Owner: the planning thread ("Plan each model version and roadmap"). It evaluates each version,
+researches, and plans the next one, including its training budget. The ROG thread builds and
+trains what is planned here. The reasoning and history behind this plan are in
+`docs/PLANNING_LOG.md`; sources are in `docs/RESEARCH.md`.
+
+Updated 2026-12-14, before v9. Champion: v7 (score 2.12, Act 1 boss 72%, Act 2 boss 4%).
+
+## Long-term roadmap
+
+| Version | Theme | Main new idea | Target on the 128-seed gate | Rough time |
+|---|---|---|---|---|
+| v8 (now) | Instruments | Fight gym, fight bench, matchup evaluator, per-seed card search | Gate tools that see 0.05 changes | finishing |
+| **v9** | **Survive Act 2** | **Rewind Doctor**: every death is rewound to its macro decisions (path, rest, shop, removal, events, picks), each branch replayed, and the earliest decision that would have prevented the death becomes a causal label. Plus an HP budget that treats HP as a currency spent along the map. | Act 1 boss 85%, Act 2 boss 20%, score 2.5 | 4-5 days |
+| v10 | Learned combat | Combat policy network trained in the fight gym: BC from the planner, then policy improvement on saved fights with paired rollouts, focused where runs die (failure-driven restarts). Batched GPU inference server. | Act 2 boss 40%, first Act 3 boss wins | 1-2 weeks |
+| v11 | One learned agent | Entity transformer for the whole run (combat and macro heads), PPO with half the workers on fight practice and half on full runs restarted at Rewind Doctor's failure points. The v9 labels and v10 network warm-start it. | Act 3 boss 30%+ | 3-4 weeks of training |
+| v12 | Search at the hard fights | Information-set search at elites and bosses (hidden draws resampled), using the v11 value head. | Act 3 boss 50%+ at A0 | 1 week |
+| App | Advisor | Screen reading into the same state format; the v11/v12 policy recommends moves. | | after v11 |
+
+Reference points from published StS2 agents: a search-free learned policy reaches 80% at A0
+(HalfVulpes, arXiv 2611.12088); AlphaDefect reaches 68% greedy and 73% with search at A10 with
+Ironclad. These are on the same headless engine we use, so the targets above are reachable.
+
+## v9: Survive Act 2
+
+### Evidence (live branch, 48 recent evaluation runs, plus STATUS fight report)
+
+- HP lost per hallway fight doubles from Act 1 (7.0) to Act 2 (15.4). Act 2 elites cost 18.4.
+- 18 of 47 deaths started the fatal fight at 15 HP or less, 17 of them in normal monster rooms.
+  The agent walks into fights it cannot survive. That is a macro failure (path, rest, healing),
+  not only a combat failure.
+- Decks keep 8-9 of the 9 starting Strikes/Defends to the end, and reach 23-31 cards by Act 2.
+  Human players remove Strikes at every chance (sources in PLANNING_LOG). The two runs that got
+  deepest had removed 5-6 basics and had 11 upgrades.
+- 192-seed tuning of single knobs is exhausted. The parts of the thinner-deck idea do nothing
+  alone, which fits "the decisions are wrong in specific situations, not wrong on average".
+
+### Component 1: Rewind Doctor (the new idea)
+
+A run is deterministic given the seed and the action sequence (checked; small runner noise at
+event card rewards). So for every death we can go back and ask what would have saved it.
+
+1. For each losing run, list its macro decisions in the last N floors before death (default
+   N = 12): path forks, rest site (rest/smith/other), shop purchases and removals, event
+   options, card picks, potion purchases.
+2. For each decision, replay the seed to that point with the same earlier actions, take each
+   alternative (cap 4 per decision), and let the champion finish. Two replays per branch to
+   average over runner noise.
+3. Label each (state, option) with the branch outcome (acts cleared, floors, boss beaten).
+   The earliest decision whose change turns the death into survival past the next boss is
+   tagged as the "cause". Causes are counted by type (rest, path, removal, pick, shop, event).
+4. Train the macro heads on these same-state, same-future comparisons (pairwise ranking loss),
+   not on whole-run outcomes. These labels are causal and far less noisy than the value
+   network's, and they concentrate on the decisions that actually lose runs.
+5. The cause counts are a report in their own right: they tell the next planning round which
+   macro decision type is costing the most runs.
+
+Why it is new: `seed_search.py` branches card rewards only, greedily, from the start of the
+run. HalfVulpes restarts training episodes at failure points but does not attribute causes.
+Rewind Doctor branches every macro decision type, works backwards from deaths, and keeps the
+attribution. It uses replays only for training labels; the agent never sees the future at
+play time, so it stays valid for the advisor app.
+
+### Component 2: HP budget
+
+The matchup evaluator predicts HP lost per encounter. Use it to plan HP like money:
+- Expected HP cost of each map path to the next rest/boss = sum over its rooms of the matchup
+  model's predicted loss (by room type and act pool), with its spread.
+- Rest-site rule: rest when projected HP at the next boss (or next elite) falls below a
+  margin learned from Rewind Doctor labels; otherwise smith.
+- Path choice: maximise projected deck gain subject to P(HP falls below 0 before the next
+  rest) < threshold. This replaces the fixed `map_*` priorities.
+
+### Component 3: Human prior for deck building (cheap, tested alone)
+
+- Removal priority: Strike before Defend before curses-equivalent, every shop when affordable
+  (gold reserve allowed for a key relic).
+- Card prior: MetaBot pick lift per card (4,616 human Ironclad runs) as an input feature to the
+  deck model, not as imitation. Doron Singer's results warn that imitating humans plays worse;
+  a feature lets the model use it only where our data agrees.
+
+### Order and gates (one change at a time)
+
+| Step | Change | Gate |
+|---|---|---|
+| 0 | Bench A-vs-A sanity, thin-deck combo at 512 seeds (already queued in v8) | as defined |
+| 1 | Strike-first removal rule alone | 512 paired seeds, t > 2 |
+| 2 | Rewind Doctor data run (no policy change): cause report | report only |
+| 3 | Rest-site head trained on Rewind labels | 512 seeds |
+| 4 | Path head / HP budget | 512 seeds, plus HP at Act 2 floor 6 |
+| 5 | Pick/shop heads retrained with Rewind labels added | 512 seeds |
+
+Primary metrics: Act 2 boss beaten (count), HP entering Act 2 floors 4-8, score. Minimum,
+average and maximum floor are reported every time.
+
+### v9 budget (ROG: 14C/20T, RTX 4060, ~4.3 games/s with 48 workers)
+
+| Item | Games | Time |
+|---|---|---|
+| Rewind Doctor: 1,000 deaths x ~10 decisions x ~3 options x 2 replays | ~60,000 | ~4 h |
+| Second round after the first heads are in | ~60,000 | ~4 h |
+| Matchup data (continuing) | 4,000 per cycle | ~15 min per cycle |
+| Gates: 5 steps x 512 seeds x 2 arms | ~5,000 | ~20 min each |
+| GPU fits (heads, matchup) | | < 10 min each |
+
+Total v9 compute: about 1 day of the ROG. The rest of the 4-5 days is building. The loop keeps
+the CPU busy with Rewind runs between gates so nothing idles.
+
+### Stop rule
+
+If after steps 1-4 the Act 2 boss count has not risen by at least 10 of 128 and the score by
+0.15, v9 stops, the cause report decides whether v10 (learned combat) starts early.
+
+## What the ROG thread should build for v9
+
+- `simulator/rewind.py`: list macro decisions in a finished run's trace; branch them; write
+  `.data/rewind/labels.jsonl` (state snapshot, options, outcomes) and `cause_report.json`.
+- A `strike_first_removal` param in `agent_v5.py` (off by default) for step 1.
+- A rest head and a path head in the deck model fed by Rewind labels, each behind its own param.

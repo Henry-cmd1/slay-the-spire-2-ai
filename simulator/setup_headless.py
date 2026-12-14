@@ -108,8 +108,18 @@ def stage_runner():
         patch_source(project, [("<TargetFramework>net9.0</TargetFramework>",
                                 "<TargetFramework>net10.0</TargetFramework>")])
 
+    patch_source(BUILD / "src/Sts2Headless/Program.cs", [(
+        '            case "get_map":\n',
+        '            case "get_state":\n                return sim.CurrentState();\n\n            case "get_map":\n',
+    )])
     simulator = BUILD / "src/Sts2Headless/RunSimulator.cs"
     patch_source(simulator, [
+        (
+            "    private Dictionary<string, object?> DetectDecisionPoint()",
+            "    // Lets a client re-read the state after a failed action (added by setup_headless.py).\n"
+            "    public Dictionary<string, object?> CurrentState() => DetectDecisionPoint();\n\n"
+            "    private Dictionary<string, object?> DetectDecisionPoint()",
+        ),
         (
             '            Log($"Bought relic: {entry.Model.GetType().Name} for {entry.Cost}g");',
             '            task.GetAwaiter().GetResult();\n'
@@ -210,6 +220,11 @@ def configure_runtime():
     deps_path.write_text(json.dumps(runner_deps), encoding="utf-8")
 
 
+def setup_fingerprint():
+    """Hash of this script: a worker rebuilds the runner when it changes."""
+    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+
+
 def download(url, path):
     print(f"Downloading {url}", flush=True)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -258,6 +273,7 @@ def main():
     stage_runner()
     configure_build()
     configure_runtime()
+    (BUILD / "setup.sha256").write_text(setup_fingerprint(), encoding="utf-8")
     print("Runner built. Run python3 simulator/first_fight.py --smoke to verify it.")
 
 

@@ -201,6 +201,20 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                 state = read_response(messages, log)
                 record(log, response=state)
                 summary["steps"] = step
+                if (state.get("type") == "error" and request.get("cmd") == "action"
+                        and summary.get("action_errors", 0) < 10 and step > 0):
+                    # The engine refused or failed this action. Re-read the state (runners
+                    # built with get_state support) and avoid repeating the same action.
+                    failure = state.get("message", "")
+                    tried.setdefault(signature, set()).add(json.dumps(request, sort_keys=True))
+                    record(log, request={"cmd": "get_state"})
+                    child.stdin.write(json.dumps({"cmd": "get_state"}) + "\n")
+                    child.stdin.flush()
+                    state = read_response(messages, log)
+                    record(log, response=state)
+                    if state.get("type") == "error":
+                        raise RuntimeError(failure or "Unknown simulator error")
+                    summary["action_errors"] = summary.get("action_errors", 0) + 1
                 if state.get("type") == "error":
                     raise RuntimeError(state.get("message", "Unknown simulator error"))
                 if observe is not None:
@@ -227,6 +241,13 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                 if boss_only and fought_boss and in_first_boss and state.get("decision") == "card_reward" and not state.get("from_event"):
                     summary["status"] = "boss_clear"
                     break
+                fights = summary.setdefault("fights", [])
+                where = [context.get("act"), context.get("floor")]
+                if state.get("decision") == "combat_play" and (not fights or fights[-1]["at"] != where):
+                    fights.append({"at": where, "room": context.get("room_type"), "hp_start": player.get("hp"),
+                                   "max_hp": player.get("max_hp")})
+                elif fights and "hp_end" not in fights[-1] and state.get("decision") != "combat_play":
+                    fights[-1]["hp_end"] = player.get("hp", 0)
                 if state.get("decision") == "combat_play" and state.get("enemies"):
                     summary["last_fight"] = {"act": context.get("act"), "floor": context.get("floor"),
                                              "room": context.get("room_type"),

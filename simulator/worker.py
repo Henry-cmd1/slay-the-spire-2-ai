@@ -8,7 +8,10 @@ the machine. See docs/REMOTE_COMPUTE.md.
 """
 import argparse
 from datetime import datetime, timezone
+import hashlib
 import json
+import os
+from pathlib import Path
 import platform
 import socket
 import subprocess
@@ -18,6 +21,18 @@ import time
 from paths import JOBS, RECORDS, ROOT, WORKER_STATUS
 
 TRAINER = ROOT / "simulator/train_v5.py"
+STARTED_WITH = Path(__file__).read_bytes()
+
+
+def restart_if_updated():
+    """After a git pull changed this file, start the new version. The job file stays in
+    place, so the new worker continues the same job."""
+    if Path(__file__).read_bytes() == STARTED_WITH:
+        return
+    print("worker.py changed; restarting", flush=True)
+    if os.name == "nt":
+        sys.exit(3)  # the scheduled task restarts the worker a minute later
+    os.execv(sys.executable, [sys.executable] + sys.argv)
 LOG = RECORDS / "v5/dashboard-training.log"
 
 
@@ -45,6 +60,18 @@ def pull_code(log):
     log.flush()
 
 
+def rebuild_if_needed(log):
+    """Rebuild the game runner when setup_headless.py changed since the last build."""
+    stamp = ROOT / ".headless/setup.sha256"
+    current = hashlib.sha256((ROOT / "simulator/setup_headless.py").read_bytes()).hexdigest()
+    if stamp.exists() and stamp.read_text(encoding="utf-8").strip() == current:
+        return
+    log.write(f"[worker {now()}] rebuilding the game runner\n")
+    log.flush()
+    subprocess.run([sys.executable, "-u", str(ROOT / "simulator/setup_headless.py"), "--allow-unverified"],
+                   cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+
+
 def pending_job():
     jobs = sorted(JOBS.glob("*.job.json"))
     for path in jobs:
@@ -66,6 +93,9 @@ def run_job(path, job, no_pull):
         with LOG.open("a", encoding="utf-8") as log:
             if not no_pull:
                 pull_code(log)
+        restart_if_updated()
+        with LOG.open("a", encoding="utf-8") as log:
+            rebuild_if_needed(log)
             log.write(f"[worker {now()}] starting a generation on {socket.gethostname()}\n")
             log.flush()
             process = subprocess.Popen([sys.executable, "-u", str(TRAINER), "--generations", "1"],
@@ -91,9 +121,14 @@ def main():
     parser.add_argument("--no-pull", action="store_true", help="Do not git pull before each generation.")
     args = parser.parse_args()
     print(f"Worker watching {JOBS}", flush=True)
+    last_pull = 0.0
     while True:
         path, job = pending_job()
         if path is None:
+            if not args.no_pull and time.monotonic() - last_pull > 120:
+                last_pull = time.monotonic()
+                subprocess.run(["git", "pull", "--ff-only", "-q"], cwd=ROOT, capture_output=True)
+                restart_if_updated()
             heartbeat("idle")
             time.sleep(5)
             continue

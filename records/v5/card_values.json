@@ -1,266 +1,298 @@
 {
   "Iron Wave": {
-    "n": 52,
-    "advantage": 0.0534
+    "n": 58,
+    "advantage": 0.0384
   },
   "Blood Wall": {
     "n": 35,
-    "advantage": -0.1111
+    "advantage": -0.1202
   },
   "Twin Strike": {
-    "n": 22,
-    "advantage": -0.1541
+    "n": 42,
+    "advantage": -0.2196
   },
   "Taunt": {
-    "n": 31,
-    "advantage": -0.1672
+    "n": 36,
+    "advantage": -0.1151
   },
   "Stomp": {
     "n": 17,
-    "advantage": -0.3716
+    "advantage": -0.36
   },
   "Whirlwind": {
-    "n": 3,
-    "advantage": -0.633
+    "n": 20,
+    "advantage": 0.1612
   },
   "Rupture": {
     "n": 21,
-    "advantage": 0.0836
+    "advantage": 0.1148
   },
   "Molten Fist": {
-    "n": 32,
-    "advantage": -0.0345
+    "n": 41,
+    "advantage": 0.0673
   },
   "Sword Boomerang": {
-    "n": 54,
-    "advantage": -0.1036
+    "n": 71,
+    "advantage": -0.2106
   },
   "Fight Me!": {
-    "n": 16,
-    "advantage": 0.6992
+    "n": 17,
+    "advantage": 0.7054
   },
   "Shrug It Off": {
     "n": 37,
-    "advantage": -0.1081
+    "advantage": -0.0829
   },
   "Stone Armor": {
     "n": 22,
-    "advantage": -0.555
+    "advantage": -0.5127
   },
   "Anger": {
-    "n": 36,
-    "advantage": 0.3961
+    "n": 42,
+    "advantage": 0.5661
   },
   "Pommel Strike": {
     "n": 29,
-    "advantage": -0.2632
+    "advantage": -0.2585
   },
   "Flame Barrier": {
     "n": 10,
-    "advantage": -0.0072
+    "advantage": 0.0025
   },
   "Howl from Beyond": {
     "n": 10,
-    "advantage": 0.3287
+    "advantage": 0.3283
   },
   "Cruelty": {
     "n": 3,
-    "advantage": -0.73
+    "advantage": -0.6308
   },
   "Havoc": {
-    "n": 27,
-    "advantage": -0.2203
+    "n": 34,
+    "advantage": -0.3483
   },
   "True Grit": {
-    "n": 63,
-    "advantage": 0.2385
+    "n": 72,
+    "advantage": 0.1114
   },
   "Headbutt": {
-    "n": 36,
-    "advantage": 0.5147
+    "n": 46,
+    "advantage": 0.3931
   },
   "Setup Strike": {
-    "n": 22,
-    "advantage": 0.4156
+    "n": 23,
+    "advantage": 0.4263
   },
   "Breakthrough": {
-    "n": 20,
-    "advantage": -0.0182
+    "n": 39,
+    "advantage": -0.2867
   },
   "Tremble": {
     "n": 29,
-    "advantage": -0.0407
+    "advantage": -0.0365
   },
   "Inferno": {
     "n": 6,
-    "advantage": 0.5764
+    "advantage": 0.5672
   },
   "Thunderclap": {
-    "n": 43,
-    "advantage": 0.0084
+    "n": 52,
+    "advantage": 0.0537
   },
   "Bludgeon": {
-    "n": 19,
-    "advantage": -0.1598
+    "n": 27,
+    "advantage": -0.0318
   },
   "Hologram": {
     "n": 10,
-    "advantage": -0.4876
+    "advantage": -0.467
   },
   "Perfected Strike": {
     "n": 30,
-    "advantage": 0.2599
+    "advantage": 0.2543
   },
   "Glow": {
     "n": 10,
-    "advantage": -0.27
+    "advantage": -0.2493
   },
   "Second Wind": {
     "n": 9,
-    "advantage": -0.5949
+    "advantage": -0.6115
   },
   "Colossus": {
     "n": 13,
-    "advantage": 0.3039
+    "advantage": 0.3126
   },
   "Dismantle": {
     "n": 18,
-    "advantage": 0.2113
+    "advantage": 0.2009
   },
   "Armaments": {
-    "n": 26,
-    "advantage": 0.0773
+    "n": 35,
+    "advantage": 0.2229
   },
   "Crimson Mantle": {
     "n": 10,
-    "advantage": -0.9345
+    "advantage": -0.9377
   },
   "Stampede": {
     "n": 13,
-    "advantage": 0.1682
+    "advantage": 0.1922
   },
   "Rampage": {
     "n": 11,
-    "advantage": 0.0422
+    "advantage": 0.0395
   },
   "Drum of Battle": {
     "n": 23,
-    "advantage": -0.16
+    "advantage": -0.122
   },
   "Pact's End": {
     "n": 9,
-    "advantage": -0.0519
+    "advantage": -0.114
   },
   "Spite": {
     "n": 16,
-    "advantage": -0.6666
+    "advantage": -0.6314
   },
   "Tear Asunder": {
-    "n": 5,
-    "advantage": -0.5154
+    "n": 14,
+    "advantage": -0.5497
   },
   "Juggling": {
-    "n": 9,
-    "advantage": -0.0235
+    "n": 10,
+    "advantage": -0.0212
   },
   "Ashen Strike": {
     "n": 1,
-    "advantage": -0.5154
+    "advantage": -0.5331
   },
   "Inflame": {
     "n": 5,
-    "advantage": -0.4933
+    "advantage": -0.4965
   },
   "Flechettes": {
     "n": 2,
-    "advantage": -0.3764
+    "advantage": -0.3429
   },
   "Pyre": {
     "n": 7,
-    "advantage": -0.0303
+    "advantage": -0.1043
   },
   "Body Slam": {
-    "n": 3,
-    "advantage": -0.0239
+    "n": 22,
+    "advantage": -0.4872
   },
   "Unrelenting": {
     "n": 13,
-    "advantage": -0.1658
+    "advantage": -0.1797
   },
   "Primal Force": {
     "n": 14,
-    "advantage": 0.279
+    "advantage": 0.2877
   },
   "Offering": {
     "n": 1,
-    "advantage": 0.121
+    "advantage": 0.047
   },
   "Afterlife": {
     "n": 9,
-    "advantage": -0.2007
+    "advantage": -0.18
   },
   "Cinder": {
     "n": 26,
-    "advantage": -0.3509
+    "advantage": -0.348
   },
   "Forgotten Ritual": {
-    "n": 28,
-    "advantage": 0.2709
+    "n": 32,
+    "advantage": 0.3606
   },
   "Thrash": {
     "n": 15,
-    "advantage": -0.51
+    "advantage": -0.519
   },
   "Bloodletting": {
     "n": 9,
-    "advantage": 0.2649
+    "advantage": 0.2617
   },
   "Hemokinesis": {
     "n": 11,
-    "advantage": 0.6514
+    "advantage": 0.7138
   },
   "Feel No Pain": {
     "n": 2,
-    "advantage": -0.5154
+    "advantage": -0.5331
   },
   "Rage": {
     "n": 11,
-    "advantage": 0.5962
+    "advantage": 0.6192
   },
   "One-Two Punch": {
     "n": 1,
-    "advantage": 0.4739
+    "advantage": 0.3999
   },
   "Stoke": {
     "n": 6,
-    "advantage": -0.2801
+    "advantage": -0.2978
   },
   "Feed": {
-    "n": 1,
-    "advantage": -0.1143
+    "n": 2,
+    "advantage": -0.0979
   },
   "Infernal Blade": {
-    "n": 3,
-    "advantage": 1.4079
+    "n": 11,
+    "advantage": 0.3362
   },
   "Battle Trance": {
     "n": 2,
-    "advantage": 0.161
+    "advantage": 0.1434
   },
   "Barricade": {
     "n": 1,
-    "advantage": -0.0154
+    "advantage": -0.0121
   },
   "Void Form": {
     "n": 1,
-    "advantage": -0.0823
+    "advantage": -0.0488
   },
   "Pull Aggro": {
     "n": 1,
-    "advantage": -0.4352
+    "advantage": -0.4017
+  },
+  "Guiding Star": {
+    "n": 3,
+    "advantage": -0.2512
+  },
+  "Expect a Fight": {
+    "n": 9,
+    "advantage": 0.0133
+  },
+  "Impervious": {
+    "n": 4,
+    "advantage": 1.1312
+  },
+  "Discovery": {
+    "n": 5,
+    "advantage": -0.0544
+  },
+  "Production": {
+    "n": 1,
+    "advantage": 1.7488
+  },
+  "Sacrifice": {
+    "n": 2,
+    "advantage": -0.2806
+  },
+  "Bully": {
+    "n": 1,
+    "advantage": -0.6507
+  },
+  "Thrumming Hatchet": {
+    "n": 1,
+    "advantage": -0.7096
   },
   "SKIP": {
-    "n": 298,
+    "n": 353,
     "advantage": 0.0
   }
 }

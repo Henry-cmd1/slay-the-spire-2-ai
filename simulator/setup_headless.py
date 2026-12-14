@@ -102,7 +102,13 @@ def stage_runner():
     lib = BUILD / "lib"
     lib.mkdir(exist_ok=True)
     for name in DEPENDENCIES:
-        shutil.copy2(GAME / name, lib / name)
+        try:
+            shutil.copy2(GAME / name, lib / name)
+        except PermissionError:
+            # Steam can hold the game files open (updates, verification). Keep the copy we already have.
+            if not (lib / name).exists():
+                raise
+            print(f"Warning: {name} is locked in the game folder; keeping the existing copy in lib", flush=True)
 
     for project in (BUILD / "src").glob("*/*.csproj"):
         patch_source(project, [("<TargetFramework>net9.0</TargetFramework>",
@@ -137,6 +143,24 @@ def stage_runner():
     if count < 8:
         raise RuntimeError(f"Unexpected upstream source: only {count} pump-wait loops found")
     simulator.write_text(content, encoding="utf-8")
+    # Knowledge Demon (Act 2 boss) asks for a card choice during the enemy turn. end_turn's waits never
+    # checked for a pending selection, timed out after ~11 s and forced a false game_over (victory=false,
+    # hp=0). Found by the optimization thread (sts2-fastsim 3c97b0c); same patch without their helper class:
+    # the waits stop at a pending selection and the state is returned as a card_select decision.
+    text = simulator.read_text(encoding="utf-8")
+    start = text.index("private Dictionary<string, object?> DoEndTurn(Player player)")
+    end = text.index("private Dictionary<string, object?> DoSelectCardReward", start)
+    body = text[start:end]
+    pending = "(_cardSelector.HasPending || _cardSelector.HasPendingReward || _pendingBundles != null)"
+    loops = body.count("if (_turnStarted.IsSet || _combatEnded.IsSet) break;")
+    body = body.replace("if (_turnStarted.IsSet || _combatEnded.IsSet) break;",
+                        f"if (_turnStarted.IsSet || _combatEnded.IsSet || {pending}) break;")
+    stuck = "if (CombatManager.Instance.IsInProgress && !IsPlayPhase() && !player.Creature.IsDead)"
+    stuck_count = body.count(stuck)
+    body = body.replace(stuck, stuck[:-1] + f" && !{pending})")
+    if loops < 3 or stuck_count < 3:
+        raise RuntimeError(f"end_turn patch does not fit: {loops} loops, {stuck_count} stuck checks")
+    simulator.write_text(text[:start] + body + text[end:], encoding="utf-8")
     patch_source(simulator, [
         (
             "                        if (!task.IsCompleted) task.Wait(2000);\n"

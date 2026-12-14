@@ -74,7 +74,7 @@ def explore(job):
             start = {"cmd": "start_run", "character": "Ironclad", "ascension": 0, "seed": job["seed"]}
             actions.append(start)
             state = engine.send(start)
-        rooms, fought, shuffled = 0, False, False
+        rooms, fought, shuffled, plays = 0, False, False, 0
         for _ in range(4000):
             decision = state.get("decision")
             if state.get("type") == "error":
@@ -95,6 +95,7 @@ def explore(job):
                                                       "summary": summarize(state)})
                 rooms += 1
                 fought = shuffled = False
+                plays = 0
                 if rooms > job["max_rooms"]:
                     break
             request = agent.decide(state, rng)
@@ -106,6 +107,7 @@ def explore(job):
                     rewind.after_forced(agent, request)
             if decision == "combat_play":
                 fought = True
+                plays += 1
                 if not shuffled:
                     shuffled = True
                     order = {"cmd": "set_draw_order", "cards": shuffled_ids(state, rng)}
@@ -113,8 +115,9 @@ def explore(job):
                     engine.send(order)
                     state = engine.send({"cmd": "get_state"})
                     request = agent.decide(state, rng)
-            elif (decision == "card_reward" and not state.get("from_event") and not fought
-                  and (state.get("context") or {}).get("room_type") in FIGHTS):
+            elif (decision == "card_reward" and not state.get("from_event")
+                  and (state.get("context") or {}).get("room_type") in FIGHTS
+                  and (not fought or (plays < 3 and (state.get("context") or {}).get("room_type") != "Monster"))):
                 result["error"] = "fight skipped"
                 break
             actions.append(request)

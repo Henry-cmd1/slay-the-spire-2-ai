@@ -304,9 +304,17 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                                        f" ({(context.get('boss') or {}).get('id', '')})")
                 if state.get("decision") == "combat_play" and (not fights or fights[-1]["at"] != where):
                     fights.append({"at": where, "room": context.get("room_type"), "hp_start": player.get("hp"),
-                                   "max_hp": player.get("max_hp")})
+                                   "max_hp": player.get("max_hp"), "plays": 0})
                 elif fights and "hp_end" not in fights[-1] and state.get("decision") != "combat_play":
                     fights[-1]["hp_end"] = player.get("hp", 0)
+                    # A boss or elite that ends within 2 decisions of ours was not really fought (runner
+                    # skipped part of the fight under CPU load): an error, not a win.
+                    if (fights[-1].get("room") in ("Boss", "Elite") and fights[-1].get("plays", 9) < 3
+                            and state.get("decision") not in ("game_over",)):
+                        raise RuntimeError(f"fight skipped: {fights[-1].get('room')} at act {where[0]} "
+                                           f"floor {fights[-1]['at'][1]} ended after {fights[-1]['plays']} decisions")
+                if state.get("decision") == "combat_play" and fights and fights[-1]["at"] == where:
+                    fights[-1]["plays"] = fights[-1].get("plays", 0) + 1
                 if state.get("decision") == "combat_play" and state.get("enemies"):
                     summary["last_fight"] = {"act": context.get("act"), "floor": context.get("floor"),
                                              "room": context.get("room_type"),

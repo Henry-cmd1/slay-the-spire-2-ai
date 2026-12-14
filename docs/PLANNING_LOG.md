@@ -590,3 +590,15 @@ prompt sequence differs from the record, widen the event replay test to every op
 and Rewind r3 on that basis. How graded: Summit and Rewind restart within the day; taint rate 0 with
 the avoid list; the share of runs losing the avoided options (expected under 3%) does not move the
 baseline score by more than the gate noise.
+
+## 17. 2026-12-14 (night) Top-player cohort read (658 A10 Ironclad runs, 83.6% wins)
+Compared with all-player A0 and with us (full table in `docs/specs/top_player_questions.md`). Top players take
+**twice the elites** (2.6 / 2.5 / 2.0 per act) with elite death 0.4-1.0%, die in hallways 0.04-0.26% (we: 18% in Act 2),
+upgrade at low HP instead of healing (heal only 48% of the time below half HP in Act 1), and skip 49% of Act 3 rewards.
+Deck size (19.7 / 26 / 31.6) and removals (0.5 / 1.5 / 1.1) match average humans, so those are not what separates them.
+Reflection: the elite-avoid rule (+0.22, adopted on Henry's instruction) was right for the current fight strength but
+the top data says the end state takes elites; plan P3 `elite_readiness` to turn the rule off by evidence (when the
+model's predicted elite death falls below about 5%), not by schedule. My Dec 14 worry that the rule would cost relics
+is therefore half right in the long run, wrong in the short run (already logged as an error). How graded: after the v10
+combat net, elite death per visit in Act 1 below 5% on the bench and the readiness rule beating the avoid rule at a
+512-seed gate.

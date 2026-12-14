@@ -1,3 +1,5 @@
+> Superseded: the current roadmap is in [docs/PLAN.md](docs/PLAN.md). Kept for history.
+
 # Roadmap
 
 ## Next steps (in order)

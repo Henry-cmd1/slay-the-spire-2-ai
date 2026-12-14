@@ -330,3 +330,41 @@ report decides whether v10 (learned combat) starts early.
   `.data/rewind/labels.jsonl` (state snapshot, options, outcomes) and `cause_report.json`.
 - A `strike_first_removal` param in `agent_v5.py` (off by default) for step 1.
 - A rest head and a path head in the deck model fed by Rewind labels, each behind its own param.
+
+## v11 network sizing on the RTX 4060 (planning estimate, 2026-12-14; backlog item 2)
+
+Calculated, not measured. Assumptions: transformer with 4x feed-forward, parameters = 12 x layers x width^2,
+64 tokens per state (hand up to 10, distinct-card tokens for piles with counts about 25, enemies up to 5,
+relics, powers, potions, scalars), forward cost = 2 x params x tokens + attention, effective throughput
+8 TFLOPs in fp16 (about 25% of the 4060's peak) or 3.5 TFLOPs in fp32, training = 3x a forward pass,
+optimizer state 16 bytes per parameter, batch 512, fp16 activations.
+
+| Size | Layers x width | Params | GFLOP per forward | Inference fp16 (decisions/s) | Inference fp32 | Training fp16 (samples/s) | VRAM, batch 512 |
+|---|---|---|---|---|---|---|---|
+| S | 4 x 128 | 0.8 M | 0.11 | 73,000 | 32,000 | 24,000 | 1.2 GB |
+| M | 4 x 192 | 1.8 M | 0.24 | 33,000 | 15,000 | 11,000 | 1.7 GB |
+| L | 4 x 256 | 3.1 M | 0.42 | 19,000 | 8,300 | 6,400 | 2.3 GB |
+| AlphaDefect | 6 x 256 | 4.7 M | 0.63 | 12,700 | 5,600 | 4,200 | 3.5 GB |
+| XL | 8 x 320 | 9.8 M | 1.30 | 6,200 | 2,700 | 2,000 | 5.9 GB |
+
+What this says:
+- **Demand.** We make about 4.3 games per second, roughly 1,300 combat-heavy decisions per second (110 M a day).
+  Inference at sizes S to AlphaDefect (12,700 per second) covers it with 10x spare, so the GPU can serve the games and
+  train at the same time; the games, not the GPU, are the limit.
+- **Training budget.** AlphaDefect used 1.3-6.7 B decisions per character. At 4,200 samples per second and 4 PPO
+  passes, the 4060 consumes about 90 M fresh decisions a day, about the rate we produce them. 1.3 B decisions is
+  **about 2 weeks** for size AD and about 5 days for size M; 6.7 B is 2.5 months for AD. So start with **M or L
+  (1.8-3.1 M)**, which a first version can finish in under a week, and grow to AD only if the late-gain rule
+  (Cadence 8) says the small one has saturated. The ceiling-vs-size question is answered by a width sweep on
+  behaviour cloning of the planner, which costs hours.
+- **Two-pass encoder and future-readout head (AlphaDefect).** The second pass roughly doubles the forward cost
+  (size AD becomes about 6,300 decisions per second, still above demand) and the readout head is small. Use
+  the readout head from the start (cheap, extra supervised signal from the same games) and add the second pass
+  only after a clean ablation on BC data.
+- **VRAM** is not the limit up to AD; the batch size is. The CPU side (state encoding in Python) will cap
+  throughput before the GPU does: measure encoding cost per state first, and encode in the game worker
+  processes, not in the learner.
+
+First measurement task for the ROG (1 hour, free GPU time): build random-weight networks of sizes S to XL,
+measure forward and training samples per second and peak VRAM at batch 128/512 in fp16, and measure the
+state-encoding cost per decision; overwrite this table with measured values. Then the width sweep on BC.

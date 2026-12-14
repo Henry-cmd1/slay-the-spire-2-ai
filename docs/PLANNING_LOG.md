@@ -6,6 +6,30 @@ the decision was right, so later entries can grade earlier ones.
 
 ---
 
+## 2026-12-14 (3): GPU inference and warm pool timing
+
+Question from the ROG: move batched GPU inference and the warm runner pool earlier than v10?
+
+- Warm pool with in-process fight reset: **yes, now.** It is the bottleneck for everything v9
+  runs (Rewind Doctor replays, bench, gym) and changes no decision, so it can be gated by an
+  equivalence test instead of a score test. Risk: hidden state not reset (RNG, relic counters,
+  power stacks) giving subtly different fights. The equivalence gate in PLAN.md is designed to
+  catch exactly that.
+- GPU inference in the play path: **not yet.** The networks in v9 are small, and the game engine
+  dominates the time per game, so the GPU would not speed anything up and would add a process
+  to keep alive. It becomes the play path in v10.
+- Henry wants the GPU busy: give it real work that helps the next version, behaviour cloning
+  of the planner's combat decisions as the v10 warm start, rather than busy work.
+
+Smoke test of Rewind Doctor: 1 fixable death in 6 lost runs (rest instead of upgrade at Act 1
+floor 13). Too few to judge; the grading rule (at least 25% of deaths fixable by one macro
+decision) waits for the 1,000-seed run.
+
+How this will be graded: warm pool passes equivalence and speeds Rewind/bench at least 3x; the
+BC network reaches > 85% top-1 agreement with the planner before v10 starts.
+
+---
+
 ## 2026-12-14 (2): plan for v9 and the roadmap
 
 ### What I looked at

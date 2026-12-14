@@ -9,6 +9,8 @@ is coming (value_net.py, features.py). Combat, map and events still use v5.
 
 Until a value model exists, or for choices it has no opinion on, v6 plays as v5.
 """
+import json
+import pathlib
 import random
 
 import agent_v5
@@ -33,6 +35,40 @@ DEFAULTS = {
     "net_rest": 0,
     "net_card_select": 0,
 }
+
+
+# Event options whose card prompt the engine sometimes skips (docs/specs/bench_coverage.md): replays that
+# cross them are not exact. Replay-dependent searches (Rewind, Summit, seed search) pass replay_safe=1.
+_UNSAFE_EVENTS = {"Self-Help Book", "Field of Man-Sized Holes"}  # whole event until event_probe.py lists options
+_UNSAFE_FILE = pathlib.Path(__file__).resolve().parent.parent / "docs" / "data" / "replay_unsafe_events.json"
+
+
+def _unsafe_options():
+    try:
+        return set(json.loads(_UNSAFE_FILE.read_text(encoding="utf-8")).get("unsafe") or [])
+    except (OSError, ValueError):
+        return None
+
+
+def replay_safe_event(state, request):
+    if request.get("action") != "choose_option":
+        return request
+    name = state.get("event_name")
+    options = [o for o in state.get("options") or [] if not o.get("is_locked") and o.get("is_enabled", True)]
+    listed = _unsafe_options()
+    def unsafe(o):
+        if listed:
+            return f"{name}|{o.get('title')}" in listed
+        return name in _UNSAFE_EVENTS and not any(
+            w in (o.get("title") or "").lower() for w in ("leave", "skip", "ignore"))
+    chosen = next((o for o in options if o["index"] == (request.get("args") or {}).get("option_index")), None)
+    if chosen is None or not unsafe(chosen):
+        return request
+    safe = [o for o in options if not unsafe(o)]
+    for o in safe:  # prefer an explicit leave/skip
+        if any(w in (o.get("title") or "").lower() for w in ("leave", "skip", "ignore")):
+            return action("choose_option", option_index=o["index"])
+    return action("choose_option", option_index=safe[0]["index"]) if safe else request
 
 
 class Agent(agent_v5.Agent):
@@ -218,4 +254,7 @@ class Agent(agent_v5.Agent):
     def decide(self, state, rng):
         if self.record and state.get("decision") == "map_select" and state.get("player"):
             self.snapshots.append(snapshot(state))
-        return super().decide(state, rng)
+        request = super().decide(state, rng)
+        if self.p.get("replay_safe") and state.get("decision") == "event_choice":
+            request = replay_safe_event(state, request)
+        return request

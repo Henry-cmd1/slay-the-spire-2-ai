@@ -15,6 +15,11 @@ from first_fight import read_output
 from paths import NO_WINDOW, RECORDS as RECORDS_ROOT, move_folder, replace_retry, unthrottle
 from setup_headless import DOTNET, GAME_SHA256, OUTPUT, ROOT, STEAM_BUILD
 
+# Marks every log with the runner patches it was played on, so logs from a buggy runner are
+# excluded at the source (docs/specs/bench_coverage.md). Changes whenever setup_headless.py does.
+_stamp_file = ROOT / ".headless" / "setup.sha256"
+RUNNER_STAMP = _stamp_file.read_text(encoding="utf-8").strip()[:12] if _stamp_file.exists() else "unknown"
+
 POLICY = "ironclad-heuristic-v1"
 RECORDS = RECORDS_ROOT / "training"
 # One trainer at a time: every trainer and the dashboard share this lock.
@@ -165,7 +170,7 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
     folder.mkdir(parents=True)
     summary = {"schema_version": 1, "id": run_id, "seed": seed, "policy": policy,
                "character": "Ironclad", "ascension": 0, "status": "running", "steps": 0,
-               "steam_build": STEAM_BUILD, "assembly_sha256": GAME_SHA256}
+               "steam_build": STEAM_BUILD, "assembly_sha256": GAME_SHA256, "runner_stamp": RUNNER_STAMP}
     summary.update(metadata or {})
     start_time = time.monotonic()
     rng = random.Random(seed)

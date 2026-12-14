@@ -31,7 +31,8 @@ def digest(state):
     player = state.get("player") or {}
     key = (state.get("decision"), player.get("hp"), player.get("gold"), len(player.get("deck") or []),
            tuple(c.get("name") for c in state.get("hand") or []),
-           tuple((e.get("name"), e.get("hp")) for e in state.get("enemies") or []))
+           tuple((e.get("name"), e.get("hp")) for e in state.get("enemies") or []),
+           tuple(o.get("title") for o in state.get("options") or []), state.get("event_name"))
     return hashlib.md5(repr(key).encode()).hexdigest()[:8]
 
 
@@ -54,7 +55,8 @@ def play_audited(job):
     """job = (seed, mode). Returns the compact record the checks read."""
     seed, mode = job
     params, learned = ab_test._state["policy"]
-    agent = agent_v6.Agent(params, learned, 0.0, net=ab_test._state["net"])
+    safe = mode in ("safe_a", "safe_b")
+    agent = agent_v6.Agent({**params, "replay_safe": 1} if safe else params, learned, 0.0, net=ab_test._state["net"])
     record = {"seed": seed, "mode": mode, "hashes": [], "kinds": [], "raw": [], "anomalies": [], "reward_sizes": [],
               "fights": {}, "status": None, "error": None}
     last = {"act": 1, "floor": 0}
@@ -199,29 +201,34 @@ def run_checks(records, human):
     add(7, "Per-encounter outlier vs human rates (by act and room)", verdict(False, bool(flags)),
         f"{len(flags)} flagged: each needs a written note (ours is much higher: we lose fights humans win)", flags)
 
-    pairs = defaultdict(dict)
-    for r in records:
-        if r["mode"] in ("det_a", "det_b"):
-            pairs[r["seed"]][r["mode"]] = r
-    hard, event = [], []
-    for seed, both in pairs.items():
-        if len(both) != 2:
-            continue
-        a, b = both["det_a"], both["det_b"]
-        for i, (x, y) in enumerate(zip(a["hashes"], b["hashes"])):
-            if x != y:
-                before = a["kinds"][i - 1] if i else None
-                near_event = "event_choice" in a["kinds"][max(0, i - 4):i]  # option, then its card prompt(s)
-                (event if near_event else hard).append(
-                    f"{seed}: first differs at step {i} (after {before})")
-                break
-        else:
-            if len(a["hashes"]) != len(b["hashes"]):
-                hard.append(f"{seed}: lengths {len(a['hashes'])} vs {len(b['hashes'])}")
-    add(8, "Determinism (same seed and policy twice, state hash per step)",
-        verdict(hard, bool(event)),
-        f"{len(hard)} of {len(pairs)} seeds differ outside events (FAIL); {len(event)} differ right after an event "
-        f"option (known exception: the card prompt of some events is raised late; WARN)", hard + event)
+    def diverge(kinds):
+        pairs = defaultdict(dict)
+        for r in records:
+            if r["mode"] in kinds:
+                pairs[r["seed"]][r["mode"]] = r
+        hard, event, total = [], [], 0
+        for seed, both in pairs.items():
+            if len(both) != 2:
+                continue
+            total += 1
+            a, b = both[kinds[0]], both[kinds[1]]
+            for i, (x, y) in enumerate(zip(a["hashes"], b["hashes"])):
+                if x != y:
+                    near_event = "event_choice" in a["kinds"][max(0, i - 4):i]
+                    (event if near_event else hard).append(f"{seed}: first differs at step {i}")
+                    break
+            else:
+                if len(a["hashes"]) != len(b["hashes"]):
+                    hard.append(f"{seed}: lengths {len(a['hashes'])} vs {len(b['hashes'])}")
+        return hard, event, total
+
+    hard, event, total = diverge(("det_a", "det_b"))
+    shard, sevent, stotal = diverge(("safe_a", "safe_b"))
+    add(8, "Determinism (same seed twice, state hash per step)",
+        verdict(hard or shard or sevent, bool(event)),
+        f"replay-safe mode (avoid list on): {len(shard) + len(sevent)} of {stotal} pairs differ (must be 0); "
+        f"normal play: {len(hard)} of {total} differ outside events (FAIL), {len(event)} right after an event "
+        f"option (known engine exception, WARN)", shard + sevent + hard + event)
 
     shop_note = "card reward sizes: " + ", ".join(f"{k}:{v}" for k, v in sorted(sizes.items()))
     bad_sizes = [s for s in sizes if s not in (0, 1, 2, 3, 4, 5)]
@@ -288,7 +295,8 @@ def main():
     jobs = [(f"{tag}M{i:03d}", "main") for i in range(args.games)]
     jobs += [(f"{tag}E{i:03d}", "endturn") for i in range(args.endturn)]
     for i in range(args.det):
-        jobs += [(f"{tag}D{i:03d}", "det_a"), (f"{tag}D{i:03d}", "det_b")]
+        jobs += [(f"{tag}D{i:03d}", "det_a"), (f"{tag}D{i:03d}", "det_b"),
+                 (f"{tag}S{i:03d}", "safe_a"), (f"{tag}S{i:03d}", "safe_b")]
     rng.shuffle(jobs)
     champion = train_v6.DIRECTORY / "champion_net.json"
     human = {}

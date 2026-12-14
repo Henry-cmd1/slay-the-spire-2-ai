@@ -32,7 +32,7 @@ DATA = pathlib.Path(__file__).resolve().parent.parent / ".data" / "v6"
 
 def make_agent():
     params, learned = ab_test._state["policy"]
-    return agent_v6.Agent(params, learned, 0.0, net=ab_test._state["net"], record=True)
+    return agent_v6.Agent({**params, "replay_safe": 1}, learned, 0.0, net=ab_test._state["net"], record=True)
 
 
 def run_with(seed, forced):

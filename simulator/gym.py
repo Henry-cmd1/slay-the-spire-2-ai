@@ -32,15 +32,34 @@ SAVES = GYM / "saves"
 
 # ----- 1. saves -----
 
+def quota_for(act, room):
+    """bench_set_v2 quotas (docs/specs/bench_coverage.md): saves per encounter."""
+    if room in ("Boss", "Elite"):
+        return 60
+    return 40 if act >= 2 else 30
+
+
+def key_of(act, room, enemies):
+    return f"{act}|{room}|{'+'.join(sorted(set(enemies)))}"
+
+
 class SaveCatcher(FightSearch):
-    def __init__(self, make_agent, seed):
+    def __init__(self, make_agent, seed, counts=None):
         super().__init__(make_agent, shuffles=0, rooms=("Elite", "Boss", "Monster"), variants=[{}])
         self.seed, self.state, self.saved = seed, None, []
+        self.counts = counts  # None: the old rule (elites, bosses, Act 2+ hallways); else quota mode
 
     def wants(self, state):
         ctx = state.get("context") or {}
         room = ctx.get("room_type")
-        ok = room in ("Elite", "Boss") or (room == "Monster" and ctx.get("act", 1) >= 2)
+        if self.counts is None:
+            ok = room in ("Elite", "Boss") or (room == "Monster" and ctx.get("act", 1) >= 2)
+        else:
+            act = ctx.get("act", 1)
+            key = key_of(act, room, [e["name"] for e in state.get("enemies") or []])
+            ok = room in ("Elite", "Boss", "Monster") and self.counts.get(key, 0) < quota_for(act, room)
+            if ok:
+                self.counts[key] = self.counts.get(key, 0) + 1
         if ok:
             self.state = state
         return ok
@@ -49,19 +68,23 @@ class SaveCatcher(FightSearch):
         ctx = self.state["context"]
         name = f"{self.seed}_{ctx.get('act')}_{ctx.get('floor')}.json"
         shutil.copy(save_path, SAVES / name)
-        self.saved.append({"save": name, "act": ctx.get("act"), "floor": ctx.get("floor"),
-                           "room": ctx.get("room_type"), "hp": self.state["player"]["hp"],
+        player = self.state["player"]
+        self.saved.append({"save": name, "act": ctx.get("act"), "act_name": ctx.get("act_name"),
+                           "floor": ctx.get("floor"), "room": ctx.get("room_type"), "hp": player["hp"],
+                           "max_hp": player.get("max_hp"), "deck": len(player.get("deck") or []),
+                           "source": "natural",
                            "enemies": sorted(e["name"] for e in self.state["enemies"])})
         return {}
 
 
-def saves_one(seed):
+def saves_one(job):
+    seed, counts = job if isinstance(job, tuple) else (job, None)
     import ab_test
     import agent_v6
     from full_run import practice
     params, learned = ab_test._state["policy"]
     make = lambda v: agent_v6.Agent({**params, **v}, learned, 0.0, net=ab_test._state["net"])
-    catcher = SaveCatcher(make, seed)
+    catcher = SaveCatcher(make, seed, counts)
     practice(seed, 6000, policy="gym", decide=catcher.decide, persist=False, keep_trace=False, fetch_map=True,
              fight_search=catcher)
     return catcher.saved
@@ -232,9 +255,45 @@ def model_path():
     return train_v6.DIRECTORY / "gym_net.json"
 
 
+def quota_counts():
+    counts = {}
+    index = GYM / "index.jsonl"
+    if index.exists():
+        for line in index.read_text(encoding="utf-8").splitlines():
+            if line:
+                row = json.loads(line)
+                key = key_of(row["act"], row["room"], row["enemies"])
+                counts[key] = counts.get(key, 0) + 1
+    return counts
+
+
+def collect_quota(args, ex_init):
+    """Games in batches; every batch sees the current per-encounter counts (old saves are kept and counted)."""
+    import time
+    from concurrent.futures import ProcessPoolExecutor
+    import ab_test
+    started = time.time()
+    games = 0
+    with ProcessPoolExecutor(args.workers, initializer=ab_test.init, initargs=ex_init) as ex:
+        while time.time() - started < args.hours * 3600 and not (GYM / "STOP").exists():
+            counts = quota_counts()
+            seeds = [f"GQ{random.randrange(10**9):09d}" for _ in range(args.workers * 2)]
+            jobs = [(seed, dict(counts)) for seed in seeds]
+            with (GYM / "index.jsonl").open("a", encoding="utf-8") as index:
+                for saved in ex.map(saves_one, jobs):
+                    for row in saved:
+                        index.write(json.dumps(row) + "\n")
+                    index.flush()
+            games += len(seeds)
+            counts = quota_counts()
+            short = sum(1 for k, v in counts.items() if v < quota_for(int(k.split("|")[0]), k.split("|")[1]))
+            print(f"games {games}: {len(counts)} encounters, {short} below quota", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["saves", "label", "fit"])
+    parser.add_argument("command", choices=["saves", "saves2", "label", "fit"])
+    parser.add_argument("--hours", type=float, default=2.0, help="saves2: stop after this long")
     parser.add_argument("--games", type=int, default=400)
     parser.add_argument("--fights", type=int, default=300)
     parser.add_argument("--decisions", type=int, default=6)
@@ -256,6 +315,8 @@ def main():
                 for row in saved:
                     index.write(json.dumps(row) + "\n")
                 index.flush()
+    elif args.command == "saves2":
+        collect_quota(args, ex_init=init)
     elif args.command == "label":
         fights = [json.loads(l) for l in (GYM / "index.jsonl").read_text(encoding="utf-8").splitlines() if l]
         done = set()

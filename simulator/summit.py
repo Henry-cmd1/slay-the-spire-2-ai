@@ -61,7 +61,7 @@ def explore(job):
     started = time.time()
     rng = random.Random(job["rng"])
     params, learned = ab_test._state["policy"]
-    agent = agent_v6.Agent({**params, **VARIANTS[job["variant"]]}, learned, 0.0, net=ab_test._state["net"])
+    agent = agent_v6.Agent({**params, **VARIANTS[job["variant"]], "replay_safe": 1}, learned, 0.0, net=ab_test._state["net"])
     engine = Engine()
     result = {"checkpoints": [], "actions": [], "source": None, "end": None, "error": None, "job": job}
     source = job.get("save")
@@ -102,7 +102,7 @@ def explore(job):
             if kind and rng.random() < job["macro_p"]:
                 alternatives = rewind.alternatives(kind, state, request, rng, 3)
                 if alternatives:
-                    request = rng.choice(alternatives)
+                    request = agent_v6.replay_safe_event(state, rng.choice(alternatives)) if kind == "event_choice" else rng.choice(alternatives)
                     rewind.after_forced(agent, request)
             if decision == "combat_play":
                 fought = True

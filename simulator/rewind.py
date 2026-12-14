@@ -49,7 +49,7 @@ def kind_of(state):
 
 def make_agent():
     params, learned = ab_test._state["policy"]
-    return agent_v6.Agent(params, learned, 0.0, net=ab_test._state["net"])
+    return agent_v6.Agent({**params, "replay_safe": 1}, learned, 0.0, net=ab_test._state["net"])
 
 
 def after_forced(agent, request):
@@ -107,6 +107,9 @@ def alternatives(kind, state, default, rng, cap):
                  if r.get("is_stocked") and r["cost"] <= gold]
         rng.shuffle(buys)
         opts += buys
+    if kind == "event_choice":  # never force an option whose card prompt the engine may skip
+        opts = [agent_v6.replay_safe_event(state, o) for o in opts]
+        opts = list(dict((json.dumps(o, sort_keys=True), o) for o in opts).values())
     opts = [o for o in opts if o != default]
     return opts[:cap - 1]
 

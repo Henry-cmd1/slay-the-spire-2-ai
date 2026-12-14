@@ -21,7 +21,7 @@ button,select{font:inherit;color:var(--text);background:#262c36;border:1px solid
 .log{background:#11141a;border:1px solid var(--border);border-radius:8px;padding:10px;max-height:260px;overflow:auto;font:12px/1.45 ui-monospace,Menlo,monospace;color:#d6d0c4;white-space:pre-wrap;margin:10px 0 0}.changed{color:var(--accent)}.training-controls{margin:20px 0 0}.training-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.training-actions label{color:var(--muted)}.training-actions .primary{background:var(--accent);border-color:var(--accent);color:#211b13;font-weight:650}.training-actions button:disabled{opacity:.55;cursor:default}.training-controls progress{width:100%;accent-color:var(--accent)}
 </style>
 <script defer src="artwork.js"></script>
-<script defer src="monitor.js?v=6.0"></script>
+<script defer src="monitor.js?v=6.1"></script>
 <script defer src="replay.js"></script>
 </head>
 <body><main>
@@ -32,6 +32,7 @@ button,select{font:inherit;color:var(--text);background:#262c36;border:1px solid
 <button type="button" class="primary" id="training-start" disabled>Start training</button>
 <button type="button" id="training-stop" hidden>Stop after this generation</button></div></div>
 <p id="training-status" role="status">Connecting to the trainer…</p>
+<p id="sync-health" role="status" hidden></p>
 <p id="training-error" class="error-note" role="alert" hidden></p>
 <progress id="training-progress" aria-label="Training runs completed toward checkpoint" hidden></progress>
 </section>

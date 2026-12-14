@@ -6,6 +6,9 @@ second computer also syncs. See docs/REMOTE_COMPUTE.md.
 """
 import json
 import os
+import shutil
+import subprocess
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,3 +63,32 @@ def is_locked(path):
     except FileNotFoundError:
         return False
     return False
+
+
+# Hide console windows of child processes on Windows.
+NO_WINDOW = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
+
+
+def replace_retry(source, target, tries=40):
+    """os.replace that waits out sync clients (Google Drive on Windows) briefly locking the target."""
+    for _ in range(tries - 1):
+        try:
+            os.replace(source, target)
+            return
+        except PermissionError:
+            time.sleep(0.25)
+    os.replace(source, target)
+
+
+def move_folder(source, target):
+    """Move a finished run folder into the shared records folder, retrying around sync locks."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    for attempt in range(40):
+        try:
+            shutil.copytree(source, target, dirs_exist_ok=True)
+            break
+        except (PermissionError, shutil.Error):
+            if attempt == 39:
+                raise
+            time.sleep(0.25)
+    shutil.rmtree(source, ignore_errors=True)

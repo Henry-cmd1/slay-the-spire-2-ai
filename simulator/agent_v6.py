@@ -165,7 +165,7 @@ class Agent(agent_v5.Agent):
             names = sorted({e[0] for e in base["deck"] if not e[1]})
             smiths = [upgraded_card(base, n) for n in names] or [base]
             values = self.worth([heal] + smiths)
-            v5 = self.v5_choice("rest", state, rng)
+            v5 = self.v5_choice("rest", state, None)
             heal_value, smith_value = values[0], max(values[1:])
             if v5["args"].get("option_index") == ids["HEAL"]["index"]:
                 heal_value += self.p["trust_margin"]

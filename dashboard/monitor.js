@@ -40,6 +40,7 @@ function showTraining(status) {
   } else if (status) {
     put("training-status", status.message ? `${status.message} ${recorded}.` : `${recorded}. Ready to start.`);
   }
+  showSync(status);
   if (status?.remote) {
     const worker = status.worker;
     const where = worker?.online ? `Compute: ${worker.host} (heartbeat ${worker.age}s ago)` : "Compute machine offline";
@@ -396,3 +397,29 @@ document.addEventListener("DOMContentLoaded", () => {
     refresh();
   }
 }, {once: true});
+
+function ago(iso) {
+  if (!iso) return "never";
+  const seconds = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 1000));
+  return seconds < 120 ? `${seconds}s ago` : seconds < 7200 ? `${Math.round(seconds / 60)} min ago` : `${Math.round(seconds / 3600)} h ago`;
+}
+
+function showSync(status) {
+  const box = element("sync-health");
+  box.hidden = !status?.remote;
+  if (!status?.remote) return;
+  const worker = status.worker;
+  const sync = worker?.sync ?? {};
+  const failingFor = sync.failing_since ? (Date.now() - Date.parse(sync.failing_since)) / 1000 : 0;
+  const stale = !worker || worker.age > 120;
+  const bad = stale || failingFor > 300;
+  const parts = [
+    `Google Drive sync: ${bad ? "PROBLEM" : sync.failing_since ? "retrying" : "healthy"}`,
+    `ROG heartbeat ${worker ? `${worker.age}s ago` : "never seen"}`,
+    `last result copy ${ago(sync.last_ok)}`,
+    `${sync.failed ?? 0} copies pending`,
+  ];
+  if (sync.last_error) parts.push(`last error: ${sync.last_error}`);
+  box.textContent = parts.join(" · ");
+  box.className = bad ? "error-note" : "";
+}

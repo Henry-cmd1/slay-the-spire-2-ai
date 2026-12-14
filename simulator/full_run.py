@@ -12,7 +12,7 @@ import time
 from uuid import uuid4
 
 from first_fight import read_output
-from paths import RECORDS as RECORDS_ROOT
+from paths import NO_WINDOW, RECORDS as RECORDS_ROOT, move_folder, replace_retry
 from setup_headless import DOTNET, GAME_SHA256, OUTPUT, ROOT, STEAM_BUILD
 
 POLICY = "ironclad-heuristic-v1"
@@ -158,8 +158,9 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
     with keep_trace=False only its summary is kept."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     run_id = f"{stamp}-{uuid4().hex[:8]}"
-    # Throwaway runs stay in a local scratch folder so they never touch a synced records folder.
-    folder = (RECORDS if persist else ROOT / ".scratch/runs") / run_id
+    # Runs play in a local scratch folder; kept runs move to the (possibly synced) records
+    # folder only when finished, so a sync client never sees half-written files.
+    folder = ROOT / ".scratch/runs" / run_id
     folder.mkdir(parents=True)
     summary = {"schema_version": 1, "id": run_id, "seed": seed, "policy": policy,
                "character": "Ironclad", "ascension": 0, "status": "running", "steps": 0,
@@ -172,7 +173,7 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
         summary["duration_sec"] = round(time.monotonic() - start_time, 2)
         tmp = folder / "summary.tmp"
         tmp.write_text(json.dumps(summary), encoding="utf-8")
-        tmp.replace(folder / "summary.json")
+        replace_retry(tmp, folder / "summary.json")
 
     if persist:
         publish()
@@ -184,7 +185,7 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
             record(log, metadata=summary)
             child = subprocess.Popen([DOTNET, OUTPUT / "Sts2Headless.dll"],
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                     stderr=diagnostics, text=True, encoding="utf-8", bufsize=1)
+                                     stderr=diagnostics, text=True, encoding="utf-8", bufsize=1, **NO_WINDOW)
             messages = queue.Queue()
             threading.Thread(target=read_output, args=(child.stdout, messages), daemon=True).start()
             ready = read_response(messages, log)
@@ -303,6 +304,7 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                 for name in ("trace.jsonl", "engine.log"):
                     (folder / name).unlink(missing_ok=True)
             publish()
+            move_folder(folder, RECORDS / run_id)
         else:
             shutil.rmtree(folder, ignore_errors=True)
     return summary

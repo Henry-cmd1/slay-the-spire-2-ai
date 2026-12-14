@@ -44,3 +44,4 @@ config.json
 records/**/samples.json
 .scratch/
 .data/
+records-local/

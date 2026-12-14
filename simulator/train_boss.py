@@ -9,6 +9,7 @@ from math import log, sqrt
 from statistics import mean
 import time
 
+from paths import replace_retry
 from full_run import TRAINER_LOCK, action, choose, damage, practice
 from paths import RECORDS as RECORDS_ROOT, try_lock
 from setup_headless import DOTNET, OUTPUT, ROOT
@@ -175,13 +176,7 @@ def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value, indent=2), encoding="utf-8")
-    for attempt in range(20):
-        try:
-            temporary.replace(path)
-            return
-        except PermissionError:  # a sync client (for example Google Drive) may hold the file briefly
-            time.sleep(0.25)
-    temporary.replace(path)
+    replace_retry(temporary, path)
 
 
 def score(run):

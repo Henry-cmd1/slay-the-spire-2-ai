@@ -209,3 +209,16 @@ footer{margin:26px 0 40px}
 .deck-view{position:absolute;inset:0;background:#0d1219f5;padding:14px;overflow:auto;border-radius:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){.band{padding:14px}.mrow{grid-template-columns:40px minmax(0,1fr) 92px}.scale .tick{font-size:10px}.scale .zone{font-size:10px}h2{font-size:22px}}
+
+.card.art{background:none;border:none;padding:0;width:132px;min-height:0}
+.card.art img{width:100%;display:block;border-radius:8px}
+.card.art .cap{font-size:11px;color:#dfe6ec;line-height:1.25;margin-top:3px;max-height:4.2em;overflow:hidden}
+.card.art.picked{box-shadow:none;transform:translateY(-6px)}
+.card.art.picked img{box-shadow:0 0 0 3px var(--gold),0 0 18px #f0b94a88}
+.card.art.noart .cap{font-size:13px}
+.portrait{display:block;max-width:100%;height:96px;object-fit:contain;margin:0 auto 4px}
+.portrait.boss{height:120px}
+.drow .eimg{height:28px;vertical-align:middle;margin-right:6px}
+@media(max-width:700px){.card.art{width:112px}.portrait{height:72px}}
+.card.art{width:150px}.card.art .cap{max-height:none;font-size:12px}
+@media(max-width:700px){.card.art{width:122px}}

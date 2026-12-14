@@ -2,7 +2,8 @@
 // Replay viewer: draws each recorded decision like the game screen.
 
 (() => {
-  const {esc} = window.Monitor;
+  const {esc, art} = window.Monitor;
+  const img = (file, cls = "") => file ? `<img class="${cls}" data-art="${esc(file)}" alt="">` : "";
   const $ = id => document.getElementById(id);
   const dialog = $("replay");
   let game = null, index = 0, loadToken = 0;
@@ -10,16 +11,16 @@
   const ROOM = {Monster: ["Fight", "#8f3a32"], Elite: ["Elite", "#c0612b"], Boss: ["Boss", "#b0182a"], RestSite: ["Rest", "#3d8c5a"],
     Shop: ["Shop", "#c9a227"], Treasure: ["Chest", "#a07a2a"], Unknown: ["?", "#4b6584"], Event: ["Event", "#4b6584"],
     Ancient: ["Ancient", "#6c5aa0"]};
+  // Untranslated game keys such as "KAISER_CRAB.name" become "Kaiser Crab".
+  const pretty = name => /^[A-Z0-9_]+\.name$/.test(name || "") ? name.slice(0, -5).toLowerCase().split("_").map(w => w[0]?.toUpperCase() + w.slice(1)).join(" ") : name;
   const roomName = type => (ROOM[type] || [type || "?"])[0];
 
   // ----- pictures for relics and potions (Slay the Spire wiki), with initials as fallback -----
   function icon(item, kind) {
     const name = item?.name || "";
-    const stem = (name.match(/[A-Za-z0-9]+(?:'[A-Za-z]+)?/g) || []).map(w => w[0].toUpperCase() + w.slice(1).replaceAll("'", "")).join("");
     const initials = name.split(/\s+/).map(w => w[0]).join("").slice(0, 2);
-    const url = stem ? `https://slaythespire.wiki.gg/images/thumb/StS2_${stem}.png/80px-StS2_${stem}.png` : "";
     const title = [name, item?.text].filter(Boolean).join(": ");
-    return `<span class="icon ${kind}" title="${esc(title)}">${esc(initials)}${url ? `<img src="${url}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
+    return `<span class="icon ${kind}" title="${esc(title)}">${esc(initials)}${img(art(name))}</span>`;
   }
 
   function chip(item, kind) {
@@ -29,12 +30,22 @@
   function card(c, extra = "", tag = "") {
     if (!c) return "";
     const up = c.upgraded || /\+$/.test(c.name || "");
+    const label = `${c.name}${up && !/\+$/.test(c.name) ? "+" : ""}`;
     const price = c.price != null ? `<div class="price">${c.on_sale ? "sale " : ""}${c.price} gold</div>` : "";
-    return `<div class="card ${esc(c.type || "")} ${up ? "up" : ""} ${c.can_play === false ? "unplayable" : ""} ${c.stocked === false ? "sold" : ""} ${extra}" title="${esc(`${c.name}${up && !/\+$/.test(c.name) ? "+" : ""}\n${c.rarity || ""} ${c.type || ""}\n${c.text || ""}`)}">
+    const title = esc(`${label}\n${c.rarity || ""} ${c.type || ""}\n${c.text || ""}`);
+    const picture = art(c.name, up);
+    const tagHtml = tag ? `<span class="tag">${esc(tag)}</span>` : "";
+    const classes = `${c.can_play === false ? "unplayable" : ""} ${c.stocked === false ? "sold" : ""} ${extra}`;
+    if (picture) {  // the wiki's card picture; exact numbers stay in the tooltip and caption
+      return `<div class="card art ${up ? "up" : ""} ${classes}" title="${title}">
+        <img data-art="${esc(picture)}" alt="${esc(label)}">
+        <div class="cap">${esc(label)} · ${esc(c.text || "")}</div>${price}${tagHtml}</div>`;
+    }
+    return `<div class="card ${esc(c.type || "")} ${up ? "up" : ""} ${classes}" title="${title}">
       ${c.cost != null && c.cost >= 0 ? `<span class="cost">${c.cost}</span>` : c.cost === -1 ? `<span class="cost">X</span>` : ""}
-      <div class="cname">${esc(c.name)}${up && !/\+$/.test(c.name) ? "+" : ""}</div>
+      <div class="cname">${esc(label)}</div>
       <div class="ctype">${esc([c.rarity, c.type].filter(Boolean).join(" "))}</div>
-      <div class="ctext">${esc(c.text || "")}</div>${price}${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</div>`;
+      <div class="ctext">${esc(c.text || "")}</div>${price}${tagHtml}</div>`;
   }
 
   const list = key => (key == null ? null : game.lists[key]);
@@ -115,6 +126,7 @@
     const played = a.action === "play_card" ? a.card_index : null;
     const target = a.target_index;
     const enemies = (step.enemies || []).map(e => `<div class="fighter ${e.index === target && a.action !== "end_turn" ? "target" : ""} ${e.hp <= 0 ? "dead" : ""}">
+        ${img(art(e.name), "portrait")}
         <div class="fname">${esc(e.name)}${e.block ? `<span class="blockpip" title="Block">${e.block} block</span>` : ""}</div>
         ${fighterHP(e.hp, e.max_hp)}
         <div>${(e.intents || []).map(intent).join("") || '<span class="muted small">no intent shown</span>'}</div>
@@ -122,7 +134,7 @@
     const hand = (step.hand || []).map(c => card(c, c.index === played ? "picked" : "", c.index === played ? "played" : "")).join("");
     return `<div class="scene-title">${esc(roomName(step.room))} · turn ${step.round ?? ""}</div>
       <div class="battle">
-        <div class="fighter"><div class="fname">Ironclad${step.block ? `<span class="blockpip">${step.block} block</span>` : ""}</div>
+        <div class="fighter">${img(art("Ironclad"), "portrait")}<div class="fname">Ironclad${step.block ? `<span class="blockpip">${step.block} block</span>` : ""}</div>
           ${fighterHP(step.hp, step.max_hp)}${powers(step.powers)}</div>
         <div class="enemies">${enemies}</div>
       </div>
@@ -202,10 +214,10 @@
         dots += `<circle cx="${px(c)}" cy="${py(r)}" r="${offeredSet.has(key) ? 11 : 9}" fill="${color}" stroke="${ring}" stroke-width="${ring === "none" ? 0 : 3}"><title>${esc(roomName(type))}</title></circle>
           <text x="${px(c)}" y="${py(r) + 4}" text-anchor="middle">${esc(roomName(type)[0])}</text>`;
       }
-      svg = `<svg class="map" viewBox="0 0 ${W} ${H}">${edges}${dots}<text x="${W / 2}" y="12" text-anchor="middle" style="fill:#9fb0c2">Boss: ${esc(step.boss || "")}</text></svg>
+      svg = `<svg class="map" viewBox="0 0 ${W} ${H}">${edges}${dots}<text x="${W / 2}" y="12" text-anchor="middle" style="fill:#9fb0c2">Boss: ${esc(pretty(step.boss) || "")}</text></svg>
         <p class="muted small" style="text-align:center">F fight · E elite · R rest · S shop · C chest · ? unknown · gold line = path taken · white ring = chosen</p>`;
     }
-    return `<div class="scene-title">Map · Act ${step.act}</div><div class="scene-sub">Where next? Act boss: ${esc(step.boss || "unknown")}</div>
+    return `${img(art(pretty(step.boss)), "portrait boss")}<div class="scene-title">Map · Act ${step.act}</div><div class="scene-sub">Where next? Act boss: ${esc(pretty(step.boss) || "unknown")}</div>
       <div class="choice-row">${offered}</div>${svg}`;
   }
 
@@ -253,7 +265,8 @@
     $("rp-relics").innerHTML = (list(step.relics) || []).map(r => chip(r, "relic")).join("");
     $("rp-info").textContent = "";
     $("rp-stage").innerHTML = scene(step, prev);
-    $("rp-action").innerHTML = `<span class="muted small">Step ${index + 1} · AI:</span> ${actionText(step, prev) || "–"}${step.error ? ` <span class="err">(the game rejected this: ${esc(step.error)})</span>` : ""}`;
+    const skipped = prev?.d === "map_select" && ["Boss", "Elite", "Monster"].includes(step.room) && step.d !== "combat_play";
+    $("rp-action").innerHTML = `${skipped ? `<span class="err">Simulator bug: this ${esc(roomName(step.room).toLowerCase())} fight was skipped and counted as won (no turns were played). </span>` : ""}<span class="muted small">Step ${index + 1} · AI:</span> ${actionText(step, prev) || "–"}${step.error ? ` <span class="err">(the game rejected this: ${esc(step.error)})</span>` : ""}`;
     $("rp-count").textContent = `Step ${index + 1} of ${game.steps.length}`;
     $("rp-prev").disabled = $("rp-prev-big").disabled = index === 0;
     $("rp-next").disabled = $("rp-next-big").disabled = index === game.steps.length - 1;

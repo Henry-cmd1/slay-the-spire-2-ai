@@ -23,6 +23,47 @@ const pct = (part, whole) => whole ? Math.round(100 * part / whole) : 0;
 const gameScore = run => (run.total_floor || 0) / 17 + (run.acts_cleared || 0) + 3 * (run.status === "victory");
 window.Monitor = {RAW, LIVE, esc, fmt};
 
+// Game art: monitor-art/index.json (in the project files, or art/ next to the page when served
+// statically) maps a normalized name to a small .webp cached from the Slay the Spire wiki. The
+// pictures live outside the public repo. art() returns a file name; img tags carry it in data-art
+// and hydrateArt() fills in the picture. Missing art leaves the text label.
+const ART = {map: {}, blobs: new Map()};
+const norm = name => String(name || "").toLowerCase().replace(/\+$/, "").replace(/[^a-z0-9]/g, "");
+window.Monitor.art = (name, upgraded = false) => {
+  const key = norm(name);
+  if (!key) return null;
+  return (upgraded && ART.map[key + "plus"]) || ART.map[key] || ART.map[norm(String(name).replace(/\s*\(.*\)\s*/g, ""))] || null;
+};
+async function artBlob(file) {
+  if (!ART.blobs.has(file)) {
+    ART.blobs.set(file, (async () => {
+      const files = await projectFiles();
+      if (files) {
+        const result = await files.read(`monitor-art/${file}`);
+        return URL.createObjectURL(new Blob([result.bytes], {type: "image/webp"}));
+      }
+      return `art/${encodeURIComponent(file)}`;
+    })().catch(() => null));
+  }
+  return ART.blobs.get(file);
+}
+function hydrateArt(root = document) {
+  for (const image of root.querySelectorAll("img[data-art]:not([data-art-done])")) {
+    image.dataset.artDone = "1";
+    artBlob(image.dataset.art).then(url => {
+      if (url) { image.src = url; } else { image.parentElement?.classList.add("noart"); image.remove(); }
+    });
+  }
+}
+new MutationObserver(() => hydrateArt()).observe(document.documentElement, {childList: true, subtree: true});
+const artReady = (async () => {
+  try {
+    const files = await projectFiles();
+    ART.map = files ? JSON.parse(new TextDecoder().decode((await files.read("monitor-art/index.json")).bytes))
+      : await fetch("art/index.json").then(r => (r.ok ? r.json() : {}));
+  } catch { ART.map = {}; }
+})();
+
 function ago(iso) {
   if (!iso) return null;
   const minutes = (Date.now() - new Date(iso).getTime()) / 60000;
@@ -39,7 +80,7 @@ function agoText(minutes) {
 // Inside a private claude.ai page, the data comes from the project's files (copied from the
 // live branch by scripts/sync_monitor_files.sh), because such a page cannot fetch GitHub.
 const FILES_ROOT = "monitor-data/";
-let filesApi;
+var filesApi;
 async function projectFiles() {
   if (filesApi !== undefined) return filesApi;
   filesApi = typeof window.claude?.use === "function" ? await window.claude.use("files").catch(() => null) : null;
@@ -117,7 +158,8 @@ function versionOf(generation) {
     && (v.generations[1] == null || generation <= v.generations[1]))?.name;
 }
 
-function render() {
+async function render() {
+  await artReady;
   const sections = [renderNow, renderHealth, renderBest, renderModels, renderGenerations, renderHistogram, renderReplays, renderDeaths];
   for (const section of sections) {
     try { section(); } catch (error) { console.error(section.name, error); }
@@ -406,6 +448,7 @@ function renderReplays() {
   $("replay-list").innerHTML = rows.map((row, i) => `<article class="rcard">
       <span class="rank">#${i + 1}</span>
       <span class="big">Score <b>${fmt(row.score)}</b> · ${esc(where(row))}</span>
+      ${row.died_to && window.Monitor.art(row.died_to.split(", ")[0]) ? `<img class="portrait" data-art="${window.Monitor.art(row.died_to.split(", ")[0])}" alt="">` : ""}
       <span class="muted">${row.died_to ? `Lost to ${esc(row.died_to)} (${esc(row.died_room || "fight")})` : esc(row.status)}</span>
       <span class="muted small">Seed ${esc(row.seed)} · ${esc(versionOf((row.checkpoint || 0) / 1000) || "")} round ${(row.checkpoint || 0) / 1000} · deck of ${row.deck_size} cards · ${row.fights} fights · ${row.hp_lost} HP lost in fights</span>
       <button type="button" data-replay="${esc(row.id)}">Watch replay</button></article>`).join("");
@@ -420,16 +463,17 @@ function renderDeaths() {
   if (!runs.length) { $("deaths-note").textContent = "No recorded test games yet."; $("death-list").innerHTML = ""; return; }
   const round = (runs[0].checkpoint || 0) / 1000;
   $("deaths-note").textContent = `${runs.length} recorded test games from round ${round}. Grouped by what the AI was fighting when the game ended.`;
-  const groups = new Map();
+  const groups = new Map(), firstEnemy = new Map();
   for (const r of runs) {
     const key = r.status === "error" ? "Game engine error (not the AI's fault)"
       : r.status === "victory" ? "Won" : r.died_to ? `Act ${r.died_act} ${r.died_room === "Monster" ? "fight" : (r.died_room || "").toLowerCase()}: ${r.died_to}` : r.status;
     groups.set(key, (groups.get(key) || 0) + 1);
+    if (r.died_to) firstEnemy.set(key, r.died_to.split(", ")[0]);
   }
   const sorted = [...groups].sort((a, b) => b[1] - a[1]);
   const most = sorted[0][1];
   $("death-list").innerHTML = sorted.map(([key, n]) =>
-    `<div class="drow"><div>${esc(key)}<div class="dbar" style="width:${n / most * 100}%"></div></div><span>${n} game${n > 1 ? "s" : ""}</span></div>`).join("");
+    `<div class="drow"><div>${firstEnemy.has(key) && window.Monitor.art(firstEnemy.get(key)) ? `<img class="eimg" data-art="${window.Monitor.art(firstEnemy.get(key))}" alt="">` : ""}${esc(key)}<div class="dbar" style="width:${n / most * 100}%"></div></div><span>${n} game${n > 1 ? "s" : ""}</span></div>`).join("");
 }
 
 $("reload").onclick = load;

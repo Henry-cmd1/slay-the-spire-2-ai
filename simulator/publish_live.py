@@ -8,6 +8,7 @@ not grow. It mirrors the records layout, so the dashboard can read a clone of it
       v6/champion.json, model.json, progress.json, checkpoints/*.json, dashboard-training.log (tail)
       training/<run>/summary.json      evaluation run summaries (no traces)
       v8/                              bench results, seed-search summaries, matchup report
+      monitor/                         what the web monitor reads (built by monitor_data.py)
 
 On the Mac: `git clone -b live --single-branch https://github.com/Henry-cmd1/slay-the-spire-2-ai
 ~/spire-live` and set config "records" to that folder plus "records_git": true; the dashboard
@@ -56,9 +57,16 @@ def copy(source, target, tail_lines=None):
 
 def collect():
     from paths import WORKER_STATUS
-    for old in ("v6", "training", "jobs", "v8"):
+    for old in ("v6", "training", "jobs", "v8", "monitor"):
         shutil.rmtree(LIVE / old, ignore_errors=True)
-    copy(WORKER_STATUS, LIVE / "jobs" / "worker.json")
+    try:  # heartbeat without the host name or platform (the branch is public)
+        status = json.loads(WORKER_STATUS.read_text(encoding="utf-8"))
+        for key in ("host", "platform"):
+            status.pop(key, None)
+        (LIVE / "jobs").mkdir(parents=True, exist_ok=True)
+        (LIVE / "jobs" / "worker.json").write_text(json.dumps(status), encoding="utf-8")
+    except (OSError, ValueError):
+        status = None
     v6 = LOCAL / "v6"
     for name in ("champion.json", "model.json", "progress.json"):
         copy(v6 / name, LIVE / "v6" / name)
@@ -77,7 +85,13 @@ def collect():
             (LIVE / "v8" / "matchup_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
         except (OSError, ValueError, AttributeError):
             pass
-    (LIVE / ".gitignore").write_text(".published\n", encoding="utf-8")
+    try:
+        import monitor_data
+        monitor_data.write(LOCAL, LIVE, status)
+    except Exception as error:  # the monitor's data must never stop publishing
+        (LIVE / "monitor").mkdir(parents=True, exist_ok=True)
+        (LIVE / "monitor" / "error.txt").write_text(f"{type(error).__name__}: {error}"[:500], encoding="utf-8")
+    (LIVE / ".gitignore").write_text(".published\n.publish.lock\n", encoding="utf-8")
     (LIVE / "README.md").write_text(
         "# Live training results\n\nPublished by `simulator/publish_live.py` on the training computer; "
         f"replaced on every publish. Last publish: {datetime.now(timezone.utc).isoformat(timespec='seconds')}.\n",
@@ -85,7 +99,16 @@ def collect():
 
 
 def publish(min_interval=120):
+    """The training loop and scripts/health_sampler.py both call this; a lock keeps them apart."""
     ensure_worktree()
+    from paths import try_lock
+    with (LIVE / ".publish.lock").open("a+") as lock:
+        if not try_lock(lock):
+            return "skipped (another publish is running)"
+        return _publish(min_interval)
+
+
+def _publish(min_interval):
     try:
         if time.time() - STAMP.stat().st_mtime < min_interval:
             return "skipped"

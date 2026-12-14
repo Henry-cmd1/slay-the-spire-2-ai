@@ -208,6 +208,7 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
             repeated = Counter()
             tried = {}
             act_floors = {}  # deepest floor seen in each act, for whole-game progress
+            recorded_map_act = None
             for step in range(max_steps + 1):
                 record(log, request=request)
                 child.stdin.write(json.dumps(request) + "\n")
@@ -314,6 +315,10 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
                     full_map = read_response(messages, log)
                     if full_map.get("type") == "map":
                         state = {**state, "map": full_map}
+                        if keep_trace and state.get("context", {}).get("act") != recorded_map_act:
+                            # once per act, for the monitor's replay viewer (monitor_data.py)
+                            recorded_map_act = state.get("context", {}).get("act")
+                            record(log, map=full_map)
                 request = decide(state, rng)
                 # Some engine actions are silently ignored (for example a few event
                 # options). When a state repeats, try an action not yet tried here.

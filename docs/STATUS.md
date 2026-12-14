@@ -41,12 +41,33 @@ Each version's ceiling and how the next version raises it are listed in
 - Fixes so far: v6 overrides v5's choice only when the network expects at least 0.03
   more score, and the feature scale is floored so rare cards do not explode the
   input. More data (about 1000 runs per generation on the ROG) is the main lever.
-- Ablation by decision type (cards, shop, rest, select) is in progress to find
-  where the network hurts.
+- Ablation by decision type (96 paired seeds, network fitted on 622 runs, trust
+  margin 0.03, everything else v5):
+
+  | Network used for | Paired score change vs v5 | t |
+  |---|---|---|
+  | card rewards only | +0.139 | 1.68 |
+  | shop only | +0.045 | 0.62 |
+  | rest sites only | -0.286 | -3.94 |
+  | upgrade/remove screens only | -0.026 | -0.38 |
+
+  Rest sites cause the losses: the network undervalues healing, smiths too often
+  and dies. Recommended: use the network for card rewards and shops only, and keep
+  v5's rules for resting and the upgrade/remove screens until HP is modelled better.
+- The engine runner is not fully deterministic. The same seed and policy can diverge,
+  for example when an event's card reward is sometimes shown and sometimes skipped,
+  because of timing waits in RunSimulator.cs. Counterfactual rollouts on a fixed seed
+  are therefore noisier than expected.
+
+## Ownership
+
+From 2026-12-14 03:49 UTC, model development happens directly on the ROG (its own
+Claude thread edits code there). The Mac session keeps the monitor working and
+pushes patches the ROG sends, because the ROG has no GitHub credentials.
 
 ## Next steps
 
-1. Use the ablation to enable the network only where it helps, and tune `trust_margin`.
+1. Enable the network only for card rewards and shops (see the ablation), then tune `trust_margin`.
 2. Lower the label noise: predict near-term outcomes (HP lost in the next fights,
    whether the next boss is beaten) as extra targets, or use TD(λ) targets.
 3. v7: a learned combat evaluation, map choice by the value network, and card

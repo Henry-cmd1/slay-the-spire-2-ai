@@ -49,6 +49,13 @@ def prepare_results():
         (RESULTS / "README.md").write_text("Results from the MacBook worker (scripts/mac_worker.py). Not code.\n")
 
 
+def net_stamp():
+    """sha256 prefix of the champion net the batch used ('none' = v5 deck policy), so batches stay distinguishable."""
+    import hashlib
+    path = REPO / "records" / "v6" / "champion_net.json"
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12] if path.exists() else "none"
+
+
 def publish(tag):
     src = REPO / ".data"
     out = RESULTS / "seedsearch"
@@ -58,10 +65,11 @@ def publish(tag):
         if path.exists():
             with path.open("rb") as f, gzip.open(out / (name + ".gz"), "wb") as g:
                 shutil.copyfileobj(f, g)
+    (out / f"{tag}.net").write_text(net_stamp() + "\n")
     git("add", "-A")
     if git("status", "--porcelain").stdout.strip():
         git("-c", "user.name=mac-worker", "-c", "user.email=mac-worker@users.noreply.github.com",
-            "commit", "-m", f"Mac worker batch {tag}")
+            "commit", "-m", f"Mac worker batch {tag} net={net_stamp()}")
         for delay in (0, 5, 20, 60):
             time.sleep(delay)
             if git("push", "origin", "mac-results", check=False).returncode == 0:

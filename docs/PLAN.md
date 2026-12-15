@@ -512,3 +512,5 @@ Time-boxes and stopping rule follow Cadence rules 7-11 (efficiency report, turni
 **Model survey (Dec 15, Henry; docs/RESEARCH_MODELS.md):** AlphaDefect-Public is MIT with weights, seeds and records (Ironclad A10 67.9%/73.1% greedy/search on 0.113.1); StS-Apotheosis (StS1, A20 Heart 93.6/97.1) shows regret-augmented loss and a combat-exit term. SpireNet parked. v10 round 2 adds a regret term to the reranker loss; combat-exit term queued as an ablation.
 
 **Overnight asks (Dec 15 04:48Z):** v10 full evaluation protocol `docs/specs/v10_full_eval.md`, v11 evaluation design `docs/specs/v11_eval.md`; morning report due 12:00Z in `docs/reports/`.
+
+**v11 design notes (Dec 15):** `docs/specs/v11_design_notes.md` (AlphaDefect architecture, PPO settings, practice-from-saves weighting, BC-to-PPO transition with value warm-up and kickstarting KL, v12 search notes).

@@ -1,0 +1,230 @@
+{
+ "seconds": 27.823251299996627,
+ "fights": 1208,
+ "table": [
+  {
+   "act": 1,
+   "room": "Boss",
+   "enemies": "Ceremonial Beast",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.15,
+   "death_ci95": [
+    0.088,
+    0.244
+   ],
+   "mean_loss": 45.6875,
+   "loss_se": 2.224403898957247
+  },
+  {
+   "act": 1,
+   "room": "Boss",
+   "enemies": "Kin Follower+Kin Priest",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.1625,
+   "death_ci95": [
+    0.097,
+    0.258
+   ],
+   "mean_loss": 48.75,
+   "loss_se": 1.9984566830241905
+  },
+  {
+   "act": 1,
+   "room": "Boss",
+   "enemies": "Kin Priest",
+   "fights": 76,
+   "invalid": 4,
+   "death_rate": 0.6973684210526315,
+   "death_ci95": [
+    0.587,
+    0.789
+   ],
+   "mean_loss": 45.473684210526315,
+   "loss_se": 1.773140111245853
+  },
+  {
+   "act": 1,
+   "room": "Boss",
+   "enemies": "Vantom",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.225,
+   "death_ci95": [
+    0.147,
+    0.328
+   ],
+   "mean_loss": 48.7625,
+   "loss_se": 2.3074071528421984
+  },
+  {
+   "act": 1,
+   "room": "Elite",
+   "enemies": "Bygone Effigy",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.0875,
+   "death_ci95": [
+    0.043,
+    0.17
+   ],
+   "mean_loss": 14.4625,
+   "loss_se": 1.3900577974961137
+  },
+  {
+   "act": 1,
+   "room": "Elite",
+   "enemies": "Byrdonis",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.0,
+   "death_ci95": [
+    -0.0,
+    0.046
+   ],
+   "mean_loss": 15.65,
+   "loss_se": 1.2331266219747203
+  },
+  {
+   "act": 1,
+   "room": "Elite",
+   "enemies": "Phrog Parasite",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.0,
+   "death_ci95": [
+    -0.0,
+    0.046
+   ],
+   "mean_loss": 20.7,
+   "loss_se": 1.7912763287879259
+  },
+  {
+   "act": 1,
+   "room": "Elite",
+   "enemies": "Wriggler",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.225,
+   "death_ci95": [
+    0.147,
+    0.328
+   ],
+   "mean_loss": 33.975,
+   "loss_se": 1.60230994252009
+  },
+  {
+   "act": 2,
+   "room": "Boss",
+   "enemies": "Crusher+Rocket",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.9625,
+   "death_ci95": [
+    0.895,
+    0.987
+   ],
+   "mean_loss": 72.0875,
+   "loss_se": 2.01035245902147
+  },
+  {
+   "act": 2,
+   "room": "Boss",
+   "enemies": "Knowledge Demon",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.8875,
+   "death_ci95": [
+    0.8,
+    0.94
+   ],
+   "mean_loss": 62.1125,
+   "loss_se": 1.7278428922001507
+  },
+  {
+   "act": 2,
+   "room": "Boss",
+   "enemies": "Rocket",
+   "fights": 60,
+   "invalid": 0,
+   "death_rate": 0.9833333333333333,
+   "death_ci95": [
+    0.911,
+    0.997
+   ],
+   "mean_loss": 29.766666666666666,
+   "loss_se": 2.1929994765916954
+  },
+  {
+   "act": 2,
+   "room": "Boss",
+   "enemies": "The Insatiable",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.9125,
+   "death_ci95": [
+    0.83,
+    0.957
+   ],
+   "mean_loss": 74.225,
+   "loss_se": 2.4071343722517753
+  },
+  {
+   "act": 2,
+   "room": "Elite",
+   "enemies": "",
+   "fights": 28,
+   "invalid": 0,
+   "death_rate": 0.5714285714285714,
+   "death_ci95": [
+    0.391,
+    0.735
+   ],
+   "mean_loss": 33.5,
+   "loss_se": 3.8350582730477454
+  },
+  {
+   "act": 2,
+   "room": "Elite",
+   "enemies": "Decimillipede",
+   "fights": 76,
+   "invalid": 4,
+   "death_rate": 0.5921052631578947,
+   "death_ci95": [
+    0.48,
+    0.696
+   ],
+   "mean_loss": 36.78947368421053,
+   "loss_se": 2.1278698507121416
+  },
+  {
+   "act": 2,
+   "room": "Elite",
+   "enemies": "Entomancer",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.375,
+   "death_ci95": [
+    0.277,
+    0.485
+   ],
+   "mean_loss": 30.8125,
+   "loss_se": 1.9051141822652926
+  },
+  {
+   "act": 2,
+   "room": "Elite",
+   "enemies": "Infested Prism",
+   "fights": 80,
+   "invalid": 0,
+   "death_rate": 0.4125,
+   "death_ci95": [
+    0.311,
+    0.522
+   ],
+   "mean_loss": 34.7375,
+   "loss_se": 2.3117574928387716
+  }
+ ]
+}

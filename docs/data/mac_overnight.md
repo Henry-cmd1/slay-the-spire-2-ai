@@ -1,5 +1,5 @@
 # Mac overnight report (MacBook Air M3, 6 runners, AC)
-_updated 2026-12-14 23:49 local_
+_updated 2026-12-15 02:12 local_
 
 All Mac data is a separate pool (`mac-results` branch, `pending-equivalence` labels); not mixed with ROG results until the bench diff passes.
 
@@ -11,19 +11,27 @@ All Mac data is a separate pool (`mac-results` branch, `pending-equivalence` lab
 | 12-14 19:00 | 12 | 288 | none | - |
 | 12-14 20:00 | 8 | 192 | 3c133258bb89 | - |
 | 12-14 21:00 | 5 | 120 | 3c133258bb89 | - |
-| 12-14 23:00 | 1 | 24 | 3c133258bb89 | 0dba5816 |
+| 12-14 23:00 | 2 | 48 | 3c133258bb89 | 0dba5816 |
+| 12-15 00:00 | 7 | 168 | 3c133258bb89 | 0dba5816 |
+| 12-15 01:00 | 1 | 24 | 3c133258bb89 | 0dba5816 |
+| 12-15 02:00 | 2 | 48 | 3c133258bb89 | 0dba5816 |
 
-Total published batches: 33 (first 12-14 17:55, last 12-14 23:45).
+Total published batches: 44 (first 12-14 17:55, last 12-15 02:11).
 Thermal: `Note: No thermal warning level has been recorded ; Note: No performance warning level has been recorded ; Note: No CPU power status has been recorded`
 
 ## Health log (last 12)
 ```
 23:48 last batch 3 min ago, AC=True, seed_search=True, labels=False
 23:48 last batch 3 min ago, AC=True, seed_search=True, labels=False
+00:18 last batch 1 min ago, AC=True, seed_search=True, labels=False
+00:48 last batch 5 min ago, AC=True, seed_search=True, labels=False
+01:18 last batch 35 min ago, AC=True, seed_search=False, labels=True
+01:48 last batch 65 min ago, AC=True, seed_search=True, labels=False -> RESTARTED worker
 ```
 
 ## Produced besides seed batches
 - paired labels `mac_20261215T0235Z.jsonl`: 6712 decisions (pending-equivalence, local)
+- paired labels `mac_20261215T0549Z.jsonl`: 1251 decisions (pending-equivalence, local)
 - docs: monster book patch, move-order check, top-player fight lengths, bloxodes potions/relics (see git log)
 
 ## Waiting on the ROG

@@ -11,3 +11,10 @@ Seed list: `mac-results:arms/seeds_mac.txt` (indices) . Outputs: `mac-results:ar
 | R3 | 127 | 2.258 | 81.1% | 22 | 0 | 6.18 | 0.09 |
 | E1h | 127 | 2.264 | 81.1% | 23 | 0 | 6.04 | 0.09 |
 All arms are within noise of E0 on 128 seeds (se of a score about 0.07); none raises relics beyond +0.2. Arm params and hashes in each `stamp.json`.
+
+## G1a / G1b on the Mac's 128 seeds (runner 51311d0cd659, main 2fee714)
+| arm | valid | score | Act 1 clear | Act 2 entries | Act 2 clears | relics at entry | shop relics/entry |
+|---|---|---|---|---|---|---|---|
+| G1a (save_reach 120) | 127 | 2.252 | 80.3% | 22 | 0 | 6.05 | 0.36 |
+| G1b (save_reach 250) | 127 | 2.269 | 80.3% | 23 | 1 | 6.13 | 0.43 |
+(E0 on the same seeds: 2.273, 5.96 relics, 0.29 shop relics.) Within noise. M1-M4 blocked: see report (no `.data/macro_bc.pt` on origin; torch not installed on the Mac).

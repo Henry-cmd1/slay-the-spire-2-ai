@@ -1,0 +1,446 @@
+{
+ "source": "bloxodes.com/wiki/slay-the-spire-2/potions (retrieved 2026-12-15, page dated 2026-11-01); build not stated",
+ "potions": [
+  {
+   "name": "Attack Potion",
+   "summary": "Offers three random Attacks and adds your choice to your hand for free this turn.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Choose 1 of 3 random Attack cards to add into your Hand. It's free to play this turn."
+  },
+  {
+   "name": "Block Potion",
+   "summary": "Adds 12 Block.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Gain 12 Block."
+  },
+  {
+   "name": "Blood Potion",
+   "summary": "Restores one fifth of your maximum HP.",
+   "rarity": "Common",
+   "pool": "Ironclad",
+   "effect": "Heal for 20% of your Max HP."
+  },
+  {
+   "name": "Colorless Potion",
+   "summary": "Offers three random Colorless cards and adds your choice for free this turn.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Choose 1 of 3 random Colorless cards to add into your Hand. It's free to play this turn."
+  },
+  {
+   "name": "Dexterity Potion",
+   "summary": "Adds two Dexterity.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Gain 2 Dexterity."
+  },
+  {
+   "name": "Energy Potion",
+   "summary": "Gives two Energy.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Gain 2 Energy."
+  },
+  {
+   "name": "Explosive Ampoule",
+   "summary": "Deals 10 damage to every enemy.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Deal 10 damage to ALL enemies."
+  },
+  {
+   "name": "Fire Potion",
+   "summary": "Deals 20 damage to one target.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Deal 20 damage."
+  },
+  {
+   "name": "Flex Potion",
+   "summary": "Adds Strength this turn, then removes the same amount at turn end.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Gain 5 Strength. At the end of your turn, lose 5 Strength."
+  },
+  {
+   "name": "Focus Potion",
+   "summary": "Adds two Focus.",
+   "rarity": "Common",
+   "pool": "Defect",
+   "effect": "Gain 2 Focus."
+  },
+  {
+   "name": "Poison Potion",
+   "summary": "Applies six Poison.",
+   "rarity": "Common",
+   "pool": "Silent",
+   "effect": "Apply 6 Poison."
+  },
+  {
+   "name": "Potion of Doom",
+   "summary": "Applies 33 Doom.",
+   "rarity": "Common",
+   "pool": "Necrobinder",
+   "effect": "Apply 33 Doom."
+  },
+  {
+   "name": "Power Potion",
+   "summary": "Offers three random Powers and adds your choice to your hand for free this turn.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Choose 1 of 3 random Power cards to add into your Hand. It's free to play this turn."
+  },
+  {
+   "name": "Skill Potion",
+   "summary": "Offers three random Skills and adds your choice to your hand for free this turn.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Choose 1 of 3 random Skill cards to add into your Hand. It's free to play this turn."
+  },
+  {
+   "name": "Speed Potion",
+   "summary": "Adds Dexterity this turn, then removes the same amount at turn end.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Gain 5 Dexterity. At the end of your turn, lose 5 Dexterity."
+  },
+  {
+   "name": "Star Potion",
+   "summary": "Gives three Stars.",
+   "rarity": "Common",
+   "pool": "Regent",
+   "effect": "Gain 3 Stars."
+  },
+  {
+   "name": "Strength Potion",
+   "summary": "Adds two Strength.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Gain 2 Strength."
+  },
+  {
+   "name": "Swift Potion",
+   "summary": "Draws three cards.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Draw 3 cards."
+  },
+  {
+   "name": "Vulnerable Potion",
+   "summary": "Applies three Vulnerable.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Apply 3 Vulnerable."
+  },
+  {
+   "name": "Weak Potion",
+   "summary": "Applies three Weak.",
+   "rarity": "Common",
+   "pool": "All characters",
+   "effect": "Apply 3 Weak."
+  },
+  {
+   "name": "Ashwater",
+   "summary": "Lets you clear unwanted cards from your hand.",
+   "rarity": "Uncommon",
+   "pool": "Ironclad",
+   "effect": "Exhaust any number of cards in your Hand."
+  },
+  {
+   "name": "Blessing of the Forge",
+   "summary": "Upgrades every card in your hand for the rest of combat.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Upgrade all cards in your Hand for the rest of combat."
+  },
+  {
+   "name": "Bone Brew",
+   "summary": "Adds 15 Summon.",
+   "rarity": "Uncommon",
+   "pool": "Necrobinder",
+   "effect": "Summon 15."
+  },
+  {
+   "name": "Clarity Extract",
+   "summary": "Draws a card now and one extra card at the start of your next three turns.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Draw 1 card. At the start of your next 3 turns, draw 1 additional card."
+  },
+  {
+   "name": "Cunning Potion",
+   "summary": "Adds three upgraded Shivs to your hand.",
+   "rarity": "Uncommon",
+   "pool": "Silent",
+   "effect": "Add 3 Upgraded Shivs into your Hand."
+  },
+  {
+   "name": "Cure All",
+   "summary": "Gives one Energy and draws two cards.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Gain 1 Energy. Draw 2 cards."
+  },
+  {
+   "name": "Duplicator",
+   "summary": "Makes your next card play an extra time this turn.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "This turn, your next card is played an extra time."
+  },
+  {
+   "name": "Fortifier",
+   "summary": "Triples your Block.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Triple your Block."
+  },
+  {
+   "name": "Fysh Oil",
+   "summary": "Adds one Strength and one Dexterity.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Gain 1 Strength and 1 Dexterity."
+  },
+  {
+   "name": "Gambler's Brew",
+   "summary": "Lets you discard any number of cards, then draw the same number.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Discard any number of cards, then draw that many."
+  },
+  {
+   "name": "Heart of Iron",
+   "summary": "Adds seven Plating.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Gain 7 Plating."
+  },
+  {
+   "name": "King's Courage",
+   "summary": "Adds 15 Forge.",
+   "rarity": "Uncommon",
+   "pool": "Regent",
+   "effect": "Forge 15."
+  },
+  {
+   "name": "Liquid Bronze",
+   "summary": "Adds three Thorns.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Gain 3 Thorns."
+  },
+  {
+   "name": "Potion of Binding",
+   "summary": "Applies Weak and Vulnerable to every enemy.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Apply 1 Weak and 1 Vulnerable to ALL enemies."
+  },
+  {
+   "name": "Potion of Capacity",
+   "summary": "Adds two Orb Slots.",
+   "rarity": "Uncommon",
+   "pool": "Defect",
+   "effect": "Gain 2 Orb Slots."
+  },
+  {
+   "name": "Powdered Demise",
+   "summary": "Makes an enemy lose nine HP at the end of each of its turns.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Enemy loses 9 HP at the end of each of its turns."
+  },
+  {
+   "name": "Radiant Tincture",
+   "summary": "Gives one Energy now and one more at the start of each of your next three turns.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Gain 1 Energy. Gain an additional 1 Energy at the start of your next 3 turns."
+  },
+  {
+   "name": "Regen Potion",
+   "summary": "Gives five Regen.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Gain 5 Regen."
+  },
+  {
+   "name": "Stable Serum",
+   "summary": "Retains your hand for two turns.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Retain your Hand for 2 turns."
+  },
+  {
+   "name": "Touch of Insanity",
+   "summary": "Makes one chosen card free to play for the rest of combat.",
+   "rarity": "Uncommon",
+   "pool": "All characters",
+   "effect": "Choose a card in your Hand. It is free to play this combat."
+  },
+  {
+   "name": "Beetle Juice",
+   "summary": "Reduces enemy attack damage for four turns.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Enemy's attacks deal 30% less damage for the next 4 turns."
+  },
+  {
+   "name": "Bottled Potential",
+   "summary": "Reshuffles your cards, then draws five.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Shuffle ALL your cards into your Draw Pile. Draw 5 cards."
+  },
+  {
+   "name": "Cosmic Concoction",
+   "summary": "Adds three upgraded Colorless cards to your hand.",
+   "rarity": "Rare",
+   "pool": "Regent",
+   "effect": "Add 3 Upgraded Colorless cards into your Hand."
+  },
+  {
+   "name": "Distilled Chaos",
+   "summary": "Plays the top three cards of your draw pile.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Play the top 3 cards of your Draw Pile."
+  },
+  {
+   "name": "Droplet of Precognition",
+   "summary": "Moves one chosen draw-pile card into your hand.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Choose a card in your Draw Pile and add it into your Hand."
+  },
+  {
+   "name": "Entropic Brew",
+   "summary": "Fills every empty potion slot with a random potion.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Fill all your empty potion slots with random potions."
+  },
+  {
+   "name": "Essence of Darkness",
+   "summary": "Channels a Dark for each of your Orb Slots.",
+   "rarity": "Rare",
+   "pool": "Defect",
+   "effect": "Channel a Dark for each of your Orb Slots."
+  },
+  {
+   "name": "Fairy in a Bottle",
+   "summary": "Prevents a fatal hit and restores 30% of your maximum HP.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "When your HP would be reduced to 0, instead this potion is discarded and you heal to 30% of your Max HP."
+  },
+  {
+   "name": "Fruit Juice",
+   "summary": "Raises your maximum HP by five.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Gain 5 Max HP."
+  },
+  {
+   "name": "Ghost in a Jar",
+   "summary": "Gives one Intangible.",
+   "rarity": "Rare",
+   "pool": "Silent",
+   "effect": "Gain 1 Intangible."
+  },
+  {
+   "name": "Gigantification Potion",
+   "summary": "Triples the damage of your next Attack.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "The next Attack you play deals triple damage."
+  },
+  {
+   "name": "Liquid Memories",
+   "summary": "Returns one card from your discard pile and makes it free this turn.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Put a card from your Discard Pile into your Hand. It's free to play this turn."
+  },
+  {
+   "name": "Lucky Tonic",
+   "summary": "Adds one Buffer.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Gain 1 Buffer."
+  },
+  {
+   "name": "Mazaleth's Gift",
+   "summary": "Adds one Ritual.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Gain 1 Ritual."
+  },
+  {
+   "name": "Orobic Acid",
+   "summary": "Adds a random Attack, Skill, and Power to your hand for free this turn.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Add a random Attack, Skill, and Power into your Hand. They're free to play this turn."
+  },
+  {
+   "name": "Pot of Ghouls",
+   "summary": "Adds two Souls to your hand.",
+   "rarity": "Rare",
+   "pool": "Necrobinder",
+   "effect": "Add 2 Souls into your Hand."
+  },
+  {
+   "name": "Shackling Potion",
+   "summary": "Removes seven Strength from every enemy this turn.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "ALL enemies lose 7 Strength this turn."
+  },
+  {
+   "name": "Ship in a Bottle",
+   "summary": "Adds ten Block now and another ten next turn.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Gain 10 Block. Next turn, gain 10 Block."
+  },
+  {
+   "name": "Snecko Oil",
+   "summary": "Draws seven cards and randomizes the costs of cards in your hand this turn.",
+   "rarity": "Rare",
+   "pool": "All characters",
+   "effect": "Draw 7 cards. Randomize the cost of cards in your Hand this turn."
+  },
+  {
+   "name": "Soldier's Stew",
+   "summary": "Gives every card containing Strike one extra Replay this combat.",
+   "rarity": "Rare",
+   "pool": "Ironclad",
+   "effect": "All cards containing Strike gain 1 Replay this combat."
+  },
+  {
+   "name": "Foul Potion",
+   "summary": "Damages all players and enemies, or can be thrown at the Merchant for Gold.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "Deal 12 damage to ALL players and enemies. Can be thrown at the Merchant for 100 Gold instead."
+  },
+  {
+   "name": "Glowwater Potion",
+   "summary": "Exhausts your hand, then draws ten cards.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "Exhaust your Hand. Draw 10 cards."
+  },
+  {
+   "name": "Potion-Shaped Rock",
+   "summary": "Deals 15 damage.",
+   "rarity": "Special",
+   "pool": "All characters",
+   "effect": "Deal 15 damage."
+  }
+ ]
+}

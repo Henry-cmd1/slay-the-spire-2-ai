@@ -1,0 +1,8 @@
+{
+ "file": "docs/data/models/macro_bc.pt",
+ "sha256": "62d4c3491ab8854af106f2ac4631cb758c609718801749007c066cf163d3fe00",
+ "trained_with": "simulator/macro_bc.py (MLP 2x256 option scorer, 30 epochs) on docs/data/codex_macro_bc shards after the option-order fix; held-out rule: shard split=='heldout' i.e. crc32(run)%10==0; heldout top-1 card_reward 55.1% (n=1818), relic_choice 56.8% (44), ancient 53.0% (232), rest 85.5% (697), overall 62.5%",
+ "macro_skip_bias": 0.0,
+ "loader": "simulator/macro_student.py reads .data/macro_bc.pt (copy this file there) via macro_bc.make_net()",
+ "flags": "macro_student (cards), macro_rest, macro_ancient"
+}

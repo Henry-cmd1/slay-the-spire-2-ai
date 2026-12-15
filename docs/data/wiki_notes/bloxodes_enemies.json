@@ -1,0 +1,870 @@
+{
+ "source": "https://bloxodes.com/wiki/slay-the-spire-2/enemies (pages 1-2, fetched 2026-12-14; page dated 2026-11-18)",
+ "note": "Base values are ascension 0; 'Ascension Changes' lists A8/A9 deltas. Prose summaries omitted.",
+ "enemies": [
+  {
+   "name": "Assassin Raider",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "18\u201323",
+   "Move Pattern": "Uses Killshot every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 18\u201323 to 19\u201324. Ascension 9: Killshot damage changes from 10 to 11."
+  },
+  {
+   "name": "Axe Raider",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "20\u201322",
+   "Move Pattern": "Uses Swing, Swing, then Big Swing before repeating the pattern.",
+   "Ascension Changes": "Ascension 8: HP rises from 20\u201322 to 21\u201323. Ascension 9: both Swing attacks deal 5 to 6 damage and grant 5 to 6 Block; Big Swing damage changes from 12 to 13."
+  },
+  {
+   "name": "Brute Raider",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "30\u201333",
+   "Move Pattern": "Alternates between Beat and Roar; each Roar adds Strength before the next Beat.",
+   "Ascension Changes": "Ascension 8: HP rises from 30\u201333 to 31\u201334. Ascension 9: Beat damage changes from 7 to 8."
+  },
+  {
+   "name": "Calcified Cultist",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "38\u201341",
+   "Move Pattern": "Opens with Incantation, then uses Dark Strike every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 38\u201341 to 39\u201342. Ascension 9: Dark Strike damage changes from 9 to 11."
+  },
+  {
+   "name": "Corpse Slug",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "25\u201327",
+   "Move Pattern": "Cycles through Whip Slap, Glomp, and Goop.",
+   "Ascension Changes": "Ascension 8: HP rises from 25\u201327 to 27\u201329. Ascension 9: Glomp damage changes from 8 to 9; Ravenous Strength changes from 4 to 5."
+  },
+  {
+   "name": "Crossbow Raider",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "18\u201321",
+   "Move Pattern": "Starts with Reload, then alternates between Fire! and Reload.",
+   "Ascension Changes": "Ascension 8: HP rises from 18\u201321 to 19\u201322. Ascension 9: Fire! damage changes from 14 to 16."
+  },
+  {
+   "name": "Cubex Construct",
+   "act": "Act 1 - Overgrowth; Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "65",
+   "Move Pattern": "Cycles through Charge Up, Repeater Blast twice, and Expel.",
+   "Ascension Changes": "Ascension 8: HP rises from 65 to 70. Ascension 9: each Repeater Blast deals 7 to 8 damage; Expel damage changes from 5\u00d72 to 6\u00d72."
+  },
+  {
+   "name": "Damp Cultist",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "51\u201353",
+   "Move Pattern": "Opens with Incantation, then uses Dark Strike every turn while its Ritual adds Strength.",
+   "Ascension Changes": "Ascension 8: HP rises from 51\u201353 to 52\u201354. Ascension 9: Dark Strike damage changes from 1 to 3; Incantation grants 6 instead of 5 Ritual."
+  },
+  {
+   "name": "Eye with Teeth",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "6",
+   "Move Pattern": "Uses Distract every turn.",
+   "Ascension Changes": "-"
+  },
+  {
+   "name": "Fat Gremlin",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "13\u201317",
+   "Move Pattern": "Appears stunned after Gremlin Merc falls, wakes on its first turn, then flees on its next turn unless defeated.",
+   "Ascension Changes": "Ascension 8: HP rises from 13\u201317 to 14\u201318."
+  },
+  {
+   "name": "Flyconid",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "47\u201349",
+   "Move Pattern": "Randomly uses Vulnerable Spores, Frail Spores, or Smash.",
+   "Ascension Changes": "Ascension 8: HP rises from 47\u201349 to 51\u201353. Ascension 9: Frail Spores damage changes from 8 to 9; Smash damage changes from 11 to 12."
+  },
+  {
+   "name": "Fogmog",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "74",
+   "Move Pattern": "Opens with Illusory Spores, then uses Thwack before choosing Swipe or Headbutt; Swipe can repeat before Headbutt.",
+   "Ascension Changes": "Ascension 8: HP rises from 74 to 78. Ascension 9: Thwack damage changes from 8 to 9; Swipe damage changes from 8 to 9; Headbutt damage changes from 14 to 16."
+  },
+  {
+   "name": "Fossil Stalker",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "51\u201353",
+   "Move Pattern": "Opens with Latch, then uses Tackle and Lash in a changing pattern.",
+   "Ascension Changes": "Ascension 8: HP rises from 51\u201353 to 54\u201356. Ascension 9: Tackle damage changes from 9 to 11; Latch damage changes from 12 to 14; Lash damage changes from 3\u00d72 to 4\u00d72."
+  },
+  {
+   "name": "Fuzzy Wurm Crawler",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "55\u201357",
+   "Move Pattern": "Opens with Acid Goop, then gains Strength with Inhale and uses Acid Goop between later Inhales.",
+   "Ascension Changes": "Ascension 8: HP rises from 55\u201357 to 58\u201359. Ascension 9: the first Acid Goop hit deals 6 instead of 4 damage; Acid Goop damage changes from 4 to 6."
+  },
+  {
+   "name": "Gas Bomb",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "7",
+   "Move Pattern": "Uses Explode every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 7 to 8. Ascension 9: Explode damage changes from 8 to 9."
+  },
+  {
+   "name": "Gremlin Merc",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "47\u201349",
+   "Move Pattern": "Cycles through Gimme, Double Smash and Hehe.",
+   "Ascension Changes": "Ascension 8: HP rises from 47\u201349 to 51\u201353; Gimme damage changes from 7\u00d72 to 8\u00d72; Double Smash damage changes from 6\u00d72 to 7\u00d72; Hehe damage changes from 8 to 9."
+  },
+  {
+   "name": "Haunted Ship",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "63",
+   "Move Pattern": "Opens with Haunt, then alternates Swipe and Stomp.",
+   "Ascension Changes": "Ascension 8: HP rises from 63 to 67. Ascension 9: Swipe damage changes from 13 to 14; Stomp damage changes from 4\u00d73 to 5\u00d73."
+  },
+  {
+   "name": "Inklet",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "11\u201317",
+   "Move Pattern": "Opens with Whirlwind and Jab, then randomly uses Jab or Whirlwind before adding Piercing Gaze to its choices.",
+   "Ascension Changes": "Ascension 8: HP rises from 11\u201317 to 12\u201318. Ascension 9: Jab damage changes from 3 to 4; Whirlwind damage changes from 2\u00d73 to 3\u00d73; Piercing Gaze damage changes from 10 to 11."
+  },
+  {
+   "name": "Leaf Slime (M)",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "32\u201335",
+   "Move Pattern": "Alternates between Sticky Shot and Clump Shot.",
+   "Ascension Changes": "Ascension 8: HP rises from 32\u201335 to 33\u201336. Ascension 9: Clump Shot damage changes from 8 to 9."
+  },
+  {
+   "name": "Leaf Slime (S)",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "11\u201315",
+   "Move Pattern": "Uses Tackle or Goop; the turn order varies.",
+   "Ascension Changes": "Ascension 8: HP rises from 11\u201315 to 12\u201316. Ascension 9: Tackle damage changes from 3 to 4."
+  },
+  {
+   "name": "Living Fog",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "80",
+   "Move Pattern": "Cycles through Advanced Gas, Bloat and Super Gas Blast.",
+   "Ascension Changes": "Ascension 8: HP rises from 80 to 82. Ascension 9: Advanced Gas damage changes from 8 to 9; Bloat damage changes from 5 to 6; Super Gas Blast damage changes from 8 to 9."
+  },
+  {
+   "name": "Mawler",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "72",
+   "Move Pattern": "Opens with Claw, then randomly uses Claw, Rip and Tear, or its one-time Roar.",
+   "Ascension Changes": "Ascension 8: HP rises from 72 to 76. Ascension 9: Rip and Tear damage changes from 14 to 16; Claw damage changes from 4\u00d72 to 5\u00d72."
+  },
+  {
+   "name": "Nibbit",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "42\u201346",
+   "Move Pattern": "Its move depends on its position: Butt when alone, Hiss behind the front, or Slice in front.",
+   "Ascension Changes": "Ascension 8: HP rises from 42\u201346 to 44\u201348; Slice Block rises from 5 to 6. Ascension 9: Butt damage changes from 12 to 13; Slice damage changes from 6 to 7."
+  },
+  {
+   "name": "Punch Construct",
+   "act": "Act 1 - Underdocks; Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "55",
+   "Move Pattern": "Starts with Ready, then cycles through Fast Punch and Strong Punch.",
+   "Ascension Changes": "Ascension 8: HP rises from 55 to 60. Ascension 9: Strong Punch damage changes from 14 to 16; Fast Punch damage changes from 5\u00d72 to 6\u00d72."
+  },
+  {
+   "name": "Seapunk",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "44\u201346",
+   "Move Pattern": "Cycles through Sea Kick, Spinning Kick and Bubble Burp.",
+   "Ascension Changes": "Ascension 8: HP rises from 44\u201346 to 47\u201349; Bubble Burp Block changes from 7 to 8. Ascension 9: Sea Kick damage changes from 11 to 13; Bubble Burp Strength changes from 1 to 2."
+  },
+  {
+   "name": "Sewer Clam",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "56",
+   "Move Pattern": "Alternates between Pressurize and Jet.",
+   "Ascension Changes": "Ascension 8: HP rises from 56 to 58. Ascension 9: Jet damage changes from 10 to 11."
+  },
+  {
+   "name": "Shrinker Beetle",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "38\u201340",
+   "Move Pattern": "Cycles through Shrinker, Chomp and Stomp.",
+   "Ascension Changes": "Ascension 8: HP rises from 38\u201340 to 40\u201342. Ascension 9: Chomp damage changes from 7 to 8; Stomp damage changes from 13 to 14."
+  },
+  {
+   "name": "Slithering Strangler",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "53\u201355",
+   "Move Pattern": "Opens with Constrict, then uses Thwack or Lash.",
+   "Ascension Changes": "Ascension 8: HP rises from 53\u201355 to 54\u201356. Ascension 9: Thwack damage changes from 7 to 8; Lash damage changes from 12 to 13."
+  },
+  {
+   "name": "Sludge Spinner",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "37\u201339",
+   "Move Pattern": "Cycles through Oil Spray, Slam, and Rage; Rage adds 3 Strength.",
+   "Ascension Changes": "Ascension 8: HP rises from 37\u201339 to 41\u201342. Ascension 9: Oil Spray damage changes from 8 to 9; Slam damage changes from 11 to 12; Rage damage changes from 6 to 7."
+  },
+  {
+   "name": "Snapping Jaxfruit",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "31\u201333",
+   "Move Pattern": "Uses Energy Orb every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 31\u201333 to 34\u201336. Ascension 9: Energy Orb damage changes from 3 to 4."
+  },
+  {
+   "name": "Sneaky Gremlin",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "10\u201314",
+   "Move Pattern": "Appears stunned after Gremlin Merc falls, then uses Tackle every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 10\u201314 to 11\u201315. Ascension 9: Tackle damage changes from 9 to 10."
+  },
+  {
+   "name": "Toadpole",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "21\u201325",
+   "Move Pattern": "Uses Whirl when it is not in front; in front, it gains Thorns with Spiken, then uses Spike Spit.",
+   "Ascension Changes": "Ascension 8: HP rises from 21\u201325 to 22\u201326. Ascension 9: Spike Spit damage changes from 3\u00d73 to 4\u00d73; Whirl damage changes from 7 to 8."
+  },
+  {
+   "name": "Tracker Raider",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "21\u201325",
+   "Move Pattern": "Opens by applying Frail with Track, then uses Unleash the Hounds every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 21\u201325 to 22\u201326. Ascension 9: Unleash the Hounds hits 8 to 9 times."
+  },
+  {
+   "name": "Twig Slime (M)",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "26\u201328",
+   "Move Pattern": "Opens with Sticky Shot, then uses Pokey Pounce or Sticky Shot at random.",
+   "Ascension Changes": "Ascension 8: HP rises from 26\u201328 to 27\u201329. Ascension 9: Pokey Pounce damage changes from 11 to 12."
+  },
+  {
+   "name": "Twig Slime (S)",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "7\u201311",
+   "Move Pattern": "Uses Tackle every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 7\u201311 to 8\u201312. Ascension 9: Tackle damage changes from 4 to 5."
+  },
+  {
+   "name": "Two-Tailed Rat",
+   "act": "Act 1 - Underdocks",
+   "Type": "Normal",
+   "HP Range": "17\u201321",
+   "Move Pattern": "Randomly chooses Scratch, Disease Bite, Screech, or Call for Backup.",
+   "Ascension Changes": "Ascension 8: HP rises from 17\u201321 to 18\u201322. Ascension 9: Scratch damage changes from 8 to 9; Disease Bite damage changes from 6 to 7."
+  },
+  {
+   "name": "Vine Shambler",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Normal",
+   "HP Range": "61",
+   "Move Pattern": "Cycles through Swipe, Grasping Vines and Chomp.",
+   "Ascension Changes": "Ascension 8: HP rises from 61 to 64. Ascension 9: Grasping Vines damage changes from 8 to 9; Swipe damage changes from 6\u00d72 to 7\u00d72; Chomp damage changes from 16 to 18."
+  },
+  {
+   "name": "Bygone Effigy",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Elite",
+   "HP Range": "127",
+   "Move Pattern": "Cycles through Sleep, Wake and Slashes.",
+   "Ascension Changes": "Ascension 8: HP rises from 127 to 132. Ascension 9: Slashes damage changes from 13 to 15."
+  },
+  {
+   "name": "Byrdonis",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Elite",
+   "HP Range": "81\u201384",
+   "Move Pattern": "Alternates between Peck and Swoop.",
+   "Ascension Changes": "Ascension 8: HP rises from 81\u201384 to 90. Ascension 9: Peck damage changes from 3\u00d73 to 4\u00d73; Swoop damage changes from 17 to 19."
+  },
+  {
+   "name": "Phantasmal Gardener",
+   "act": "Act 1 - Underdocks",
+   "Type": "Elite",
+   "HP Range": "26\u201331",
+   "Move Pattern": "Its move depends on its position: Flail in front, with Bite, Lash, or Enlarge available farther back.",
+   "Ascension Changes": "Ascension 8: HP rises from 26\u201331 to 27\u201332; Skittish Block changes from 6 to 7. Ascension 9: Enlarge Strength changes from 2 to 3."
+  },
+  {
+   "name": "Phrog Parasite",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Elite",
+   "HP Range": "61\u201364",
+   "Move Pattern": "Opens with Infect, then Lash; later moves vary.",
+   "Ascension Changes": "Ascension 8: HP rises from 61\u201364 to 66\u201368. Ascension 9: Lash damage changes from 4\u00d74 to 5\u00d74."
+  },
+  {
+   "name": "Skulking Colony",
+   "act": "Act 1 - Underdocks",
+   "Type": "Elite",
+   "HP Range": "75",
+   "Move Pattern": "Uses Zoom twice, then Inertia and Piercing Stabs before repeating the cycle.",
+   "Ascension Changes": "Ascension 8: HP rises from 75 to 80. Ascension 9: each Zoom deals 14 to 16 damage; Inertia damage changes from 9 to 11; Inertia Strength changes from 2 to 4; Piercing Stabs damage changes from 7\u00d72 to 8\u00d72."
+  },
+  {
+   "name": "Terror Eel",
+   "act": "Act 1 - Underdocks",
+   "Type": "Elite",
+   "HP Range": "140",
+   "Move Pattern": "Alternates Crash and Thrash; Shriek can trigger a stun and Terrorize when its health falls to the threshold.",
+   "Ascension Changes": "Ascension 8: HP rises from 140 to 150; Shriek threshold rises from 70 to 75. Ascension 9: Crash damage changes from 16 to 18; Thrash damage changes from 3\u00d73 to 4\u00d73."
+  },
+  {
+   "name": "Wriggler",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Elite",
+   "HP Range": "17\u201321",
+   "Move Pattern": "Its opening turn varies by encounter and lineup slot, then it alternates Nasty Bite and Wriggle.",
+   "Ascension Changes": "Ascension 8: HP rises from 17\u201321 to 18\u201322. Ascension 9: Nasty Bite damage changes from 6 to 7."
+  },
+  {
+   "name": "Ceremonial Beast",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Boss",
+   "HP Range": "252",
+   "Move Pattern": "Opens with Stamp and repeats Plow until stunned; afterward, it cycles through Beast Cry, Stomp, and Crush.",
+   "Ascension Changes": "Ascension 8: HP rises from 252 to 262. Ascension 9: Stamp sets its Plow threshold from 150 to 160 HP; Plow damage rises from 18 to 20; Stomp damage rises from 15 to 17; Crush damage rises from 17 to 19 and its Strength gain rises from 3 to 4."
+  },
+  {
+   "name": "Kin Follower",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Boss",
+   "HP Range": "58\u201359",
+   "Move Pattern": "Cycles through Power Dance, Quick Slash and Boomerang.",
+   "Ascension Changes": "Ascension 8: HP rises from 58\u201359 to 62\u201363. Ascension 9: Power Dance Strength changes from 2 to 3."
+  },
+  {
+   "name": "Kin Priest",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Boss",
+   "HP Range": "190",
+   "Move Pattern": "Cycles through Orb of Frailty, Orb of Weakness, Soul Beam and Dark Ritual.",
+   "Ascension Changes": "Ascension 8: HP rises from 190 to 199. Ascension 9: Orb of Frailty damage changes from 8 to 9; Orb of Weakness damage changes from 8 to 9; Dark Ritual Strength changes from 2 to 3."
+  },
+  {
+   "name": "Lagavulin Matriarch",
+   "act": "Act 1 - Underdocks",
+   "Type": "Boss",
+   "HP Range": "222",
+   "Move Pattern": "Starts asleep, then cycles through Slash, Disembowel, Slash2, and Soul Siphon once awake.",
+   "Ascension Changes": "Ascension 8: HP rises from 222 to 233; Slash2 Block rises from 12 to 14. Ascension 9: Slash damage rises from 19 to 21; Slash2 damage rises from 12 to 14; Disembowel damage rises from 9\u00d72 to 10\u00d72."
+  },
+  {
+   "name": "Soul Fysh",
+   "act": "Act 1 - Underdocks",
+   "Type": "Boss",
+   "HP Range": "211",
+   "Move Pattern": "Cycles through Beckon, De-Gas, Gaze, Fade and Scream.",
+   "Ascension Changes": "Ascension 8: HP rises from 211 to 221. Ascension 9: De-Gas damage changes from 16 to 18; Gaze damage changes from 7 to 8; Scream damage changes from 13 to 15."
+  },
+  {
+   "name": "Vantom",
+   "act": "Act 1 - Overgrowth",
+   "Type": "Boss",
+   "HP Range": "173",
+   "Move Pattern": "Cycles through Ink Blot, Inky Lance, Dismember and Prepare.",
+   "Ascension Changes": "Ascension 8: HP rises from 173 to 183; Slippery rises from 8 to 9. Ascension 9: Ink Blot damage changes from 7 to 8; Inky Lance damage changes from 6\u00d72 to 7\u00d72; Dismember damage changes from 26 to 30."
+  },
+  {
+   "name": "Waterfall Giant",
+   "act": "Act 1 - Underdocks",
+   "Type": "Boss",
+   "HP Range": "240",
+   "Move Pattern": "Opens with Pressurize, then cycles through Stomp, Ram, Siphon, Pressure Gun, and Pressure Up; after it dies, About to Blow prepares Explode.",
+   "Ascension Changes": "Ascension 8: HP rises from 240 to 250; Siphon healing rises from 10 to 15 HP per player. Ascension 9: Pressurize adds 20 instead of 15 Steam Eruption stacks; Stomp damage rises from 15 to 16; Ram damage rises from 10 to 11; Pressure Gun damage rises from 20 to 23; Pressure Up damage rises from 13 to 14."
+  },
+  {
+   "name": "Bowlbug (Egg)",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "21\u201322",
+   "Move Pattern": "Uses Bite every turn, gaining Block with each bite.",
+   "Ascension Changes": "Ascension 8: HP rises from 21\u201322 to 23\u201324. Ascension 9: Bite damage changes from 7 to 8; Bite's Block rises from 7 to 8."
+  },
+  {
+   "name": "Bowlbug (Nectar)",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "35\u201338",
+   "Move Pattern": "Opens with Thrash, uses Buff to gain Strength, then repeats Thrash.",
+   "Ascension Changes": "Ascension 8: HP rises from 35\u201338 to 36\u201339. Ascension 9: Buff Strength changes from 15 to 16."
+  },
+  {
+   "name": "Bowlbug (Rock)",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "45\u201348",
+   "Move Pattern": "Starts with Headbutt; after it becomes Dizzy, it skips its turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 45\u201348 to 46\u201349. Ascension 9: Headbutt damage changes from 15 to 16."
+  },
+  {
+   "name": "Bowlbug (Silk)",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "40\u201343",
+   "Move Pattern": "Alternates between Thrash and Toxic Spit.",
+   "Ascension Changes": "Ascension 8: HP rises from 40\u201343 to 41\u201344. Ascension 9: Thrash damage changes from 4\u00d72 to 5\u00d72."
+  },
+  {
+   "name": "Chomper",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "60\u201364",
+   "Move Pattern": "Alternates between Clamp and Screech.",
+   "Ascension Changes": "Ascension 8: HP rises from 60\u201364 to 63\u201367. Ascension 9: Clamp damage changes from 8\u00d72 to 9\u00d72."
+  },
+  {
+   "name": "Exoskeleton",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "24\u201328",
+   "Move Pattern": "Its opening move depends on its lineup position; afterward it uses Skitter and Mandibles, and some positions trigger Enrage.",
+   "Ascension Changes": "Ascension 8: HP rises from 24\u201328 to 26\u201330. Ascension 9: Mandibles damage changes from 8 to 9; Skitter hits 3 to 4 times."
+  },
+  {
+   "name": "Hatchling",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "19\u201322",
+   "Move Pattern": "Uses Nibble every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 19\u201322 to 20\u201323. Ascension 9: Nibble damage changes from 4 to 5."
+  },
+  {
+   "name": "Hunter Killer",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "121",
+   "Move Pattern": "Opens with Tender, then uses Bite and three-hit Puncture in a changing pattern.",
+   "Ascension Changes": "Ascension 8: HP rises from 121 to 126. Ascension 9: Bite damage changes from 17 to 19; Puncture damage changes from 7\u00d73 to 8\u00d73."
+  },
+  {
+   "name": "Louse Progenitor",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "134\u2013136",
+   "Move Pattern": "Opens with Web Cannon; later moves include Pounce, Curl and Grow.",
+   "Ascension Changes": "Ascension 8: HP rises from 134\u2013136 to 138\u2013141; Curl and Grow Block rises from 14 to 18. Ascension 9: Web Cannon damage changes from 9 to 10; Pounce damage changes from 14 to 16."
+  },
+  {
+   "name": "Mysterious Knight",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "101",
+   "Move Pattern": "Opens with Ram, then randomly picks War Chant, Flail, or Ram; War Chant cannot repeat, while the attacks can.",
+   "Ascension Changes": "Ascension 8: HP rises from 101 to 108. Ascension 9: Flail damage changes from 9\u00d72 to 10\u00d72; Ram damage changes from 15 to 17."
+  },
+  {
+   "name": "Myte",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "61\u201367",
+   "Move Pattern": "Its opening move depends on its position; it then cycles through Toxic Cornucopia, Bite, and Suck.",
+   "Ascension Changes": "Ascension 8: HP rises from 61\u201367 to 64\u201369. Ascension 9: Bite damage changes from 13 to 15; Suck damage changes from 4 to 6; Suck Strength changes from 2 to 3."
+  },
+  {
+   "name": "Ovicopter",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "124\u2013130",
+   "Move Pattern": "Opens with Lay Eggs, then uses Smash and Tenderizer; it lays eggs again when possible or uses Nutritional Paste otherwise.",
+   "Ascension Changes": "Ascension 8: HP rises from 124\u2013130 to 126\u2013132. Ascension 9: Smash damage changes from 16 to 17; Tenderizer damage changes from 7 to 8; Nutritional Paste Strength changes from 3 to 4."
+  },
+  {
+   "name": "Parafright",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "21",
+   "Move Pattern": "Uses Slam every turn.",
+   "Ascension Changes": "Ascension 9: Slam damage changes from 16 to 17."
+  },
+  {
+   "name": "Slumbering Beetle",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "86",
+   "Move Pattern": "Starts with Snore while asleep behind Plating, then uses Roll Out after it wakes.",
+   "Ascension Changes": "Ascension 8: HP rises from 86 to 89; Plating rises from 15 to 18. Ascension 9: Roll Out damage changes from 16 to 18."
+  },
+  {
+   "name": "Spiny Toad",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "116\u2013119",
+   "Move Pattern": "Cycles through Protruding Spikes, Spike Explosion and Tongue Lash.",
+   "Ascension Changes": "Ascension 8: HP rises from 116\u2013119 to 121\u2013124. Ascension 9: Spike Explosion damage changes from 23 to 25; Tongue Lash damage changes from 17 to 19."
+  },
+  {
+   "name": "The Merchant???",
+   "act": "Act 2 - Hive; Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "165",
+   "Move Pattern": "Opens with Swipe, then randomly uses Spew Coins, Throw Relic, or Enrage; Throw Relic is followed by Swipe or Spew Coins.",
+   "Ascension Changes": "Ascension 8: HP rises from 165 to 175. Ascension 9: Swipe damage changes from 13 to 15; Throw Relic damage changes from 9 to 10."
+  },
+  {
+   "name": "The Obscura",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "123",
+   "Move Pattern": "Opens with Illusion, then cycles through Sail, Piercing Gaze, and Hardening Strike.",
+   "Ascension Changes": "Ascension 8: HP rises from 123 to 129. Ascension 9: Piercing Gaze damage changes from 10 to 11; Hardening Strike damage changes from 6 to 7 and its Block rises from 6 to 7."
+  },
+  {
+   "name": "Thieving Hopper",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "79",
+   "Move Pattern": "Cycles through Thievery, Flutter, Hat Trick, Nab and Escape.",
+   "Ascension Changes": "Ascension 8: HP rises from 79 to 84. Ascension 9: Thievery damage changes from 17 to 19; Nab damage changes from 14 to 16; Hat Trick damage changes from 21 to 23."
+  },
+  {
+   "name": "Tough Egg",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "14\u201318",
+   "Move Pattern": "Uses Hatch; after the timer ends, it becomes a Hatchling.",
+   "Ascension Changes": "Ascension 8: Egg HP rises from 14\u201318 to 15\u201319; Hatchling HP rises from 19\u201322 to 20\u201323. Ascension 9: Hatchling Nibble damage rises from 4 to 5."
+  },
+  {
+   "name": "Tunneler",
+   "act": "Act 2 - Hive",
+   "Type": "Normal",
+   "HP Range": "87",
+   "Move Pattern": "Cycles through Bite, Burrow and Attack from Below.",
+   "Ascension Changes": "Ascension 8: HP rises from 87 to 92; Burrow Block changes from 32 to 37. Ascension 9: Bite damage changes from 13 to 15; Attack from Below damage changes from 23 to 26."
+  },
+  {
+   "name": "Decimillipede Segment (Back)",
+   "act": "Act 2 - Hive",
+   "Type": "Elite",
+   "HP Range": "40\u201346",
+   "Move Pattern": "Cycles between Writhe, Constrict, and Bulk; when one segment falls, it can reattach if another remains.",
+   "Ascension Changes": "Ascension 8: HP rises from 40\u201346 to 46\u201352. Ascension 9: Writhe damage changes from 5\u00d72 to 6\u00d72; Bulk damage changes from 6 to 7; Constrict damage changes from 8 to 9."
+  },
+  {
+   "name": "Decimillipede Segment (Front)",
+   "act": "Act 2 - Hive",
+   "Type": "Elite",
+   "HP Range": "40\u201346",
+   "Move Pattern": "Cycles between Writhe, Constrict, and Bulk; when one segment falls, it can reattach if another remains.",
+   "Ascension Changes": "Ascension 8: HP rises from 40\u201346 to 46\u201352. Ascension 9: Writhe damage changes from 5\u00d72 to 6\u00d72; Bulk damage changes from 6 to 7; Constrict damage changes from 8 to 9."
+  },
+  {
+   "name": "Decimillipede Segment (Middle)",
+   "act": "Act 2 - Hive",
+   "Type": "Elite",
+   "HP Range": "40\u201346",
+   "Move Pattern": "Cycles between Writhe, Constrict, and Bulk; when one segment falls, it can reattach if another remains.",
+   "Ascension Changes": "Ascension 8: HP rises from 40\u201346 to 46\u201352. Ascension 9: Writhe damage changes from 5\u00d72 to 6\u00d72; Bulk damage changes from 6 to 7; Constrict damage changes from 8 to 9."
+  },
+  {
+   "name": "Entomancer",
+   "act": "Act 2 - Hive",
+   "Type": "Elite",
+   "HP Range": "145",
+   "Move Pattern": "Starts with Beeeees!, then uses Spear! and Pheromone Spit in sequence; the spit grows its hive and Strength.",
+   "Ascension Changes": "Ascension 8: HP rises from 145 to 165. Ascension 9: Beeeees! hits 7 to 8 times; Spear! damage changes from 18 to 20."
+  },
+  {
+   "name": "Infested Prism",
+   "act": "Act 2 - Hive",
+   "Type": "Elite",
+   "HP Range": "161",
+   "Move Pattern": "Cycles through Jab, Radiate, Whirlwind, and Pulsate; Vital Spark adds Strength over time.",
+   "Ascension Changes": "Ascension 8: HP rises from 161 to 171; Pulsate Block changes from 20 to 22. Ascension 9: Jab damage changes from 15 to 17; Radiate damage changes from 11 to 13; Whirlwind damage changes from 5\u00d73 to 6\u00d73; Pulsate damage changes from 8 to 10; Vital Spark Strength rises from 2 to 3; Radiate Block changes from 11 to 13."
+  },
+  {
+   "name": "Crusher",
+   "act": "Act 2 - Hive",
+   "Type": "Boss",
+   "HP Range": "209",
+   "Move Pattern": "Cycles through Thrash, Enlarging Strike, Bug Sting, Adapt and Guarded Strike.",
+   "Ascension Changes": "Ascension 8: HP rises from 209 to 219. Ascension 9: Thrash damage changes from 12 to 14; Bug Sting damage changes from 6\u00d72 to 7\u00d72; Guarded Strike damage changes from 12 to 14; Adapt Strength changes from 2 to 3."
+  },
+  {
+   "name": "Knowledge Demon",
+   "act": "Act 2 - Hive",
+   "Type": "Boss",
+   "HP Range": "379",
+   "Move Pattern": "Opens with Curse of Knowledge, Slap, Knowledge Overwhelming, and Ponder; then it chooses between Curse of Knowledge and Slap based on its curse counter.",
+   "Ascension Changes": "Ascension 8: HP rises from 379 to 399. Ascension 9: Slap damage changes from 17 to 18; Knowledge Overwhelming damage changes from 8\u00d73 to 9\u00d73; Ponder damage changes from 11 to 13; Ponder Strength changes from 2 to 3."
+  },
+  {
+   "name": "Rocket",
+   "act": "Act 2 - Hive",
+   "Type": "Boss",
+   "HP Range": "199",
+   "Move Pattern": "Cycles through Targeting Reticle, Precision Beam, Charge Up, Laser and Recharge.",
+   "Ascension Changes": "Ascension 8: HP rises from 199 to 209. Ascension 9: Targeting Reticle damage changes from 3 to 4; Precision Beam damage changes from 18 to 20; Charge Up Strength rises from 2 to 3; Laser damage changes from 31 to 35."
+  },
+  {
+   "name": "The Insatiable",
+   "act": "Act 2 - Hive",
+   "Type": "Boss",
+   "HP Range": "321",
+   "Move Pattern": "Opens with Liquify Ground, then cycles through Thrash, Lunging Bite, Salivate, and another Thrash.",
+   "Ascension Changes": "Ascension 8: HP rises from 321 to 341. Ascension 9: each Thrash deals 8\u00d72 to 9\u00d72 damage; Lunging Bite damage changes from 28 to 31; Salivate Strength changes from 2 to 3."
+  },
+  {
+   "name": "Axebot",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "70\u201378",
+   "Move Pattern": "Starts with Boot Up, then cycles through The One-Two and Hammer Uppercut. Each respawn increases its maximum HP by 10.",
+   "Ascension Changes": "Ascension 8: HP rises from 70\u201378 to 76\u201386. Ascension 9: The One-Two damage changes from 10\u00d72 to 11\u00d72; Hammer Uppercut damage changes from 14 to 18; Boot Up Block changes from 10 to 15; Boot Up Strength changes from 3 to 4."
+  },
+  {
+   "name": "Battle Friend V1.0",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "75",
+   "Move Pattern": "Does nothing during the three-turn event fight.",
+   "Ascension Changes": "-"
+  },
+  {
+   "name": "Battle Friend V2.0",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "150",
+   "Move Pattern": "Does nothing during the three-turn event fight.",
+   "Ascension Changes": "-"
+  },
+  {
+   "name": "Battle Friend V3.0",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "300",
+   "Move Pattern": "Does nothing during the three-turn event fight.",
+   "Ascension Changes": "-"
+  },
+  {
+   "name": "Devoted Sculptor",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "162",
+   "Move Pattern": "Opens with Forbidden Incantation, then uses Savage every turn while its Ritual adds Strength.",
+   "Ascension Changes": "Ascension 8: HP rises from 162 to 172. Ascension 9: Savage damage changes from 12 to 15."
+  },
+  {
+   "name": "Fabricator",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "150",
+   "Move Pattern": "Randomly chooses Fabricate or Fabricating Strike while it can add a bot; when its side is full, it uses Disintegrate.",
+   "Ascension Changes": "Ascension 8: HP rises from 150 to 155. Ascension 9: Fabricating Strike damage changes from 18 to 21; Disintegrate damage changes from 11 to 13."
+  },
+  {
+   "name": "Frog Knight",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "191",
+   "Move Pattern": "Opens with Tongue Lash, Strike Down Evil, and For the Queen; below half health, it can use Beetle Charge before returning to Tongue Lash.",
+   "Ascension Changes": "Ascension 8: HP rises from 191 to 199; Plating rises from 15 to 19. Ascension 9: Strike Down Evil damage changes from 21 to 23; Tongue Lash damage changes from 13 to 14; Beetle Charge damage changes from 35 to 40."
+  },
+  {
+   "name": "Globe Head",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "148",
+   "Move Pattern": "Cycles through Shocking Slap, Channel Lightning and Galvanic Burst.",
+   "Ascension Changes": "Ascension 8: HP rises from 148 to 158. Ascension 9: Channel Lightning damage changes from 6\u00d73 to 7\u00d73; Shocking Slap damage changes from 13 to 14; Galvanic Burst damage changes from 16 to 17."
+  },
+  {
+   "name": "Guardbot",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "16\u201320",
+   "Move Pattern": "Uses Guard every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 16\u201320 to 17\u201321."
+  },
+  {
+   "name": "Living Shield",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "55",
+   "Move Pattern": "Uses Shield Slam while allies remain; once alone, it uses Smash and gains 3 Strength each turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 55 to 65. Ascension 9: Smash damage changes from 16 to 18."
+  },
+  {
+   "name": "Noisebot",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "18\u201323",
+   "Move Pattern": "Uses Noise every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 18\u201323 to 19\u201324."
+  },
+  {
+   "name": "Owl Magistrate",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "231",
+   "Move Pattern": "Cycles through Magistrate Scrutiny, Peck Assault, Judicial Flight and Verdict.",
+   "Ascension Changes": "Ascension 8: HP rises from 231 to 247. Ascension 9: Magistrate Scrutiny damage changes from 16 to 17; Verdict damage changes from 33 to 36."
+  },
+  {
+   "name": "Scroll of Biting",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "30\u201337",
+   "Move Pattern": "Uses Chomp, then gains Strength with More Teeth and randomly mixes in Chew.",
+   "Ascension Changes": "Ascension 8: HP rises from 30\u201337 to 33\u201339. Ascension 9: Chomp damage changes from 14 to 16; Chew damage changes from 5\u00d72 to 6\u00d72."
+  },
+  {
+   "name": "Slimed Berserker",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "261",
+   "Move Pattern": "Opens by adding Slimed to your deck, then uses attacks and debuffs, including Smother and Furious Pummeling.",
+   "Ascension Changes": "Ascension 8: HP rises from 261 to 281. Ascension 9: Smother damage changes from 30 to 33; Furious Pummeling damage changes from 4\u00d74 to 5\u00d74."
+  },
+  {
+   "name": "Stabbot",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "18\u201323",
+   "Move Pattern": "Uses Stab every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 18\u201323 to 19\u201324. Ascension 9: Stab damage changes from 11 to 12."
+  },
+  {
+   "name": "The Forgotten",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "106",
+   "Move Pattern": "Alternates between Miasma, which steals Dexterity and grants Block, and Dread, which deals damage based on its Dexterity.",
+   "Ascension Changes": "Ascension 8: HP rises from 106 to 111."
+  },
+  {
+   "name": "The Lost",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "93",
+   "Move Pattern": "Alternates between Debilitating Smog, which steals Strength, and Eye Lasers.",
+   "Ascension Changes": "Ascension 8: HP rises from 93 to 99. Ascension 9: Eye Lasers damage changes from 4\u00d72 to 5\u00d72."
+  },
+  {
+   "name": "Turret Operator",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "41",
+   "Move Pattern": "Uses Unload! twice, then Reload before repeating the cycle.",
+   "Ascension Changes": "Ascension 8: HP rises from 41 to 51. Ascension 9: each Unload! attack changes from 3\u00d75 to 4\u00d75 damage."
+  },
+  {
+   "name": "Zapbot",
+   "act": "Act 3 - Glory",
+   "Type": "Normal",
+   "HP Range": "18\u201323",
+   "Move Pattern": "Uses Zap every turn.",
+   "Ascension Changes": "Ascension 8: HP rises from 18\u201323 to 19\u201324. Ascension 9: Zap damage changes from 14 to 15."
+  },
+  {
+   "name": "Flail Knight",
+   "act": "Act 3 - Glory",
+   "Type": "Elite",
+   "HP Range": "101",
+   "Move Pattern": "Opens with Ram, then randomly picks War Chant, Flail, or Ram; War Chant cannot repeat, while the attacks can.",
+   "Ascension Changes": "Ascension 8: HP rises from 101 to 108. Ascension 9: Flail damage changes from 9\u00d72 to 10\u00d72; Ram damage changes from 15 to 17."
+  },
+  {
+   "name": "Magi Knight",
+   "act": "Act 3 - Glory",
+   "Type": "Elite",
+   "HP Range": "82",
+   "Move Pattern": "Cycles through Power Shield, Dampen, Ram, Prep and Magic Bomb.",
+   "Ascension Changes": "Ascension 8: HP rises from 82 to 89; Power Shield Block changes from 5 to 9; Prep Block changes from 5 to 9. Ascension 9: Power Shield damage changes from 6 to 7; Magic Bomb damage changes from 35 to 40; Ram damage changes from 10 to 11."
+  },
+  {
+   "name": "Mecha Knight",
+   "act": "Act 3 - Glory",
+   "Type": "Elite",
+   "HP Range": "300",
+   "Move Pattern": "Cycles through Charge, Flamethrower, Windup and Heavy Cleave.",
+   "Ascension Changes": "Ascension 8: HP rises from 300 to 320. Ascension 9: Charge damage changes from 25 to 30; Heavy Cleave damage changes from 35 to 40."
+  },
+  {
+   "name": "Soul Nexus",
+   "act": "Act 3 - Glory",
+   "Type": "Elite",
+   "HP Range": "234",
+   "Move Pattern": "Opens with Soul Burn, then randomly uses Soul Burn, Maelstrom, or Drain Life.",
+   "Ascension Changes": "Ascension 8: HP rises from 234 to 254. Ascension 9: Soul Burn damage changes from 29 to 31; Maelstrom damage changes from 6\u00d74 to 7\u00d74; Drain Life damage changes from 18 to 19."
+  },
+  {
+   "name": "Spectral Knight",
+   "act": "Act 3 - Glory",
+   "Type": "Elite",
+   "HP Range": "93",
+   "Move Pattern": "Opens with Hex, then uses Soul Slash or Soul Flame at random.",
+   "Ascension Changes": "Ascension 8: HP rises from 93 to 97. Ascension 9: Soul Slash damage changes from 15 to 17; Soul Flame damage changes from 3\u00d73 to 4\u00d73."
+  },
+  {
+   "name": "Aeonglass",
+   "act": "Act 3 - Glory",
+   "Type": "Boss",
+   "HP Range": "512",
+   "Move Pattern": "Cycles through Ebb, Eye Lasers and Increasing Intensity.",
+   "Ascension Changes": "Ascension 8: HP rises from 512 to 535. Ascension 9: Ebb damage changes from 22 to 26; Eye Lasers damage changes from 11\u00d72 to 12\u00d72; Increasing Intensity Strength changes from 3 to 4; Wither rises from 1 to 2."
+  },
+  {
+   "name": "Queen",
+   "act": "Act 3 - Glory",
+   "Type": "Boss",
+   "HP Range": "400",
+   "Move Pattern": "Opens with Puppet Strings and You Are Mine; while Torch Head Amalgam lives, it repeats Burn Bright for Me, then the Queen cycles Off with Your Head, Execution, and Enrage.",
+   "Ascension Changes": "Ascension 8: HP rises from 400 to 419. Ascension 9: Off with Your Head damage changes from 3\u00d75 to 4\u00d75; Execution damage changes from 15 to 18."
+  },
+  {
+   "name": "Test Subject #C14",
+   "act": "Act 3 - Glory",
+   "Type": "Boss",
+   "HP Range": "100 / 200 / 300 across its three phases",
+   "Move Pattern": "Opens with Bite and Skull Bash. It repeats Multi-Claw after its early respawns; after the second, it cycles Lacerate, Big Pounce, and Burning Growl.",
+   "Ascension Changes": "Ascension 8: phase HP changes from 100 / 200 / 300 to 111 / 212 / 313. Ascension 9: Bite damage rises from 20 to 22; Skull Bash damage rises from 14 to 16; Multi-Claw damage rises from 10 to 11; Lacerate damage rises from 10\u00d73 to 11\u00d73; Burning Growl adds 3 to 5 Burn and gives 2 to 3 Strength."
+  },
+  {
+   "name": "Torch Head Amalgam",
+   "act": "Act 3 - Glory",
+   "Type": "Boss",
+   "HP Range": "199",
+   "Move Pattern": "Opens with Strong Tackle on turn 1 for 26 damage (32 at Ascension 9).",
+   "Ascension Changes": "Ascension 8: HP rises from 199 to 211. Ascension 9: Tackle damage changes from 18 to 22; Weak Tackle damage changes from 14 to 16."
+  }
+ ]
+}

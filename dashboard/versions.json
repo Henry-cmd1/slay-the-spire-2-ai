@@ -58,7 +58,7 @@
     }
   ],
   "status_note": {
-    "updated": "2026-12-15T00:00:00Z",
-    "text": "Paused. Training is paused on purpose while the ROG is being used for gaming. It resumes afterward, with the new fight-learning model (v10) next."
+    "updated": "2026-12-15T03:35:00Z",
+    "text": "Paused. The ROG is not sending updates right now, most likely because it is being used for something else. The v10 fight-learning model resumes when it is free."
   }
 }

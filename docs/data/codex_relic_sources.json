@@ -2,102 +2,102 @@
  "all": {
   "runs": 597,
   "wins": 550,
-  "total_relics_mean": 18.94,
-  "total_median": 19,
-  "p10": 15,
-  "p90": 23,
+  "total_relics_mean": 12.79,
+  "total_median": 13,
+  "p10": 10,
+  "p90": 16,
   "starter_mean": 0.97,
-  "gained_mean": 17.96,
+  "gained_mean": 11.82,
   "by_source": {
    "elite": {
-    "relics": 4279,
-    "per_run": 7.17,
-    "share_of_gained": 39.9,
+    "relics": 3077,
+    "per_run": 5.15,
+    "share_of_gained": 43.6,
     "act1_per_run": 2.6,
     "act2_per_run": 2.55,
-    "visits_per_run": 7.07,
-    "relics_per_visit": 1.01
+    "visits_per_run": 5.15,
+    "relics_per_visit": 1.0
    },
    "ancient": {
-    "relics": 2027,
-    "per_run": 3.4,
-    "share_of_gained": 18.9,
+    "relics": 1431,
+    "per_run": 2.4,
+    "share_of_gained": 20.3,
     "act1_per_run": 1.29,
     "act2_per_run": 1.11,
-    "visits_per_run": 2.97,
-    "relics_per_visit": 1.14
+    "visits_per_run": 2.0,
+    "relics_per_visit": 1.2
    },
    "treasure": {
-    "relics": 1716,
-    "per_run": 2.87,
-    "share_of_gained": 16.0,
+    "relics": 1140,
+    "per_run": 1.91,
+    "share_of_gained": 16.2,
     "act1_per_run": 0.91,
     "act2_per_run": 1.0,
-    "visits_per_run": 2.98,
-    "relics_per_visit": 0.96
+    "visits_per_run": 2.02,
+    "relics_per_visit": 0.95
    },
    "shop": {
-    "relics": 1251,
-    "per_run": 2.1,
-    "share_of_gained": 11.7,
+    "relics": 602,
+    "per_run": 1.01,
+    "share_of_gained": 8.5,
     "act1_per_run": 0.23,
     "act2_per_run": 0.78,
-    "visits_per_run": 2.99,
-    "relics_per_visit": 0.7
+    "visits_per_run": 1.75,
+    "relics_per_visit": 0.57
    },
    "event": {
-    "relics": 1034,
-    "per_run": 1.73,
-    "share_of_gained": 9.6,
+    "relics": 520,
+    "per_run": 0.87,
+    "share_of_gained": 7.4,
     "act1_per_run": 0.26,
     "act2_per_run": 0.61,
-    "visits_per_run": 5.71,
-    "relics_per_visit": 0.3
+    "visits_per_run": 3.87,
+    "relics_per_visit": 0.23
    },
    "unknown->treasure": {
-    "relics": 204,
-    "per_run": 0.34,
-    "share_of_gained": 1.9,
+    "relics": 147,
+    "per_run": 0.25,
+    "share_of_gained": 2.1,
     "act1_per_run": 0.14,
     "act2_per_run": 0.1,
-    "visits_per_run": 0.35,
-    "relics_per_visit": 0.98
-   },
-   "unknown->shop": {
-    "relics": 69,
-    "per_run": 0.12,
-    "share_of_gained": 0.6,
-    "act1_per_run": 0.02,
-    "act2_per_run": 0.04,
-    "visits_per_run": 0.38,
-    "relics_per_visit": 0.31
+    "visits_per_run": 0.25,
+    "relics_per_visit": 0.97
    },
    "rest": {
-    "relics": 54,
-    "per_run": 0.09,
-    "share_of_gained": 0.5,
+    "relics": 40,
+    "per_run": 0.07,
+    "share_of_gained": 0.6,
     "act1_per_run": 0.04,
     "act2_per_run": 0.03,
-    "visits_per_run": 8.77,
-    "relics_per_visit": 0.01
-   },
-   "monster": {
-    "relics": 47,
-    "per_run": 0.08,
-    "share_of_gained": 0.4,
-    "act1_per_run": 0.0,
-    "act2_per_run": 0.04,
-    "visits_per_run": 12.09,
+    "visits_per_run": 6.24,
     "relics_per_visit": 0.01
    },
    "boss": {
-    "relics": 43,
-    "per_run": 0.07,
-    "share_of_gained": 0.4,
+    "relics": 37,
+    "per_run": 0.06,
+    "share_of_gained": 0.5,
     "act1_per_run": 0.06,
-    "act2_per_run": 0.01,
-    "visits_per_run": 3.91,
-    "relics_per_visit": 0.02
+    "act2_per_run": 0.0,
+    "visits_per_run": 1.0,
+    "relics_per_visit": 0.06
+   },
+   "unknown->shop": {
+    "relics": 35,
+    "per_run": 0.06,
+    "share_of_gained": 0.5,
+    "act1_per_run": 0.02,
+    "act2_per_run": 0.04,
+    "visits_per_run": 0.27,
+    "relics_per_visit": 0.22
+   },
+   "monster": {
+    "relics": 25,
+    "per_run": 0.04,
+    "share_of_gained": 0.4,
+    "act1_per_run": 0.0,
+    "act2_per_run": 0.04,
+    "visits_per_run": 8.54,
+    "relics_per_visit": 0.0
    }
   }
  },
@@ -105,101 +105,101 @@
   "tall_strong_guy2014": {
    "runs": 135,
    "wins": 131,
-   "total_relics_mean": 20.49,
-   "total_median": 20,
-   "p10": 18,
-   "p90": 24,
+   "total_relics_mean": 13.32,
+   "total_median": 13,
+   "p10": 11,
+   "p90": 15,
    "starter_mean": 0.96,
-   "gained_mean": 19.53,
+   "gained_mean": 12.36,
    "by_source": {
     "elite": {
-     "relics": 1146,
-     "per_run": 8.49,
-     "share_of_gained": 43.5,
+     "relics": 777,
+     "per_run": 5.76,
+     "share_of_gained": 46.6,
      "act1_per_run": 2.86,
      "act2_per_run": 2.9,
-     "visits_per_run": 8.41,
-     "relics_per_visit": 1.01
+     "visits_per_run": 5.77,
+     "relics_per_visit": 1.0
     },
     "ancient": {
-     "relics": 445,
-     "per_run": 3.3,
-     "share_of_gained": 16.9,
+     "relics": 312,
+     "per_run": 2.31,
+     "share_of_gained": 18.7,
      "act1_per_run": 1.21,
      "act2_per_run": 1.1,
-     "visits_per_run": 2.99,
-     "relics_per_visit": 1.1
+     "visits_per_run": 2.0,
+     "relics_per_visit": 1.16
     },
     "treasure": {
-     "relics": 387,
-     "per_run": 2.87,
-     "share_of_gained": 14.7,
+     "relics": 255,
+     "per_run": 1.89,
+     "share_of_gained": 15.3,
      "act1_per_run": 0.89,
      "act2_per_run": 1.0,
-     "visits_per_run": 2.99,
-     "relics_per_visit": 0.96
+     "visits_per_run": 2.01,
+     "relics_per_visit": 0.94
     },
     "shop": {
-     "relics": 348,
-     "per_run": 2.58,
-     "share_of_gained": 13.2,
+     "relics": 159,
+     "per_run": 1.18,
+     "share_of_gained": 9.5,
      "act1_per_run": 0.28,
      "act2_per_run": 0.9,
-     "visits_per_run": 2.65,
-     "relics_per_visit": 0.97
+     "visits_per_run": 1.5,
+     "relics_per_visit": 0.79
     },
     "event": {
-     "relics": 205,
-     "per_run": 1.52,
-     "share_of_gained": 7.8,
+     "relics": 103,
+     "per_run": 0.76,
+     "share_of_gained": 6.2,
      "act1_per_run": 0.24,
      "act2_per_run": 0.53,
-     "visits_per_run": 5.53,
-     "relics_per_visit": 0.27
+     "visits_per_run": 3.75,
+     "relics_per_visit": 0.2
     },
     "unknown->treasure": {
-     "relics": 44,
-     "per_run": 0.33,
+     "relics": 29,
+     "per_run": 0.21,
      "share_of_gained": 1.7,
      "act1_per_run": 0.12,
      "act2_per_run": 0.1,
-     "visits_per_run": 0.33,
-     "relics_per_visit": 0.98
-    },
-    "unknown->shop": {
-     "relics": 23,
-     "per_run": 0.17,
-     "share_of_gained": 0.9,
-     "act1_per_run": 0.01,
-     "act2_per_run": 0.05,
-     "visits_per_run": 0.33,
-     "relics_per_visit": 0.52
+     "visits_per_run": 0.22,
+     "relics_per_visit": 0.97
     },
     "monster": {
-     "relics": 22,
-     "per_run": 0.16,
-     "share_of_gained": 0.8,
+     "relics": 12,
+     "per_run": 0.09,
+     "share_of_gained": 0.7,
      "act1_per_run": 0.0,
      "act2_per_run": 0.09,
-     "visits_per_run": 12.27,
+     "visits_per_run": 8.82,
      "relics_per_visit": 0.01
     },
-    "boss": {
+    "unknown->shop": {
      "relics": 9,
      "per_run": 0.07,
-     "share_of_gained": 0.3,
+     "share_of_gained": 0.5,
+     "act1_per_run": 0.01,
+     "act2_per_run": 0.05,
+     "visits_per_run": 0.23,
+     "relics_per_visit": 0.29
+    },
+    "boss": {
+     "relics": 6,
+     "per_run": 0.04,
+     "share_of_gained": 0.4,
      "act1_per_run": 0.04,
-     "act2_per_run": 0.02,
-     "visits_per_run": 3.96,
-     "relics_per_visit": 0.02
+     "act2_per_run": 0.0,
+     "visits_per_run": 1.0,
+     "relics_per_visit": 0.04
     },
     "rest": {
-     "relics": 7,
-     "per_run": 0.05,
-     "share_of_gained": 0.3,
+     "relics": 6,
+     "per_run": 0.04,
+     "share_of_gained": 0.4,
      "act1_per_run": 0.02,
      "act2_per_run": 0.02,
-     "visits_per_run": 8.19,
+     "visits_per_run": 5.91,
      "relics_per_visit": 0.01
     }
    }
@@ -207,101 +207,101 @@
   "saenn": {
    "runs": 138,
    "wins": 129,
-   "total_relics_mean": 19.31,
-   "total_median": 19.0,
-   "p10": 15,
-   "p90": 24,
+   "total_relics_mean": 13.02,
+   "total_median": 13.0,
+   "p10": 10,
+   "p90": 16,
    "starter_mean": 0.95,
-   "gained_mean": 18.36,
+   "gained_mean": 12.07,
    "by_source": {
     "elite": {
-     "relics": 995,
-     "per_run": 7.21,
-     "share_of_gained": 39.3,
+     "relics": 700,
+     "per_run": 5.07,
+     "share_of_gained": 42.0,
      "act1_per_run": 2.5,
      "act2_per_run": 2.57,
-     "visits_per_run": 7.12,
-     "relics_per_visit": 1.01
+     "visits_per_run": 5.06,
+     "relics_per_visit": 1.0
     },
     "ancient": {
-     "relics": 486,
-     "per_run": 3.52,
-     "share_of_gained": 19.2,
+     "relics": 345,
+     "per_run": 2.5,
+     "share_of_gained": 20.7,
      "act1_per_run": 1.36,
      "act2_per_run": 1.14,
-     "visits_per_run": 2.98,
-     "relics_per_visit": 1.18
+     "visits_per_run": 2.0,
+     "relics_per_visit": 1.25
     },
     "treasure": {
-     "relics": 404,
-     "per_run": 2.93,
-     "share_of_gained": 15.9,
+     "relics": 271,
+     "per_run": 1.96,
+     "share_of_gained": 16.3,
      "act1_per_run": 0.96,
      "act2_per_run": 1.01,
-     "visits_per_run": 2.99,
-     "relics_per_visit": 0.98
+     "visits_per_run": 2.02,
+     "relics_per_visit": 0.97
     },
     "shop": {
-     "relics": 284,
-     "per_run": 2.06,
-     "share_of_gained": 11.2,
+     "relics": 146,
+     "per_run": 1.06,
+     "share_of_gained": 8.8,
      "act1_per_run": 0.25,
      "act2_per_run": 0.81,
-     "visits_per_run": 3.17,
-     "relics_per_visit": 0.65
+     "visits_per_run": 1.99,
+     "relics_per_visit": 0.53
     },
     "event": {
-     "relics": 262,
-     "per_run": 1.9,
-     "share_of_gained": 10.3,
+     "relics": 134,
+     "per_run": 0.97,
+     "share_of_gained": 8.0,
      "act1_per_run": 0.25,
      "act2_per_run": 0.72,
-     "visits_per_run": 5.54,
-     "relics_per_visit": 0.34
+     "visits_per_run": 3.77,
+     "relics_per_visit": 0.26
     },
     "unknown->treasure": {
-     "relics": 55,
-     "per_run": 0.4,
-     "share_of_gained": 2.2,
+     "relics": 44,
+     "per_run": 0.32,
+     "share_of_gained": 2.6,
      "act1_per_run": 0.19,
      "act2_per_run": 0.13,
-     "visits_per_run": 0.41,
+     "visits_per_run": 0.33,
      "relics_per_visit": 0.98
     },
+    "boss": {
+     "relics": 9,
+     "per_run": 0.07,
+     "share_of_gained": 0.5,
+     "act1_per_run": 0.07,
+     "act2_per_run": 0.0,
+     "visits_per_run": 1.0,
+     "relics_per_visit": 0.07
+    },
     "monster": {
-     "relics": 18,
-     "per_run": 0.13,
-     "share_of_gained": 0.7,
+     "relics": 8,
+     "per_run": 0.06,
+     "share_of_gained": 0.5,
      "act1_per_run": 0.0,
      "act2_per_run": 0.06,
-     "visits_per_run": 11.99,
+     "visits_per_run": 8.38,
      "relics_per_visit": 0.01
     },
     "unknown->shop": {
-     "relics": 14,
-     "per_run": 0.1,
-     "share_of_gained": 0.6,
+     "relics": 6,
+     "per_run": 0.04,
+     "share_of_gained": 0.4,
      "act1_per_run": 0.02,
      "act2_per_run": 0.02,
-     "visits_per_run": 0.4,
-     "relics_per_visit": 0.25
-    },
-    "boss": {
-     "relics": 11,
-     "per_run": 0.08,
-     "share_of_gained": 0.4,
-     "act1_per_run": 0.07,
-     "act2_per_run": 0.01,
-     "visits_per_run": 3.93,
-     "relics_per_visit": 0.02
+     "visits_per_run": 0.25,
+     "relics_per_visit": 0.18
     },
     "rest": {
-     "relics": 5,
-     "per_run": 0.04,
+     "relics": 3,
+     "per_run": 0.02,
      "share_of_gained": 0.2,
      "act1_per_run": 0.01,
      "act2_per_run": 0.01,
-     "visits_per_run": 8.73,
+     "visits_per_run": 6.34,
      "relics_per_visit": 0.0
     }
    }
@@ -309,101 +309,101 @@
   "An": {
    "runs": 119,
    "wins": 110,
-   "total_relics_mean": 18.98,
-   "total_median": 19,
-   "p10": 15,
-   "p90": 22,
+   "total_relics_mean": 13.2,
+   "total_median": 13,
+   "p10": 11,
+   "p90": 16,
    "starter_mean": 1,
-   "gained_mean": 17.98,
+   "gained_mean": 12.2,
    "by_source": {
     "elite": {
-     "relics": 791,
-     "per_run": 6.65,
-     "share_of_gained": 37.0,
+     "relics": 634,
+     "per_run": 5.33,
+     "share_of_gained": 43.7,
      "act1_per_run": 2.91,
      "act2_per_run": 2.42,
-     "visits_per_run": 6.66,
-     "relics_per_visit": 1.0
+     "visits_per_run": 5.38,
+     "relics_per_visit": 0.99
     },
     "ancient": {
-     "relics": 422,
-     "per_run": 3.55,
-     "share_of_gained": 19.7,
+     "relics": 303,
+     "per_run": 2.55,
+     "share_of_gained": 20.9,
      "act1_per_run": 1.43,
      "act2_per_run": 1.12,
-     "visits_per_run": 2.97,
-     "relics_per_visit": 1.19
+     "visits_per_run": 2.0,
+     "relics_per_visit": 1.27
     },
     "treasure": {
-     "relics": 342,
-     "per_run": 2.87,
-     "share_of_gained": 16.0,
+     "relics": 227,
+     "per_run": 1.91,
+     "share_of_gained": 15.6,
      "act1_per_run": 0.92,
      "act2_per_run": 0.99,
-     "visits_per_run": 2.98,
-     "relics_per_visit": 0.96
+     "visits_per_run": 2.01,
+     "relics_per_visit": 0.95
     },
     "shop": {
-     "relics": 288,
-     "per_run": 2.42,
-     "share_of_gained": 13.5,
+     "relics": 128,
+     "per_run": 1.08,
+     "share_of_gained": 8.8,
      "act1_per_run": 0.22,
      "act2_per_run": 0.86,
-     "visits_per_run": 2.97,
-     "relics_per_visit": 0.81
+     "visits_per_run": 1.61,
+     "relics_per_visit": 0.67
     },
     "event": {
-     "relics": 225,
-     "per_run": 1.89,
-     "share_of_gained": 10.5,
+     "relics": 116,
+     "per_run": 0.97,
+     "share_of_gained": 8.0,
      "act1_per_run": 0.28,
      "act2_per_run": 0.7,
-     "visits_per_run": 5.66,
-     "relics_per_visit": 0.33
+     "visits_per_run": 3.87,
+     "relics_per_visit": 0.25
     },
     "unknown->treasure": {
-     "relics": 35,
-     "per_run": 0.29,
-     "share_of_gained": 1.6,
+     "relics": 20,
+     "per_run": 0.17,
+     "share_of_gained": 1.4,
      "act1_per_run": 0.1,
      "act2_per_run": 0.07,
-     "visits_per_run": 0.3,
-     "relics_per_visit": 0.97
-    },
-    "unknown->shop": {
-     "relics": 14,
-     "per_run": 0.12,
-     "share_of_gained": 0.7,
-     "act1_per_run": 0.03,
-     "act2_per_run": 0.04,
-     "visits_per_run": 0.37,
-     "relics_per_visit": 0.32
+     "visits_per_run": 0.18,
+     "relics_per_visit": 0.95
     },
     "rest": {
-     "relics": 13,
-     "per_run": 0.11,
+     "relics": 8,
+     "per_run": 0.07,
      "share_of_gained": 0.6,
      "act1_per_run": 0.02,
      "act2_per_run": 0.05,
-     "visits_per_run": 9.08,
+     "visits_per_run": 6.25,
      "relics_per_visit": 0.01
+    },
+    "unknown->shop": {
+     "relics": 8,
+     "per_run": 0.07,
+     "share_of_gained": 0.6,
+     "act1_per_run": 0.03,
+     "act2_per_run": 0.04,
+     "visits_per_run": 0.24,
+     "relics_per_visit": 0.29
     },
     "boss": {
-     "relics": 5,
-     "per_run": 0.04,
-     "share_of_gained": 0.2,
+     "relics": 4,
+     "per_run": 0.03,
+     "share_of_gained": 0.3,
      "act1_per_run": 0.03,
-     "act2_per_run": 0.01,
-     "visits_per_run": 3.92,
-     "relics_per_visit": 0.01
+     "act2_per_run": 0.0,
+     "visits_per_run": 1.0,
+     "relics_per_visit": 0.03
     },
     "monster": {
-     "relics": 5,
-     "per_run": 0.04,
-     "share_of_gained": 0.2,
+     "relics": 4,
+     "per_run": 0.03,
+     "share_of_gained": 0.3,
      "act1_per_run": 0.0,
      "act2_per_run": 0.03,
-     "visits_per_run": 12.45,
+     "visits_per_run": 8.61,
      "relics_per_visit": 0.0
     }
    }
@@ -411,287 +411,287 @@
   "D_1": {
    "runs": 51,
    "wins": 47,
-   "total_relics_mean": 16.61,
-   "total_median": 17,
-   "p10": 13,
-   "p90": 21,
+   "total_relics_mean": 11.06,
+   "total_median": 11,
+   "p10": 8,
+   "p90": 14,
    "starter_mean": 1,
-   "gained_mean": 15.61,
+   "gained_mean": 10.06,
    "by_source": {
     "elite": {
-     "relics": 300,
-     "per_run": 5.88,
-     "share_of_gained": 37.7,
+     "relics": 219,
+     "per_run": 4.29,
+     "share_of_gained": 42.7,
      "act1_per_run": 2.18,
      "act2_per_run": 2.12,
-     "visits_per_run": 5.63,
-     "relics_per_visit": 1.05
+     "visits_per_run": 4.2,
+     "relics_per_visit": 1.02
     },
     "ancient": {
-     "relics": 165,
-     "per_run": 3.24,
-     "share_of_gained": 20.7,
+     "relics": 111,
+     "per_run": 2.18,
+     "share_of_gained": 21.6,
      "act1_per_run": 1.1,
      "act2_per_run": 1.08,
-     "visits_per_run": 3.0,
-     "relics_per_visit": 1.08
+     "visits_per_run": 2.0,
+     "relics_per_visit": 1.09
     },
     "treasure": {
-     "relics": 140,
-     "per_run": 2.75,
-     "share_of_gained": 17.6,
+     "relics": 90,
+     "per_run": 1.76,
+     "share_of_gained": 17.5,
      "act1_per_run": 0.8,
      "act2_per_run": 0.96,
-     "visits_per_run": 3.02,
-     "relics_per_visit": 0.91
+     "visits_per_run": 2.04,
+     "relics_per_visit": 0.87
     },
     "event": {
-     "relics": 89,
-     "per_run": 1.75,
-     "share_of_gained": 11.2,
+     "relics": 41,
+     "per_run": 0.8,
+     "share_of_gained": 8.0,
      "act1_per_run": 0.25,
      "act2_per_run": 0.55,
-     "visits_per_run": 6.04,
-     "relics_per_visit": 0.29
+     "visits_per_run": 3.8,
+     "relics_per_visit": 0.21
     },
     "shop": {
-     "relics": 73,
-     "per_run": 1.43,
-     "share_of_gained": 9.2,
+     "relics": 29,
+     "per_run": 0.57,
+     "share_of_gained": 5.7,
      "act1_per_run": 0.14,
      "act2_per_run": 0.43,
-     "visits_per_run": 3.16,
-     "relics_per_visit": 0.45
+     "visits_per_run": 1.78,
+     "relics_per_visit": 0.32
     },
     "unknown->treasure": {
-     "relics": 17,
-     "per_run": 0.33,
-     "share_of_gained": 2.1,
+     "relics": 12,
+     "per_run": 0.24,
+     "share_of_gained": 2.3,
      "act1_per_run": 0.08,
      "act2_per_run": 0.16,
-     "visits_per_run": 0.35,
-     "relics_per_visit": 0.94
+     "visits_per_run": 0.25,
+     "relics_per_visit": 0.92
     },
     "rest": {
-     "relics": 7,
-     "per_run": 0.14,
-     "share_of_gained": 0.9,
+     "relics": 6,
+     "per_run": 0.12,
+     "share_of_gained": 1.2,
      "act1_per_run": 0.06,
      "act2_per_run": 0.06,
-     "visits_per_run": 9.55,
-     "relics_per_visit": 0.01
+     "visits_per_run": 6.82,
+     "relics_per_visit": 0.02
     },
     "unknown->shop": {
      "relics": 3,
      "per_run": 0.06,
-     "share_of_gained": 0.4,
+     "share_of_gained": 0.6,
      "act1_per_run": 0.02,
      "act2_per_run": 0.04,
-     "visits_per_run": 0.37,
-     "relics_per_visit": 0.16
+     "visits_per_run": 0.31,
+     "relics_per_visit": 0.19
     },
     "boss": {
      "relics": 2,
      "per_run": 0.04,
-     "share_of_gained": 0.3,
+     "share_of_gained": 0.4,
      "act1_per_run": 0.04,
      "act2_per_run": 0.0,
-     "visits_per_run": 3.92,
-     "relics_per_visit": 0.01
+     "visits_per_run": 1.0,
+     "relics_per_visit": 0.04
     }
    }
   },
   "SphyXius": {
    "runs": 90,
    "wins": 79,
-   "total_relics_mean": 19.6,
-   "total_median": 20.0,
-   "p10": 16,
-   "p90": 23,
+   "total_relics_mean": 13.82,
+   "total_median": 14.0,
+   "p10": 11,
+   "p90": 16,
    "starter_mean": 1,
-   "gained_mean": 18.6,
+   "gained_mean": 12.82,
    "by_source": {
     "elite": {
-     "relics": 699,
-     "per_run": 7.77,
-     "share_of_gained": 41.8,
+     "relics": 514,
+     "per_run": 5.71,
+     "share_of_gained": 44.5,
      "act1_per_run": 2.88,
      "act2_per_run": 2.83,
-     "visits_per_run": 7.61,
+     "visits_per_run": 5.62,
      "relics_per_visit": 1.02
     },
     "ancient": {
-     "relics": 297,
-     "per_run": 3.3,
-     "share_of_gained": 17.7,
+     "relics": 210,
+     "per_run": 2.33,
+     "share_of_gained": 18.2,
      "act1_per_run": 1.3,
      "act2_per_run": 1.03,
-     "visits_per_run": 2.97,
-     "relics_per_visit": 1.11
+     "visits_per_run": 2.0,
+     "relics_per_visit": 1.17
     },
     "treasure": {
-     "relics": 263,
-     "per_run": 2.92,
-     "share_of_gained": 15.7,
+     "relics": 176,
+     "per_run": 1.96,
+     "share_of_gained": 15.3,
      "act1_per_run": 0.96,
      "act2_per_run": 1.0,
-     "visits_per_run": 2.97,
-     "relics_per_visit": 0.99
+     "visits_per_run": 2.0,
+     "relics_per_visit": 0.98
     },
     "shop": {
-     "relics": 202,
-     "per_run": 2.24,
-     "share_of_gained": 12.1,
+     "relics": 122,
+     "per_run": 1.36,
+     "share_of_gained": 10.6,
      "act1_per_run": 0.31,
      "act2_per_run": 1.04,
-     "visits_per_run": 3.02,
-     "relics_per_visit": 0.74
+     "visits_per_run": 1.81,
+     "relics_per_visit": 0.75
     },
     "event": {
-     "relics": 155,
-     "per_run": 1.72,
-     "share_of_gained": 9.3,
+     "relics": 87,
+     "per_run": 0.97,
+     "share_of_gained": 7.5,
      "act1_per_run": 0.36,
      "act2_per_run": 0.61,
-     "visits_per_run": 5.37,
-     "relics_per_visit": 0.32
+     "visits_per_run": 3.87,
+     "relics_per_visit": 0.25
     },
     "unknown->treasure": {
-     "relics": 21,
-     "per_run": 0.23,
-     "share_of_gained": 1.3,
+     "relics": 16,
+     "per_run": 0.18,
+     "share_of_gained": 1.4,
      "act1_per_run": 0.12,
      "act2_per_run": 0.06,
-     "visits_per_run": 0.23,
+     "visits_per_run": 0.18,
      "relics_per_visit": 1.0
     },
     "rest": {
-     "relics": 15,
-     "per_run": 0.17,
-     "share_of_gained": 0.9,
+     "relics": 12,
+     "per_run": 0.13,
+     "share_of_gained": 1.0,
      "act1_per_run": 0.1,
      "act2_per_run": 0.03,
-     "visits_per_run": 8.59,
+     "visits_per_run": 5.94,
      "relics_per_visit": 0.02
     },
     "boss": {
      "relics": 12,
      "per_run": 0.13,
-     "share_of_gained": 0.7,
+     "share_of_gained": 1.0,
      "act1_per_run": 0.13,
      "act2_per_run": 0.0,
-     "visits_per_run": 3.89,
-     "relics_per_visit": 0.03
+     "visits_per_run": 1.0,
+     "relics_per_visit": 0.13
     },
     "unknown->shop": {
-     "relics": 10,
-     "per_run": 0.11,
-     "share_of_gained": 0.6,
+     "relics": 5,
+     "per_run": 0.06,
+     "share_of_gained": 0.4,
      "act1_per_run": 0.04,
      "act2_per_run": 0.01,
-     "visits_per_run": 0.34,
-     "relics_per_visit": 0.32
+     "visits_per_run": 0.23,
+     "relics_per_visit": 0.24
     }
    }
   },
   "Buswangc": {
    "runs": 64,
    "wins": 54,
-   "total_relics_mean": 15.7,
-   "total_median": 16.0,
-   "p10": 12,
-   "p90": 19,
+   "total_relics_mean": 10.34,
+   "total_median": 10.0,
+   "p10": 8,
+   "p90": 12,
    "starter_mean": 0.95,
-   "gained_mean": 14.75,
+   "gained_mean": 9.39,
    "by_source": {
     "elite": {
-     "relics": 348,
-     "per_run": 5.44,
-     "share_of_gained": 36.9,
+     "relics": 233,
+     "per_run": 3.64,
+     "share_of_gained": 38.8,
      "act1_per_run": 1.69,
      "act2_per_run": 1.95,
-     "visits_per_run": 5.33,
-     "relics_per_visit": 1.02
+     "visits_per_run": 3.67,
+     "relics_per_visit": 0.99
     },
     "ancient": {
-     "relics": 212,
-     "per_run": 3.31,
-     "share_of_gained": 22.5,
+     "relics": 150,
+     "per_run": 2.34,
+     "share_of_gained": 25.0,
      "act1_per_run": 1.17,
      "act2_per_run": 1.17,
-     "visits_per_run": 2.92,
-     "relics_per_visit": 1.13
+     "visits_per_run": 2.0,
+     "relics_per_visit": 1.17
     },
     "treasure": {
-     "relics": 180,
-     "per_run": 2.81,
-     "share_of_gained": 19.1,
+     "relics": 121,
+     "per_run": 1.89,
+     "share_of_gained": 20.1,
      "act1_per_run": 0.88,
      "act2_per_run": 1.02,
-     "visits_per_run": 2.95,
-     "relics_per_visit": 0.95
+     "visits_per_run": 2.03,
+     "relics_per_visit": 0.93
     },
     "event": {
-     "relics": 98,
-     "per_run": 1.53,
-     "share_of_gained": 10.4,
+     "relics": 39,
+     "per_run": 0.61,
+     "share_of_gained": 6.5,
      "act1_per_run": 0.14,
      "act2_per_run": 0.47,
-     "visits_per_run": 6.78,
-     "relics_per_visit": 0.23
-    },
-    "shop": {
-     "relics": 56,
-     "per_run": 0.88,
-     "share_of_gained": 5.9,
-     "act1_per_run": 0.08,
-     "act2_per_run": 0.2,
-     "visits_per_run": 3.2,
-     "relics_per_visit": 0.27
+     "visits_per_run": 4.42,
+     "relics_per_visit": 0.14
     },
     "unknown->treasure": {
-     "relics": 32,
-     "per_run": 0.5,
-     "share_of_gained": 3.4,
+     "relics": 26,
+     "per_run": 0.41,
+     "share_of_gained": 4.3,
      "act1_per_run": 0.25,
      "act2_per_run": 0.16,
-     "visits_per_run": 0.52,
-     "relics_per_visit": 0.97
+     "visits_per_run": 0.42,
+     "relics_per_visit": 0.96
+    },
+    "shop": {
+     "relics": 18,
+     "per_run": 0.28,
+     "share_of_gained": 3.0,
+     "act1_per_run": 0.08,
+     "act2_per_run": 0.2,
+     "visits_per_run": 1.95,
+     "relics_per_visit": 0.14
     },
     "rest": {
-     "relics": 7,
-     "per_run": 0.11,
-     "share_of_gained": 0.7,
-     "act1_per_run": 0.05,
-     "act2_per_run": 0.03,
-     "visits_per_run": 9.11,
-     "relics_per_visit": 0.01
-    },
-    "unknown->shop": {
      "relics": 5,
      "per_run": 0.08,
-     "share_of_gained": 0.5,
-     "act1_per_run": 0.02,
-     "act2_per_run": 0.05,
-     "visits_per_run": 0.52,
-     "relics_per_visit": 0.15
+     "share_of_gained": 0.8,
+     "act1_per_run": 0.05,
+     "act2_per_run": 0.03,
+     "visits_per_run": 6.66,
+     "relics_per_visit": 0.01
     },
     "boss": {
      "relics": 4,
      "per_run": 0.06,
-     "share_of_gained": 0.4,
+     "share_of_gained": 0.7,
      "act1_per_run": 0.06,
      "act2_per_run": 0.0,
-     "visits_per_run": 3.8,
-     "relics_per_visit": 0.02
+     "visits_per_run": 1.0,
+     "relics_per_visit": 0.06
+    },
+    "unknown->shop": {
+     "relics": 4,
+     "per_run": 0.06,
+     "share_of_gained": 0.7,
+     "act1_per_run": 0.02,
+     "act2_per_run": 0.05,
+     "visits_per_run": 0.45,
+     "relics_per_visit": 0.14
     },
     "monster": {
-     "relics": 2,
-     "per_run": 0.03,
+     "relics": 1,
+     "per_run": 0.02,
      "share_of_gained": 0.2,
      "act1_per_run": 0.0,
      "act2_per_run": 0.02,
-     "visits_per_run": 10.52,
+     "visits_per_run": 7.77,
      "relics_per_visit": 0.0
     }
    }

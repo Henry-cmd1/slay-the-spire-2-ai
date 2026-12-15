@@ -1,0 +1,130 @@
+{
+ "Axebot": {
+  "HAMMER_UPPERCUT_MOVE": {
+   "type": "SingleAttack",
+   "damage": 14,
+   "hits": 1,
+   "source": "decompiled code, A0"
+  }
+ },
+ "CalcifiedCultist": {
+  "DARK_STRIKE_MOVE": {
+   "type": "SingleAttack",
+   "damage": 9,
+   "hits": 1,
+   "source": "decompiled code, A0"
+  }
+ },
+ "DampCultist": {
+  "DARK_STRIKE_MOVE": {
+   "type": "SingleAttack",
+   "damage": 1,
+   "hits": 1,
+   "source": "decompiled code, A0"
+  }
+ },
+ "DevotedSculptor": {
+  "SAVAGE_MOVE": {
+   "type": "SingleAttack",
+   "damage": 12,
+   "hits": 1,
+   "source": "decompiled code, A0"
+  }
+ },
+ "Entomancer": {
+  "SPEAR_MOVE": {
+   "type": "SingleAttack",
+   "damage": 18,
+   "hits": 1,
+   "source": "decompiled code, A0"
+  }
+ },
+ "GasBomb": {
+  "EXPLODE_MOVE": {
+   "type": "DeathBlow",
+   "damage": 8,
+   "hits": 1,
+   "source": "decompiled code, A0"
+  }
+ },
+ "PunchConstruct": {
+  "FAST_PUNCH_MOVE": {
+   "type": "MultiAttack",
+   "damage": 5,
+   "hits": 2,
+   "source": "decompiled code, A0"
+  }
+ },
+ "SewerClam": {
+  "JET_MOVE": {
+   "type": "SingleAttack",
+   "damage": 10,
+   "hits": 1,
+   "source": "decompiled code, A0"
+  }
+ },
+ "SlimedBerserker": {
+  "FURIOUS_PUMMELING_MOVE": {
+   "type": "MultiAttack",
+   "damage": 4,
+   "hits": 4,
+   "source": "decompiled code, A0"
+  }
+ },
+ "SneakyGremlin": {
+  "TACKLE_MOVE": {
+   "type": "SingleAttack",
+   "damage": 9,
+   "hits": 1,
+   "source": "decompiled code, A0"
+  }
+ },
+ "TheForgotten": {
+  "DREAD": {
+   "type": "SingleAttack",
+   "damage": 13,
+   "hits": 1,
+   "formula": "13 (A0; 15 at A9) + Forgotten's current Dexterity power amount (Debilitating Smog steals the player's Dexterity 2 and gives it to the Forgotten)",
+   "source": "decompiled code, A0"
+  }
+ },
+ "TheLost": {
+  "EYE_LASERS": {
+   "type": "MultiAttack",
+   "damage": 4,
+   "hits": 2,
+   "source": "decompiled code, A0"
+  }
+ },
+ "ToughEgg": {
+  "NIBBLE_MOVE": {
+   "type": "SingleAttack",
+   "damage": 4,
+   "hits": 1,
+   "source": "decompiled code, A0"
+  }
+ },
+ "TrackerRubyRaider": {
+  "HOUNDS_MOVE": {
+   "type": "MultiAttack",
+   "damage": 1,
+   "hits": 8,
+   "source": "decompiled code, A0"
+  }
+ },
+ "WaterfallGiant": {
+  "PRESSURE_GUN_MOVE": {
+   "type": "SingleAttack",
+   "damage": 20,
+   "hits": 1,
+   "formula": "20 at A0 (23 at A9), +5 after every Pressure Gun use; each Pressure Gun also adds 3 Steam Eruption",
+   "source": "decompiled code, A0"
+  },
+  "EXPLODE_MOVE": {
+   "type": "DeathBlow",
+   "damage": "SteamEruption power amount",
+   "formula": "Pressurize adds 15 (A0; 20 at A9), every other WaterfallGiant move adds 3; the explosion (after About To Blow) deals the total and removes the power",
+   "source": "decompiled code, A0"
+  }
+ }
+}

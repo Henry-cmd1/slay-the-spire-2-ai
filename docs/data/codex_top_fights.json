@@ -1,0 +1,916 @@
+{
+ "runs": 658,
+ "by_type": {
+  "act1_boss": {
+   "n": 645,
+   "turns_mean": 8.64,
+   "turns_p50": 8,
+   "turns_p90": 12,
+   "damage_mean": 29.4,
+   "damage_per_turn": 3.41,
+   "damage_pct_maxhp": 36.3
+  },
+  "act1_elite": {
+   "n": 1719,
+   "turns_mean": 5.32,
+   "turns_p50": 5,
+   "turns_p90": 8,
+   "damage_mean": 17.1,
+   "damage_per_turn": 3.22,
+   "damage_pct_maxhp": 21.3
+  },
+  "act1_monster": {
+   "n": 3374,
+   "turns_mean": 4.23,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 7.2,
+   "damage_per_turn": 1.7,
+   "damage_pct_maxhp": 9.0
+  },
+  "act2_boss": {
+   "n": 597,
+   "turns_mean": 7.31,
+   "turns_p50": 7,
+   "turns_p90": 10,
+   "damage_mean": 31.3,
+   "damage_per_turn": 4.29,
+   "damage_pct_maxhp": 37.0
+  },
+  "act2_elite": {
+   "n": 1516,
+   "turns_mean": 4.8,
+   "turns_p50": 5.0,
+   "turns_p90": 7,
+   "damage_mean": 19.3,
+   "damage_per_turn": 4.03,
+   "damage_pct_maxhp": 23.0
+  },
+  "act2_monster": {
+   "n": 2668,
+   "turns_mean": 4.21,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 8.8,
+   "damage_per_turn": 2.09,
+   "damage_pct_maxhp": 10.7
+  },
+  "act3_boss": {
+   "n": 1142,
+   "turns_mean": 7.64,
+   "turns_p50": 7.0,
+   "turns_p90": 11,
+   "damage_mean": 29.0,
+   "damage_per_turn": 3.79,
+   "damage_pct_maxhp": 32.9
+  },
+  "act3_elite": {
+   "n": 1151,
+   "turns_mean": 4.96,
+   "turns_p50": 5,
+   "turns_p90": 7,
+   "damage_mean": 16.1,
+   "damage_per_turn": 3.24,
+   "damage_pct_maxhp": 18.5
+  },
+  "act3_monster": {
+   "n": 2310,
+   "turns_mean": 4.02,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 8.4,
+   "damage_per_turn": 2.09,
+   "damage_pct_maxhp": 9.9
+  }
+ },
+ "by_encounter": {
+  "act1_boss_ENCOUNTER.CEREMONIAL_BEAST_BOSS": {
+   "n": 94,
+   "turns_mean": 8.19,
+   "turns_p50": 8.0,
+   "turns_p90": 11,
+   "damage_mean": 29.6,
+   "damage_per_turn": 3.61,
+   "damage_pct_maxhp": 36.3
+  },
+  "act1_boss_ENCOUNTER.LAGAVULIN_MATRIARCH_BOSS": {
+   "n": 113,
+   "turns_mean": 8.38,
+   "turns_p50": 8,
+   "turns_p90": 11,
+   "damage_mean": 24.3,
+   "damage_per_turn": 2.9,
+   "damage_pct_maxhp": 30.1
+  },
+  "act1_boss_ENCOUNTER.SOUL_FYSH_BOSS": {
+   "n": 106,
+   "turns_mean": 9.47,
+   "turns_p50": 9.0,
+   "turns_p90": 12,
+   "damage_mean": 29.6,
+   "damage_per_turn": 3.13,
+   "damage_pct_maxhp": 36.6
+  },
+  "act1_boss_ENCOUNTER.THE_KIN_BOSS": {
+   "n": 99,
+   "turns_mean": 9.22,
+   "turns_p50": 9,
+   "turns_p90": 13,
+   "damage_mean": 31.3,
+   "damage_per_turn": 3.4,
+   "damage_pct_maxhp": 38.2
+  },
+  "act1_boss_ENCOUNTER.VANTOM_BOSS": {
+   "n": 103,
+   "turns_mean": 7.67,
+   "turns_p50": 7,
+   "turns_p90": 10,
+   "damage_mean": 33.7,
+   "damage_per_turn": 4.39,
+   "damage_pct_maxhp": 41.2
+  },
+  "act1_boss_ENCOUNTER.WATERFALL_GIANT_BOSS": {
+   "n": 104,
+   "turns_mean": 9.35,
+   "turns_p50": 10.0,
+   "turns_p90": 12,
+   "damage_mean": 32.0,
+   "damage_per_turn": 3.42,
+   "damage_pct_maxhp": 40.1
+  },
+  "act1_elite_ENCOUNTER.ACTSFROMTHEPAST-GREMLIN_NOB_ELITE": {
+   "n": 26,
+   "turns_mean": 3.46,
+   "turns_p50": 3.0,
+   "turns_p90": 4,
+   "damage_mean": 14.7,
+   "damage_per_turn": 4.26,
+   "damage_pct_maxhp": 18.4
+  },
+  "act1_elite_ENCOUNTER.ACTSFROMTHEPAST-LAGAVULIN_ELITE": {
+   "n": 25,
+   "turns_mean": 5.2,
+   "turns_p50": 5,
+   "turns_p90": 6,
+   "damage_mean": 16,
+   "damage_per_turn": 3.08,
+   "damage_pct_maxhp": 20.1
+  },
+  "act1_elite_ENCOUNTER.ACTSFROMTHEPAST-SENTRIES_ELITE": {
+   "n": 26,
+   "turns_mean": 6.5,
+   "turns_p50": 6.0,
+   "turns_p90": 9,
+   "damage_mean": 14.7,
+   "damage_per_turn": 2.26,
+   "damage_pct_maxhp": 18.1
+  },
+  "act1_elite_ENCOUNTER.BYGONE_EFFIGY_ELITE": {
+   "n": 268,
+   "turns_mean": 4.28,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 15.4,
+   "damage_per_turn": 3.59,
+   "damage_pct_maxhp": 19.1
+  },
+  "act1_elite_ENCOUNTER.BYRDONIS_ELITE": {
+   "n": 265,
+   "turns_mean": 3.98,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 18.8,
+   "damage_per_turn": 4.73,
+   "damage_pct_maxhp": 23.3
+  },
+  "act1_elite_ENCOUNTER.PHANTASMAL_GARDENERS_ELITE": {
+   "n": 280,
+   "turns_mean": 5.5,
+   "turns_p50": 5.5,
+   "turns_p90": 8,
+   "damage_mean": 15.0,
+   "damage_per_turn": 2.72,
+   "damage_pct_maxhp": 18.8
+  },
+  "act1_elite_ENCOUNTER.PHROG_PARASITE_ELITE": {
+   "n": 275,
+   "turns_mean": 6.38,
+   "turns_p50": 6,
+   "turns_p90": 9,
+   "damage_mean": 14.5,
+   "damage_per_turn": 2.28,
+   "damage_pct_maxhp": 18.0
+  },
+  "act1_elite_ENCOUNTER.SKULKING_COLONY_ELITE": {
+   "n": 281,
+   "turns_mean": 5.57,
+   "turns_p50": 5,
+   "turns_p90": 7,
+   "damage_mean": 21.5,
+   "damage_per_turn": 3.87,
+   "damage_pct_maxhp": 26.9
+  },
+  "act1_elite_ENCOUNTER.TERROR_EEL_ELITE": {
+   "n": 273,
+   "turns_mean": 6.19,
+   "turns_p50": 6,
+   "turns_p90": 8,
+   "damage_mean": 18.2,
+   "damage_per_turn": 2.93,
+   "damage_pct_maxhp": 22.7
+  },
+  "act1_monster_ENCOUNTER.CORPSE_SLUGS_NORMAL": {
+   "n": 64,
+   "turns_mean": 4.16,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 7.1,
+   "damage_per_turn": 1.71,
+   "damage_pct_maxhp": 8.9
+  },
+  "act1_monster_ENCOUNTER.CORPSE_SLUGS_WEAK": {
+   "n": 256,
+   "turns_mean": 4.28,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 6.2,
+   "damage_per_turn": 1.44,
+   "damage_pct_maxhp": 7.8
+  },
+  "act1_monster_ENCOUNTER.CUBEX_CONSTRUCT_NORMAL": {
+   "n": 61,
+   "turns_mean": 4.07,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 7.7,
+   "damage_per_turn": 1.9,
+   "damage_pct_maxhp": 9.6
+  },
+  "act1_monster_ENCOUNTER.CULTISTS_NORMAL": {
+   "n": 78,
+   "turns_mean": 4.56,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 9.6,
+   "damage_per_turn": 2.11,
+   "damage_pct_maxhp": 12.1
+  },
+  "act1_monster_ENCOUNTER.FLYCONID_NORMAL": {
+   "n": 46,
+   "turns_mean": 4.65,
+   "turns_p50": 4.0,
+   "turns_p90": 7,
+   "damage_mean": 10.6,
+   "damage_per_turn": 2.29,
+   "damage_pct_maxhp": 13.3
+  },
+  "act1_monster_ENCOUNTER.FOGMOG_NORMAL": {
+   "n": 53,
+   "turns_mean": 4.34,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 7.5,
+   "damage_per_turn": 1.73,
+   "damage_pct_maxhp": 9.4
+  },
+  "act1_monster_ENCOUNTER.FOSSIL_STALKER_NORMAL": {
+   "n": 62,
+   "turns_mean": 3.5,
+   "turns_p50": 3.0,
+   "turns_p90": 5,
+   "damage_mean": 9.8,
+   "damage_per_turn": 2.8,
+   "damage_pct_maxhp": 12.2
+  },
+  "act1_monster_ENCOUNTER.FUZZY_WURM_CRAWLER_WEAK": {
+   "n": 229,
+   "turns_mean": 4.11,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 5,
+   "damage_per_turn": 1.22,
+   "damage_pct_maxhp": 6.3
+  },
+  "act1_monster_ENCOUNTER.GREMLIN_MERC_NORMAL": {
+   "n": 86,
+   "turns_mean": 5.07,
+   "turns_p50": 5.0,
+   "turns_p90": 7,
+   "damage_mean": 11.1,
+   "damage_per_turn": 2.19,
+   "damage_pct_maxhp": 13.9
+  },
+  "act1_monster_ENCOUNTER.HAUNTED_SHIP_NORMAL": {
+   "n": 57,
+   "turns_mean": 4.4,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 8.2,
+   "damage_per_turn": 1.87,
+   "damage_pct_maxhp": 10.2
+  },
+  "act1_monster_ENCOUNTER.INKLETS_NORMAL": {
+   "n": 56,
+   "turns_mean": 3.7,
+   "turns_p50": 4.0,
+   "turns_p90": 5,
+   "damage_mean": 9.2,
+   "damage_per_turn": 2.49,
+   "damage_pct_maxhp": 11.4
+  },
+  "act1_monster_ENCOUNTER.LIVING_FOG_NORMAL": {
+   "n": 70,
+   "turns_mean": 5.07,
+   "turns_p50": 5.0,
+   "turns_p90": 7,
+   "damage_mean": 6.9,
+   "damage_per_turn": 1.37,
+   "damage_pct_maxhp": 8.7
+  },
+  "act1_monster_ENCOUNTER.MAWLER_NORMAL": {
+   "n": 64,
+   "turns_mean": 4.02,
+   "turns_p50": 4.0,
+   "turns_p90": 5,
+   "damage_mean": 7.2,
+   "damage_per_turn": 1.79,
+   "damage_pct_maxhp": 8.9
+  },
+  "act1_monster_ENCOUNTER.NIBBITS_NORMAL": {
+   "n": 60,
+   "turns_mean": 4.92,
+   "turns_p50": 5.0,
+   "turns_p90": 6,
+   "damage_mean": 11.2,
+   "damage_per_turn": 2.29,
+   "damage_pct_maxhp": 14.1
+  },
+  "act1_monster_ENCOUNTER.NIBBITS_WEAK": {
+   "n": 223,
+   "turns_mean": 3.89,
+   "turns_p50": 4,
+   "turns_p90": 5,
+   "damage_mean": 6.1,
+   "damage_per_turn": 1.56,
+   "damage_pct_maxhp": 7.6
+  },
+  "act1_monster_ENCOUNTER.OVERGROWTH_CRAWLERS": {
+   "n": 40,
+   "turns_mean": 5.15,
+   "turns_p50": 5.0,
+   "turns_p90": 7,
+   "damage_mean": 10.1,
+   "damage_per_turn": 1.95,
+   "damage_pct_maxhp": 12.5
+  },
+  "act1_monster_ENCOUNTER.PUNCH_CONSTRUCT_NORMAL": {
+   "n": 78,
+   "turns_mean": 4.36,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 8.9,
+   "damage_per_turn": 2.04,
+   "damage_pct_maxhp": 11.2
+  },
+  "act1_monster_ENCOUNTER.RUBY_RAIDERS_NORMAL": {
+   "n": 57,
+   "turns_mean": 3.95,
+   "turns_p50": 4,
+   "turns_p90": 5,
+   "damage_mean": 11.2,
+   "damage_per_turn": 2.84,
+   "damage_pct_maxhp": 14.0
+  },
+  "act1_monster_ENCOUNTER.SEAPUNK_NORMAL": {
+   "n": 68,
+   "turns_mean": 4.94,
+   "turns_p50": 5.0,
+   "turns_p90": 7,
+   "damage_mean": 11.6,
+   "damage_per_turn": 2.35,
+   "damage_pct_maxhp": 14.6
+  },
+  "act1_monster_ENCOUNTER.SEAPUNK_WEAK": {
+   "n": 243,
+   "turns_mean": 4.11,
+   "turns_p50": 4,
+   "turns_p90": 5,
+   "damage_mean": 6.9,
+   "damage_per_turn": 1.68,
+   "damage_pct_maxhp": 8.7
+  },
+  "act1_monster_ENCOUNTER.SEWER_CLAM_NORMAL": {
+   "n": 76,
+   "turns_mean": 4.63,
+   "turns_p50": 5.0,
+   "turns_p90": 7,
+   "damage_mean": 6.0,
+   "damage_per_turn": 1.3,
+   "damage_pct_maxhp": 7.6
+  },
+  "act1_monster_ENCOUNTER.SHRINKER_BEETLE_WEAK": {
+   "n": 231,
+   "turns_mean": 3.77,
+   "turns_p50": 4,
+   "turns_p90": 5,
+   "damage_mean": 3.9,
+   "damage_per_turn": 1.04,
+   "damage_pct_maxhp": 4.9
+  },
+  "act1_monster_ENCOUNTER.SLIMES_WEAK": {
+   "n": 225,
+   "turns_mean": 4.64,
+   "turns_p50": 5,
+   "turns_p90": 6,
+   "damage_mean": 5.0,
+   "damage_per_turn": 1.09,
+   "damage_pct_maxhp": 6.4
+  },
+  "act1_monster_ENCOUNTER.SLITHERING_STRANGLER_NORMAL": {
+   "n": 47,
+   "turns_mean": 4.43,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 7.6,
+   "damage_per_turn": 1.71,
+   "damage_pct_maxhp": 9.4
+  },
+  "act1_monster_ENCOUNTER.SLUDGE_SPINNER_WEAK": {
+   "n": 243,
+   "turns_mean": 4.06,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 7.1,
+   "damage_per_turn": 1.76,
+   "damage_pct_maxhp": 9.0
+  },
+  "act1_monster_ENCOUNTER.SNAPPING_JAXFRUIT_NORMAL": {
+   "n": 55,
+   "turns_mean": 4.29,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 12.1,
+   "damage_per_turn": 2.82,
+   "damage_pct_maxhp": 15.2
+  },
+  "act1_monster_ENCOUNTER.TOADPOLES_WEAK": {
+   "n": 241,
+   "turns_mean": 4.47,
+   "turns_p50": 5,
+   "turns_p90": 6,
+   "damage_mean": 6.8,
+   "damage_per_turn": 1.51,
+   "damage_pct_maxhp": 8.5
+  },
+  "act1_monster_ENCOUNTER.TWO_TAILED_RATS_NORMAL": {
+   "n": 67,
+   "turns_mean": 3.96,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 8.0,
+   "damage_per_turn": 2.02,
+   "damage_pct_maxhp": 10.0
+  },
+  "act1_monster_ENCOUNTER.VINE_SHAMBLER_NORMAL": {
+   "n": 56,
+   "turns_mean": 4.11,
+   "turns_p50": 4.0,
+   "turns_p90": 5,
+   "damage_mean": 11.9,
+   "damage_per_turn": 2.9,
+   "damage_pct_maxhp": 14.9
+  },
+  "act2_boss_ENCOUNTER.KAISER_CRAB_BOSS": {
+   "n": 175,
+   "turns_mean": 7.5,
+   "turns_p50": 8,
+   "turns_p90": 10,
+   "damage_mean": 35.4,
+   "damage_per_turn": 4.72,
+   "damage_pct_maxhp": 41.8
+  },
+  "act2_boss_ENCOUNTER.KNOWLEDGE_DEMON_BOSS": {
+   "n": 208,
+   "turns_mean": 7.24,
+   "turns_p50": 7.0,
+   "turns_p90": 10,
+   "damage_mean": 29.4,
+   "damage_per_turn": 4.07,
+   "damage_pct_maxhp": 34.7
+  },
+  "act2_boss_ENCOUNTER.THE_INSATIABLE_BOSS": {
+   "n": 192,
+   "turns_mean": 7.29,
+   "turns_p50": 7.0,
+   "turns_p90": 10,
+   "damage_mean": 30.7,
+   "damage_per_turn": 4.21,
+   "damage_pct_maxhp": 36.3
+  },
+  "act2_elite_ENCOUNTER.ACTSFROMTHEPAST-BOOK_OF_STABBING_ELITE": {
+   "n": 22,
+   "turns_mean": 4.23,
+   "turns_p50": 4.0,
+   "turns_p90": 5,
+   "damage_mean": 15.4,
+   "damage_per_turn": 3.63,
+   "damage_pct_maxhp": 18.4
+  },
+  "act2_elite_ENCOUNTER.ACTSFROMTHEPAST-GREMLIN_LEADER_ELITE": {
+   "n": 23,
+   "turns_mean": 5.13,
+   "turns_p50": 5,
+   "turns_p90": 7,
+   "damage_mean": 16.2,
+   "damage_per_turn": 3.16,
+   "damage_pct_maxhp": 19.7
+  },
+  "act2_elite_ENCOUNTER.ACTSFROMTHEPAST-SLAVERS_ELITE": {
+   "n": 22,
+   "turns_mean": 4.14,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 14.3,
+   "damage_per_turn": 3.45,
+   "damage_pct_maxhp": 17.2
+  },
+  "act2_elite_ENCOUNTER.DECIMILLIPEDE_ELITE": {
+   "n": 490,
+   "turns_mean": 4.54,
+   "turns_p50": 4.0,
+   "turns_p90": 7,
+   "damage_mean": 20.3,
+   "damage_per_turn": 4.48,
+   "damage_pct_maxhp": 24.2
+  },
+  "act2_elite_ENCOUNTER.ENTOMANCER_ELITE": {
+   "n": 484,
+   "turns_mean": 5.07,
+   "turns_p50": 5.0,
+   "turns_p90": 7,
+   "damage_mean": 17.3,
+   "damage_per_turn": 3.41,
+   "damage_pct_maxhp": 20.6
+  },
+  "act2_elite_ENCOUNTER.INFESTED_PRISMS_ELITE": {
+   "n": 475,
+   "turns_mean": 4.83,
+   "turns_p50": 5,
+   "turns_p90": 7,
+   "damage_mean": 20.9,
+   "damage_per_turn": 4.34,
+   "damage_pct_maxhp": 24.9
+  },
+  "act2_monster_ENCOUNTER.BOWLBUGS_NORMAL": {
+   "n": 124,
+   "turns_mean": 4.09,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 8.8,
+   "damage_per_turn": 2.15,
+   "damage_pct_maxhp": 10.6
+  },
+  "act2_monster_ENCOUNTER.BOWLBUGS_WEAK": {
+   "n": 309,
+   "turns_mean": 3.47,
+   "turns_p50": 3,
+   "turns_p90": 5,
+   "damage_mean": 7.1,
+   "damage_per_turn": 2.05,
+   "damage_pct_maxhp": 8.7
+  },
+  "act2_monster_ENCOUNTER.CHOMPERS_NORMAL": {
+   "n": 158,
+   "turns_mean": 4.94,
+   "turns_p50": 5.0,
+   "turns_p90": 7,
+   "damage_mean": 11.7,
+   "damage_per_turn": 2.36,
+   "damage_pct_maxhp": 14.0
+  },
+  "act2_monster_ENCOUNTER.EXOSKELETONS_NORMAL": {
+   "n": 142,
+   "turns_mean": 4.11,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 9.0,
+   "damage_per_turn": 2.18,
+   "damage_pct_maxhp": 10.9
+  },
+  "act2_monster_ENCOUNTER.EXOSKELETONS_WEAK": {
+   "n": 288,
+   "turns_mean": 4.02,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 6.0,
+   "damage_per_turn": 1.5,
+   "damage_pct_maxhp": 7.4
+  },
+  "act2_monster_ENCOUNTER.HUNTER_KILLER_NORMAL": {
+   "n": 137,
+   "turns_mean": 4.27,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 12.6,
+   "damage_per_turn": 2.95,
+   "damage_pct_maxhp": 15.2
+  },
+  "act2_monster_ENCOUNTER.LOUSE_PROGENITOR_NORMAL": {
+   "n": 143,
+   "turns_mean": 4.76,
+   "turns_p50": 5,
+   "turns_p90": 6,
+   "damage_mean": 9.8,
+   "damage_per_turn": 2.06,
+   "damage_pct_maxhp": 12.0
+  },
+  "act2_monster_ENCOUNTER.MYTES_NORMAL": {
+   "n": 143,
+   "turns_mean": 4.35,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 8.7,
+   "damage_per_turn": 2.0,
+   "damage_pct_maxhp": 10.4
+  },
+  "act2_monster_ENCOUNTER.OVICOPTER_NORMAL": {
+   "n": 128,
+   "turns_mean": 4.26,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 9.3,
+   "damage_per_turn": 2.17,
+   "damage_pct_maxhp": 11.2
+  },
+  "act2_monster_ENCOUNTER.SLUMBERING_BEETLE_NORMAL": {
+   "n": 101,
+   "turns_mean": 5.56,
+   "turns_p50": 5,
+   "turns_p90": 7,
+   "damage_mean": 11.6,
+   "damage_per_turn": 2.08,
+   "damage_pct_maxhp": 14.0
+  },
+  "act2_monster_ENCOUNTER.SPINY_TOAD_NORMAL": {
+   "n": 146,
+   "turns_mean": 4.37,
+   "turns_p50": 4.0,
+   "turns_p90": 7,
+   "damage_mean": 10.0,
+   "damage_per_turn": 2.28,
+   "damage_pct_maxhp": 12.2
+  },
+  "act2_monster_ENCOUNTER.THE_OBSCURA_NORMAL": {
+   "n": 144,
+   "turns_mean": 4.53,
+   "turns_p50": 4.0,
+   "turns_p90": 7,
+   "damage_mean": 8.7,
+   "damage_per_turn": 1.92,
+   "damage_pct_maxhp": 10.6
+  },
+  "act2_monster_ENCOUNTER.THIEVING_HOPPER_WEAK": {
+   "n": 304,
+   "turns_mean": 3.88,
+   "turns_p50": 4.0,
+   "turns_p90": 5,
+   "damage_mean": 9.7,
+   "damage_per_turn": 2.5,
+   "damage_pct_maxhp": 11.9
+  },
+  "act2_monster_ENCOUNTER.TUNNELER_WEAK": {
+   "n": 288,
+   "turns_mean": 4.27,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 6.2,
+   "damage_per_turn": 1.45,
+   "damage_pct_maxhp": 7.6
+  },
+  "act3_boss_ENCOUNTER.ACTSFROMTHEPAST-AWAKENED_ONE_BOSS": {
+   "n": 23,
+   "turns_mean": 6.39,
+   "turns_p50": 6,
+   "turns_p90": 8,
+   "damage_mean": 23.3,
+   "damage_per_turn": 3.65,
+   "damage_pct_maxhp": 25.2
+  },
+  "act3_boss_ENCOUNTER.ACTSFROMTHEPAST-DONU_AND_DECA_BOSS": {
+   "n": 22,
+   "turns_mean": 5.86,
+   "turns_p50": 6.0,
+   "turns_p90": 7,
+   "damage_mean": 17.4,
+   "damage_per_turn": 2.96,
+   "damage_pct_maxhp": 19.1
+  },
+  "act3_boss_ENCOUNTER.ACTSFROMTHEPAST-TIME_EATER_BOSS": {
+   "n": 25,
+   "turns_mean": 5.48,
+   "turns_p50": 5,
+   "turns_p90": 8,
+   "damage_mean": 23.9,
+   "damage_per_turn": 4.36,
+   "damage_pct_maxhp": 27.4
+  },
+  "act3_boss_ENCOUNTER.AEONGLASS_BOSS": {
+   "n": 299,
+   "turns_mean": 6.7,
+   "turns_p50": 7,
+   "turns_p90": 10,
+   "damage_mean": 28.5,
+   "damage_per_turn": 4.25,
+   "damage_pct_maxhp": 32.6
+  },
+  "act3_boss_ENCOUNTER.DOORMAKER_BOSS": {
+   "n": 62,
+   "turns_mean": 7.4,
+   "turns_p50": 7.0,
+   "turns_p90": 10,
+   "damage_mean": 29.1,
+   "damage_per_turn": 3.93,
+   "damage_pct_maxhp": 32.5
+  },
+  "act3_boss_ENCOUNTER.QUEEN_BOSS": {
+   "n": 337,
+   "turns_mean": 7.43,
+   "turns_p50": 7,
+   "turns_p90": 12,
+   "damage_mean": 30.5,
+   "damage_per_turn": 4.11,
+   "damage_pct_maxhp": 34.6
+  },
+  "act3_boss_ENCOUNTER.TEST_SUBJECT_BOSS": {
+   "n": 374,
+   "turns_mean": 8.94,
+   "turns_p50": 9.0,
+   "turns_p90": 13,
+   "damage_mean": 29.3,
+   "damage_per_turn": 3.28,
+   "damage_pct_maxhp": 33.4
+  },
+  "act3_elite_ENCOUNTER.ACTSFROMTHEPAST-GIANT_HEAD_ELITE": {
+   "n": 34,
+   "turns_mean": 4.47,
+   "turns_p50": 5.0,
+   "turns_p90": 6,
+   "damage_mean": 9.2,
+   "damage_per_turn": 2.05,
+   "damage_pct_maxhp": 10.3
+  },
+  "act3_elite_ENCOUNTER.ACTSFROMTHEPAST-NEMESIS_ELITE": {
+   "n": 32,
+   "turns_mean": 4.12,
+   "turns_p50": 4.0,
+   "turns_p90": 5,
+   "damage_mean": 10.9,
+   "damage_per_turn": 2.65,
+   "damage_pct_maxhp": 12.6
+  },
+  "act3_elite_ENCOUNTER.ACTSFROMTHEPAST-REPTOMANCER_ELITE": {
+   "n": 32,
+   "turns_mean": 3.91,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 12.4,
+   "damage_per_turn": 3.18,
+   "damage_pct_maxhp": 14.3
+  },
+  "act3_elite_ENCOUNTER.KNIGHTS_ELITE": {
+   "n": 350,
+   "turns_mean": 4.53,
+   "turns_p50": 4.0,
+   "turns_p90": 7,
+   "damage_mean": 15.8,
+   "damage_per_turn": 3.5,
+   "damage_pct_maxhp": 18.2
+  },
+  "act3_elite_ENCOUNTER.MECHA_KNIGHT_ELITE": {
+   "n": 362,
+   "turns_mean": 6.02,
+   "turns_p50": 6.0,
+   "turns_p90": 9,
+   "damage_mean": 17.8,
+   "damage_per_turn": 2.96,
+   "damage_pct_maxhp": 20.5
+  },
+  "act3_elite_ENCOUNTER.SOUL_NEXUS_ELITE": {
+   "n": 341,
+   "turns_mean": 4.49,
+   "turns_p50": 4,
+   "turns_p90": 7,
+   "damage_mean": 16,
+   "damage_per_turn": 3.56,
+   "damage_pct_maxhp": 18.4
+  },
+  "act3_monster_ENCOUNTER.AXEBOTS_NORMAL": {
+   "n": 125,
+   "turns_mean": 5.95,
+   "turns_p50": 6,
+   "turns_p90": 8,
+   "damage_mean": 13.0,
+   "damage_per_turn": 2.18,
+   "damage_pct_maxhp": 15.3
+  },
+  "act3_monster_ENCOUNTER.CONSTRUCT_MENAGERIE_NORMAL": {
+   "n": 125,
+   "turns_mean": 4.11,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 10.2,
+   "damage_per_turn": 2.48,
+   "damage_pct_maxhp": 11.9
+  },
+  "act3_monster_ENCOUNTER.DEVOTED_SCULPTOR_WEAK": {
+   "n": 367,
+   "turns_mean": 3.78,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 7.1,
+   "damage_per_turn": 1.89,
+   "damage_pct_maxhp": 8.4
+  },
+  "act3_monster_ENCOUNTER.FABRICATOR_NORMAL": {
+   "n": 122,
+   "turns_mean": 4.02,
+   "turns_p50": 4.0,
+   "turns_p90": 6,
+   "damage_mean": 8.1,
+   "damage_per_turn": 2.01,
+   "damage_pct_maxhp": 9.4
+  },
+  "act3_monster_ENCOUNTER.FROG_KNIGHT_NORMAL": {
+   "n": 130,
+   "turns_mean": 5.14,
+   "turns_p50": 5.0,
+   "turns_p90": 8,
+   "damage_mean": 10.0,
+   "damage_per_turn": 1.94,
+   "damage_pct_maxhp": 11.9
+  },
+  "act3_monster_ENCOUNTER.GLOBE_HEAD_NORMAL": {
+   "n": 135,
+   "turns_mean": 3.91,
+   "turns_p50": 4,
+   "turns_p90": 6,
+   "damage_mean": 9.1,
+   "damage_per_turn": 2.33,
+   "damage_pct_maxhp": 10.9
+  },
+  "act3_monster_ENCOUNTER.OWL_MAGISTRATE_NORMAL": {
+   "n": 121,
+   "turns_mean": 5.2,
+   "turns_p50": 5,
+   "turns_p90": 7,
+   "damage_mean": 11.9,
+   "damage_per_turn": 2.3,
+   "damage_pct_maxhp": 13.9
+  },
+  "act3_monster_ENCOUNTER.SCROLLS_OF_BITING_NORMAL": {
+   "n": 107,
+   "turns_mean": 3.11,
+   "turns_p50": 3,
+   "turns_p90": 4,
+   "damage_mean": 6.5,
+   "damage_per_turn": 2.08,
+   "damage_pct_maxhp": 7.7
+  },
+  "act3_monster_ENCOUNTER.SCROLLS_OF_BITING_WEAK": {
+   "n": 376,
+   "turns_mean": 2.88,
+   "turns_p50": 3.0,
+   "turns_p90": 4,
+   "damage_mean": 5.1,
+   "damage_per_turn": 1.79,
+   "damage_pct_maxhp": 6.1
+  },
+  "act3_monster_ENCOUNTER.SLIMED_BERSERKER_NORMAL": {
+   "n": 106,
+   "turns_mean": 6.07,
+   "turns_p50": 6.0,
+   "turns_p90": 9,
+   "damage_mean": 9.3,
+   "damage_per_turn": 1.53,
+   "damage_pct_maxhp": 10.9
+  },
+  "act3_monster_ENCOUNTER.THE_LOST_AND_FORGOTTEN_NORMAL": {
+   "n": 113,
+   "turns_mean": 4.68,
+   "turns_p50": 5,
+   "turns_p90": 7,
+   "damage_mean": 10.6,
+   "damage_per_turn": 2.27,
+   "damage_pct_maxhp": 12.2
+  },
+  "act3_monster_ENCOUNTER.TURRET_OPERATOR_WEAK": {
+   "n": 346,
+   "turns_mean": 3.64,
+   "turns_p50": 4.0,
+   "turns_p90": 5,
+   "damage_mean": 8.8,
+   "damage_per_turn": 2.43,
+   "damage_pct_maxhp": 10.5
+  }
+ }
+}

@@ -402,8 +402,21 @@ class Agent:
             self.removed_here = True
             self.purpose = "remove"
             return action("remove_card")
+        if self.p.get("shop_relic_first", 0) >= 0.5:
+            first = [r for r in state.get("relics", []) if r.get("is_stocked") and r["cost"] <= gold
+                     and RELIC_PRIOR.get(r["name"], 4.5) >= self.p.get("shop_relic_min", 4.5)]
+            if first:
+                relic = max(first, key=lambda r: (RELIC_PRIOR.get(r["name"], 4.5), -r["cost"]))
+                self.purpose = "best"
+                return action("buy_relic", relic_index=relic["index"])
         cards = [c for c in state.get("cards", []) if c.get("is_stocked") and c["cost"] <= gold]
-        cards = [c for c in cards if self.pick_value(c, counts) >= max(self.p["shop_card_bar"], self.pick_bar(state))]
+        bar = max(self.p["shop_card_bar"], self.pick_bar(state))
+        if self.p.get("shop_save_bar", 0) > 0:
+            pending = [r["cost"] for r in state.get("relics", []) if r.get("is_stocked") and r["cost"] > gold
+                       and RELIC_PRIOR.get(r["name"], 4.5) >= self.p.get("shop_relic_min", 4.5)]
+            if pending and gold + 120 >= min(pending):
+                bar = max(bar, self.p["shop_save_bar"])
+        cards = [c for c in cards if self.pick_value(c, counts) >= bar]
         if cards:
             card = max(cards, key=lambda c: (self.pick_value(c, counts), -c["cost"]))
             return action("buy_card", card_index=card["index"])
@@ -691,7 +704,10 @@ class Agent:
         if state.get("event_name") == "Neow":
             ranked = {"Neow's Talisman": 5, "Small Capsule": 4, "Pomander": 4, "Lead Paperweight": 3,
                       "Stone Humidifier": 2, "Lost Coffer": -4}
-            choice = max(options, key=lambda o: ranked.get(o.get("title"), 0))
+            if self.p.get("ancient_prior", 0) >= 0.5:
+                choice = max(options, key=lambda o: ranked.get(o.get("title"), RELIC_PRIOR.get(o.get("title"), 4.5) - 4.5))
+            else:
+                choice = max(options, key=lambda o: ranked.get(o.get("title"), 0))
             return action("choose_option", option_index=choice["index"])
 
         def score(option):

@@ -21,6 +21,9 @@ ARMS = {
     "E1": {"avoid_elites": 1, "avoid_from_act": 2, "map_elite_a1": 9.0},
     "E2": {"avoid_elites": 1, "avoid_from_act": 2, "map_elite_a1": 9.0, "elite_ready_T": 0.15, "elite_ready_floor": 0.7},
     "E1h": {"avoid_elites": 1, "elite_ready_T": 1.0, "elite_ready_hp_after": 0.6, "elite_ready_priority": 9.0},
+    "R1": {"avoid_elites": 1, "shop_relic_first": 1},
+    "R2": {"avoid_elites": 1, "shop_relic_first": 1, "shop_save_bar": 7.0, "shop_gold": 200},
+    "R3": {"avoid_elites": 1, "ancient_prior": 1},
     "E3": {"avoid_elites": 0, "map_elite": -4.0, "elite_bonus": 13.0, "elite_hp_fraction": 0.6},
 }
 
@@ -56,12 +59,47 @@ def one(job):
         elif state.get("decision") in ("shop", "event_choice", "treasure", "rest_site", "rewards", "card_reward", "map_select"):
             st["where"] = (state["decision"], ctx.get("room_type"), ctx.get("floor"))
 
-    run = practice(seed, 6000, policy="arm-eval", decide=agent.decide, persist=False, keep_trace=False, fetch_map=True, observe=observe)
+    audit = {"rooms": {}, "shops": [], "ancients": [], "treasures": []}
+    seen = set()
+    raw_decide = agent.decide
+
+    def audited(state, rng):
+        req = raw_decide(state, rng)
+        try:
+            ctx = state.get("context") or {}
+            dec = state.get("decision")
+            key = (ctx.get("act"), ctx.get("floor"))
+            rt = ctx.get("room_type")
+            if dec in ("combat_play", "shop", "event_choice", "treasure", "rest_site", "rewards", "card_reward", "card_select") and key not in seen and rt:
+                seen.add(key)
+                audit["rooms"][rt] = audit["rooms"].get(rt, 0) + 1
+            p = state.get("player") or {}
+            if dec == "shop":
+                if not audit["shops"] or audit["shops"][-1]["key"] != list(key):
+                    audit["shops"].append({"key": list(key), "gold_entry": p.get("gold"), "removal_cost": state.get("card_removal_cost"),
+                                           "relics_offered": [(r["name"], r["cost"]) for r in state.get("relics", []) if r.get("is_stocked")],
+                                           "bought": []})
+                a = req.get("action", "")
+                if a.startswith("buy") or a == "remove_card":
+                    audit["shops"][-1]["bought"].append([a, (p.get("gold"))])
+                if a == "leave_room":
+                    audit["shops"][-1]["gold_exit"] = p.get("gold")
+                    audit["shops"][-1]["relics_affordable_at_exit"] = [r["name"] for r in state.get("relics", []) if r.get("is_stocked") and r["cost"] <= (p.get("gold") or 0)]
+            elif dec == "event_choice":
+                audit["ancients"].append({"event": state.get("event_name"), "options": [o.get("title") for o in state.get("options", [])],
+                                          "act": ctx.get("act"), "floor": ctx.get("floor"), "room": rt, "chosen_index": (req.get("args") or {}).get("option_index")})
+            elif dec == "treasure":
+                audit["treasures"].append({"act": ctx.get("act"), "action": req.get("action")})
+        except Exception as e:
+            audit["error"] = repr(e)
+        return req
+
+    run = practice(seed, 6000, policy="arm-eval", decide=audited, persist=False, keep_trace=False, fetch_map=True, observe=observe)
     fights = run.get("fights") or []
     elites = [f for f in fights if f.get("room") == "Elite"]
     return {"seed": seed, "score": ab_test.game_score(run),
             "acts": run.get("acts_cleared", 0), "status": run.get("status"), "error": run.get("error"),
-            "gained": st["gained"], "spec": st["spec"], "elite_fights": [(f["at"][0]) for f in elites],
+            "gained": st["gained"], "spec": st["spec"], "audit": audit, "elite_fights": [(f["at"][0]) for f in elites],
             "died_at": (fights[-1].get("room"), fights[-1]["at"][0]) if run.get("status") == "defeat" and fights else None}
 
 

@@ -814,3 +814,9 @@ Also check in logs: our upgrades per run by act, smith vs rest counts, and which
 - Student = the macro head from v11 (entity tokens, deck counts), trained on these labels, used as lambda prior over our own value score; sweep lambda 0/0.5/1 on 128 seeds, best at 512 paired. Iterate DAgger: play with the student, relabel the states it visits, round 2.
 - Budget: labels about 20k card-reward states x ~4 options x 8 branches = 640k continuations to Act boss entry; estimate from fast runner rate, cap 2 days ROG + Mac; stop if round 1 student at best lambda is not >= E0 on 128 seeds (se 0.08) and Act 1 within 3 pts.
 - Risk: the reranker lesson (round 1 worse, round 2 about 0). Card pick may have little marginal signal in single-pick branches; then PPO with whole-game reward is the fallback. Pass bar unchanged: 512 paired, score >= E0 -0.05, Act 1 clear within 3 pts, then Act 2 clear above 2.56%.
+
+## Entry 45 (Dec 15, 17:10Z): macro imitation closed, v11 moves to boss and elite combat
+
+- ROG: DAgger on cards closed by its stop rule (split-half corr 0.355, 0.52 at K=4, signal 29% of variance; champion's pick beats alternatives by +0.058 readiness, se 0.015). W arms vs E0 (2.256, Act 1 77.8%, OUR 13.5%): W1 2.178 (OUR 8.8%), W2 2.201, W3 2.164. Smithing more closed.
+- Decision and spec: docs/specs/v11_next.md. No macro PPO now; v11 = boss rollout search at scale, boss rules from logs (Kin Priest first), expert-iteration fight net for boss/elite states, one upgrade-supply arm; PPO/distillation reconsidered after Act 2 boss death < 70% and champion Act 2 clear > 6%.
+- Plan consequences: v11 student is no longer the macro student. docs/specs/v11_final.md is superseded in stages 1-2; the budget there for PPO moves to the boss line.

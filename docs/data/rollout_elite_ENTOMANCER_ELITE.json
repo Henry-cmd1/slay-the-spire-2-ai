@@ -1,0 +1,8167 @@
+{
+ "summary": {
+  "fights": 78,
+  "mean_base_loss": 36.853738360887746,
+  "mean_search_loss": 34.78013331458036,
+  "mean_gain": 2.073605046307386,
+  "gain_se": 0.6963747152835316,
+  "deaths_base": 30,
+  "deaths_search": 29,
+  "pct_decisions_searched": 29.968119022316685,
+  "verified": 0,
+  "verify_mismatch": 0,
+  "fast_rollouts": 9040,
+  "snap_errors": 0,
+  "dedup_skipped": 88,
+  "overrides": 37,
+  "rollouts": 9040,
+  "mean_seconds_per_fight": 6.087436008975671,
+  "args": {
+   "specs": "C:/Users/jiang/slay-the-spire-2-ai/.data/elite/gym_specs.jsonl",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffles": 2,
+   "workers": 16,
+   "fights": 6,
+   "delta": 0.036155608988498046,
+   "target_rate": 0.3,
+   "max_searched": 0,
+   "k1": 4,
+   "k2": 12,
+   "limit": 40,
+   "fast_replay": true,
+   "verify_replay": false,
+   "dedupe": true,
+   "horizon": 0,
+   "horizon_stop": false,
+   "graded_weight": 60.0,
+   "override_se": 1.0,
+   "profile": false
+  }
+ },
+ "rows": [
+  {
+   "seed": "GY604677580_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 17.0,
+   "search_loss": 17.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 15,
+   "searched": 5,
+   "overrides": 1,
+   "rollouts": 164,
+   "fast_rollouts": 164,
+   "dlog": [
+    {
+     "gap": 0.013833358652944534,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:1:0",
+      "play_card:3:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 16.517241379310345,
+      "1": 9.316810344827587,
+      "2": 13.387931034482758
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0042025371673750965,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:0",
+      "play_card:0:None",
+      "play_card:1:None"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 3.353448275862069,
+     "paired_se": 2.048951328308907,
+     "means": {
+      "0": 10.97844827586207,
+      "1": 7.625,
+      "2": 16.5
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.030742101301282583,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:3:0",
+      "play_card:2:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 6.525862068965518,
+      "1": 7.1875,
+      "2": 9.35344827586207
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 16,
+     "n_cands": 2,
+     "cands": [
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 0.0,
+      "1": 0.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 21,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "play_card:4:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 17.0,
+      "1": 17.0,
+      "2": 17.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 20.306063099997118
+  },
+  {
+   "seed": "GY604677580_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 5.0,
+   "search_loss": 5.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 8,
+   "searched": 2,
+   "overrides": 0,
+   "rollouts": 72,
+   "fast_rollouts": 72,
+   "dlog": [
+    {
+     "gap": 0.013833358652944534,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:1:0",
+      "play_card:3:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 8.0,
+      "1": 8.0,
+      "2": 11.25
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:3:0",
+      "play_card:2:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 5.0,
+      "1": 5.0,
+      "2": 5.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 14.224384500004817
+  },
+  {
+   "seed": "GY610538146_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 48.0,
+   "search_loss": 48.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 13,
+   "searched": 2,
+   "overrides": 0,
+   "rollouts": 56,
+   "fast_rollouts": 56,
+   "dlog": [
+    {
+     "gap": 0.022275428571428484,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:4:0",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 47.75,
+      "1": 63.75,
+      "2": 57.5625
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 10,
+     "n_cands": 2,
+     "cands": [
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 52.5,
+      "1": 50.375
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    }
+   ],
+   "seconds": 12.367034399998374
+  },
+  {
+   "seed": "GY610538146_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 41.0,
+   "search_loss": 41.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 11,
+   "searched": 0,
+   "overrides": 0,
+   "rollouts": 0,
+   "seconds": 1.6527927000133786
+  },
+  {
+   "seed": "GY255656385_2_10",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 63.275862068965516,
+   "search_loss": 63.275862068965516,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 15,
+   "searched": 6,
+   "overrides": 0,
+   "rollouts": 200,
+   "fast_rollouts": 200,
+   "dlog": [
+    {
+     "gap": 0.01726335126976356,
+     "turn_t": 0,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:2:0",
+      "play_card:0:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.8879310344827576,
+     "paired_se": 4.8728232535731095,
+     "means": {
+      "0": 47.51724137931034,
+      "1": 46.62931034482759,
+      "2": 48.439655172413794
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.00803966730095494,
+     "turn_t": 1,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:None",
+      "play_card:3:0"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.9741379310344822,
+     "paired_se": 11.330217813945794,
+     "means": {
+      "0": 42.991379310344826,
+      "1": 45.980603448275865,
+      "2": 40.48275862068966
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 2,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 44.42025862068966,
+      "1": 44.35344827586207
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4
+     }
+    },
+    {
+     "gap": 0.012189051026343886,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:1:None",
+      "play_card:0:0"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.1034482758620694,
+     "paired_se": 0.1034482758620694,
+     "means": {
+      "0": 43.86206896551724,
+      "1": 43.76724137931035,
+      "2": 43.741379310344826
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 41.560344827586206,
+      "1": 41.560344827586206,
+      "2": 44.793103448275865
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.003617192738488484,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 41.560344827586206,
+      "1": 41.560344827586206,
+      "2": 43.86206896551724
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "dedup_skipped": 4,
+   "seconds": 21.284668000007514
+  },
+  {
+   "seed": "GY255656385_2_10",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 29.0,
+   "search_loss": 37.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 14,
+   "searched": 6,
+   "overrides": 1,
+   "rollouts": 176,
+   "fast_rollouts": 176,
+   "dlog": [
+    {
+     "gap": 0.01726335126976356,
+     "turn_t": 0,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:2:0",
+      "play_card:0:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.681034482758621,
+     "paired_se": 4.782339791388858,
+     "means": {
+      "0": 44.24353448275862,
+      "1": 47.991379310344826,
+      "2": 43.5625
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.00803966730095494,
+     "turn_t": 1,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:None",
+      "play_card:3:0"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 6.068965517241379,
+     "paired_se": 9.475870016225816,
+     "means": {
+      "0": 41.06896551724138,
+      "1": 43.80603448275862,
+      "2": 36.0625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 2,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 41.2176724137931,
+      "1": 40.12068965517241
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4
+     }
+    },
+    {
+     "gap": 0.030844598956469276,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:None",
+      "play_card:3:None",
+      "play_card:2:None"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 13.25,
+     "paired_se": 3.5910769044025406,
+     "means": {
+      "0": 45.75,
+      "1": 45.75,
+      "2": 32.5
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.020033854153021075,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:2:None",
+      "play_card:0:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 36.98922413793103,
+      "1": 39.36422413793103,
+      "2": 44.25
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.005978966369567676,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "play_card:3:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 37.875,
+      "1": 40.560344827586206,
+      "2": 43.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    }
+   ],
+   "dedup_skipped": 2,
+   "seconds": 20.649410399986664
+  },
+  {
+   "seed": "GY617729482_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 48.0,
+   "search_loss": 53.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 18,
+   "searched": 5,
+   "overrides": 2,
+   "rollouts": 156,
+   "dedup_skipped": 3,
+   "fast_rollouts": 156,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:5:0",
+      "play_card:4:0"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 17.18103448275862,
+     "paired_se": 12.177731369185297,
+     "means": {
+      "0": 61.439655172413794,
+      "1": 57.80818965517241,
+      "2": 53.310344827586206
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:4:0",
+      "play_card:0:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 2.9568965517241392,
+     "paired_se": 4.704656639366166,
+     "means": {
+      "0": 50.45043103448276,
+      "1": 50.1551724137931,
+      "2": 47.49353448275862
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0840517241379315,
+     "paired_se": 3.106826017464495,
+     "means": {
+      "0": 52.88577586206897,
+      "1": 52.80172413793103,
+      "2": 59.23275862068965
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.01953815535343801,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:None",
+      "play_card:3:None",
+      "play_card:1:0"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 18.77586206896552,
+     "paired_se": 6.75053028553678,
+     "means": {
+      "0": 61.27586206896552,
+      "1": 61.27586206896552,
+      "2": 42.5
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.012482712143015107,
+     "turn_t": 16,
+     "n_cands": 3,
+     "cands": [
+      "play_card:5:0",
+      "play_card:0:0",
+      "play_card:1:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 27.8125,
+      "1": 27.8125,
+      "2": 39.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 19.185114000021713
+  },
+  {
+   "seed": "GY617729482_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 38.0,
+   "search_loss": 39.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 19,
+   "searched": 3,
+   "overrides": 1,
+   "rollouts": 108,
+   "dedup_skipped": 1,
+   "fast_rollouts": 108,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:5:0",
+      "play_card:4:0"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.8534482758620685,
+     "paired_se": 3.228568932570327,
+     "means": {
+      "0": 55.17025862068965,
+      "1": 61.61206896551724,
+      "2": 54.31681034482759
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.019350697925137945,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:5:0",
+      "play_card:2:None",
+      "play_card:4:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 50.741379310344826,
+      "1": 50.803879310344826,
+      "2": 43.5
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.014983315163322328,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:4:0",
+      "play_card:3:0"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 3.7586206896551726,
+     "paired_se": 2.0965096600438438,
+     "means": {
+      "0": 55.92672413793103,
+      "1": 52.168103448275865,
+      "2": 51.060344827586206
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 9.935955300024943
+  },
+  {
+   "seed": "GY990288539_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 26.0,
+   "search_loss": 26.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 12,
+   "searched": 4,
+   "overrides": 0,
+   "rollouts": 144,
+   "fast_rollouts": 144,
+   "dlog": [
+    {
+     "gap": 0.02413788667244075,
+     "turn_t": 0,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:3:None",
+      "play_card:0:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 30.871323529411764,
+      "1": 52.705882352941174,
+      "2": 31.571691176470587
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.014884597845646599,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:0",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 30.871323529411764,
+      "1": 30.871323529411764,
+      "2": 52.705882352941174
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.01581209258165853,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:3:None",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 26.0,
+      "1": 26.415441176470587,
+      "2": 26.415441176470587
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.024832228856625043,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 26.0,
+      "1": 26.0,
+      "2": 26.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 8.898356299992884
+  },
+  {
+   "seed": "GY990288539_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 31.970588235294116,
+   "search_loss": 31.970588235294116,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 18,
+   "searched": 6,
+   "overrides": 0,
+   "rollouts": 216,
+   "fast_rollouts": 216,
+   "dlog": [
+    {
+     "gap": 0.02413788667244075,
+     "turn_t": 0,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:3:None",
+      "play_card:0:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 33.8327205882353,
+      "1": 38.3014705882353,
+      "2": 34.8639705882353
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.014884597845646599,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:0",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 33.8327205882353,
+      "1": 33.8327205882353,
+      "2": 38.3014705882353
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.032853714285714375,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:0",
+      "play_card:3:None",
+      "play_card:0:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 32.400735294117645,
+      "1": 32.400735294117645,
+      "2": 30.801470588235293
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.020832718270369557,
+     "turn_t": 10,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:0",
+      "play_card:2:0",
+      "play_card:1:0"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 2.985294117647058,
+     "paired_se": 2.985294117647058,
+     "means": {
+      "0": 32.63235294117647,
+      "1": 32.55514705882353,
+      "2": 31.941176470588236
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:0:0",
+      "play_card:2:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 24.729779411764707,
+      "1": 24.729779411764707,
+      "2": 32.60294117647059
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.032853714285714375,
+     "turn_t": 16,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:1:None",
+      "play_card:0:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 16.0,
+      "1": 16.0,
+      "2": 18.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "dedup_skipped": 2,
+   "seconds": 7.827884000027552
+  },
+  {
+   "seed": "GY692668763_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 16.0,
+   "search_loss": 16.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 9,
+   "searched": 2,
+   "overrides": 0,
+   "rollouts": 72,
+   "fast_rollouts": 72,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 12.0625,
+      "1": 12.0625,
+      "2": 17.5
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.027086188832066784,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:1:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 16.0,
+      "1": 16.0,
+      "2": 37.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 4.933664399984991
+  },
+  {
+   "seed": "GY692668763_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 16.0,
+   "search_loss": 16.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 9,
+   "searched": 2,
+   "overrides": 0,
+   "rollouts": 72,
+   "fast_rollouts": 72,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 13.125,
+      "1": 13.125,
+      "2": 15.5
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.027086188832066784,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:1:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 16.0,
+      "1": 16.0,
+      "2": 37.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 5.348179900000105
+  },
+  {
+   "seed": "GY968206283_2_8",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 49.51724137931035,
+   "search_loss": 43.310344827586206,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 15,
+   "searched": 6,
+   "overrides": 2,
+   "rollouts": 168,
+   "dedup_skipped": 1,
+   "fast_rollouts": 168,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 54.66379310344828,
+      "1": 57.06896551724138,
+      "2": 57.01724137931035
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.014837449133959726,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:4:0",
+      "play_card:2:None"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 1.9655172413793096,
+     "paired_se": 0.9611972320528516,
+     "means": {
+      "0": 54.79310344827586,
+      "1": 54.974137931034484,
+      "2": 52.46551724137931
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.014837449133959726,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:3:0",
+      "play_card:4:0"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 2.3793103448275854,
+     "paired_se": 0.8675686638213193,
+     "means": {
+      "0": 49.827586206896555,
+      "1": 47.44827586206897,
+      "2": 50.96551724137931
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:3:None",
+      "play_card:0:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 41.86206896551724,
+      "1": 43.103448275862064,
+      "2": 43.103448275862064
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.01711103171926506,
+     "turn_t": 19,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "play_card:3:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 43.310344827586206,
+      "1": 43.310344827586206,
+      "2": 43.310344827586206
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.03422206343853418,
+     "turn_t": 21,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 43.310344827586206,
+      "1": 43.310344827586206,
+      "2": 88.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 6.879828799981624
+  },
+  {
+   "seed": "GY968206283_2_8",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 39.58620689655172,
+   "search_loss": 39.58620689655172,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 15,
+   "searched": 3,
+   "overrides": 0,
+   "rollouts": 108,
+   "fast_rollouts": 108,
+   "dlog": [
+    {
+     "gap": 0.007418724566979356,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:0",
+      "play_card:2:0",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 2.6896551724137936,
+     "paired_se": 3.553564973238136,
+     "means": {
+      "0": 47.55172413793103,
+      "1": 46.0,
+      "2": 47.060344827586206
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.007418724566979863,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:0",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 44.96551724137931,
+      "1": 45.741379310344826,
+      "2": 45.741379310344826
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.007418724566979863,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "play_card:2:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 42.06896551724138,
+      "1": 42.06896551724138,
+      "2": 44.86206896551724
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 5.725061700009974
+  },
+  {
+   "seed": "GY638429414_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 49.0,
+   "search_loss": 29.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 15,
+   "searched": 5,
+   "overrides": 1,
+   "rollouts": 124,
+   "fast_rollouts": 124,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 1,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:5:None",
+      "play_card:3:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 5.0,
+     "paired_se": 5.0,
+     "means": {
+      "0": 49.75,
+      "1": 53.25,
+      "2": 54.8125
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 5,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 45.1875,
+      "1": 53.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4
+     }
+    },
+    {
+     "gap": 0.01723185875613861,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:None",
+      "play_card:2:None"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 11.75,
+     "paired_se": 4.972842915945231,
+     "means": {
+      "0": 47.25,
+      "1": 35.5,
+      "2": 48.5
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 11,
+     "n_cands": 2,
+     "cands": [
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 29.0,
+      "1": 36.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4
+     }
+    },
+    {
+     "gap": 0.022275428571428994,
+     "turn_t": 18,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:2:0",
+      "play_card:0:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 29.0,
+      "1": 29.0,
+      "2": 29.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "dedup_skipped": 2,
+   "seconds": 6.454841700004181
+  },
+  {
+   "seed": "GY638429414_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 47.0,
+   "search_loss": 47.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 14,
+   "searched": 2,
+   "overrides": 0,
+   "rollouts": 72,
+   "fast_rollouts": 72,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 1,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:5:None",
+      "play_card:3:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 55.5,
+      "1": 55.9375,
+      "2": 56.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.022275428571426965,
+     "turn_t": 17,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:0:0",
+      "play_card:3:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 47.0,
+      "1": 47.0,
+      "2": 47.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 4.472465800005011
+  },
+  {
+   "seed": "GY262900867_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 80.48275862068965,
+   "search_loss": 80.48275862068965,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 3,
+   "searched": 0,
+   "overrides": 0,
+   "rollouts": 0,
+   "seconds": 3.711235700000543
+  },
+  {
+   "seed": "GY262900867_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 80.48275862068965,
+   "search_loss": 80.48275862068965,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 3,
+   "searched": 0,
+   "overrides": 0,
+   "rollouts": 0,
+   "seconds": 2.633895399980247
+  },
+  {
+   "seed": "GY240534790_2_8",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 52.911764705882355,
+   "search_loss": 30.852941176470587,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 16,
+   "searched": 4,
+   "overrides": 1,
+   "rollouts": 104,
+   "fast_rollouts": 104,
+   "dlog": [
+    {
+     "gap": 0.002587759295225161,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:0:0",
+      "play_card:4:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 28.152573529411764,
+      "1": 32.05147058823529,
+      "2": 29.549632352941178
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.035852854647498385,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:4:0",
+      "play_card:0:None"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 19.742647058823533,
+     "paired_se": 1.9007744051044952,
+     "means": {
+      "0": 52.911764705882355,
+      "1": 52.911764705882355,
+      "2": 33.169117647058826
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0358528546474994,
+     "turn_t": 15,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:3:0",
+      "play_card:2:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 33.169117647058826,
+      "1": 32.67279411764706,
+      "2": 32.67279411764706
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 21,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 30.852941176470587,
+      "1": 86.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4
+     }
+    }
+   ],
+   "dedup_skipped": 1,
+   "seconds": 4.457214099995326
+  },
+  {
+   "seed": "GY240534790_2_8",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 18.0,
+   "search_loss": 18.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 13,
+   "searched": 4,
+   "overrides": 1,
+   "rollouts": 120,
+   "fast_rollouts": 120,
+   "dlog": [
+    {
+     "gap": 0.002587759295225161,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:0:0",
+      "play_card:4:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.5514705882352935,
+     "paired_se": 0.5514705882352935,
+     "means": {
+      "0": 23.779411764705884,
+      "1": 28.770220588235293,
+      "2": 29.270220588235293
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.03237058075579467,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:8:0",
+      "play_card:7:0",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 27.825367647058822,
+      "1": 28.321691176470587,
+      "2": 40.00735294117647
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.03285371428571425,
+     "turn_t": 15,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:6:0",
+      "play_card:4:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 27.860294117647058,
+      "1": 27.253676470588236,
+      "2": 27.253676470588236
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.02169896877662834,
+     "turn_t": 16,
+     "n_cands": 3,
+     "cands": [
+      "play_card:5:0",
+      "play_card:3:0",
+      "play_card:0:None"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 0.9926470588235317,
+     "paired_se": 0.33088235294117724,
+     "means": {
+      "0": 27.860294117647058,
+      "1": 27.860294117647058,
+      "2": 26.86764705882353
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    }
+   ],
+   "dedup_skipped": 1,
+   "seconds": 5.176791400008369
+  },
+  {
+   "seed": "GY005012686_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 63.310344827586206,
+   "search_loss": 61.6551724137931,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 11,
+   "searched": 4,
+   "overrides": 2,
+   "rollouts": 96,
+   "dedup_skipped": 2,
+   "fast_rollouts": 96,
+   "dlog": [
+    {
+     "gap": 0.002192274804713179,
+     "turn_t": 1,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:3:0",
+      "play_card:1:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 5.448275862068964,
+     "paired_se": 6.037930049823665,
+     "means": {
+      "0": 64.24137931034483,
+      "1": 63.2176724137931,
+      "2": 56.9698275862069
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:None",
+      "play_card:6:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 1.4116379310344813,
+     "paired_se": 4.015202813565784,
+     "means": {
+      "0": 67.00862068965517,
+      "1": 65.5969827586207,
+      "2": 71.89655172413794
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.022275428571428994,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "play_card:2:0"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 0.827586206896548,
+     "paired_se": 0.0,
+     "means": {
+      "0": 63.310344827586206,
+      "1": 63.310344827586206,
+      "2": 62.48275862068966
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.022275428571428994,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "play_card:3:0"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 0.8275862068965552,
+     "paired_se": 0.0,
+     "means": {
+      "0": 62.48275862068966,
+      "1": 62.48275862068966,
+      "2": 61.6551724137931
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 4.747702799999388
+  },
+  {
+   "seed": "GY005012686_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 64.9655172413793,
+   "search_loss": 42.0,
+   "base_died": true,
+   "search_died": false,
+   "decisions": 13,
+   "searched": 2,
+   "overrides": 1,
+   "rollouts": 56,
+   "dedup_skipped": 2,
+   "fast_rollouts": 56,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:None",
+      "play_card:4:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 54.605603448275865,
+      "1": 67.86206896551724,
+      "2": 63.51724137931035
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 11,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 8.689655172413786,
+     "paired_se": 0.0,
+     "means": {
+      "0": 64.9655172413793,
+      "1": 57.98275862068965
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    }
+   ],
+   "seconds": 4.2211058999819215
+  },
+  {
+   "seed": "GY057847506_2_10",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 13.0,
+   "search_loss": 6.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 10,
+   "searched": 4,
+   "overrides": 2,
+   "rollouts": 144,
+   "fast_rollouts": 144,
+   "dlog": [
+    {
+     "gap": 0.003103377360196597,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:2:None",
+      "play_card:1:None"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 7.112068965517242,
+     "paired_se": 4.470327037348409,
+     "means": {
+      "0": 22.612068965517242,
+      "1": 20.15948275862069,
+      "2": 16.288793103448278
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.029591369807566333,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:3:0",
+      "play_card:0:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 16.288793103448278,
+      "1": 16.288793103448278,
+      "2": 18.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.022357532525566017,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:3:0",
+      "play_card:0:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 14.551724137931034,
+      "1": 14.551724137931034,
+      "2": 17.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.024244450879823125,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:3:None",
+      "play_card:2:0"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 3.4396551724137936,
+     "paired_se": 0.9601322532431645,
+     "means": {
+      "0": 16.411637931034484,
+      "1": 12.97198275862069,
+      "2": 20.25
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "dedup_skipped": 1,
+   "seconds": 5.920484000002034
+  },
+  {
+   "seed": "GY057847506_2_10",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 21.0,
+   "search_loss": 21.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 10,
+   "searched": 3,
+   "overrides": 0,
+   "rollouts": 108,
+   "fast_rollouts": 108,
+   "dlog": [
+    {
+     "gap": 0.003103377360196597,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:2:None",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 24.94612068965517,
+      "1": 24.94612068965517,
+      "2": 17.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0002372819379721542,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:3:0",
+      "play_card:0:0"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.75,
+     "paired_se": 5.344389581607987,
+     "means": {
+      "0": 16.75,
+      "1": 25.334051724137932,
+      "2": 20.920258620689655
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:0",
+      "play_card:5:0",
+      "play_card:1:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 21.0,
+      "1": 21.0,
+      "2": 21.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "dedup_skipped": 1,
+   "seconds": 5.200993800011929
+  },
+  {
+   "seed": "GQ760392596_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 6.0,
+   "search_loss": 0.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 14,
+   "searched": 4,
+   "overrides": 1,
+   "rollouts": 120,
+   "fast_rollouts": 120,
+   "dlog": [
+    {
+     "gap": 0.032765004970403515,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "play_card:1:None"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 4.0,
+     "paired_se": 2.449489742783178,
+     "means": {
+      "0": 4.0,
+      "1": 0.0,
+      "2": 1.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:0:None",
+      "play_card:4:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.375,
+     "paired_se": 0.375,
+     "means": {
+      "0": 0.75,
+      "1": 0.375,
+      "2": 6.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.008227404486375458,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 6.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "dedup_skipped": 2,
+   "seconds": 5.400744000013219
+  },
+  {
+   "seed": "GQ760392596_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 0.0,
+   "search_loss": 0.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 12,
+   "searched": 4,
+   "overrides": 1,
+   "rollouts": 144,
+   "fast_rollouts": 144,
+   "dlog": [
+    {
+     "gap": 0.032765004970403515,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "play_card:1:None"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 2.125,
+     "paired_se": 1.1470069746954463,
+     "means": {
+      "0": 4.875,
+      "1": 2.75,
+      "2": 9.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.029368869758599456,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:None",
+      "play_card:1:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.012475717726436488,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:3:0",
+      "play_card:1:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:2:0",
+      "play_card:0:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 5.265954600006808
+  },
+  {
+   "seed": "GQ156960579_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 50.882352941176464,
+   "search_loss": 50.882352941176464,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 6,
+   "searched": 2,
+   "overrides": 0,
+   "rollouts": 48,
+   "dedup_skipped": 1,
+   "fast_rollouts": 48,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:0:0",
+      "play_card:2:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 53.58455882352941,
+      "1": 58.27205882352941,
+      "2": 53.58455882352941
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.023412780499346093,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 50.882352941176464,
+      "1": 53.08823529411765,
+      "2": 80.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 3.9982662000111304
+  },
+  {
+   "seed": "GQ156960579_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 46.029411764705884,
+   "search_loss": 46.029411764705884,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 6,
+   "searched": 1,
+   "overrides": 0,
+   "rollouts": 36,
+   "dedup_skipped": 1,
+   "fast_rollouts": 36,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:0:0",
+      "play_card:2:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 2.5367647058823515,
+     "paired_se": 7.8308823529411775,
+     "means": {
+      "0": 53.529411764705884,
+      "1": 54.16360294117647,
+      "2": 54.79779411764706
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 3.6088835000118706
+  },
+  {
+   "seed": "GQ450168902_2_12",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 42.03448275862069,
+   "search_loss": 42.03448275862069,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 13,
+   "searched": 3,
+   "overrides": 0,
+   "rollouts": 108,
+   "dedup_skipped": 1,
+   "fast_rollouts": 108,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 51.37068965517241,
+      "1": 51.37068965517241,
+      "2": 53.93103448275862
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.017436320369398572,
+     "turn_t": 15,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:0",
+      "play_card:2:0",
+      "play_card:0:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 42.03448275862069,
+      "1": 42.03448275862069,
+      "2": 42.03448275862069
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.024312274162582526,
+     "turn_t": 16,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:None",
+      "play_card:3:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 42.03448275862069,
+      "1": 42.03448275862069,
+      "2": 42.03448275862069
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 3.9811978999932762
+  },
+  {
+   "seed": "GQ450168902_2_12",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 51.55172413793103,
+   "search_loss": 51.55172413793103,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 11,
+   "searched": 4,
+   "overrides": 0,
+   "rollouts": 128,
+   "fast_rollouts": 128,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:3:0",
+      "play_card:0:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 47.85344827586207,
+      "1": 51.44827586206897,
+      "2": 67.6896551724138
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.012869952582531954,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:1:0",
+      "play_card:4:0"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 50.62068965517241,
+      "1": 49.58620689655172,
+      "2": 49.327586206896555
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:3:0",
+      "play_card:4:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 51.55172413793103,
+      "1": 51.55172413793103,
+      "2": 51.55172413793103
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 14,
+     "n_cands": 2,
+     "cands": [
+      "play_card:2:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 51.55172413793103,
+      "1": 83.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4
+     }
+    }
+   ],
+   "seconds": 4.112037699989742
+  },
+  {
+   "seed": "GQ703636358_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 27.0,
+   "search_loss": 27.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 13,
+   "searched": 4,
+   "overrides": 0,
+   "rollouts": 128,
+   "fast_rollouts": 128,
+   "dlog": [
+    {
+     "gap": 0.033729045083942664,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:None",
+      "play_card:2:0",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.5833333333333339,
+     "paired_se": 4.164165916216329,
+     "means": {
+      "0": 25.583333333333336,
+      "1": 35.713541666666664,
+      "2": 36.859375
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 7,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 36.859375,
+      "1": 28.458333333333336
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4
+     }
+    },
+    {
+     "gap": 0.0330340967518481,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "play_card:4:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 31.895833333333332,
+      "1": 25.916666666666664,
+      "2": 33.83333333333333
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:0:None",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 27.0,
+      "1": 27.0,
+      "2": 32.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "dedup_skipped": 2,
+   "seconds": 4.488197900005616
+  },
+  {
+   "seed": "GQ703636358_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 14.0,
+   "search_loss": 14.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 11,
+   "searched": 3,
+   "overrides": 0,
+   "rollouts": 108,
+   "fast_rollouts": 108,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:2:None",
+      "play_card:0:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 35.104166666666664,
+      "1": 35.104166666666664,
+      "2": 40.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.01651704837592405,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:0:0",
+      "play_card:3:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 45.963541666666664,
+      "1": 46.3125,
+      "2": 46.72916666666667
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 2.4999999999999982,
+     "paired_se": 2.8615830247272944,
+     "means": {
+      "0": 34.64583333333333,
+      "1": 33.416666666666664,
+      "2": 33.416666666666664
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "dedup_skipped": 1,
+   "seconds": 4.378292200010037
+  },
+  {
+   "seed": "GQ166418426_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 20.0,
+   "search_loss": 20.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 12,
+   "searched": 1,
+   "overrides": 0,
+   "rollouts": 12,
+   "dedup_skipped": 2,
+   "fast_rollouts": 12,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 20.0,
+      "1": 31.387931034482758,
+      "2": 30.887931034482758
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 3.0773573000042234
+  },
+  {
+   "seed": "GQ166418426_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 29.0,
+   "search_loss": 18.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 14,
+   "searched": 2,
+   "overrides": 1,
+   "rollouts": 48,
+   "fast_rollouts": 48,
+   "dlog": [
+    {
+     "gap": 0.008549196881948313,
+     "turn_t": 10,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:0:0",
+      "play_card:4:0"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 16.20689655172414,
+     "paired_se": 0.5172413793103452,
+     "means": {
+      "0": 34.20689655172414,
+      "1": 18.0,
+      "2": 35.03448275862069
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.007057362439131624,
+     "turn_t": 15,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 1.5,
+     "paired_se": 1.5,
+     "means": {
+      "0": 19.5,
+      "1": 18.0,
+      "2": 18.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 3.8208644000114873
+  },
+  {
+   "seed": "GQ176076715_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 12.0,
+   "search_loss": 12.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 11,
+   "searched": 4,
+   "overrides": 0,
+   "rollouts": 128,
+   "fast_rollouts": 128,
+   "dlog": [
+    {
+     "gap": 0.035264282212713126,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:3:0",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 14.375,
+      "1": 14.375,
+      "2": 19.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 10,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 12.0,
+      "1": 11.625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    },
+    {
+     "gap": 0.012130051149897307,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:1:None",
+      "play_card:0:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 9.75,
+      "1": 9.9375,
+      "2": 9.9375
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.02227542857142855,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:0:None",
+      "play_card:3:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.75,
+     "paired_se": 0.75,
+     "means": {
+      "0": 9.75,
+      "1": 9.9375,
+      "2": 9.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "dedup_skipped": 1,
+   "seconds": 4.240410400001565
+  },
+  {
+   "seed": "GQ176076715_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 25.0,
+   "search_loss": 25.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 9,
+   "searched": 2,
+   "overrides": 0,
+   "rollouts": 72,
+   "fast_rollouts": 72,
+   "dlog": [
+    {
+     "gap": 0.015564342663625703,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:3:None",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 25.0,
+      "1": 25.0,
+      "2": 25.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.032979485843296984,
+     "turn_t": 10,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 25.0,
+      "1": 25.0,
+      "2": 30.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 3.4847848000063095
+  },
+  {
+   "seed": "GQ973024901_2_16",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 28.0,
+   "search_loss": 19.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 21,
+   "searched": 8,
+   "overrides": 1,
+   "rollouts": 264,
+   "dedup_skipped": 3,
+   "fast_rollouts": 264,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "play_card:1:None"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 5.25,
+     "paired_se": 0.25,
+     "means": {
+      "0": 38.25,
+      "1": 38.25,
+      "2": 33.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "play_card:3:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 31.25,
+      "1": 31.25,
+      "2": 33.25
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:3:None",
+      "play_card:0:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 21.5,
+      "1": 21.5,
+      "2": 33.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:3:None",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 21.5,
+      "1": 21.5,
+      "2": 23.25
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.024409337037842045,
+     "turn_t": 18,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:1:0",
+      "play_card:0:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 19.0,
+      "1": 21.5,
+      "2": 22.125
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.033852365234962586,
+     "turn_t": 19,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 19.0,
+      "1": 19.0,
+      "2": 19.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.007766342454310404,
+     "turn_t": 25,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:4:0",
+      "play_card:2:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 19.0,
+      "1": 19.0,
+      "2": 19.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.03605256332285377,
+     "turn_t": 27,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:3:0",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 19.0,
+      "1": 19.0,
+      "2": 19.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 7.7531921999761835
+  },
+  {
+   "seed": "GQ973024901_2_16",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 2.0,
+   "search_loss": 2.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 12,
+   "searched": 2,
+   "overrides": 0,
+   "rollouts": 72,
+   "dedup_skipped": 1,
+   "fast_rollouts": 72,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:3:None",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 15.75,
+      "1": 23.6875,
+      "2": 25.375
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 16.0625,
+      "1": 16.0625,
+      "2": 33.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 3.9439525000052527
+  },
+  {
+   "seed": "GQ041805760_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 49.93103448275862,
+   "search_loss": 49.93103448275862,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 3,
+   "searched": 0,
+   "overrides": 0,
+   "rollouts": 0,
+   "seconds": 2.4409693999914452
+  },
+  {
+   "seed": "GQ041805760_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 49.93103448275862,
+   "search_loss": 49.93103448275862,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 3,
+   "searched": 0,
+   "overrides": 0,
+   "rollouts": 0,
+   "seconds": 2.443915300013032
+  },
+  {
+   "seed": "GQ751914036_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 30.48275862068966,
+   "search_loss": 28.82758620689655,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 12,
+   "searched": 3,
+   "overrides": 1,
+   "rollouts": 108,
+   "fast_rollouts": 108,
+   "dlog": [
+    {
+     "gap": 0.015545394471577165,
+     "turn_t": 1,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 56.29310344827586,
+      "1": 56.29310344827586,
+      "2": 76.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "end_turn:None:None",
+      "play_card:1:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 26.655172413793103,
+      "1": 28.387931034482758,
+      "2": 28.155172413793103
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 0.20689655172413834,
+     "paired_se": 0.1413372519442706,
+     "means": {
+      "0": 30.48275862068966,
+      "1": 30.27586206896552,
+      "2": 76.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "dedup_skipped": 1,
+   "seconds": 4.298800099990331
+  },
+  {
+   "seed": "GQ751914036_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 57.79310344827586,
+   "search_loss": 57.79310344827586,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 6,
+   "searched": 3,
+   "overrides": 0,
+   "rollouts": 84,
+   "fast_rollouts": 84,
+   "dlog": [
+    {
+     "gap": 0.015545394471577165,
+     "turn_t": 1,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 52.28448275862069,
+      "1": 52.28448275862069,
+      "2": 76.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0045795279700614954,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:None",
+      "play_card:3:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 57.79310344827586,
+      "1": 57.79310344827586,
+      "2": 57.79310344827586
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.02273040989632997,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:2:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 57.79310344827586,
+      "1": 61.51724137931034,
+      "2": 76.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 4.197884399996838
+  },
+  {
+   "seed": "GQ335839809_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 38.48275862068965,
+   "search_loss": 33.93103448275862,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 7,
+   "searched": 2,
+   "overrides": 1,
+   "rollouts": 48,
+   "fast_rollouts": 48,
+   "dlog": [
+    {
+     "gap": 0.022350076906154266,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:3:0",
+      "play_card:2:0"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 3.827586206896548,
+     "paired_se": 0.5942651013660057,
+     "means": {
+      "0": 38.79310344827586,
+      "1": 38.79310344827586,
+      "2": 34.96551724137932
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.022171941825186132,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 33.93103448275862,
+      "1": 33.93103448275862,
+      "2": 72.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 4.111671699996805
+  },
+  {
+   "seed": "GQ335839809_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 26.48275862068966,
+   "search_loss": 20.689655172413794,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 13,
+   "searched": 5,
+   "overrides": 1,
+   "rollouts": 140,
+   "fast_rollouts": 140,
+   "dlog": [
+    {
+     "gap": 0.022350076906154266,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:3:0",
+      "play_card:2:0"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 4.344827586206895,
+     "paired_se": 0.6861982324873236,
+     "means": {
+      "0": 36.206896551724135,
+      "1": 36.206896551724135,
+      "2": 31.86206896551724
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 15.66594827586207,
+      "1": 15.66594827586207,
+      "2": 72.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 12.65948275862069,
+      "1": 12.65948275862069,
+      "2": 72.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 13,
+     "n_cands": 2,
+     "cands": [
+      "play_card:2:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 15.206896551724139,
+      "1": 16.396551724137932
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 16,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 20.689655172413794,
+      "1": 20.689655172413794,
+      "2": 72.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "dedup_skipped": 3,
+   "seconds": 4.933020500000566
+  },
+  {
+   "seed": "GQ276143188_2_12",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 48.241379310344826,
+   "search_loss": 48.241379310344826,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 16,
+   "searched": 7,
+   "overrides": 0,
+   "rollouts": 236,
+   "dedup_skipped": 2,
+   "fast_rollouts": 236,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 33.27155172413793,
+      "1": 33.27155172413793,
+      "2": 40.25
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:4:0",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 29.5,
+      "1": 30.0625,
+      "2": 30.478448275862068
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.027201386888448958,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:0",
+      "play_card:1:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 30.0625,
+      "1": 30.478448275862068,
+      "2": 34.19827586206897
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0016623226980266384,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:3:0",
+      "play_card:2:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 19.0,
+      "1": 21.625,
+      "2": 20.5
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 17,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:3:0",
+      "play_card:0:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 20.5,
+      "1": 19.375,
+      "2": 18.25
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 20,
+     "n_cands": 2,
+     "cands": [
+      "play_card:2:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 16.0,
+      "1": 16.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    },
+    {
+     "gap": 0.02208463827233282,
+     "turn_t": 22,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:4:0",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 34.0,
+      "1": 34.0,
+      "2": 34.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 6.867396600020584
+  },
+  {
+   "seed": "GQ276143188_2_12",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 26.0,
+   "search_loss": 11.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 11,
+   "searched": 3,
+   "overrides": 1,
+   "rollouts": 92,
+   "dedup_skipped": 1,
+   "fast_rollouts": 92,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 41.22844827586207,
+      "1": 41.22844827586207,
+      "2": 40.35344827586207
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 10,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 12.5,
+      "1": 15.6875
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    },
+    {
+     "gap": 0.021709021988597397,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:None",
+      "play_card:2:0"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 11.25,
+     "paired_se": 3.75,
+     "means": {
+      "0": 23.75,
+      "1": 19.625,
+      "2": 12.125
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 5.295154299994465
+  },
+  {
+   "seed": "GQ140632080_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 55.0,
+   "search_loss": 55.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 11,
+   "searched": 1,
+   "overrides": 0,
+   "rollouts": 36,
+   "fast_rollouts": 36,
+   "dlog": [
+    {
+     "gap": 0.011626374832716684,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 55.0625,
+      "1": 55.0625,
+      "2": 57.5
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 3.5009310000168625
+  },
+  {
+   "seed": "GQ140632080_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 27.0,
+   "search_loss": 27.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 14,
+   "searched": 3,
+   "overrides": 0,
+   "rollouts": 108,
+   "fast_rollouts": 108,
+   "dlog": [
+    {
+     "gap": 0.011900482059671853,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:0",
+      "play_card:1:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 46.25,
+      "1": 40.4375,
+      "2": 40.4375
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 61.25,
+      "1": 54.3125,
+      "2": 54.3125
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.011468493240441953,
+     "turn_t": 18,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:4:None",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 27.0,
+      "1": 27.0,
+      "2": 27.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 5.254180000018096
+  },
+  {
+   "seed": "GQ848443603_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 34.0,
+   "search_loss": 18.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 9,
+   "searched": 4,
+   "overrides": 1,
+   "rollouts": 144,
+   "fast_rollouts": 144,
+   "dlog": [
+    {
+     "gap": 0.030850250188826017,
+     "turn_t": 1,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:None",
+      "play_card:4:0"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 19.07758620689655,
+     "paired_se": 3.0775862068965516,
+     "means": {
+      "0": 36.577586206896555,
+      "1": 20.625,
+      "2": 20.625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.023147253504350016,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 20.625,
+      "1": 23.0,
+      "2": 33.26724137931035
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.029809275165736615,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:3:0",
+      "play_card:2:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 24.5625,
+      "1": 24.5625,
+      "2": 36.0948275862069
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:2:0",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 18.0,
+      "1": 18.0,
+      "2": 18.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 5.077902999997605
+  },
+  {
+   "seed": "GQ848443603_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 32.0,
+   "search_loss": 16.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 9,
+   "searched": 4,
+   "overrides": 1,
+   "rollouts": 144,
+   "fast_rollouts": 144,
+   "dlog": [
+    {
+     "gap": 0.030850250188826017,
+     "turn_t": 1,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:None",
+      "play_card:4:0"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 19.17241379310345,
+     "paired_se": 4.436029654580085,
+     "means": {
+      "0": 37.422413793103445,
+      "1": 22.875,
+      "2": 22.875
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.023147253504350016,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.3125,
+     "paired_se": 2.1010290137612726,
+     "means": {
+      "0": 22.875,
+      "1": 22.5625,
+      "2": 30.25
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:0",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 17.4375,
+      "1": 17.4375,
+      "2": 33.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.019872850110491034,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:0",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 17.4375,
+      "1": 17.4375,
+      "2": 33.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "dedup_skipped": 1,
+   "seconds": 4.863963900017552
+  },
+  {
+   "seed": "GQ869569087_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 7.0,
+   "search_loss": 4.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 13,
+   "searched": 4,
+   "overrides": 1,
+   "rollouts": 120,
+   "fast_rollouts": 120,
+   "dlog": [
+    {
+     "gap": 0.014488474832950666,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:None",
+      "play_card:4:None"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 3.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 7.0,
+      "1": 7.0,
+      "2": 4.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.014488474832950666,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:None",
+      "play_card:1:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 4.0,
+      "1": 5.0,
+      "2": 6.5625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:4:0",
+      "play_card:2:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 4.0,
+      "1": 4.0,
+      "2": 4.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 17,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "play_card:4:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 4.0,
+      "1": 4.0,
+      "2": 4.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 4.847617299994454
+  },
+  {
+   "seed": "GQ869569087_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 6.0,
+   "search_loss": 6.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 11,
+   "searched": 4,
+   "overrides": 0,
+   "rollouts": 144,
+   "dedup_skipped": 2,
+   "fast_rollouts": 144,
+   "dlog": [
+    {
+     "gap": 0.014488474832950666,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:None",
+      "play_card:2:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.25,
+     "paired_se": 0.25,
+     "means": {
+      "0": 5.75,
+      "1": 6.25,
+      "2": 6.625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:3:None",
+      "play_card:1:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 4.875,
+      "1": 5.875,
+      "2": 19.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.004952638193680414,
+     "turn_t": 10,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:4:0",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 6.0,
+      "1": 6.0,
+      "2": 6.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.004952638193680414,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "play_card:2:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 6.0,
+      "1": 6.0,
+      "2": 6.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 5.765263000008417
+  },
+  {
+   "seed": "GQ459516869_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 53.724137931034484,
+   "search_loss": 55.793103448275865,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 11,
+   "searched": 4,
+   "overrides": 1,
+   "rollouts": 112,
+   "fast_rollouts": 112,
+   "dlog": [
+    {
+     "gap": 0.002544271738969428,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:0",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 4.269396551724139,
+     "paired_se": 3.2287710560217375,
+     "means": {
+      "0": 43.741379310344826,
+      "1": 39.47198275862069,
+      "2": 42.69827586206897
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 5,
+     "n_cands": 2,
+     "cands": [
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 43.5,
+      "1": 42.48922413793103
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 9,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 49.44827586206897,
+      "1": 46.793103448275865
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    },
+    {
+     "gap": 0.032064096579201014,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 49.0,
+      "1": 45.875,
+      "2": 43.75
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 5.208127699996112
+  },
+  {
+   "seed": "GQ459516869_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 48.0,
+   "search_loss": 48.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 13,
+   "searched": 4,
+   "overrides": 0,
+   "rollouts": 112,
+   "fast_rollouts": 112,
+   "dlog": [
+    {
+     "gap": 0.002544271738969428,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:0",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 2.905172413793103,
+     "paired_se": 3.627753782021687,
+     "means": {
+      "0": 46.810344827586206,
+      "1": 42.859913793103445,
+      "2": 45.577586206896555
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 5,
+     "n_cands": 2,
+     "cands": [
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 47.11206896551724,
+      "1": 38.49353448275862
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:1:None",
+      "play_card:2:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 42.0,
+      "1": 40.8125,
+      "2": 40.8125
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 12,
+     "n_cands": 2,
+     "cands": [
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 42.0,
+      "1": 40.8125
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    }
+   ],
+   "seconds": 5.476536300004227
+  },
+  {
+   "seed": "GQ682675562_2_12",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 8.0,
+   "search_loss": 8.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 12,
+   "searched": 4,
+   "overrides": 0,
+   "rollouts": 144,
+   "dedup_skipped": 1,
+   "fast_rollouts": 144,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:5:None",
+      "play_card:2:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 21.6875,
+      "1": 21.6875,
+      "2": 20.25
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.028618398757830375,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:None",
+      "play_card:2:None",
+      "play_card:1:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 7.25,
+     "paired_se": 7.25,
+     "means": {
+      "0": 26.75,
+      "1": 27.4375,
+      "2": 25.625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.012776480993736072,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:1:None",
+      "play_card:4:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 7.25,
+     "paired_se": 7.25,
+     "means": {
+      "0": 26.75,
+      "1": 25.625,
+      "2": 27.4375
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0176383430406512,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:2:0",
+      "play_card:0:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 9.625,
+      "1": 14.8125,
+      "2": 22.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 6.119480099994689
+  },
+  {
+   "seed": "GQ682675562_2_12",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 17.0,
+   "search_loss": 17.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 14,
+   "searched": 10,
+   "overrides": 0,
+   "rollouts": 336,
+   "dedup_skipped": 1,
+   "fast_rollouts": 336,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:5:None",
+      "play_card:2:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 21.5,
+      "1": 21.5,
+      "2": 26.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.028618398757830375,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:None",
+      "play_card:2:None",
+      "play_card:1:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 7.0,
+     "paired_se": 7.0,
+     "means": {
+      "0": 21.75,
+      "1": 25.75,
+      "2": 24.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.012776480993736072,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:1:None",
+      "play_card:4:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.25,
+     "paired_se": 6.342646661029343,
+     "means": {
+      "0": 21.75,
+      "1": 24.0,
+      "2": 23.75
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.001642233473093922,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:None",
+      "play_card:3:0",
+      "play_card:2:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 30.9375,
+      "1": 38.5,
+      "2": 32.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.008075730280525915,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:0",
+      "play_card:3:0",
+      "play_card:2:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 28.75,
+      "1": 28.75,
+      "2": 36.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.022275428571427978,
+     "turn_t": 15,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:None",
+      "play_card:5:None",
+      "play_card:1:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 22.6875,
+      "1": 22.6875,
+      "2": 24.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.024082460102279008,
+     "turn_t": 16,
+     "n_cands": 3,
+     "cands": [
+      "play_card:5:0",
+      "play_card:4:None",
+      "play_card:1:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 23.1875,
+      "1": 23.1875,
+      "2": 29.5
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.011359205276692461,
+     "turn_t": 17,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:None",
+      "play_card:1:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 17.0,
+      "1": 25.0,
+      "2": 25.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.020341114198202042,
+     "turn_t": 19,
+     "n_cands": 3,
+     "cands": [
+      "play_card:6:0",
+      "play_card:3:0",
+      "play_card:2:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 17.0,
+      "1": 17.0,
+      "2": 17.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.03266177072847043,
+     "turn_t": 20,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:2:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 17.0,
+      "1": 17.0,
+      "2": 17.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 8.550534899986815
+  },
+  {
+   "seed": "GQ855688569_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 42.0,
+   "search_loss": 42.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 19,
+   "searched": 2,
+   "overrides": 0,
+   "rollouts": 72,
+   "dedup_skipped": 1,
+   "fast_rollouts": 72,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 52.11422413793103,
+      "1": 52.22198275862069,
+      "2": 64.75862068965517
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.015435142857142838,
+     "turn_t": 25,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:1:0",
+      "play_card:4:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 42.0,
+      "1": 42.0,
+      "2": 46.87068965517241
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 5.1594460000051185
+  },
+  {
+   "seed": "GQ855688569_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 57.51724137931035,
+   "search_loss": 48.827586206896555,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 19,
+   "searched": 4,
+   "overrides": 2,
+   "rollouts": 96,
+   "dedup_skipped": 2,
+   "fast_rollouts": 96,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 51.7176724137931,
+      "1": 52.62931034482759,
+      "2": 54.991379310344826
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 55.03448275862069,
+      "1": 54.83189655172414,
+      "2": 54.83189655172414
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.007536383827968507,
+     "turn_t": 15,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:3:0",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 1.0344827586206904,
+     "paired_se": 0.6206896551724128,
+     "means": {
+      "0": 57.310344827586206,
+      "1": 56.275862068965516,
+      "2": 57.10344827586207
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 21,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:2:None",
+      "end_turn:None:None"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 9.93103448275862,
+     "paired_se": 0.0,
+     "means": {
+      "0": 58.758620689655174,
+      "1": 55.44827586206897,
+      "2": 48.827586206896555
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 5.85295609998866
+  },
+  {
+   "seed": "GQ888583584_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 38.69014084507042,
+   "search_loss": 34.04225352112676,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 7,
+   "searched": 3,
+   "overrides": 1,
+   "rollouts": 108,
+   "dedup_skipped": 1,
+   "fast_rollouts": 108,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:0",
+      "play_card:3:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 12.654049295774648,
+      "1": 12.654049295774648,
+      "2": 17.880281690140844
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.010041367017091065,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:5:0",
+      "play_card:2:0"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 2.5950704225352106,
+     "paired_se": 1.1781050301274099,
+     "means": {
+      "0": 23.934859154929576,
+      "1": 21.339788732394364,
+      "2": 30.661971830985912
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.02601342857142543,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:1:None",
+      "play_card:3:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 34.04225352112676,
+      "1": 34.04225352112676,
+      "2": 38.69014084507042
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 5.326889999996638
+  },
+  {
+   "seed": "GQ888583584_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 20.52112676056338,
+   "search_loss": 20.52112676056338,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 13,
+   "searched": 4,
+   "overrides": 0,
+   "rollouts": 144,
+   "dedup_skipped": 2,
+   "fast_rollouts": 144,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:5:None",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 25.380281690140844,
+      "1": 19.137323943661972,
+      "2": 19.137323943661972
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.021050903381890862,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 17.72799295774648,
+      "1": 17.72799295774648,
+      "2": 30.661971830985916
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:3:None",
+      "play_card:4:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 16.031690140845072,
+      "1": 17.246478873239436,
+      "2": 17.08274647887324
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.005892369543250453,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 13.549295774647886,
+      "1": 13.549295774647886,
+      "2": 22.422535211267604
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 6.340978399995947
+  },
+  {
+   "seed": "GQ150899705_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 24.0,
+   "search_loss": 24.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 12,
+   "searched": 4,
+   "overrides": 0,
+   "rollouts": 128,
+   "fast_rollouts": 128,
+   "dlog": [
+    {
+     "gap": 0.006895789842835549,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:1:0",
+      "play_card:4:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 23.8125,
+      "1": 25.75,
+      "2": 25.0625
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 11,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 25.5625,
+      "1": 29.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4
+     }
+    },
+    {
+     "gap": 0.014602749883750528,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:0",
+      "play_card:3:0",
+      "play_card:0:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 25.0,
+      "1": 28.0,
+      "2": 27.875
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0315246675846745,
+     "turn_t": 15,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:3:0",
+      "play_card:4:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 24.0,
+      "1": 24.0,
+      "2": 24.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "dedup_skipped": 1,
+   "seconds": 5.6771717999945395
+  },
+  {
+   "seed": "GQ150899705_2_7",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 23.0,
+   "search_loss": 23.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 12,
+   "searched": 3,
+   "overrides": 0,
+   "rollouts": 108,
+   "fast_rollouts": 108,
+   "dlog": [
+    {
+     "gap": 0.006895789842835549,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:1:0",
+      "play_card:4:0"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 8.888194417315589,
+     "means": {
+      "0": 28.75,
+      "1": 24.9375,
+      "2": 24.3125
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.02367630754826828,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:0:None",
+      "play_card:2:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 23.0,
+      "1": 23.0,
+      "2": 23.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 17,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 27.0,
+      "1": 24.0,
+      "2": 24.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 4.986766699992586
+  },
+  {
+   "seed": "GQ856487251_2_12",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 34.0,
+   "search_loss": 34.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 10,
+   "searched": 5,
+   "overrides": 0,
+   "rollouts": 180,
+   "fast_rollouts": 180,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 32.9375,
+      "1": 32.9375,
+      "2": 32.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.016656032959883556,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:0",
+      "play_card:1:None",
+      "play_card:2:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 34.0,
+      "1": 34.0,
+      "2": 34.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.020024760994372417,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 34.0,
+      "1": 34.0,
+      "2": 39.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.010928103840403436,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:2:0",
+      "play_card:3:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 34.0,
+      "1": 34.0,
+      "2": 34.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:4:0",
+      "play_card:3:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 34.0,
+      "1": 34.0,
+      "2": 34.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 5.2604376999952365
+  },
+  {
+   "seed": "GQ856487251_2_12",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 29.0,
+   "search_loss": 29.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 10,
+   "searched": 3,
+   "overrides": 0,
+   "rollouts": 108,
+   "fast_rollouts": 108,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 2.5,
+     "paired_se": 3.227486121839514,
+     "means": {
+      "0": 32.75,
+      "1": 33.875,
+      "2": 32.5625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.016656032959882543,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 29.0,
+      "1": 29.0,
+      "2": 34.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.010508882949781664,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:4:0",
+      "play_card:2:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 29.0,
+      "1": 29.0,
+      "2": 29.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 4.279903899994679
+  },
+  {
+   "seed": "GQ681690911_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 62.0,
+   "search_loss": 62.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 19,
+   "searched": 5,
+   "overrides": 0,
+   "rollouts": 164,
+   "fast_rollouts": 164,
+   "dlog": [
+    {
+     "gap": 0.03439061756329969,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 48.9375,
+      "1": 48.9375,
+      "2": 53.25
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.03428321997836343,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:1:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 51.875,
+      "1": 51.875,
+      "2": 69.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 17,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 62.0,
+      "1": 62.0,
+      "2": 132.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 22,
+     "n_cands": 2,
+     "cands": [
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 62.0,
+      "1": 62.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 24,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:3:0",
+      "play_card:0:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 62.0,
+      "1": 62.0,
+      "2": 62.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "dedup_skipped": 1,
+   "seconds": 5.9094137999927625
+  },
+  {
+   "seed": "GQ681690911_2_13",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 66.0,
+   "search_loss": 66.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 18,
+   "searched": 8,
+   "overrides": 0,
+   "rollouts": 272,
+   "fast_rollouts": 272,
+   "dlog": [
+    {
+     "gap": 0.03439061756329969,
+     "turn_t": 2,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 54.91176470588235,
+      "1": 51.02389705882353,
+      "2": 52.25
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:0:0",
+      "play_card:2:0"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 4.25,
+     "paired_se": 5.281650625830275,
+     "means": {
+      "0": 41.75,
+      "1": 51.63235294117647,
+      "2": 46.498161764705884
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.022275428571428484,
+     "turn_t": 10,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 57.0625,
+      "1": 59.375,
+      "2": 62.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.003697854257896641,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:3:0",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 53.0,
+      "1": 58.3125,
+      "2": 58.3125
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 18,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:4:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 66.0,
+      "1": 66.0,
+      "2": 66.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 19,
+     "n_cands": 2,
+     "cands": [
+      "play_card:3:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 66.0,
+      "1": 66.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    },
+    {
+     "gap": 0.007805921725617385,
+     "turn_t": 21,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:None",
+      "play_card:0:0",
+      "play_card:3:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 66.0,
+      "1": 66.0,
+      "2": 66.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 22,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:3:0",
+      "play_card:2:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 66.0,
+      "1": 66.0,
+      "2": 66.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "dedup_skipped": 12,
+   "seconds": 7.608151899999939
+  },
+  {
+   "seed": "GQ490038983_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 31.0,
+   "search_loss": 27.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 13,
+   "searched": 4,
+   "overrides": 2,
+   "rollouts": 120,
+   "fast_rollouts": 120,
+   "dlog": [
+    {
+     "gap": 0.020061500070279896,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:0",
+      "play_card:3:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 28.5,
+      "1": 30.25,
+      "2": 30.25
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 4.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 38.0,
+      "1": 34.0,
+      "2": 38.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 10,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:7:0",
+      "play_card:1:0"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 10.0,
+     "paired_se": 5.787918451395113,
+     "means": {
+      "0": 38.25,
+      "1": 36.6875,
+      "2": 30.6875
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.03203181105121341,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:6:0",
+      "play_card:1:0",
+      "play_card:2:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 30.6875,
+      "1": 30.6875,
+      "2": 41.5
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "dedup_skipped": 3,
+   "seconds": 6.012600699992618
+  },
+  {
+   "seed": "GQ490038983_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 46.0,
+   "search_loss": 46.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 15,
+   "searched": 5,
+   "overrides": 0,
+   "rollouts": 180,
+   "fast_rollouts": 180,
+   "dlog": [
+    {
+     "gap": 0.020061500070279896,
+     "turn_t": 3,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:0",
+      "play_card:3:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 27.0,
+      "1": 33.5,
+      "2": 33.5
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.018004857939022907,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:4:0",
+      "play_card:3:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 31.0,
+      "1": 29.875,
+      "2": 29.875
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.016015905525606704,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:4:0",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 22.25,
+      "1": 20.125,
+      "2": 25.4375
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.00800795276280348,
+     "turn_t": 15,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:0",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 19.25,
+      "1": 20.125,
+      "2": 22.5
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 16,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 18.8125,
+      "1": 26.25,
+      "2": 25.8125
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    }
+   ],
+   "dedup_skipped": 2,
+   "seconds": 6.326268100005109
+  },
+  {
+   "seed": "GQ238217652_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 9.0,
+   "search_loss": 28.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 13,
+   "searched": 8,
+   "overrides": 1,
+   "rollouts": 288,
+   "dedup_skipped": 4,
+   "fast_rollouts": 288,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 15.8125,
+      "1": 18.3125,
+      "2": 24.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.02751269072528828,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:1:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 15.8125,
+      "1": 18.3125,
+      "2": 19.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 10,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:3:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 4.9375,
+     "paired_se": 1.5369578990113337,
+     "means": {
+      "0": 13.5,
+      "1": 8.5625,
+      "2": 17.5
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.025504775247615945,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:4:0",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 16.5,
+      "1": 13.625,
+      "2": 13.625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.017172734606348477,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:0:0",
+      "play_card:2:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 16.5,
+      "1": 13.625,
+      "2": 13.625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 14,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 5.0,
+      "1": 5.0,
+      "2": 5.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.012850508236841815,
+     "turn_t": 16,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:3:0",
+      "play_card:4:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 28.0,
+      "1": 28.0,
+      "2": 28.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.016745233517185504,
+     "turn_t": 17,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:3:0",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 28.0,
+      "1": 28.0,
+      "2": 28.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 7.213343800016446
+  },
+  {
+   "seed": "GQ238217652_2_11",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 39.0,
+   "search_loss": 39.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 14,
+   "searched": 7,
+   "overrides": 0,
+   "rollouts": 188,
+   "dedup_skipped": 4,
+   "fast_rollouts": 188,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 19.75,
+      "1": 24.75,
+      "2": 29.75
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.02751269072528828,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:1:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 19.75,
+      "1": 24.75,
+      "2": 24.75
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0019754814295802297,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:3:0",
+      "play_card:0:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 18.1875,
+      "1": 18.1875,
+      "2": 15.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 19.75,
+      "1": 19.75,
+      "2": 39.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 14,
+     "n_cands": 2,
+     "cands": [
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 14.5,
+      "1": 17.3125
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    },
+    {
+     "gap": 0.016589546699783853,
+     "turn_t": 16,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:1:0",
+      "play_card:2:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 27.0,
+      "1": 27.0,
+      "2": 27.0
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.022118703291083768,
+     "turn_t": 17,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:2:None",
+      "play_card:3:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 27.0,
+      "1": 27.0,
+      "2": 38.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 6.63308890000917
+  },
+  {
+   "seed": "GQ386361952_2_10",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 67.72413793103448,
+   "search_loss": 67.72413793103448,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 16,
+   "searched": 7,
+   "overrides": 0,
+   "rollouts": 220,
+   "dedup_skipped": 2,
+   "fast_rollouts": 220,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 4,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:4:0",
+      "play_card:5:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 64.79525862068965,
+      "1": 64.92672413793103,
+      "2": 60.87068965517241
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.024607576760493948,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:4:0",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 63.57974137931035,
+      "1": 63.57974137931035,
+      "2": 71.0344827586207
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 12,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 65.24137931034483,
+      "1": 75.17241379310344
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4
+     }
+    },
+    {
+     "gap": 0.013670721830054942,
+     "turn_t": 15,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:2:0",
+      "play_card:0:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 65.24137931034483,
+      "1": 65.24137931034483,
+      "2": 65.24137931034483
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0352735487955493,
+     "turn_t": 16,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:0:None",
+      "play_card:1:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 65.24137931034483,
+      "1": 65.24137931034483,
+      "2": 66.25
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.022275428571428484,
+     "turn_t": 17,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 2,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 65.24137931034483,
+      "1": 66.25,
+      "2": 65.24137931034483
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 18,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 65.24137931034483,
+      "1": 65.24137931034483
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    }
+   ],
+   "seconds": 7.701755899994168
+  },
+  {
+   "seed": "GQ386361952_2_10",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 58.206896551724135,
+   "search_loss": 58.206896551724135,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 16,
+   "searched": 6,
+   "overrides": 1,
+   "rollouts": 168,
+   "fast_rollouts": 168,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:5:0",
+      "play_card:2:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 53.35344827586207,
+      "1": 52.015086206896555,
+      "2": 52.015086206896555
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.031040989522630014,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:4:0",
+      "play_card:6:0"
+     ],
+     "best": 2,
+     "override": true,
+     "paired_gain": 2.17241379310345,
+     "paired_se": 0.8838624564121593,
+     "means": {
+      "0": 61.10344827586207,
+      "1": 61.10344827586207,
+      "2": 58.93103448275862
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.031040989522630014,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:None",
+      "play_card:4:0",
+      "play_card:1:0"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 57.327586206896555,
+      "1": 57.327586206896555,
+      "2": 59.3448275862069
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.01918299245565918,
+     "turn_t": 16,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:0",
+      "play_card:1:0",
+      "play_card:0:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 49.0,
+      "1": 49.0,
+      "2": 54.043103448275865
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.03527354879554905,
+     "turn_t": 17,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:0:None",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 49.0,
+      "1": 54.043103448275865,
+      "2": 61.93103448275862
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.03245041878041529,
+     "turn_t": 20,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 52.36206896551724,
+      "1": 52.36206896551724,
+      "2": 59.03448275862069
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 6.830120300000999
+  },
+  {
+   "seed": "GQ917442108_2_10",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 63.724137931034484,
+   "search_loss": 63.724137931034484,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 12,
+   "searched": 0,
+   "overrides": 0,
+   "rollouts": 0,
+   "seconds": 3.5121752999839373
+  },
+  {
+   "seed": "GQ917442108_2_10",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 72.82758620689656,
+   "search_loss": 61.241379310344826,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 17,
+   "searched": 6,
+   "overrides": 3,
+   "rollouts": 128,
+   "fast_rollouts": 128,
+   "dlog": [
+    {
+     "gap": 0.021543705895352008,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:0:None",
+      "play_card:3:None"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 4.758620689655176,
+     "paired_se": 0.5473968229788815,
+     "means": {
+      "0": 67.55172413793103,
+      "1": 62.79310344827586,
+      "2": 69.20689655172414
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.03289855868547369,
+     "turn_t": 8,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:None",
+      "play_card:2:0",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 4.965517241379313,
+     "paired_se": 2.0511601988091347e-15,
+     "means": {
+      "0": 66.72413793103449,
+      "1": 61.758620689655174,
+      "2": 63.827586206896555
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 9,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:3:0",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": true,
+     "paired_gain": 3.724137931034482,
+     "paired_se": 1.7763568394002505e-15,
+     "means": {
+      "0": 61.758620689655174,
+      "1": 58.03448275862069,
+      "2": 73.03448275862068
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 4,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.019669744956819914,
+     "turn_t": 13,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:2:None",
+      "play_card:0:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 55.86206896551724,
+      "1": 56.224137931034484,
+      "2": 56.224137931034484
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.030815774333488224,
+     "turn_t": 17,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:2:0",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 53.793103448275865,
+      "1": 53.793103448275865,
+      "2": 53.793103448275865
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 21,
+     "n_cands": 2,
+     "cands": [
+      "play_card:1:None",
+      "end_turn:None:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 53.793103448275865,
+      "1": 53.793103448275865
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16
+     }
+    }
+   ],
+   "seconds": 5.619942799996352
+  },
+  {
+   "seed": "GQ178958246_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "built": false
+  },
+  {
+   "seed": "GQ178958246_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "built": false
+  },
+  {
+   "seed": "GQ351760741_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 17.0,
+   "search_loss": 17.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 11,
+   "searched": 5,
+   "overrides": 0,
+   "rollouts": 164,
+   "dedup_skipped": 3,
+   "fast_rollouts": 164,
+   "dlog": [
+    {
+     "gap": 0.0,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:0:0",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 17.0,
+      "1": 17.625,
+      "2": 17.625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.008775160786874332,
+     "turn_t": 6,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:0:0",
+      "play_card:1:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 17.0,
+      "1": 17.625,
+      "2": 17.625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:1:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 17.625,
+      "1": 17.625,
+      "2": 19.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 8,
+     "n_cands": 2,
+     "cands": [
+      "play_card:0:0",
+      "end_turn:None:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 17.625,
+      "1": 19.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4
+     }
+    },
+    {
+     "gap": 0.0,
+     "turn_t": 11,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:None",
+      "play_card:2:None",
+      "play_card:1:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 18.9375,
+      "1": 18.9375,
+      "2": 24.75
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 16,
+      "2": 4
+     }
+    }
+   ],
+   "seconds": 4.138472899998305
+  },
+  {
+   "seed": "GQ351760741_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 23.0,
+   "search_loss": 23.0,
+   "base_died": false,
+   "search_died": false,
+   "decisions": 11,
+   "searched": 4,
+   "overrides": 0,
+   "rollouts": 144,
+   "fast_rollouts": 144,
+   "dlog": [
+    {
+     "gap": 0.02678280193485299,
+     "turn_t": 5,
+     "n_cands": 3,
+     "cands": [
+      "play_card:0:0",
+      "play_card:2:0",
+      "play_card:3:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 23.0,
+      "1": 23.875,
+      "2": 23.875
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.008775160786874332,
+     "turn_t": 7,
+     "n_cands": 3,
+     "cands": [
+      "play_card:2:None",
+      "play_card:1:0",
+      "play_card:0:0"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 23.0,
+      "1": 23.875,
+      "2": 23.875
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.010259036258337875,
+     "turn_t": 12,
+     "n_cands": 3,
+     "cands": [
+      "play_card:3:0",
+      "play_card:2:0",
+      "play_card:0:None"
+     ],
+     "best": 1,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 23.0,
+      "1": 23.0,
+      "2": 23.625
+     },
+     "n_rollouts": {
+      "0": 4,
+      "1": 16,
+      "2": 16
+     }
+    },
+    {
+     "gap": 0.007959478034315737,
+     "turn_t": 15,
+     "n_cands": 3,
+     "cands": [
+      "play_card:1:0",
+      "play_card:4:None",
+      "play_card:0:None"
+     ],
+     "best": 0,
+     "override": false,
+     "paired_gain": 0.0,
+     "paired_se": 0.0,
+     "means": {
+      "0": 23.0,
+      "1": 33.0,
+      "2": 23.0
+     },
+     "n_rollouts": {
+      "0": 16,
+      "1": 4,
+      "2": 16
+     }
+    }
+   ],
+   "seconds": 3.0691597999830265
+  },
+  {
+   "seed": "GQ473103170_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1000,
+   "built": true,
+   "base_loss": 67.44827586206895,
+   "search_loss": 67.44827586206895,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 6,
+   "searched": 0,
+   "overrides": 0,
+   "rollouts": 0,
+   "seconds": 2.3025802000192925
+  },
+  {
+   "seed": "GQ473103170_2_14",
+   "encounter": "ENTOMANCER_ELITE",
+   "shuffle": 1001,
+   "built": true,
+   "base_loss": 55.862068965517246,
+   "search_loss": 55.862068965517246,
+   "base_died": true,
+   "search_died": true,
+   "decisions": 6,
+   "searched": 0,
+   "overrides": 0,
+   "rollouts": 0,
+   "seconds": 2.0357705000205897
+  }
+ ]
+}

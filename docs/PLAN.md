@@ -542,3 +542,5 @@ Where runs die (Mac 512 seeds, 492 valid): Act 1 boss death 22.4% per visit, Act
 - Stop rule: any idea that misses its grade after two tries is closed (as the reranker was); at most 9 h per idea.
 
 **Transplant test grading rule (Dec 15 10:30Z):** `docs/specs/transplant_test.md` (arms HUM / OUR / STARTER, bootstrap over specs, thresholds: deck-limited if W_HUM >= 60% and gap to OUR >= 30 pts, play-limited if W_HUM <= 30%, mixed in between, harness-suspect rules). Gate 4b (route scorer, 3 arms, 512 seeds) was within noise and is not adopted.
+
+**Roadmap branch D-A decided (Dec 15 11:30Z, PLANNING_LOG entry 28):** transplant = mixed (HUM 50.9% with upgrades, OUR 2.3%, deck gap 48.6 vs play gap 47); both tracks, cheapest first; new standing metric: planner win rate vs Act 2 boss with the decks a macro policy produces; hypothesis that avoid_elites starves relics (humans 19.7 relics, 30.9 cards, 5.5 upgrades, HP 73% at boss entry vs ours 28 cards, HP 66%).

@@ -516,3 +516,5 @@ Time-boxes and stopping rule follow Cadence rules 7-11 (efficiency report, turni
 **v11 design notes (Dec 15):** `docs/specs/v11_design_notes.md` (AlphaDefect architecture, PPO settings, practice-from-saves weighting, BC-to-PPO transition with value warm-up and kickstarting KL, v12 search notes).
 
 **Dec 15 06:50Z (PLANNING_LOG entry 25):** reranker stopped (round 2 -0.22 HP, bar -0.3); planner stays combat player; v11 starts macro-first (Codex BC) with a selective rollout-search experiment at play; combat net distillation shelved pending the full evaluation. Mac pool cleared to join evaluations.
+
+**Rollout search spec (Dec 15):** `docs/specs/rollout_search.md` (trigger on planner gap, successive halving, 2 SE override, grade -0.5 HP on 700+ hard fights). Gate 4a arm 1 (T5, floor 40) came in at -0.125 vs avoid_elites (t -3.2): elite readiness thresholds so far do not beat avoiding elites; the human elites-at-all-HP finding is deck-driven, so a deck-aware readiness (matchup score) is the next arm if all arms miss.

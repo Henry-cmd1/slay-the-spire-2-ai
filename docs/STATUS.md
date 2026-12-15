@@ -317,3 +317,8 @@ GPU each loop cycle (v10 groundwork; target 85% top-1).
 | v7 (champion) | n/a | n/a | n/a | n/a | n/a | n/a | fill in from the log |
 | v8 | | | | | | | |
 | v9 | | | | | | | |
+| v10 combat imitation net v1/v2 (+ pile features, DAgger round 1) | about 6 h | about 3 h (collect 1 h, fits 10 min GPU, benches) | ROG 18 workers, 4060 for fits | planner 18.9 HP lost/fight -> net 24.9 (v1), 21.1 -> 23.2 (v2 held-out) | negative (does not reach planner parity: +2.0 HP, 175 vs 153 deaths) | n/a | parity gate failed twice; planner stays the combat player |
+| v10 residual reranker (rounds 1-2) | about 4 h code | about 5.5 h (labels 60 + 130 min, test-retest 44 min, fits 15 min, benches 4 x 25 min) | ROG 18 workers + 4060 | held-out HP lost vs planner: +2.2 (round 1, regularised refit +2.2), -0.22 (round 2, t -1.1) | about 0 | n/a | missed -0.3 HP grade twice; labels were noisy (retest corr 0.77 with 3 draws, single-draw round 1 was worse) |
+| v10 gate 4a elite readiness (8 arms, 512 seeds) | about 1 h | about 2.5 h (8 x 28 min) | ROG 18 workers | 2.24 -> best arm 2.226 (-0.016) | negative | n/a | monotone: fighting more elites lowers score; avoid_elites kept |
+| v10 gate 4b route scorer (3 of 7 arms, 512 seeds) | about 1 h | about 1.5 h | ROG 18 workers | 2.247 -> 2.273 (+0.026, t 0.64) | within noise | n/a | not adopted (needs t>2 or a gain in boss-entry HP and Act 2 deaths); sweep stopped to free the machine |
+| v10 runner stall fix | 2.5 h | n/a | 1 worker | runner errors 3.9% (Mac) -> 0.8% of games | n/a | n/a | 3 causes found; Seeker Strike second prompt still open |

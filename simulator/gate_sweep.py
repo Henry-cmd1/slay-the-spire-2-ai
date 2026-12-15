@@ -50,9 +50,11 @@ def main():
                              initargs=(train_v6.base_policy(), str(champion) if champion.exists() else None)) as ex:
         ra = list(ex.map(ab_test.play, seeds, [a] * len(seeds), chunksize=1))
         report["baseline_minutes"] = round((time.time() - t0) / 60, 1)
+        report["raw_a"] = [[sd, round(r[0], 3), r[1], r[2]] for sd, r in zip(seeds, ra)]
         for arm in arms:
             rb = list(ex.map(ab_test.play, seeds, [arm["p"]] * len(seeds), chunksize=1))
-            report["arms"][arm["name"]] = {"b": arm["p"], **summarize(ra, rb), "minutes": round((time.time() - t0) / 60, 1)}
+            report["arms"][arm["name"]] = {"b": arm["p"], **summarize(ra, rb), "minutes": round((time.time() - t0) / 60, 1),
+                                           "runs": len(seeds), "raw_b": [[sd, round(r[0], 3), r[1], r[2]] for sd, r in zip(seeds, rb)]}
             out.write_text(json.dumps(report, indent=1), encoding="utf-8")
             print(arm["name"], report["arms"][arm["name"]]["mean_diff"], report["arms"][arm["name"]]["t"], flush=True)
 

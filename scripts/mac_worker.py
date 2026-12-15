@@ -70,7 +70,7 @@ def build_stamp():
     stamp = REPO / ".headless" / "setup.sha256"
     return json.dumps({"sts2_dll_sha256": dll, "game_version": "0.111.1" if dll.startswith("0dba5816") else "unknown",
                        "runner_stamp": stamp.read_text().strip()[:12] if stamp.exists() else "unknown", "machine": HOST,
-                       "params_override_sha256_16": _h(REPO / "records/v6/params_override.json"), "champion_json_sha256_16": _h(REPO / "records/v5/champion.json")})
+                       "agent_v6_sha256_16": _h(REPO / "simulator/agent_v6.py"), "agent_v5_sha256_16": _h(REPO / "simulator/agent_v5.py"), "sandpit_floor_default": 5, "params_override_sha256_16": _h(REPO / "records/v6/params_override.json"), "champion_json_sha256_16": _h(REPO / "records/v5/champion.json")})
 
 
 def publish(tag):

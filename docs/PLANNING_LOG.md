@@ -820,3 +820,9 @@ Also check in logs: our upgrades per run by act, smith vs rest counts, and which
 - ROG: DAgger on cards closed by its stop rule (split-half corr 0.355, 0.52 at K=4, signal 29% of variance; champion's pick beats alternatives by +0.058 readiness, se 0.015). W arms vs E0 (2.256, Act 1 77.8%, OUR 13.5%): W1 2.178 (OUR 8.8%), W2 2.201, W3 2.164. Smithing more closed.
 - Decision and spec: docs/specs/v11_next.md. No macro PPO now; v11 = boss rollout search at scale, boss rules from logs (Kin Priest first), expert-iteration fight net for boss/elite states, one upgrade-supply arm; PPO/distillation reconsidered after Act 2 boss death < 70% and champion Act 2 clear > 6%.
 - Plan consequences: v11 student is no longer the macro student. docs/specs/v11_final.md is superseded in stages 1-2; the budget there for PPO moves to the boss line.
+
+## Entry 46 (Dec 15, 18:10Z): Kin Priest audit and B1
+
+- Kin Priest audit (58 fights): death by entry HP 0-39 100%, 40-59 67%, 60-79 11%. Kin Priest saves arrive at mean 44 HP vs 66 for the other Act 1 bosses. Play is sensible; entry HP is the issue (confounded: low entry HP also marks weak runs).
+- B1 (heal before the Act 1 boss below 95%), 512 paired: score 2.256 vs 2.256, Act 1 77.4% vs 77.8%, Act 2 clear 2.95% vs 2.56%, OUR 14.0% vs 13.5%. Neutral on every metric, closed. Resting at the last site does not fix low entry HP; the HP is lost earlier.
+- Next: B2 (avoid late Act 1 hallway fights at HP < 75%) after the scaled boss search (graded weight 60, K 4+12, override at 1 SE, 40 specs x 2 shuffles per boss). Grade the search on HP lost, enemy HP left, clears, paired, not on override count.

@@ -33,11 +33,11 @@ def load(limit=600_000, seed=0, folder=None):
     return rows[:limit]
 
 
-def fit(hidden=512, epochs=12, lr=5e-4, max_actions=48, log=print, v2=False):
+def fit(hidden=512, epochs=12, lr=5e-4, max_actions=48, log=print, v2=False, soft_targets=True):
     import torch
     rows = load(folder=DATA2 if v2 else None)
     enc = combat_v8.encode_state2 if v2 else combat_v8.encode_state
-    S, A, M, Y = [], [], [], []
+    S, A, M, Y, Q, W = [], [], [], [], [], []
     for r in rows:
         acts = r["a"][:max_actions]
         if r["c"] >= len(acts):
@@ -51,12 +51,20 @@ def fit(hidden=512, epochs=12, lr=5e-4, max_actions=48, log=print, v2=False):
         m[:len(acts)] = True
         M.append(m)
         Y.append(r["c"])
+        q = np.full(max_actions, -1e4, dtype=np.float32)
+        qs = [float(x) for x in r.get("q", [])[:len(acts)]]
+        q[:len(qs)] = qs
+        Q.append(q)
+        top = sorted(qs, reverse=True)
+        W.append(1.0 + min(3.0, top[0] - top[1]) if len(top) > 1 else 1.0)   # regret weight: gap best vs second
     S, A, M, Y = np.stack(S), np.stack(A), np.stack(M), np.asarray(Y)
+    Q, W = np.stack(Q), np.asarray(W, dtype=np.float32)
     n = len(Y)
     test = np.zeros(n, dtype=bool)
     test[: max(1000, n // 10)] = True
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     St, At, Mt, Yt = (torch.tensor(x, device=dev) for x in (S, A, M, Y))
+    Qt, Wt = torch.tensor(Q, device=dev), torch.tensor(W, device=dev)
     L = torch.nn.Linear
     net = torch.nn.ModuleDict({"s1": L(S.shape[1], hidden), "s2": L(hidden, hidden),
                                "a1": L(combat_v8.A_DIM, hidden), "q1": L(2 * hidden, hidden),
@@ -78,7 +86,10 @@ def fit(hidden=512, epochs=12, lr=5e-4, max_actions=48, log=print, v2=False):
         order = tr[torch.randperm(len(tr), device=dev)]
         for s in range(0, len(order), 1024):
             idx = order[s:s + 1024]
-            loss = torch.nn.functional.cross_entropy(logits(idx), Yt[idx])
+            lg = logits(idx)
+            hard = torch.nn.functional.cross_entropy(lg, Yt[idx], reduction="none")
+            soft = -(torch.softmax(Qt[idx].masked_fill(~Mt[idx], -1e9), 1) * torch.log_softmax(lg, 1)).sum(1) if soft_targets else 0
+            loss = ((hard + 0.5 * soft) * Wt[idx]).mean()
             opt.zero_grad()
             loss.backward()
             opt.step()

@@ -70,6 +70,14 @@ def collect():
     v6 = LOCAL / "v6"
     for name in ("champion.json", "model.json", "progress.json"):
         copy(v6 / name, LIVE / "v6" / name)
+    # Champion weights for the other workers (gzip; only rewritten when the file changes, so history stays small)
+    net = v6 / "champion_net.json"
+    if net.exists():
+        import gzip
+        target = LIVE / "v6" / "champion_net.json.gz"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with net.open("rb") as src, target.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as dst:
+            shutil.copyfileobj(src, dst)
     copy(v6 / "dashboard-training.log", LIVE / "v6" / "dashboard-training.log", tail_lines=400)
     for path in (v6 / "checkpoints").glob("*.json"):
         copy(path, LIVE / "v6" / "checkpoints" / path.name)

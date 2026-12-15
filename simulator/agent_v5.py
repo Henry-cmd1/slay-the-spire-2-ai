@@ -240,7 +240,7 @@ class Agent:
         return [round(float(v), 3) for v in self._pt.features(state)]
 
     def _combat(self, state, rng):
-        pl = self._observe_piles(state) if (PILES or self.p.get("bc_net", 0) >= 1.5) else None
+        pl = self._observe_piles(state) if (PILES or self.p.get("bc_net", 0) >= 1.5 or self.p.get("reranker", 0) >= 0.5) else None
         self._pl = pl
         potion = self.potion(state)
         if potion:
@@ -275,6 +275,8 @@ class Agent:
         scores = turn_planner.rank_turn(state, options, p)
         if p.get("q_net", 0) >= 0.5:
             scores = self.q_blend(state, options, scores)
+        if p.get("reranker", 0) >= 0.5:
+            scores = self.rerank(state, options, scores)
         choice = options[max(range(len(options)), key=scores.__getitem__)]
         if COMBAT_LOG:
             log_decision(state, options, scores, choice, getattr(self, '_pl', None))
@@ -282,6 +284,28 @@ class Agent:
             card = next(c for c in state["hand"] if c["index"] == choice["args"]["card_index"])
             self.purpose = "worst" if base_name(card) in DISCARDING else "best"
         return choice
+
+    def rerank(self, state, options, scores):
+        """v10 residual reranker: planner score plus a capped learned correction on the top candidates."""
+        import combat_v8
+        import reranker
+        net = reranker.load()
+        if net is None:
+            return scores
+        try:
+            idx = [i for i, o in enumerate(options) if o["action"] in ("play_card", "end_turn") and scores[i] is not None]
+            idx = sorted(idx, key=lambda i: -scores[i])[:reranker.K]
+            if len(idx) < 2:
+                return scores
+            cs = combat_v8.compact(state)
+            cs["pl"] = self._pl
+            delta = net.deltas(cs, [combat_v8.compact_action(options[i]) for i in idx], [scores[i] for i in idx])
+        except Exception:  # never break a game: fall back to the planner
+            return scores
+        out = list(scores)
+        for i, d in zip(idx, delta):
+            out[i] = scores[i] + d
+        return out
 
     def q_blend(self, state, options, scores):
         """v8: add the learned action value (HP until the fight ends) to the planner's score."""

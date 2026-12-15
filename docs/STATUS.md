@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-15 (setup and results flow rewritten by the cleanup thread; experiment log below is dated). Read this first when picking the work back up.
+Updated: 2026-12-16. **TRAINING IS PAUSED (Henry, 2026-12-16): read [RESUME.md](RESUME.md) first** (champion + stamp, what is closed, what was in progress, restart commands). Experiment log below is dated.
 
 ## Goal
 
@@ -32,7 +32,7 @@ game runner, and later an app that reads the screen and recommends moves.
 - **Current model work:** v10, a learned combat net (behaviour cloning on planner choices, then paired-label
   improvement and a residual reranker). Plan: [PLAN.md](PLAN.md), [specs/reranker.md](specs/reranker.md).
   The v7/v8 self-play loop is stopped (flat at 2.128 since gen 60).
-- Henry wants training continuous. Never stop it unprompted.
+- Henry paused all training on 2026-12-16 (task 'SpireAI Worker' disabled, `records-local/v8_loop.stop` written, all ROG jobs stopped). Resume from docs/RESUME.md; never stop it unprompted otherwise.
 
 ## Models
 

@@ -74,6 +74,14 @@ def one(job):
                 seen.add(key)
                 audit["rooms"][rt] = audit["rooms"].get(rt, 0) + 1
             p = state.get("player") or {}
+            if dec == "map_select" and req.get("action") == "select_map_node":
+                a2 = req.get("args") or {}
+                pick = next((c.get("type") for c in state.get("choices", []) if c.get("col") == a2.get("col") and c.get("row") == a2.get("row")), None)
+                audit.setdefault("picked", {})
+                audit["picked"][pick] = audit["picked"].get(pick, 0) + 1
+                for t in {c.get("type") for c in state.get("choices", [])}:
+                    audit.setdefault("offered", {})
+                    audit["offered"][t] = audit["offered"].get(t, 0) + 1
             if dec == "shop":
                 if not audit["shops"] or audit["shops"][-1]["key"] != list(key):
                     audit["shops"].append({"key": list(key), "gold_entry": p.get("gold"), "removal_cost": state.get("card_removal_cost"),

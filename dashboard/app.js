@@ -231,6 +231,10 @@ const NEXT_FIELDS = {
   heldout_hp_delta: ["Held-out HP gain", v => (v > 0 ? "+" : "") + Number(v).toFixed(1), "Average HP saved per fight versus the old model on fights it never trained on. Above 0 means better."],
   bc_top1: ["Copies planner", v => (v <= 1 ? Math.round(v * 100) : Math.round(v)) + "%", "How often the combat net picks the same move as the planner."],
   bc_top1_heldout: ["Copies planner (unseen)", v => (v <= 1 ? Math.round(v * 100) : Math.round(v)) + "%", "Same, measured on fights it did not train on."],
+  gate4a_arms: ["Elite gate: arms", v => String(v), "Settings of the elite-readiness test (gate 4a) being compared right now."],
+  gate4a_best: ["Elite gate: best arm", v => String(v), "Which gate 4a setting is ahead so far."],
+  macro_agreement: ["Copies top players", v => (v <= 1 ? Math.round(v * 100) : Math.round(v)) + "%", "How often the macro (card pick, path, shop) student chooses what the top human players chose."],
+  rollout_bench_delta: ["Search bench gain", v => (v > 0 ? "+" : "") + Number(v).toFixed(2), "Score change on the fight bench when rollout search is switched on at play. Above 0 means search helps."],
   design: ["Design", v => String(v), "The kind of model being tried."],
 };
 function renderNext() {

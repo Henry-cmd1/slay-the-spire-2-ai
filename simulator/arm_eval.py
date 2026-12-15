@@ -30,6 +30,10 @@ ARMS = {
     "M2": {"avoid_elites": 1, "macro_rest": 1},
     "M3": {"avoid_elites": 1, "macro_ancient": 1},
     "M4": {"avoid_elites": 1, "macro_student": 1, "macro_rest": 1, "macro_ancient": 1},
+    "L25": {"avoid_elites": 1, "macro_lambda": 0.25},
+    "L50": {"avoid_elites": 1, "macro_lambda": 0.5},
+    "L100": {"avoid_elites": 1, "macro_lambda": 1.0},
+    "L200": {"avoid_elites": 1, "macro_lambda": 2.0},
     "E3": {"avoid_elites": 0, "map_elite": -4.0, "elite_bonus": 13.0, "elite_hp_fraction": 0.6},
 }
 

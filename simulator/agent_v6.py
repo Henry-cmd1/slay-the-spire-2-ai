@@ -100,6 +100,22 @@ class Agent(agent_v5.Agent):
 
     # ----- card rewards -----
     def card_reward(self, state, rng):
+        if self.p.get("macro_lambda", 0) > 0 and state.get("cards"):
+            try:
+                import macro_student
+                lp = macro_student.card_logprobs(state)
+                cards = state["cards"]
+                counts = self.deck_counts(state["player"])
+                lam = self.p["macro_lambda"]
+                scores = [self.pick_value(c, counts) + lam * lp[i] for i, c in enumerate(cards)]
+                skip = state.get("can_skip", True)
+                skip_score = self.pick_bar(state) + (lam * lp[len(cards)] if skip else -1e9)
+                best = max(range(len(cards)), key=scores.__getitem__)
+                if scores[best] >= skip_score or not skip:
+                    return action("select_card_reward", card_index=cards[best]["index"])
+                return action("skip_card_reward")
+            except Exception:
+                pass
         if self.p.get("macro_student", 0) >= 0.5 and state.get("cards"):
             try:
                 import macro_student

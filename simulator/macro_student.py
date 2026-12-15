@@ -34,7 +34,7 @@ def pick_card_reward(state, path=None, skip_bias=0.0):
         e = counts.setdefault(c["id"], [0, 0])
         e[0] += 1
         e[1] += int(bool(c.get("upgraded")))
-    row = {"type": "card_reward", "act": ctx.get("act", 1), "floor": ctx.get("floor", 0), "hp": p["hp"], "max_hp": p["max_hp"],
+    row = {"type": "card_reward", "act": ctx.get("act", 1), "floor": ctx.get("floor", 0) + 17 * (ctx.get("act", 1) - 1), "hp": p["hp"], "max_hp": p["max_hp"],
            "gold": p.get("gold", 0), "deck": [[k, v[0], v[1]] for k, v in counts.items()],
            "relics": [relic_id(r["name"]) for r in p.get("relics") or []]}
     ids = [c["id"] for c in state["cards"]] + (["SKIP"] if state.get("can_skip", True) else [])
@@ -61,7 +61,7 @@ def _row(state, kind):
         e = counts.setdefault(c["id"], [0, 0])
         e[0] += 1
         e[1] += int(bool(c.get("upgraded")))
-    return {"type": kind, "act": ctx.get("act", 1), "floor": ctx.get("floor", 0), "hp": p["hp"], "max_hp": p["max_hp"],
+    return {"type": kind, "act": ctx.get("act", 1), "floor": ctx.get("floor", 0) + 17 * (ctx.get("act", 1) - 1), "hp": p["hp"], "max_hp": p["max_hp"],
             "gold": p.get("gold", 0), "deck": [[k, v[0], v[1]] for k, v in counts.items()],
             "relics": [relic_id(r["name"]) for r in p.get("relics") or []]}
 
@@ -95,3 +95,11 @@ def pick_ancient(state, titles, path=None):
     ids = [relic_id(t) for t in titles]
     logits = _score(_row(state, "ancient"), ids, "ancient", path)
     return int(logits.argmax())
+
+
+def card_logprobs(state, path=None):
+    """Log-softmax of the student over [cards..., SKIP] for a card-reward screen (skip last, only if can_skip)."""
+    import torch
+    ids = [c["id"] for c in state["cards"]] + (["SKIP"] if state.get("can_skip", True) else [])
+    logits = _score(_row(state, "card_reward"), ids, "card_reward", path)
+    return torch.log_softmax(logits.float(), 0).tolist()

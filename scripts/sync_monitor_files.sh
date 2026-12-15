@@ -21,6 +21,18 @@ if [ ! -f "$WORK/live/monitor/index.json" ]; then
   rm -rf "$DEST/top" && cp -r "$WORK/live/monitor/top" "$DEST/top"
   SOURCE="$WORK/out"
 fi
+# If the training PC's publisher is older than the page, fill status.extra from jobs/worker.json.
+python3 -I - "$SOURCE/monitor/index.json" "$WORK/live/jobs/worker.json" <<'PY' || true
+import json, sys
+index_path, worker_path = sys.argv[1:3]
+index = json.load(open(index_path)); worker = json.load(open(worker_path))
+status = index.setdefault("status", {})
+if "extra" not in status:
+    known = {"state", "updated", "sync", "model", "step", "host", "platform"}
+    status["extra"] = {k: v for k, v in worker.items() if k not in known
+                       and isinstance(v, (int, float, str, bool)) and len(str(v)) < 120}
+    json.dump(index, open(index_path, "w"), separators=(",", ":"))
+PY
 rm -rf "$DEST/monitor.new"
 cp -r "$SOURCE/monitor" "$DEST/monitor.new"
 rm -rf "$DEST/monitor.old"

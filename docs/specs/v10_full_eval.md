@@ -9,3 +9,12 @@ Purpose: one complete picture of the v10 champion, used to shape v11 (Henry, Dec
 7. **Efficiency table** (docs/STATUS.md): build time, training time, score gain per training hour for each v10 component.
 8. **Audit run** (12 checks) and log scan for bugs before v11 training starts.
 Outputs: `docs/reports/v10_full_eval.md` plus raw JSON in `docs/data/`. Decision use: the largest cause bucket in 6 and the biggest gap in 2 set the first v11 targets; if combat misplay is under 30% of deaths, v11 starts with macro heads, else with combat distillation.
+
+## Part 0: reconcile the Mac and ROG champion numbers (Dec 15 08:10Z)
+Mac: 512 fresh seeds MEV0000-0511, standard runner, 492 valid (20 runner errors), score 1.970 (95% CI 1.896-2.044), Act 1 boss 67.1%, no wins; ROG reference: score 2.118 and about 73-74% Act 1 clear on its 512 seeds. The unpaired gap (-0.15) is about 1.5 standard errors (SD per game about 1.5, SE about 0.07 each), so it is **not yet evidence of a machine effect**: different seeds alone can produce it (paired SD 0.66 per seed vs unpaired much larger). Checks, in order:
+1. **Same seeds, both machines:** run the ROG champion on MEV0000-0511 (or the Mac on the ROG's seed set); the paired difference decides (SE about 0.03 at 512 pairs).
+2. **Runner errors:** the 20 failed games (3.9%): list seeds, check whether they are late-game (survivor bias, errors drop deep runs) or random; rerun them.
+3. **Load/quiet-runner:** compare `load_stamp` and `runner_stamp`; 6 runners on an 8 GB M3 may cut boss fights short (the known artifact); rerun 100 games with 3 runners.
+4. **Champion identity:** same net hash, same elite-avoid rule, same code commit; same dll caveat (platform hashes differ: ROG 3fb1fa1b, Mac 0dba5816); bench_dump already matched 76/76 on saved fights, so a whole-game gap would come from event-page handling or load, not fight engines.
+5. **Runner:** Mac used the standard runner, ROG's baseline used the standard runner before the switch; the fast runner has its own baseline row.
+Decision: if paired difference is within 2 SE, pool the two machines' games; if not, keep separate rows and find the cause before pooling.

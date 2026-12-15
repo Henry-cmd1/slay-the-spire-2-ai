@@ -645,3 +645,9 @@ mis-timed blocks), potion timing, and the deck's win condition vs the next boss.
 My own gate (parity before anything else, Cadence 10) did its job: 87.4% top-1 agreement hid a +5.94 HP gap (t 16.9). Lesson: top-1 agreement on planner-visited states is
 the wrong metric for a sequential policy; compounding error dominates (DAgger fix, residual reranker as plan B). Graded: parity gap under +1.0 HP within 6 hours, or the reranker is the v10 path.
 Reflection: I wrote "BC reached 85%" as a green light in the plateau plan; the parity step I had added saved a wasted cutover.
+
+## 23. 2026-12-15 SpireNet and SpireAdvisor read (Henry's request)
+Found a public MIT StS2 agent with Ironclad weights at 87.6% A10 (greedy, no search) and the full recipe. My Dec 14 feasibility numbers (A10 90% not realistic in 6 months; AlphaDefect level 1-8 months) assumed we must train from scratch; with released weights the path to the final target is
+fine-tuning and distillation, so those estimates are superseded pending the build check. I had also expected search to add 5 points (AlphaDefect); SpireNet's ExIt reports about +2.6 and 0, so v12 is demoted.
+Grading: the build check and the 100-game run decide within a day; if their numbers reproduce within 3 points at A10 on our machine, v11 = their stack plus our hard-case archive and gates; otherwise v11 stays on the from-scratch route with their recipe items adopted as ablations.
+Reflection: I read AlphaDefect's paper two weeks ago but never searched GitHub for released StS2 agents with weights; the first survey (RESEARCH.md) listed projects by paper, not by released artifacts. Add "released weights and code" to every future survey.

@@ -19,3 +19,14 @@ Cluster (Ascend, Pitzer, Cardinal: which has GPUs now; a page said Ascend was de
 
 ## Risks
 Game licence on shared clusters; actor CPU time dominates; different dll hash on Linux (Linux build of 0.115.0 or the same dll under Mono/dotnet: the speed thread's Linux runner decides); weights licence (private use only).
+
+## Re-plan with the real OSC facts (Dec 15, from docs/specs/osc_account.md)
+Pitzer, project PAS3311; about $420 left (maybe +$893 EDU credit); CPU $0.003/core-h, GPU $0.09/GPU-h (V100 16/32 GB, 2-4 per node); 7-day walltime; scratch 100 TB purged after 60 days; project space 0.49 TB; Apptainer yes; outbound internet from compute nodes unverified; recreational game-playing is questionable use (PI approval needed); do not copy licensed game files there now.
+**Decision: OSC = GPU training only for now. Actors, teacher games and data generation stay on the ROG and Mac. Data shards go to OSC.**
+- Budget: $420 = about 4,600 V100-hours or about 140k core-hours (estimates from the stated prices).
+- Distillation (20-50M decisions, 5-10 epochs, AD 4.7M net, V100 fp16 about 8-10k samples/s, guess): about 15-40 GPU-hours = $1-4. The ROG's 4060 can do this too; OSC adds speed and larger nets, not necessity.
+- 19M-size student, 3 seeds, ablations: a few hundred GPU-hours = $20-40. Hyperparameter sweeps fit easily.
+- RL stage is limited by actor throughput (ROG about 110M decisions/day, Mac about similar order), not by GPUs. 1 B samples = about 4-10 days of both machines; learner cost on V100s about 30-100 GPU-hours. So **$420 is enough for v11 distillation and a first RL stage; it is not enough to fund 15 B-sample actors, and it was never going to be GPU-bound.**
+- Where the money would really matter: CPU actors on OSC (140k core-hours is on the order of 20 B decisions if the game ran there). That needs the PI's written OK and a licence check. Do not ask until D1 and v11 BC show it is worth it (decision D3 revised: ask the PI after the student reaches the D2 gate).
+- Shards: compact encoding about 0.3-1 KB per decision, 50M decisions = 15-50 GB compressed; copy by scp/Globus to scratch (purged at 60 days, keep the master copy on the ROG/GitHub release or Drive), checkpoints back by the same route. V100 has no bf16: use fp16 with loss scaling; the config holds dtype.
+- Unverified: outbound internet on compute nodes (assume none: pre-stage the container, wheels and data on the login node).

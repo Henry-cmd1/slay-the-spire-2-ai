@@ -1,0 +1,4 @@
+# Example config (AD student 6x256). Paths come from the command line, never hard-coded.
+model: {layers: 6, width: 256, heads: 8}
+train: {dtype: fp16, loss_scale: dynamic, batch: 2048, lr: 3.0e-4, epochs: 8, ckpt_minutes: 30, seed: 1}
+loss: {kl_teacher: 1.0, regret: 0.5, value_hlgauss: 1.0}

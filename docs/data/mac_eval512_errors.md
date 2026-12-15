@@ -39,3 +39,15 @@ Mac runner aff3656f548d, dll 0dba5816, net 3c133258bb89, `ab_test` arm A `{}`, s
 Paired per seed: Mac new vs Mac old +0.025 (se 0.013), 456 of 492 games identical (the fix only changes the games that stalled); **Mac new vs ROG -0.195 (se 0.043), only 20 of 507 pairs identical**; Mac old vs ROG -0.240 (se 0.044).
 Death per visit on the Mac new runner: A1 hallway 1.3%, elite 7.0%, boss 20.0%; A2 hallway 17.3%, elite 36.7%, boss 92.1%.
 **The Mac and ROG do not play the same policy.** Bench fights match exactly (bench_dump 100/100 on both runners), but whole games share almost no seeds' outcomes: `train_v6.base_policy()` reads `records/v5/champion.json` (in git) **plus `records/v6/params_override.json`, which is not in git** (the v7-deck-builder retune adopted after a paired test). The Mac has no `params_override.json`, so it plays the v5 parameters without the override; the Mac's seed-search "champion" and all its eval numbers are for that weaker policy. Fix: the ROG publishes `records/v6/params_override.json` (small) to the repo or `live`, the Mac copies it into `records/v6/`, and eval/seed batches are rerun and stamped with its hash. Until then do not compare Mac whole-game numbers with the ROG's, and do not treat Mac seed-search batches as champion-policy data.
+
+## 5. With the override (records/v6/params_override.json = {"avoid_elites": 1.0}, sha d86730ab24a2b73b; records/v5/champion.json sha 3a26d93991e8a0a6)
+Mac runner **6bcc0acfe16b** (main e613bf5+), dll 0dba5816, net 3c133258bb89, seeds MEV0000-0511, load 5.0-6.3 at 6 workers. `bench_dump` 50x2 on this runner: 100/100 identical to `bench_replay_rog_50_fixed_runner.jsonl` (the ROG's file was made on the previous runner build; no file for this exact build).
+| | valid / errors | mean score (se) | Act 1 cleared | Act 2 cleared |
+|---|---|---|---|---|
+| Mac, no override (runner aff3656f548d) | 510 / 2 | 2.024 (0.037) | 69.2% | 5 |
+| **Mac, with override** | **508 / 4** (MEV0130, 0303, 0328, 0344) | **2.235 (0.034)** | **77.6%** | **8** |
+| ROG fixed runner | 508 / 4 | 2.226 (0.035) | 77.2% | 8 |
+Paired per seed: Mac(override) minus ROG **+0.009 (se 0.013)**, 508 pairs, **81 identical**; Mac(override) minus Mac(no override) +0.204 (se 0.044), 80 identical.
+Means, clear rates and error counts now agree with the ROG within noise, so the missing override was the policy difference. Only 16% of games are identical seed by seed (the Mac matches itself on 93% across runner builds): whole-game outcomes are **statistically equivalent but not seed-for-seed reproducible across platforms** (the engine's non-draw RNG, events and replay-unsafe parts differ between Windows and macOS); pair Mac and ROG results by distribution, not by seed.
+Death per visit (Mac with override): A1 hallway 0.8%, boss 17.9%; A2 hallway 18.1%, boss 90.6% (elites are now avoided: A1 elite 34 visits).
+Mac batches `...0200` and later use this policy and runner; earlier batches (no override) are not champion-policy data.

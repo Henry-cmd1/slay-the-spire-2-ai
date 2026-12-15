@@ -1,5 +1,5 @@
 # Mac overnight report (MacBook Air M3, 6 runners, AC)
-_updated 2026-12-15 04:16 local_
+_updated 2026-12-15 05:18 local_
 
 All Mac data is a separate pool (`mac-results` branch, `pending-equivalence` labels); not mixed with ROG results until the bench diff passes.
 
@@ -23,8 +23,6 @@ Thermal: `Note: No thermal warning level has been recorded ; Note: No performanc
 
 ## Health log (last 12)
 ```
-23:48 last batch 3 min ago, AC=True, seed_search=True, labels=False
-23:48 last batch 3 min ago, AC=True, seed_search=True, labels=False
 00:18 last batch 1 min ago, AC=True, seed_search=True, labels=False
 00:48 last batch 5 min ago, AC=True, seed_search=True, labels=False
 01:18 last batch 35 min ago, AC=True, seed_search=False, labels=True
@@ -34,13 +32,16 @@ Thermal: `Note: No thermal warning level has been recorded ; Note: No performanc
 03:18 last batch 36 min ago, AC=True, seed_search=True, labels=False -> RESTARTED worker
 03:48 last batch 4 min ago, AC=True, seed_search=True, labels=False
 04:15 last batch 3 min ago, AC=True, seed_search=True, labels=False
+04:18 last batch 6 min ago, AC=True, seed_search=False, labels=True
+04:48 last batch 36 min ago, AC=True, seed_search=False, labels=True
+05:18 last batch 66 min ago, AC=True, seed_search=False, labels=False -> RESTARTED worker
 ```
 
 ## Produced besides seed batches
 - paired labels `mac_20261215T0235Z.jsonl`: 6712 decisions (pending-equivalence, local)
 - paired labels `mac_20261215T0549Z.jsonl`: 1251 decisions (pending-equivalence, local)
 - paired labels `mac_20261215T0745Z.jsonl`: 318 decisions (pending-equivalence, local)
-- paired labels `mac_20261215T0916Z.jsonl`: 0 decisions (pending-equivalence, local)
+- paired labels `mac_20261215T0916Z.jsonl`: 1170 decisions (pending-equivalence, local)
 - docs: monster book patch, move-order check, top-player fight lengths, bloxodes potions/relics (see git log)
 
 ## Pools and tags (equivalence CONFIRMED: ROG bench_dump identical on all 76 valid pairs; same build 0.111.1, dll 0dba5816 only)

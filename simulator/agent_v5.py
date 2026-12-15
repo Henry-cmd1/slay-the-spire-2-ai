@@ -308,8 +308,12 @@ class Agent:
         except Exception:  # never break a game: fall back to the planner
             return scores
         out = list(scores)
-        for i, d in zip(idx, delta):
-            out[i] = scores[i] + d
+        margin = self.p.get("reranker_margin", 0.1)    # override the planner only when the correction wins by this much
+        top = max(idx, key=lambda i: scores[i])
+        gain = {i: scores[i] + d for i, d in zip(idx, delta)}
+        best = max(gain, key=gain.get)
+        if best != top and gain[best] - gain[top] > margin:
+            out[best] = max(scores[i] for i in idx) + 1.0     # make the override the argmax
         return out
 
     def q_blend(self, state, options, scores):

@@ -10,7 +10,9 @@ Held-out fights (collect_bc2.held_out) are never labelled.
 import argparse
 import json
 import os
+import math
 import random
+import statistics
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from statistics import mean
@@ -103,7 +105,7 @@ def unit(job):
                 cands.append((r, idx[:topk]))
         rng.shuffle(cands)
         for r, idx in cands[:points]:
-            labels = []
+            labels, ses = [], []
             for i in idx:
                 vals = []
                 for j in range(DRAWS):
@@ -111,13 +113,14 @@ def unit(job):
                               draw_seed=seed * 10 + j + offset)
                     vals.append(None if res is None else res[0])
                 labels.append(None if any(v is None for v in vals) else mean(vals))
+                ses.append(0.0 if any(v is None for v in vals) or len(vals) < 2 else statistics.stdev(vals) / math.sqrt(len(vals)))
             if any(x is None for x in labels):
                 continue
             m = mean(labels)
             out.append({"save": save, "seed": seed, "t": len(r["prefix"]), "s": r["s"],
                         "a": [combat_v8.compact_action(r["options"][i]) for i in idx],
                         "q": [round(r["scores"][i], 4) for i in idx],
-                        "label": [round(x, 2) for x in labels], "adv": [round(m - x, 2) for x in labels]})
+                        "label": [round(x, 2) for x in labels], "se": [round(x, 2) for x in ses], "adv": [round(m - x, 2) for x in labels]})
     except (RuntimeError, OSError, KeyError, ValueError, TypeError):
         pass
     return out

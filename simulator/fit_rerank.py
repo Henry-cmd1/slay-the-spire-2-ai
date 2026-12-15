@@ -38,6 +38,7 @@ def main():
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--cap", type=float, default=None)
+    parser.add_argument("--significant", action="store_true")
     parser.add_argument("--lam", type=float, default=LAMBDA)
     parser.add_argument("--mu", type=float, default=0.5, help="weight of the expected-regret term")
     parser.add_argument("--fresh", action="store_true", help="start from a zero-initialised net, not the current file")
@@ -45,13 +46,18 @@ def main():
     rows = load(args.labels)
     K = reranker.K
     S, A, M, ADV, Q, W = [], [], [], [], [], []
+    kept_rows = []
     for r in rows:
         n = min(K, len(r["a"]))
         if n < 2:
             continue
+        if args.significant and "se" in r:     # keep only pairs whose spread is above 2 SE
+            if max(r["adv"][:n]) - min(r["adv"][:n]) <= 2 * max(r["se"][:n]):
+                continue
         x, a = reranker.features(r["s"], r["a"][:n], r["q"][:n])
         pad = np.zeros((K, a.shape[1]), dtype=np.float32)
         pad[:n] = a
+        kept_rows.append(r)
         S.append(x)
         A.append(pad)
         m = np.zeros(K, dtype=bool)
@@ -67,8 +73,7 @@ def main():
         W.append(min(3.0, 0.3 + stakes / 8.0))
     S, A, M, ADV, Q, W = (np.stack(v) if v and getattr(v[0], "ndim", 0) else np.asarray(v) for v in (S, A, M, ADV, Q, W))
     n = len(S)
-    keep = np.asarray([zlib.crc32(f"{rows[i]['save']}".split("_")[0].encode()) % 10 != 1 for i in range(n)]) \
-        if n == len(rows) else np.ones(n, dtype=bool)   # 10% of games held out for the loss
+    keep = np.asarray([zlib.crc32(f"{r['save']}".split("_")[0].encode()) % 10 != 1 for r in kept_rows])   # 10% of games held out for the loss
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     data = json.loads(reranker.path().read_text(encoding="utf-8")) if (reranker.path().exists() and not args.fresh) \
         else reranker.zero_init()

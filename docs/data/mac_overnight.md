@@ -1,5 +1,5 @@
 # Mac overnight report (MacBook Air M3, 6 runners, AC)
-_updated 2026-12-15 05:18 local_
+_updated 2026-12-15 05:40 local_
 
 All Mac data is a separate pool (`mac-results` branch, `pending-equivalence` labels); not mixed with ROG results until the bench diff passes.
 
@@ -17,8 +17,9 @@ All Mac data is a separate pool (`mac-results` branch, `pending-equivalence` lab
 | 12-15 02:00 | 6 | 144 | 3c133258bb89 | 0dba5816 |
 | 12-15 03:00 | 5 | 120 | 3c133258bb89 | 0dba5816 |
 | 12-15 04:00 | 2 | 48 | 3c133258bb89 | 0dba5816 |
+| 12-15 05:00 | 2 | 48 | 3c133258bb89 | 0dba5816 |
 
-Total published batches: 55 (first 12-14 17:55, last 12-15 04:12).
+Total published batches: 57 (first 12-14 17:55, last 12-15 05:33).
 Thermal: `Note: No thermal warning level has been recorded ; Note: No performance warning level has been recorded ; Note: No CPU power status has been recorded`
 
 ## Health log (last 12)
@@ -45,6 +46,7 @@ Thermal: `Note: No thermal warning level has been recorded ; Note: No performanc
 - docs: monster book patch, move-order check, top-player fight lengths, bloxodes potions/relics (see git log)
 
 ## Pools and tags (equivalence CONFIRMED: ROG bench_dump identical on all 76 valid pairs; same build 0.111.1, dll 0dba5816 only)
+- RUNNER SWITCH 2026-12-15 ~10:30Z: batches `...0100` and later, eval seeds `MEW*`, and `pending-equivalence-newrunner` labels use runner stamp `aff3656f548d` (Decimillipede/Kaiser Crab stall fix); older batches/labels use `f938cf9c3d02`. Never mix.
 - Seed-search batches: branch `mac-results`, `seedsearch/<tag>_summary.jsonl.gz` (+ `seedsearch_<tag>.jsonl.gz`), tag `machenrysma00NN`, seeds `SSmachenrysma00NN000xx` (24 per batch, disjoint from ROG tags and the fixed gate seeds). Champion net `3c133258bb89` from batch 0030 on (earlier batches: v5 deck policy, `none`). Per batch `<tag>.net`, and from 0036 `<tag>.build.json`.
 - Paired labels: `mac-results:labels/mac_<stamp>.jsonl.gz` + `.meta.json` (pair_labels.py format, reranker=1 untrained = planner, `--seed 71`).
 - Codex macro shards: `docs/data/codex_macro_bc/` on main and `mac-results:codex_macro_bc/`.

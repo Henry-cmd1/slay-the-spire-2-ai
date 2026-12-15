@@ -7,13 +7,15 @@
 #SBATCH --gpus-per-node=1
 #SBATCH --output=%x-%j.out
 set -euo pipefail
+# Without these, torch from ~/.local is picked up and crashes (seen on Pitzer, Dec 15).
+export APPTAINERENV_PYTHONNOUSERSITE=1
 echo "node: $(hostname)"; nvidia-smi -L
 SCRATCH_DIR=${SCRATCH_DIR:-/fs/scratch/PAS3311/$USER/sts}
 IMG=${IMG:-$SCRATCH_DIR/sts_train.sif}
 echo "--- outbound internet (expect failure on compute nodes)"
 timeout 10 curl -sI https://github.com | head -1 || echo "NO outbound internet"
 echo "--- container + torch + fp16"
-apptainer exec --nv "$IMG" python - <<'PY'
+apptainer exec --nv --no-home "$IMG" python - <<'PY'
 import torch
 print("cuda", torch.cuda.is_available(), torch.cuda.get_device_name(0))
 x=torch.randn(4096,4096,device="cuda",dtype=torch.float16); print("fp16 matmul ok", (x@x).float().mean().item())

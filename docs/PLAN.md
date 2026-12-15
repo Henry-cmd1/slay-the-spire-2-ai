@@ -506,3 +506,5 @@ Time-boxes and stopping rule follow Cadence rules 7-11 (efficiency report, turni
 **v11 prep in parallel with v10 (Henry, Dec 15; docs/specs/v11_prep.md):** packages A-E (teacher wrapper, student architecture, distillation trainer, OSC container and Slurm workflow, ROG/OSC dual-machine rule); first gate is D1 (SpireNet trial) and the Linux runner equivalence gate.
 
 **OSC facts (Dec 15):** Pitzer, about $420, V100s, game files not copied; OSC is GPU-training-only for v11 (docs/specs/v11_prep.md, "Re-plan"); $420 covers distillation and a first RL stage, actors stay on ROG and Mac.
+
+**Dec 15 03:20Z decisions:** reranker round 1 worse on held-out (+2.18 HP, 714 pairs) from noisy single-rollout labels; SpireNet 0.114.0 unobtainable. See PLANNING_LOG entry 24 and build_migration.md update. D1 now reads: reproduce on 0.115.0 weights or a verified host port; otherwise fallback (own BC then PPO).

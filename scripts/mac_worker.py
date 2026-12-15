@@ -10,6 +10,7 @@ Stop for good: touch ~/sts2-ai/mac_worker.stop
 """
 import argparse
 import gzip
+import json
 import os
 import re
 import shutil
@@ -56,6 +57,16 @@ def net_stamp():
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12] if path.exists() else "none"
 
 
+def build_stamp():
+    """Game build the runner linked against: sts2.dll sha256 (full), version label, runner setup hash."""
+    import hashlib
+    lib = REPO / ".headless" / "lib" / "sts2.dll"
+    dll = hashlib.sha256(lib.read_bytes()).hexdigest() if lib.exists() else "unknown"
+    stamp = REPO / ".headless" / "setup.sha256"
+    return json.dumps({"sts2_dll_sha256": dll, "game_version": "0.111.1" if dll.startswith("0dba5816") else "unknown",
+                       "runner_stamp": stamp.read_text().strip()[:12] if stamp.exists() else "unknown", "machine": HOST})
+
+
 def publish(tag):
     src = REPO / ".data"
     out = RESULTS / "seedsearch"
@@ -66,10 +77,11 @@ def publish(tag):
             with path.open("rb") as f, gzip.open(out / (name + ".gz"), "wb") as g:
                 shutil.copyfileobj(f, g)
     (out / f"{tag}.net").write_text(net_stamp() + "\n")
+    (out / f"{tag}.build.json").write_text(build_stamp() + "\n")
     git("add", "-A")
     if git("status", "--porcelain").stdout.strip():
         git("-c", "user.name=mac-worker", "-c", "user.email=mac-worker@users.noreply.github.com",
-            "commit", "-m", f"Mac worker batch {tag} net={net_stamp()}")
+            "commit", "-m", f"Mac worker batch {tag} net={net_stamp()} dll={json.loads(build_stamp())['sts2_dll_sha256'][:8]}")
         for delay in (0, 5, 20, 60):
             time.sleep(delay)
             if git("push", "origin", "mac-results", check=False).returncode == 0:

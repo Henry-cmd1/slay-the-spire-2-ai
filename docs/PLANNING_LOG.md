@@ -784,3 +784,19 @@ Reflection: I read AlphaDefect's paper two weeks ago but never searched GitHub f
   4. Rest and ancient heads: M3 is nearly neutral, so M3 as tiebreak (lambda small) first; M2 (rest) is a loss, drop it unless the diagnosis shows a bug.
 - Grade: any variant passes only if 512-seed paired score is no worse than E0 -0.05 and Act 1 clear within 3 pts, then boss-entry deck/relics and Act 2 clear above 2.56% (G2). PPO on macro heads stays on hold until a variant passes G2.
 - Budget unchanged for the build (ROG 1 day diagnose + lambda sweep); PPO budget moves after G2.
+
+## Entry 43 (Dec 15, 15:30Z): corrected HUM transplant, upgrade arm planned
+
+- Rerun on corrected 596 HUM specs (1,000 fights, planner plays): with upgrades 39.0% (CI 28.6-50.1; Knowledge Demon 36.7, Insatiable 37.2, Kaiser Crab 47.0); without upgrades 14.8%. OUR 15.9%. Gap 23 pts: mixed band under the transplant rule, not deck-limited. The old 40.9%/50.9% rows are superseded; the earlier "deck gap about 48 pts" claim is withdrawn.
+- Upgrades alone are worth about 24 pts on human decks. Our upgrade count (5.2) is close to humans (5.5), so the lever is which cards are upgraded and when (rest sites spent on smithing, timing before the boss).
+- ROG M arms reproduce Mac losses (M1 1.785, Act 1 55.2%; M2 2.022). A global-vs-per-act floor encoding bug is fixed, but affects Act 2+ only, so Act 1 loss stands. Lambda-prior arms being built (entry 42).
+
+## Upgrade-targeting plan (U arms)
+Cheap test first, no whole game: take our 85 Act 2 boss decks and re-assign which cards are upgraded, same count, 20 shuffles each, planner plays (transplant harness).
+- U0: our original upgrades (15.9% baseline, paired).
+- U1: same count, upgrade by human priority (rank cards by Codex upgrade rate per card, upgrade the top-k in deck).
+- U2: upgrade by marginal value (our deck-value delta per card from the planner/bench).
+- U3: all upgradable cards get +1 upgrade up to 8 (ceiling, to see if count matters more than choice).
+- Human control: HUM arm with the same 5.2-upgrade count dropped to ours at random, to see whether count or choice carries the 24 pts.
+Grade: transplant OUR win rate; an arm that gains >= +8 pts (CI excludes 0) moves to a whole-game rule. Whole-game arms then: W1 smith priority (rest vs smith by HP, smith the highest-priority card, never smith below 60% HP before boss unless HP-safe), W2 more rests spent on smithing in Act 1/2 when HP >= 75%. Guards: score -0.05, Act 1 clear within 3 pts, Act 2 clear > 2.56%, 512 paired seeds.
+Also check in logs: our upgrades per run by act, smith vs rest counts, and which cards upgraded vs human rates.

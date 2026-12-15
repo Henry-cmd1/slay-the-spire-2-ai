@@ -41,3 +41,6 @@ Do not run a long training job across a build switch. Each job records the build
 
 ## Open items for Henry
 Steam beta branch opt-in (needed for 0.114/0.115); whether to keep a second machine or folder on 0.114.0 for SpireNet; disk space for pinned copies (a few GB each).
+
+## Platform hashes (Dec 15, from the pinned builds)
+Both machines are v0.111.1 (Steam build 26655341, commit cc1f9462) but `sts2.dll` differs: ROG (Windows) 3fb1fa1b..., Mac 0dba5816.... Likely a platform build difference, not a version difference. Rules: (1) Mac and ROG data stay in separate stamped pools until the cross-machine bench diff passes; (2) SpireNet's 0.114.0 hash ddceb879... may be a platform-specific hash too: on the ROG the Windows 0.114.0 dll will probably NOT equal it, so the trial must first check whether their host accepts the Windows hash (their README lists one hash); if it refuses, that is a D1 blocker to report, not to patch around.

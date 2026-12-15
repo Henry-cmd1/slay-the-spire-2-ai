@@ -1,0 +1,10 @@
+{
+  "policy": "ironclad-turn-planner-v3",
+  "training_runs": 200,
+  "evaluated_runs": 32,
+  "scripted_prior": 0.35,
+  "mean_floor": 11.12,
+  "boss_clears": 0,
+  "boss_reaches": 9,
+  "interruptions": 5
+}

@@ -1,0 +1,34 @@
+{
+ "HUM (top players, A10)": {
+  "n": 50,
+  "deck_size": 30.9,
+  "upgrades": 5.5,
+  "relics": 19.7,
+  "potions": 1.78,
+  "hp": 61.7,
+  "max_hp": 84.4,
+  "hp_frac": 0.73,
+  "gold": 188,
+  "attacks": 10.4,
+  "skills": 14.7,
+  "powers": 4.3,
+  "curses_status": 1.6,
+  "starter_strikes_defends": 6.1
+ },
+ "OUR (champion, A0)": {
+  "n": 85,
+  "deck_size": 28.4,
+  "upgrades": 5.2,
+  "relics": 6.1,
+  "potions": 0.0,
+  "hp": 58.2,
+  "max_hp": 88.6,
+  "hp_frac": 0.66,
+  "gold": 122,
+  "attacks": 16.5,
+  "skills": 9.6,
+  "powers": 2.1,
+  "curses_status": 0.2,
+  "starter_strikes_defends": 7.3
+ }
+}

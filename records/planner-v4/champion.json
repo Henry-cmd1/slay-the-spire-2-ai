@@ -1,0 +1,37 @@
+{
+  "result": {
+    "policy": "ironclad-turn-planner-v4",
+    "training_runs": 384,
+    "generation": 2,
+    "evaluated_runs": 64,
+    "mean_floor": 13,
+    "boss_clears": 7,
+    "boss_reaches": 29,
+    "interruptions": 0,
+    "errors": {},
+    "score": 1.4327,
+    "label": "generation 2"
+  },
+  "params": {
+    "damage_weight": 0.936,
+    "kill_bonus": 6.005,
+    "risk": 1.344,
+    "risk_low_hp": 1.729,
+    "low_hp_line": 37,
+    "vulnerable_bonus": 1.335,
+    "draw_value": 1.117,
+    "power_scale": 0.995,
+    "progress_weight": 0.194,
+    "map_rest": 9.266,
+    "map_treasure": 6.353,
+    "map_shop": 5.744,
+    "map_monster": 3.082,
+    "map_unknown": 0.587,
+    "map_elite": -3.886,
+    "shop_gold": 133,
+    "reward_early": 7.634,
+    "reward_late": 17.215,
+    "reward_deck_cut": 14,
+    "rest_heal_missing": 9
+  }
+}

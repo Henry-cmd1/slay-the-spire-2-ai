@@ -1,0 +1,78 @@
+{
+ "how": "python simulator/arm_eval.py --arm <NAME> --seeds-file seeds_<machine>.txt --workers N --out .data/elite/<NAME>_<machine>.json (rows carry per-seed data; merge with tools/split_seeds.py merge after converting 'seed' MEV#### -> int, or concatenate rows by seed). Code state: main at the commit that added this file; params are overrides on champion policy (records/v5 champion + records/v6 params_override.json avoid_elites=1; defaults now include sandpit_floor=5 and kaiser_rocket_first=1).",
+ "seed_names": "MEV%04d (i = 0..511)",
+ "arms": {
+  "E0": {
+   "avoid_elites": 1
+  },
+  "E1": {
+   "avoid_elites": 1,
+   "avoid_from_act": 2,
+   "map_elite_a1": 9.0
+  },
+  "E2": {
+   "avoid_elites": 1,
+   "avoid_from_act": 2,
+   "map_elite_a1": 9.0,
+   "elite_ready_T": 0.15,
+   "elite_ready_floor": 0.7
+  },
+  "E1h": {
+   "avoid_elites": 1,
+   "elite_ready_T": 1.0,
+   "elite_ready_hp_after": 0.6,
+   "elite_ready_fixed_loss": 22,
+   "elite_ready_priority": 9.0
+  },
+  "R1": {
+   "avoid_elites": 1,
+   "shop_relic_first": 1
+  },
+  "R2": {
+   "avoid_elites": 1,
+   "shop_relic_first": 1,
+   "shop_save_bar": 7.0,
+   "shop_gold": 200
+  },
+  "R3": {
+   "avoid_elites": 1,
+   "ancient_prior": 1
+  },
+  "G1a": {
+   "avoid_elites": 1,
+   "shop_relic_first": 1,
+   "shop_save_bar": 99.0,
+   "shop_save_reach": 120
+  },
+  "G1b": {
+   "avoid_elites": 1,
+   "shop_relic_first": 1,
+   "shop_save_bar": 99.0,
+   "shop_save_reach": 250
+  },
+  "M1": {
+   "avoid_elites": 1,
+   "macro_student": 1
+  },
+  "M2": {
+   "avoid_elites": 1,
+   "macro_rest": 1
+  },
+  "M3": {
+   "avoid_elites": 1,
+   "macro_ancient": 1
+  },
+  "M4": {
+   "avoid_elites": 1,
+   "macro_student": 1,
+   "macro_rest": 1,
+   "macro_ancient": 1
+  },
+  "E3": {
+   "avoid_elites": 0,
+   "map_elite": -4.0,
+   "elite_bonus": 13.0,
+   "elite_hp_fraction": 0.6
+  }
+ }
+}

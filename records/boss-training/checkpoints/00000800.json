@@ -1,0 +1,10 @@
+{
+  "training_runs": 800,
+  "strategy": 5,
+  "evaluated_runs": 32,
+  "mean_floor": 11.59,
+  "boss_clears": 1,
+  "boss_reaches": 7,
+  "interruptions": 9,
+  "confirmed_boss_clear_rate": 0.0312
+}

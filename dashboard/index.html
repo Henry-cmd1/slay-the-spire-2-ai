@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spire AI monitor</title>
+<meta name="claude:search" content="A training monitor for a Slay the Spire 2 AI. It shows whether training is running, the training computer health, each model version score, a histogram of test games and step-by-step replays of the best games drawn like the game screen. Dark game-style dashboard.">
+<meta name="description" content="Live status of the Slay the Spire 2 AI training: current run, machine health, model scores and replays of the best games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kreon:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <h1>Spire AI monitor</h1>
+      <p class="sub">Slay the Spire 2 · Ironclad · goal: beat the Act 3 boss</p>
+    </div>
+    <div class="refresh">
+      <span id="updated">Loading…</span>
+      <button id="reload" type="button">Refresh</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="load-error" class="alert" hidden></p>
+
+  <section id="now" class="band">
+    <h2>Right now</h2>
+    <div class="now-grid">
+      <div class="now-main">
+        <p class="now-line"><span id="light" class="light"></span><span id="now-text">Loading…</span></p>
+        <p id="now-detail" class="muted"></p>
+        <div id="now-bar" class="bar" hidden><i></i></div>
+        <p id="now-bar-label" class="muted small"></p>
+      </div>
+      <ol id="cycle" class="cycle" aria-label="Steps of one training cycle"></ol>
+    </div>
+  </section>
+
+  <section id="next" class="band" hidden>
+    <div class="head"><h2>New model in training</h2><span id="next-name" class="muted small"></span></div>
+    <p id="next-step" class="muted"></p>
+    <div id="next-tiles" class="tiles"></div>
+  </section>
+
+  <section id="health" class="band">
+    <div class="head"><h2>Training computer (Windows host)</h2><span id="health-age" class="muted small"></span></div>
+    <p id="health-empty" class="muted" hidden></p>
+    <div id="health-tiles" class="tiles"></div>
+  </section>
+
+  <section id="best" class="band">
+    <h2>Best model so far</h2>
+    <p id="best-line" class="lead"></p>
+    <div id="best-stats" class="stats"></div>
+    <h3>How the score works</h3>
+    <p class="muted">Score = floors climbed ÷ 17, plus 1 for every act boss beaten, plus 3 for winning the game.
+      Each act has about 17 floors, so the score tells you how far a game got. Below, the dots show the best model's
+      average and its single best test game.</p>
+    <div id="scale" class="scale"></div>
+  </section>
+
+  <section id="models" class="band">
+    <h2>Every model version</h2>
+    <p class="muted">Each bar is a version's average test score over all its checkpoints (one checkpoint = one round of
+      training, tested on the same 128 games). The mark on the bar is its best checkpoint. v4 played Act 1 only, so it has no bar.</p>
+    <div id="model-chart" class="model-chart"></div>
+    <div id="model-list" class="model-list"></div>
+  </section>
+
+  <section id="current" class="band">
+    <h2>Current model, round by round</h2>
+    <p class="muted">Test score after each training round of the model being trained now. Gold = became the new best.
+      Grey = the round had many crashed games, so its score is not meaningful. If the line stays flat for several rounds, the model has stopped improving.</p>
+    <div id="gen-chart" class="chart"></div>
+    <p id="plateau" class="note"></p>
+  </section>
+
+  <section id="spread" class="band">
+    <h2>How far the 128 test games got</h2>
+    <p class="muted">The same 128 seeds are played after every round. Each bar counts how many games ended in that score range.
+      Gold = best model. Blue outline = the newest round.</p>
+    <div id="histogram" class="chart"></div>
+  </section>
+
+  <section id="replays" class="band">
+    <h2>Best three games ever recorded</h2>
+    <p class="muted">Open one to step through every decision as it looked in the game: the cards in hand, the enemies and what they
+      were about to do, and every card reward, shop and path the AI was offered next to what it picked.</p>
+    <div id="replay-list" class="replay-list"></div>
+  </section>
+
+  <section id="deaths" class="band">
+    <h2>What ended the newest test games</h2>
+    <p id="deaths-note" class="muted"></p>
+    <div id="death-list" class="deaths"></div>
+  </section>
+
+  <footer class="muted small">
+    Data comes from the training computer, which publishes a small snapshot to the
+    <a href="https://github.com/Henry-cmd1/slay-the-spire-2-ai/tree/live">live branch</a> every few minutes.
+    Plans: <a href="https://github.com/Henry-cmd1/slay-the-spire-2-ai/blob/main/docs/PLAN.md">PLAN.md</a> ·
+    status notes: <a href="https://github.com/Henry-cmd1/slay-the-spire-2-ai/blob/main/docs/STATUS.md">STATUS.md</a>.
+    Relic and potion pictures from the <a href="https://slaythespire.wiki.gg">Slay the Spire wiki</a>.
+  </footer>
+</main>
+
+<dialog id="replay" class="replay" aria-labelledby="rp-title">
+  <div class="rp">
+    <div class="rp-head">
+      <h2 id="rp-title">Replay</h2>
+      <button id="rp-close" type="button" aria-label="Close replay">Close</button>
+    </div>
+    <div id="rp-hpline" class="rp-hpline" title="HP over the game; click to jump"></div>
+    <div class="rp-bar">
+      <div class="stat hp"><span>HP</span><b id="rp-hp"></b></div>
+      <div class="stat gold"><span>Gold</span><b id="rp-gold"></b></div>
+      <div class="stat"><span>Where</span><b id="rp-where"></b></div>
+      <button id="rp-deck" type="button" class="stat btn"><span>Deck</span><b id="rp-deck-n"></b></button>
+      <div class="rp-potions" id="rp-potions" aria-label="Potions"></div>
+    </div>
+    <div class="rp-relics" id="rp-relics" aria-label="Relics"></div>
+    <p id="rp-info" class="rp-info" aria-live="polite"></p>
+    <div id="rp-stage" class="rp-stage"></div>
+    <p id="rp-action" class="rp-action"></p>
+    <div class="rp-nav">
+      <button id="rp-prev-big" type="button" title="Previous decision that is not a card play">« Decision</button>
+      <button id="rp-prev" type="button">‹ Step</button>
+      <input id="rp-slider" type="range" min="0" value="0" aria-label="Step">
+      <button id="rp-next" type="button">Step ›</button>
+      <button id="rp-next-big" type="button" title="Next decision that is not a card play">Decision »</button>
+    </div>
+    <div class="rp-nav2">
+      <label>Floor <select id="rp-floor"></select></label>
+      <span id="rp-count" class="muted small"></span>
+      <span class="muted small">Keys: ← → step, Shift+← → decision</span>
+    </div>
+  </div>
+  <div id="rp-deck-view" class="deck-view" hidden>
+    <div class="head"><h3 id="rp-deck-title">Deck</h3><button id="rp-deck-close" type="button">Close</button></div>
+    <div id="rp-deck-cards" class="cards wrapcards"></div>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+<script src="replay.js"></script>
+</body>
+</html>

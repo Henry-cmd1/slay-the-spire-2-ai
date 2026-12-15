@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "attempts": 200,
+  "updates": 184,
+  "policy": {},
+  "value": {},
+  "outcomes": {
+    "defeat": 183,
+    "error": 16,
+    "boss_clear": 1
+  }
+}

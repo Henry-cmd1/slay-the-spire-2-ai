@@ -1,0 +1,859 @@
+{
+ "source": "bloxodes.com/wiki/slay-the-spire-2/relics (pages 1-6, retrieved 2026-12-15, page dated 2026-11-18); build not stated",
+ "relics": [
+  {
+   "name": "Black Blood",
+   "summary": "Restores 12 HP after each fight.",
+   "rarity": "Starter",
+   "pool": "Ironclad",
+   "effect": "At the end of combat, heal 12 HP."
+  },
+  {
+   "name": "Bound Phylactery",
+   "summary": "Summons 1 at the start of your turn.",
+   "rarity": "Starter",
+   "pool": "Necrobinder",
+   "effect": "At the start of your turn, Summon 1."
+  },
+  {
+   "name": "Burning Blood",
+   "summary": "Restores 6 HP after each fight.",
+   "rarity": "Starter",
+   "pool": "Ironclad",
+   "effect": "At the end of combat, heal 6 HP."
+  },
+  {
+   "name": "Cracked Core",
+   "summary": "Channels Lightning at the start of every fight.",
+   "rarity": "Starter",
+   "pool": "Defect",
+   "effect": "At the start of each combat, Channel 1 Lightning."
+  },
+  {
+   "name": "Divine Destiny",
+   "summary": "Starts each fight with 6 Stars.",
+   "rarity": "Starter",
+   "pool": "Regent",
+   "effect": "At the start of each combat, gain 6 Stars."
+  },
+  {
+   "name": "Divine Right",
+   "summary": "Starts each fight with 3 Stars.",
+   "rarity": "Starter",
+   "pool": "Regent",
+   "effect": "At the start of each combat, gain 3 Stars."
+  },
+  {
+   "name": "Infused Core",
+   "summary": "Starts combat with three Lightning, each dealing extra damage.",
+   "rarity": "Starter",
+   "pool": "Defect",
+   "effect": "At the start of each combat, Channel 3 Lightning. Lightning deals 1 additional damage."
+  },
+  {
+   "name": "Phylactery Unbound",
+   "summary": "Starts fights with 5 Summon and adds 2 Summon at each turn start.",
+   "rarity": "Starter",
+   "pool": "Necrobinder",
+   "effect": "At the start of each combat, Summon 5. At the start of your turn, Summon 2."
+  },
+  {
+   "name": "Ring of the Drake",
+   "summary": "Draws two extra cards on your first three turns.",
+   "rarity": "Starter",
+   "pool": "Silent",
+   "effect": "At the start of your first 3 turns, draw 2 additional cards."
+  },
+  {
+   "name": "Ring of the Snake",
+   "summary": "Draws two extra cards at combat start.",
+   "rarity": "Starter",
+   "pool": "Silent",
+   "effect": "At the start of each combat, draw 2 additional cards."
+  },
+  {
+   "name": "Darkstone Periapt",
+   "summary": "Raises Max HP whenever you take a Curse.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "Whenever you obtain a Curse, raise your Max HP by 6."
+  },
+  {
+   "name": "Daughter of the Wind",
+   "summary": "Adds Block whenever you play an Attack.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "Whenever you play an Attack, gain 1 Block."
+  },
+  {
+   "name": "Dream Catcher",
+   "summary": "Offers a card to add after you Rest.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "Whenever you Rest, you may add a card to your Deck."
+  },
+  {
+   "name": "Ember Tea",
+   "summary": "Adds Strength at the start of your next five fights.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "At the start of the next 5 combats, gain 2 Strength."
+  },
+  {
+   "name": "Forgotten Soul",
+   "summary": "Deals 1 damage to a random enemy whenever you Exhaust a card.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "Whenever you Exhaust a card, deal 1 damage to a random enemy."
+  },
+  {
+   "name": "Fragrant Mushroom",
+   "summary": "Costs 15 HP to upgrade two random cards.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "Upon pickup, lose 15 HP and Upgrade 2 random cards."
+  },
+  {
+   "name": "Sword of Stone",
+   "summary": "Becomes a stronger Relic after five Elite wins.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "Transforms into a powerful Relic after defeating 5 Elites."
+  },
+  {
+   "name": "Tea of Discourtesy",
+   "summary": "Adds two Dazed to your Draw Pile in the next fight.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "At the start of the next combat, shuffle 2 Dazed into your Draw Pile."
+  },
+  {
+   "name": "The Boot",
+   "summary": "Raises damage from weak unblocked hits to 5.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "Whenever you would deal 4 or less unblocked attack damage, increase it to 5."
+  },
+  {
+   "name": "Wongo Customer Appreciation Badge",
+   "summary": "A novelty badge with no gameplay effect.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "Does nothing."
+  },
+  {
+   "name": "Wongo's Mystery Ticket",
+   "summary": "Grants three random Relics after five fights.",
+   "rarity": "Event",
+   "pool": "All characters",
+   "effect": "Receive 3 random Relics after 5 combats."
+  },
+  {
+   "name": "Alchemical Coffer",
+   "summary": "Fills four potion slots with random potions when collected.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, gain 4 potion slots filled with random potions."
+  },
+  {
+   "name": "Arcane Scroll",
+   "summary": "Adds a random Rare card to your deck on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, obtain a random Rare Card to add to your Deck."
+  },
+  {
+   "name": "Archaic Tooth",
+   "summary": "Turns a starter card into an ancient version when collected.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Transform a starter card into an ancient version."
+  },
+  {
+   "name": "Astrolabe",
+   "summary": "Transforms and upgrades three deck cards on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Transform 3 cards, then Upgrade them."
+  },
+  {
+   "name": "Beautiful Bracelet",
+   "summary": "Applies Swift 3 to three cards you choose.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, choose 3 cards in your Deck. Enchant them with Swift 3."
+  },
+  {
+   "name": "Biiig Hug",
+   "summary": "Thins the deck by four cards, then adds Soot whenever you shuffle.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, remove 4 cards from your Deck. Whenever you shuffle your Draw Pile, add a Soot into your Draw Pile."
+  },
+  {
+   "name": "Black Star",
+   "summary": "Adds another relic to each Elite reward.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Elites drop an additional Relic when defeated."
+  },
+  {
+   "name": "Blessed Antler",
+   "summary": "Gives Energy each turn but shuffles Dazed into your deck at combat start.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Gain 1 Energy at the start of each turn. At the start of each combat, shuffle 3 Dazed into your Draw Pile."
+  },
+  {
+   "name": "Blood-Soaked Rose",
+   "summary": "Adds Enthralled on pickup and supplies Energy each turn.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, add 1 Enthralled to your Deck. Gain 1 Energy at the start of each turn."
+  },
+  {
+   "name": "Booming Conch",
+   "summary": "Provides extra cards and Energy at the start of Elite fights.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of Elite combats, draw 2 additional cards and gain 1 Energy."
+  },
+  {
+   "name": "Brilliant Scarf",
+   "summary": "Makes every fifth card played from your hand free.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "The 5th card you play from your hand each turn is free."
+  },
+  {
+   "name": "Calling Bell",
+   "summary": "Trades a Curse for three Relics when picked up.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, obtain a unique Curse and 3 Relics."
+  },
+  {
+   "name": "Choices Paradox",
+   "summary": "Adds a random card with Retain to your Hand at combat start.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of each combat, add 1 of 5 random cards into your Hand. Add Retain to the chosen card."
+  },
+  {
+   "name": "Claws",
+   "summary": "Transforms up to six cards into Maul.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Transform up to 6 cards into Maul."
+  },
+  {
+   "name": "Crossbow",
+   "summary": "Adds a random Attack that costs nothing to play that turn.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of your turn, add a random Attack into your Hand. It's free to play this turn."
+  },
+  {
+   "name": "Cursed Pearl",
+   "summary": "Grants 333 Gold and adds Greed to your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, receive Greed. Gain 333 Gold."
+  },
+  {
+   "name": "Delicate Frond",
+   "summary": "Fills empty potion slots with random potions at combat start.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of each combat, fill all empty potion slots with random potions."
+  },
+  {
+   "name": "Diamond Diadem",
+   "summary": "Halves enemy damage on turns when you play two or fewer cards.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Whenever you play 2 or fewer cards in a turn, take half damage from enemies."
+  },
+  {
+   "name": "Distinguished Cape",
+   "summary": "Trades 9 Max HP for three Apparitions.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, lose 9 Max HP. Add 3 Apparitions to your Deck."
+  },
+  {
+   "name": "Driftwood",
+   "summary": "Rerolls each card reward once.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "You may reroll each card reward once."
+  },
+  {
+   "name": "Dusty Tome",
+   "summary": "Adds an Ancient card to your deck on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, obtain an Ancient Card."
+  },
+  {
+   "name": "Ectoplasm",
+   "summary": "Trades Gold gains for extra Energy each turn.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "You can no longer gain Gold. Gain 1 Energy at the start of each turn."
+  },
+  {
+   "name": "Electric Shrymp",
+   "summary": "Applies Imbued to a Skill when collected.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Enchant a Skill with Imbued."
+  },
+  {
+   "name": "Empty Cage",
+   "summary": "Removes two cards from your deck on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, remove 2 cards from your Deck."
+  },
+  {
+   "name": "Fiddle",
+   "summary": "Draws two extra cards up front and prevents later card draws that turn.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of each turn, draw 2 additional cards. You may not draw cards during your turn."
+  },
+  {
+   "name": "Fishing Rod",
+   "summary": "Upgrades a random deck card every three regular fights.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Every 3 normal combats, Upgrade a random card in your Deck."
+  },
+  {
+   "name": "Fur Coat",
+   "summary": "Marks seven fights where every enemy starts at 1 HP.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, mark 7 random combats. Enemies in those rooms have 1 HP."
+  },
+  {
+   "name": "Glass Eye",
+   "summary": "Adds two Common, two Uncommon, and one Rare card on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, obtain 2 Common cards, 2 Uncommon cards, and 1 Rare card."
+  },
+  {
+   "name": "Glitter",
+   "summary": "Adds Glam to all card rewards.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Enchant all card rewards with Glam."
+  },
+  {
+   "name": "Golden Compass",
+   "summary": "Replaces the Act 2 map with one special route.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, replace the Act 2 Map with a single special path."
+  },
+  {
+   "name": "Golden Pearl",
+   "summary": "Grants 150 Gold on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, gain 150 Gold."
+  },
+  {
+   "name": "Hefty Tablet",
+   "summary": "Adds a chosen Rare card and an Injury to your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, choose 1 of 3 Rare cards to add to your Deck, and add 1 Injury to your Deck."
+  },
+  {
+   "name": "Iron Club",
+   "summary": "Draws a card for every four cards you play.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Every 4 cards you play, draw 1 card."
+  },
+  {
+   "name": "Jeweled Mask",
+   "summary": "Moves a random Power into your opening Hand and makes it free.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of each combat, put a random Power from your Draw Pile into your Hand. It's free to play this combat."
+  },
+  {
+   "name": "Jewelry Box",
+   "summary": "Adds Apotheosis to your deck on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, add 1 Apotheosis to your Deck."
+  },
+  {
+   "name": "Kaleidoscope",
+   "summary": "Adds two card rewards from other characters when collected.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, obtain 2 card rewards from other characters."
+  },
+  {
+   "name": "Large Capsule",
+   "summary": "Gives two random Relics but adds a Strike and Defend to your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, obtain 2 random Relics. Add an additional Strike and Defend to your Deck."
+  },
+  {
+   "name": "Lava Rock",
+   "summary": "Makes the Act 1 boss reward two Relics.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "The Act 1 Boss drops 2 Relics."
+  },
+  {
+   "name": "Lead Paperweight",
+   "summary": "Adds a chosen Colorless card from two options.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, choose 1 of 2 Colorless cards to add to your Deck."
+  },
+  {
+   "name": "Leafy Poultice",
+   "summary": "Transforms a Strike and Defend at the cost of 12 Max HP.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Transform 1 of your Strikes and 1 of your Defends and lose 12 Max HP."
+  },
+  {
+   "name": "Looming Fruit",
+   "summary": "Raises Max HP by 31 when collected.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, raise your Max HP by 31."
+  },
+  {
+   "name": "Lord's Parasol",
+   "summary": "Collects everything the Merchant sells when you meet them.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "When you encounter the Merchant, immediately obtain EVERYTHING he sells."
+  },
+  {
+   "name": "Lost Coffer",
+   "summary": "Adds a card reward and a random potion on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, gain 1 card reward and procure 1 random potion."
+  },
+  {
+   "name": "Massive Scroll",
+   "summary": "Adds a chosen Multiplayer card to your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, choose 1 of 3 Multiplayer Cards to add to your Deck."
+  },
+  {
+   "name": "Meat Cleaver",
+   "summary": "Unlocks cooking at Rest Sites.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "You may Cook at Rest Sites."
+  },
+  {
+   "name": "Music Box",
+   "summary": "Creates an Ethereal copy of your first Attack each turn.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Create an Ethereal copy of the first Attack you play each turn."
+  },
+  {
+   "name": "Neow's Bones",
+   "summary": "Gives two random Neow Relics and adds a Curse to your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, gain 2 random Neow Relics. Add 1 random Curse to your Deck."
+  },
+  {
+   "name": "Neow's Talisman",
+   "summary": "Upgrades one Strike and one Defend on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Upgrade 1 of your Strikes and 1 of your Defends."
+  },
+  {
+   "name": "Neow's Torment",
+   "summary": "Adds Neow's Fury to your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, add 1 Neow's Fury to your Deck."
+  },
+  {
+   "name": "New Leaf",
+   "summary": "Transforms one card on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Transform 1 card."
+  },
+  {
+   "name": "Nutritious Oyster",
+   "summary": "Raises Max HP by 11 when collected.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, raise your Max HP by 11."
+  },
+  {
+   "name": "Nutritious Soup",
+   "summary": "Applies Tezcatara's Ember to every Strike in your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Enchant all Strikes in your Deck with Tezcatara's Ember."
+  },
+  {
+   "name": "Pael's Blood",
+   "summary": "Draws one extra card at the start of each turn.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of your turn, draw 1 additional card."
+  },
+  {
+   "name": "Pael's Claw",
+   "summary": "Applies Goopy to all Defends in your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Enchant all Defends with Goopy."
+  },
+  {
+   "name": "Pael's Eye",
+   "summary": "Trades a card-free turn for an extra turn once per fight.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "The first time each combat you end your turn without playing cards, Exhaust your Hand, and take an extra turn."
+  },
+  {
+   "name": "Pael's Flesh",
+   "summary": "Starts adding Energy from turn three onward.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Gain an additional 1 Energy at the start of your 3rd turn, and every turn after that."
+  },
+  {
+   "name": "Pael's Growth",
+   "summary": "Applies Clone to one card on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Enchant a card with Clone."
+  },
+  {
+   "name": "Pael's Horn",
+   "summary": "Adds two Relax cards to your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, add 2 Relax to your Deck."
+  },
+  {
+   "name": "Pael's Legion",
+   "summary": "Double the Block from a card, then pauses for two turns.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Doubles Block gained from a card, then goes to sleep for 2 turns."
+  },
+  {
+   "name": "Pael's Tears",
+   "summary": "Adds two Energy next turn if you end the current turn with Energy left.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "If you end your turn with unspent 1 Energy, gain an additional 2 Energy next turn."
+  },
+  {
+   "name": "Pael's Tooth",
+   "summary": "Removes five cards, then returns one at random upgraded after each fight.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, remove 5 cards from your Deck. After each combat, randomly add 1 back Upgraded."
+  },
+  {
+   "name": "Pael's Wing",
+   "summary": "Trades every two card rewards for a Relic.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "You may sacrifice card rewards to Pael. Every 2 sacrifices, obtain a Relic."
+  },
+  {
+   "name": "Pandora's Box",
+   "summary": "Transforms every Strike and Defend in your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Transform ALL Strikes and Defends."
+  },
+  {
+   "name": "Phial Holster",
+   "summary": "Adds a potion slot and gives two random potions.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, gain 1 potion slot and procure 2 random potions."
+  },
+  {
+   "name": "Philosopher's Stone",
+   "summary": "Adds one Energy each turn but gives every enemy 1 Strength at combat start.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Gain 1 Energy at the start of each turn. ALL enemies start combat with 1 Strength."
+  },
+  {
+   "name": "Pomander",
+   "summary": "Upgrades one card when collected.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Upgrade a card."
+  },
+  {
+   "name": "Precarious Shears",
+   "summary": "Removes two cards at the cost of 16 HP.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, remove 2 cards from your Deck and lose 16 HP."
+  },
+  {
+   "name": "Precise Scissors",
+   "summary": "Removes one card from your deck on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, remove 1 card from your Deck."
+  },
+  {
+   "name": "Preserved Fog",
+   "summary": "Removes three cards and adds Folly to your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, remove 3 cards from your Deck. Add Folly to your Deck."
+  },
+  {
+   "name": "Prismatic Gem",
+   "summary": "Adds one Energy each turn and opens card rewards to other colors.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Gain 1 Energy at the start of each turn. Card rewards now contain cards from other colors."
+  },
+  {
+   "name": "Pumpkin Candle",
+   "summary": "Provides Energy for five fights, with an option to kindle it at Rest Sites.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Gain 1 Energy at the start of each turn. Extinguishes after 5 combats. Can be Kindled at Rest Sites."
+  },
+  {
+   "name": "Radiant Pearl",
+   "summary": "Adds Luminesce to your Hand at fight start.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of each combat, add 1 Luminesce into your Hand."
+  },
+  {
+   "name": "Runic Pyramid",
+   "summary": "Keeps your Hand instead of discarding it at turn end.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the end of your turn, you no longer discard your Hand."
+  },
+  {
+   "name": "Sai",
+   "summary": "Provides 7 Block at the start of your turn.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of your turn, gain 7 Block."
+  },
+  {
+   "name": "Sand Castle",
+   "summary": "Upgrades six random cards when collected.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Upgrade 6 random cards."
+  },
+  {
+   "name": "Scroll Boxes",
+   "summary": "Adds one chosen card pack to your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, choose 1 of 2 packs of cards to add to your Deck."
+  },
+  {
+   "name": "Sea Glass",
+   "summary": "Shows 15 cards from another character and lets you add any of them.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "See 15 cards from another character. Choose any number of them to add to your Deck."
+  },
+  {
+   "name": "Seal of Gold",
+   "summary": "Trades 5 Gold each turn for 1 Energy.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of your turn, spend 5 Gold to gain 1 Energy."
+  },
+  {
+   "name": "Sere Talon",
+   "summary": "Adds two random Curses and three Wishes to your deck.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, add 2 random Curses and 3 Wishes to your Deck."
+  },
+  {
+   "name": "Signet Ring",
+   "summary": "Grants 999 Gold on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, gain 999 Gold."
+  },
+  {
+   "name": "Silken Tress",
+   "summary": "Trades your Gold for Glam on the first card reward.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, lose all Gold. Enchant all cards in the first card reward with Glam."
+  },
+  {
+   "name": "Silver Crucible",
+   "summary": "Upgrades the first three card rewards but empties your first chest.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "The first 3 card rewards you see are Upgraded. The first Treasure Chest you open is empty."
+  },
+  {
+   "name": "Small Capsule",
+   "summary": "Adds a random Relic on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, obtain a random Relic."
+  },
+  {
+   "name": "Snecko Eye",
+   "summary": "Draws extra cards but starts each fight Confused.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of your turn, draw 2 additional cards. Start each combat Confused."
+  },
+  {
+   "name": "Sozu",
+   "summary": "Adds Energy each turn but prevents potion rewards.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Gain 1 Energy at the start of each turn. You can no longer obtain potions."
+  },
+  {
+   "name": "Spiked Gauntlets",
+   "summary": "Adds Energy each turn while raising Power costs by one.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Gain 1 Energy at the start of each turn. Powers cost 1 more 1 Energy."
+  },
+  {
+   "name": "Stone Humidifier",
+   "summary": "Raises Max HP by 5 whenever you Rest.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Whenever you Rest at a Rest Site, raise your Max HP by 5."
+  },
+  {
+   "name": "Storybook",
+   "summary": "Adds Brightest Flame to your deck on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, add 1 Brightest Flame to your Deck."
+  },
+  {
+   "name": "Tanx's Whistle",
+   "summary": "Adds Whistle to your deck on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, add 1 Whistle to your Deck."
+  },
+  {
+   "name": "Throwing Axe",
+   "summary": "Repeats the first card you play in every fight.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "The first card you play each combat is played an extra time."
+  },
+  {
+   "name": "Toasty Mittens",
+   "summary": "Exhausts your top Draw Pile card for Strength each turn.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "At the start of your turn, Exhaust the top card of your Draw Pile and gain 1 Strength."
+  },
+  {
+   "name": "Touch of Orobas",
+   "summary": "Replaces your starter Relic with an Ancient one.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, replace your starter Relic with an Ancient version."
+  },
+  {
+   "name": "Toy Box",
+   "summary": "Adds four Wax Relics that melt away one by one.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, obtain 4 Wax Relics. Every 3 combats, your left-most Wax Relic will melt away."
+  },
+  {
+   "name": "Tri-Boomerang",
+   "summary": "Applies Instinct to three Attacks you choose.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Choose 3 Attacks in your Deck. Enchant them with Instinct."
+  },
+  {
+   "name": "Velvet Choker",
+   "summary": "Adds Energy each turn but caps you at six cards played.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Gain 1 Energy at the start of each turn. You cannot play more than 6 cards per turn."
+  },
+  {
+   "name": "Very Hot Cocoa",
+   "summary": "Starts each fight with four extra Energy.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Start each combat with an additional 4 Energy."
+  },
+  {
+   "name": "War Hammer",
+   "summary": "Upgrades four random cards after you defeat an Elite.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Whenever you kill an Elite, Upgrade 4 random cards."
+  },
+  {
+   "name": "Whispering Earring",
+   "summary": "Provides Energy each turn and lets Vakuu play your first turn.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Gain 1 Energy at the start of each turn. Vakuu plays your first turn for you."
+  },
+  {
+   "name": "Winged Boots",
+   "summary": "Allows three map-path skips while choosing rooms.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "You may ignore paths when choosing the next rooms to travel to 3 times."
+  },
+  {
+   "name": "Yummy Cookie",
+   "summary": "Upgrades four cards on pickup.",
+   "rarity": "Ancient",
+   "pool": "All characters",
+   "effect": "Upon pickup, Upgrade 4 cards."
+  },
+  {
+   "name": "Circlet",
+   "summary": "A plain circlet with no effect text.",
+   "rarity": "Special",
+   "pool": "All characters",
+   "effect": "It's a circlet."
+  }
+ ]
+}

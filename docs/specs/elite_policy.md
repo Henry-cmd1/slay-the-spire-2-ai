@@ -14,3 +14,7 @@ Why: Codex top players (597 runs at the Act 2 boss) gain 17.96 relics, of which 
 Adopt an arm if metric 1 rises (paired, 512 seeds) and score does not fall by more than 0.05; otherwise prefer the arm with higher metric 2 and rerun with more seeds. Stop rule: two misses close the arm. Cost: 4 arms x 512 games on the fast runner.
 ## Follow-ups if E1 or E2 wins
 Choose elite fights by the deck-vs-elite matchup (learned from the branches in idea 5), rest-before-elite rule (rest sites), potions used in elite fights, and treasure/event/shop relic sources (+3.2, +1.73, +2.2 per run for humans).
+
+## Grading sheet (fill when results land; one row per arm, paired against E0 on the same seeds)
+| arm | seeds valid | Act 1 clear (guard: not below E0 - 5 pts) | Act 2 boss clear (grade) | paired diff vs E0 (se) | relics at boss (by source) | transplant OUR win % (n entries) | score (guard >= E0 - 0.05) |
+Rules: paired difference = mean over seeds of (arm - E0) for Act 2 boss clear (0/1) with a paired bootstrap 95% CI; adopt only if CI above 0 or point estimate >= +3 points with transplant OUR also up; note gate 4a's Act 1 clear drop (402 to 357 of 500) for elite-fighting arms: Act 1 clear is a real cost to watch, and E1 is designed to test whether Act 1 elites cost that much at all. Errored pairs are listed, not silently dropped.

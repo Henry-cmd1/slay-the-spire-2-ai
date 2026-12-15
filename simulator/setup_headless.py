@@ -172,6 +172,12 @@ def stage_runner():
     # NullReferenceException inside the card's damage action and left the combat stuck, so the same
     # state came back for every action ("Repeated unchanged state: combat_play"; 17 of 512 games on
     # the Mac, 2-3 % of ROG gate pairs; found 2026-12-15).
+    # set_player relics: the old code added unowned mutable relics, so EnterRoom hit a NullReferenceException in
+    # RunState.IterateHookListeners (fight-from-spec transplant test, 2026-12-15). AddRelicInternal sets the owner.
+    patch_source(simulator, [(
+        "                        if (model != null) list.Add(model.ToMutable());\n",
+        "                        if (model != null) player.AddRelicInternal(model.ToMutable(), -1, true);\n",
+    )])
     patch_source(simulator, [
         ("        PatchTalkCmd();\n", "        PatchTalkCmd();\n        PatchSkipVisualDeathHooks();\n"),
         ("    private static void PatchTalkCmd()\n",

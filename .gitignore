@@ -24,9 +24,6 @@ records/**/*.lock
 records/trainer.lock
 records/**/*.tmp
 
-# Reward baseline outputs are built from your own local run history.
-rewards/reward_model.json
-rewards/reward_review.html
 dashboard/training-monitor.html
 
 # Python and OS clutter

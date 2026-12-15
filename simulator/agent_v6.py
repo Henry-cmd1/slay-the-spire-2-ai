@@ -213,6 +213,17 @@ class Agent(agent_v5.Agent):
 
     # ----- rest sites -----
     def rest(self, state):
+        if self.p.get("macro_rest", 0) >= 0.5:
+            try:
+                import macro_student
+                opts = [o for o in state["options"] if o.get("is_enabled", True) and not o.get("is_locked")]
+                by = {(o.get("option_id") or "").upper(): o for o in opts}
+                pick = macro_student.pick_rest(state, set(by))
+                if pick in by:
+                    self.purpose = "upgrade" if pick == "SMITH" else None
+                    return action("choose_option", option_index=by[pick]["index"])
+            except Exception:
+                pass
         if self.net is None or not self.p["net_rest"]:
             return super().rest(state)
         player = state["player"]
@@ -259,6 +270,18 @@ class Agent(agent_v5.Agent):
         best = candidates[max(range(len(candidates)), key=values.__getitem__)]
         self.purpose = None
         return action("select_cards", indices=str(best["index"]))
+
+    def event(self, state, rng):
+        if self.p.get("macro_ancient", 0) >= 0.5 and state.get("event_name") == "Neow":
+            try:
+                import macro_student
+                options = [o for o in state.get("options", []) if not o.get("is_locked") and o.get("is_enabled", True)]
+                if options:
+                    k = macro_student.pick_ancient(state, [o.get("title") for o in options])
+                    return action("choose_option", option_index=options[k]["index"])
+            except Exception:
+                pass
+        return super().event(state, rng)
 
     def sandpit_play(self, state):
         """The Insatiable's Sand Pit kills the player when it reaches 0 (it drops 1 on each enemy turn). A Frantic Escape (1 energy)

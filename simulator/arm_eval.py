@@ -26,6 +26,10 @@ ARMS = {
     "R3": {"avoid_elites": 1, "ancient_prior": 1},
     "G1a": {"avoid_elites": 1, "shop_relic_first": 1, "shop_save_bar": 99.0, "shop_save_reach": 120},
     "G1b": {"avoid_elites": 1, "shop_relic_first": 1, "shop_save_bar": 99.0, "shop_save_reach": 250},
+    "M1": {"avoid_elites": 1, "macro_student": 1},
+    "M2": {"avoid_elites": 1, "macro_rest": 1},
+    "M3": {"avoid_elites": 1, "macro_ancient": 1},
+    "M4": {"avoid_elites": 1, "macro_student": 1, "macro_rest": 1, "macro_ancient": 1},
     "E3": {"avoid_elites": 0, "map_elite": -4.0, "elite_bonus": 13.0, "elite_hp_fraction": 0.6},
 }
 

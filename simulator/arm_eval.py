@@ -110,9 +110,14 @@ def main():
     ap.add_argument("--prefix", default="MEV")
     ap.add_argument("--workers", type=int, default=18)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--seeds-file", help="text/json file with one seed name per line (or a JSON list); overrides --seeds/--prefix")
     a = ap.parse_args()
     champion = train_v6.DIRECTORY / "champion_net.json"
     seeds = [f"{a.prefix}{i:04d}" for i in range(a.seeds)]
+    if a.seeds_file:
+        import json as _j
+        txt = open(a.seeds_file, encoding="utf-8").read().strip()
+        seeds = _j.loads(txt) if txt.startswith("[") else [l.strip() for l in txt.splitlines() if l.strip()]
     with ProcessPoolExecutor(a.workers, initializer=ab_test.init, initargs=(train_v6.base_policy(), str(champion))) as ex:
         rows = list(ex.map(one, [(s, ARMS[a.arm]) for s in seeds], chunksize=1))
     ok = [r for r in rows if r["status"] in ("defeat", "victory")]

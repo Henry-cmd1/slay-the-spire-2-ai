@@ -38,9 +38,14 @@ def main():
     ap.add_argument("--arms", required=True)
     ap.add_argument("--prefix", default="AB")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--seeds-file", help="text/json file with one seed name per line (or a JSON list); overrides --seeds/--prefix")
     args = ap.parse_args()
     a, arms = json.loads(args.a), json.loads(args.arms)
     seeds = [f"{args.prefix}{i:04d}" for i in range(args.seeds)]
+    if args.seeds_file:
+        import json as _j
+        txt = open(args.seeds_file, encoding="utf-8").read().strip()
+        seeds = _j.loads(txt) if txt.startswith("[") else [l.strip() for l in txt.splitlines() if l.strip()]
     champion = train_v6.DIRECTORY / "champion_net.json"
     out = pathlib.Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

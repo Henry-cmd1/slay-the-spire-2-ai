@@ -39,6 +39,9 @@ ARMS = {
     "B1": {"avoid_elites": 1, "boss_heal_fraction": 0.95},
     "UP1": {"avoid_elites": 1, "path_gain_smith": 3.0},
     "UP2": {"avoid_elites": 1, "path_gain_smith": 5.0, "path_rest_heal": 1.0},
+    "HS1": {"avoid_elites": 1, "hall_search": 3, "hall_budget": 27, "hall_margin": 0.3},
+    "HS1c": {"avoid_elites": 1, "hall_search": 3, "hall_top": 2, "hall_budget": 12, "hall_margin": 0.1},
+    "HS1b": {"avoid_elites": 1, "hall_search": 3, "hall_budget": 18, "hall_margin": 0.15},
     "W3": {"avoid_elites": 1, "heal_fraction": 0.4, "boss_heal_fraction": 0.65},
     "E3": {"avoid_elites": 0, "map_elite": -4.0, "elite_bonus": 13.0, "elite_hp_fraction": 0.6},
 }
@@ -127,12 +130,24 @@ def one(job):
             audit["error"] = repr(e)
         return req
 
-    run = practice(seed, 6000, policy="arm-eval", decide=audited, persist=False, keep_trace=False, fetch_map=True, observe=observe)
+    fs = None
+    if overrides.get("hall_search"):
+        import live_search
+        base = {k: v for k, v in overrides.items() if k not in ("hall_search", "hall_margin", "hall_budget", "hall_room", "hall_acts", "hall_top")}
+        make = lambda v: agent_v6.Agent({**params, **base, **v}, learned, 0.0, net=ab_test._state["net"])
+        fs = live_search.HallSearch(make, shuffles=int(overrides["hall_search"]), budget=int(overrides.get("hall_budget", 45)), top=int(overrides.get("hall_top", 3)),
+                                    margin=float(overrides.get("hall_margin", 1.0)), room=overrides.get("hall_room", "Monster"),
+                                    acts=tuple(overrides.get("hall_acts", [2])))
+        agent.decide = audited          # the search wraps the audited agent
+        fs.agent = agent
+        run = practice(seed, 6000, policy="arm-eval", decide=fs.decide, persist=False, keep_trace=False, fetch_map=True, observe=observe, fight_search=fs)
+    else:
+        run = practice(seed, 6000, policy="arm-eval", decide=audited, persist=False, keep_trace=False, fetch_map=True, observe=observe)
     fights = run.get("fights") or []
     elites = [f for f in fights if f.get("room") == "Elite"]
     return {"seed": seed, "score": ab_test.game_score(run),
             "acts": run.get("acts_cleared", 0), "status": run.get("status"), "error": run.get("error"),
-            "gained": st["gained"], "spec": st["spec"], "audit": audit, "elite_fights": [(f["at"][0]) for f in elites],
+            "search": (fs.stats if fs else None), "gained": st["gained"], "spec": st["spec"], "audit": audit, "elite_fights": [(f["at"][0]) for f in elites],
             "died_at": (fights[-1].get("room"), fights[-1]["at"][0]) if run.get("status") == "defeat" and fights else None}
 
 

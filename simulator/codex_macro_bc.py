@@ -28,8 +28,12 @@ for f in sorted(cache.glob("*.json")):
     d = json.load(open(f)); run = f.stem
     deck = collections.Counter({c: 1 for c in []}); cards = {}  # id -> [count, upgraded]
     for c in STARTER: cards.setdefault(c, [0, 0])[0] += 1
-    relics = ["RELIC.BURNING_BLOOD"]; floor = 0
+    relics = ["RELIC.BURNING_BLOOD"]; floor = 0; potions = []
+    pl0 = (d.get("players") or [{}])[0]; slots = pl0.get("max_potion_slot_count")
+    meta = {"ascension": d.get("ascension"), "build": d.get("build_id"), "acts": d.get("acts"), "modifiers": d.get("modifiers"), "potion_slots": slots}
+    act_counts = collections.Counter(); last_dmg = 0
     for act, pts in enumerate(d.get("map_point_history", []), 1):
+        act_counts = collections.Counter()  # per act: rooms visited before this one
         for pt in pts:
             floor += 1
             ps = (pt.get("player_stats") or [{}])[0]
@@ -37,6 +41,8 @@ for f in sorted(cache.glob("*.json")):
             base = {"run": run, "split": split(run), "act": act, "floor": floor, "room": ty,
                     "hp": ps.get("current_hp", 0) - (ps.get("hp_healed", 0) if ty == "rest_site" else 0),  # hp at decision time (after the fight for rewards)
                     "max_hp": ps.get("max_hp"), "gold": ps.get("current_gold", 0) + (ps.get("gold_spent", 0) if ty in ("shop", "unknown") else 0),
+                    **meta, "potions": list(potions), "floor_in_act": sum(act_counts.values()) + 1, "elites_act": act_counts["elite"], "fights_act": act_counts["monster"], "rests_act": act_counts["rest_site"],
+                    "shops_act": act_counts["shop"], "unknowns_act": act_counts["unknown"], "hp_lost_last_fight": last_dmg, "boss_relic": ty in ("boss", "treasure_boss"),
                     "deck": sorted((c, v[0], v[1]) for c, v in cards.items() if v[0] > 0), "relics": list(relics), "win": d.get("win")}
             cc = ps.get("card_choices")
             if cc and ty != "shop":
@@ -59,6 +65,14 @@ for f in sorted(cache.glob("*.json")):
                 rows.append({**base, "type": "ancient", "options": ao, "choice": ch})
             elif ty == "unknown" and ps.get("event_choices"):
                 rows.append({**base, "type": "event", "event": (pt.get("rooms") or [{}])[0].get("model_id"), "choice": [title(x) for x in ps["event_choices"]]})
+            # update potions, per-act room counts and last fight damage after the decision
+            for x in (ps.get("potion_choices") or []):
+                if x.get("was_picked") and len(potions) < (slots or 3): potions.append(x["choice"])
+            for x in ps.get("bought_potions", []): potions.append(x)
+            for x in list(ps.get("potion_used", [])) + list(ps.get("potion_discarded", [])):
+                if x in potions: potions.remove(x)
+            act_counts[ty] += 1
+            if ty in ("monster", "elite", "boss"): last_dmg = ps.get("damage_taken", 0)
             # update deck / relics after the decision
             for c in ps.get("cards_gained", []): cards.setdefault(c["id"], [0, 0])[0] += 1
             for c in ps.get("cards_removed", []):

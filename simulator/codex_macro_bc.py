@@ -2,16 +2,16 @@
 
 One row per decision: card reward (offered ids, picked index or -1 for skip), rest site, shop purchases, relic choice, event/Neow choice.
 State before the decision: act, global floor, hp, max_hp, gold, deck (card id + upgraded count, rebuilt from the run log), relics owned.
-Rows carry run id, player and a split (run-level hash: 10% held out, never mixed with training runs).
+Rows carry run id, player and a split (run-level crc32 % 10 == 0 held out, same rule as student_bc.held_out, never mixed with training runs).
 usage: python3 simulator/codex_macro_bc.py [cache_dir] [out_dir]   (no network; reads the cache made by codex_top.py)
 """
-import gzip, hashlib, json, pathlib, sys, collections
+import gzip, json, pathlib, sys, collections, zlib
 cache = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "~/spire-codex/top").expanduser()
 out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else ".data/v11/codex_macro")
 out.mkdir(parents=True, exist_ok=True)
 STARTER = ["CARD.STRIKE_IRONCLAD"] * 5 + ["CARD.DEFEND_IRONCLAD"] * 4 + ["CARD.BASH"]
 
-def split(run_id): return "heldout" if int(hashlib.sha256(run_id.encode()).hexdigest(), 16) % 10 == 0 else "train"
+def split(run_id): return "heldout" if zlib.crc32(run_id.encode("utf-8")) % 10 == 0 else "train"  # same rule as student_bc.held_out
 
 def title(x): return (x.get("title") or {}).get("key", "").split(".")[0] if isinstance(x, dict) else str(x)
 

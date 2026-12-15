@@ -18,3 +18,13 @@ All arms are within noise of E0 on 128 seeds (se of a score about 0.07); none ra
 | G1a (save_reach 120) | 127 | 2.252 | 80.3% | 22 | 0 | 6.05 | 0.36 |
 | G1b (save_reach 250) | 127 | 2.269 | 80.3% | 23 | 1 | 6.13 | 0.43 |
 (E0 on the same seeds: 2.273, 5.96 relics, 0.29 shop relics.) Within noise. M1-M4 blocked: see report (no `.data/macro_bc.pt` on origin; torch not installed on the Mac).
+
+## M1-M4 (macro heads) on the Mac's 128 seeds (runner 51311d0cd659, main 9043f66, macro_bc.pt sha 62d4c3491ab8854a, skip bias 0.0, CPU torch 2.15.0 in a venv)
+| arm | valid | score | Act 1 clear | Act 2 entries | Act 2 clears | relics at entry |
+|---|---|---|---|---|---|---|
+| E0 (reference) | 127 | 2.273 | 81.1% | 24 | 0 | 5.96 |
+| M1 card-reward student | 127 | 1.767 | 52.8% | 7 | 1 | 6.14 |
+| M2 rest | 128 | 2.009 | 63.3% | 19 | 2 | 6.53 |
+| M3 ancient | 128 | 2.146 | 75.0% | 15 | 1 | 6.07 |
+| M4 all three | 127 | 1.565 | 40.2% | 6 | 2 | 7.00 |
+All four are worse than E0 on score (M1 -0.51, M2 -0.26, M3 -0.13, M4 -0.71; se about 0.07 each). The card-reward student hurts Act 1 most. Relics at entry rise only for M2/M4 (+0.6, +1.0).

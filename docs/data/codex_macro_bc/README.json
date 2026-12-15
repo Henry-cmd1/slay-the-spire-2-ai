@@ -1,0 +1,17 @@
+{
+ "source": "Spire Codex top cohort cache (A10 Ironclad, game builds 0.109-0.115 mixed, see build_id per run)",
+ "rows": {
+  "ancient/heldout": 232,
+  "ancient/train": 1627,
+  "card_reward/heldout": 1818,
+  "card_reward/train": 12891,
+  "event/heldout": 429,
+  "event/train": 3034,
+  "relic_choice/heldout": 970,
+  "relic_choice/train": 6786,
+  "rest/heldout": 703,
+  "rest/train": 4722,
+  "shop/heldout": 232,
+  "shop/train": 1615
+ }
+}

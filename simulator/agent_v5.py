@@ -414,7 +414,7 @@ class Agent:
         if self.p.get("shop_save_bar", 0) > 0:
             pending = [r["cost"] for r in state.get("relics", []) if r.get("is_stocked") and r["cost"] > gold
                        and RELIC_PRIOR.get(r["name"], 4.5) >= self.p.get("shop_relic_min", 4.5)]
-            if pending and gold + 120 >= min(pending):
+            if pending and gold + self.p.get("shop_save_reach", 120) >= min(pending):
                 bar = max(bar, self.p["shop_save_bar"])
         cards = [c for c in cards if self.pick_value(c, counts) >= bar]
         if cards:

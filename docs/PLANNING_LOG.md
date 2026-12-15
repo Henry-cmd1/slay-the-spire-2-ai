@@ -702,3 +702,8 @@ Reflection: I read AlphaDefect's paper two weeks ago but never searched GitHub f
 - Reading: avoid_elites was graded by score (floors reached) and wins there (+0.22), but the final target is the Act 3 boss, and at the Act 2 boss our decks win 2.3% vs human decks 50.9%. The metric was wrong, not the data. Act 1 elites cost 7.7% death each and give relics early: probably worth fighting.
 - Decision: elite policy v2 experiment (docs/specs/elite_policy.md): arms E0-E3, graded by Act 2 boss clear rate and the transplant OUR arm, with score as a guard (not worse than -0.05). Priority just under the relic-source logging by the ROG; also add treasure/shop/event relic accounting. Gate 4a's closed hypothesis is reopened on this new metric.
 - Lesson recorded: grade macro changes by boss readiness, not by floors alone.
+
+## Entry 31 (2026-12-15 12:30Z): boss mechanics; the planner has no death-clock model
+- docs/specs/boss_rules.md: The Insatiable starts with 4 Sand Pit (instant death at 0, Frantic Escape +1), 321 HP, Strength +2 per cycle: a damage race. No Sandpit/Frantic Escape logic exists in simulator/ (grep). This explains 22.6% for human decks and 0.5% for ours. Kaiser Crab: kill Rocket first, +50% from behind, 99 Block and +5 Strength one turn after the first kill.
+- Gate 4a data shows elite-fighting arms cleared Act 1 less often (402 vs 357 of 500): that guard is now in the elite grading sheet.
+- Next for the ROG: log planner fights at the Insatiable (counter at death, Frantic Escapes played, turns, damage per turn); if timer deaths dominate, build the clock model before rollout search.

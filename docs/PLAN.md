@@ -504,3 +504,5 @@ Time-boxes and stopping rule follow Cadence rules 7-11 (efficiency report, turni
 
 
 **v11 prep in parallel with v10 (Henry, Dec 15; docs/specs/v11_prep.md):** packages A-E (teacher wrapper, student architecture, distillation trainer, OSC container and Slurm workflow, ROG/OSC dual-machine rule); first gate is D1 (SpireNet trial) and the Linux runner equivalence gate.
+
+**OSC facts (Dec 15):** Pitzer, about $420, V100s, game files not copied; OSC is GPU-training-only for v11 (docs/specs/v11_prep.md, "Re-plan"); $420 covers distillation and a first RL stage, actors stay on ROG and Mac.

@@ -14,8 +14,9 @@ Updated 2026-12-14. Champion on the fixed runner (512 seeds): v7 with the elite-
 | v8 (now) | Instruments | Fight gym, fight bench, matchup evaluator, per-seed card search | Gate tools that see 0.05 changes | finishing |
 | **v9** | **Survive Act 2** | **Rewind Doctor**: every death is rewound to its macro decisions (path, rest, shop, removal, events, picks), each branch replayed, and the earliest decision that would have prevented the death becomes a causal label. Plus an HP budget that treats HP as a currency spent along the map. | Act 1 boss 85%; Act 2 hallway death chance per visit halved; Act 2 boss +10/128 over the fixed-runner baseline | 4-5 days |
 | v10 | Learned combat | **Principles awareness** (docs/PRINCIPLES.md: draw-pile probabilities, cycle time, HP floor etc. as features, each with a behaviour check) before any pro-replay training. Combat policy network trained in the fight gym: BC from the planner, then policy improvement on saved fights with paired rollouts, focused where runs die (failure-driven restarts). Batched GPU inference server. | Act 2 boss 40%, first Act 3 boss wins | 1-2 weeks |
-| v11 | One learned agent | Entity transformer (content-table rows, engine-computed consequences, action pointer scorer, separate combat/macro heads). Warm start (only after most PRINCIPLES.md checks pass, Henry's sequencing): behaviour cloning of top-player macro decisions (Spire Codex, 70%+ players) and of the planner's combat. Then PPO with failure-driven restarts and fight practice from saves. | A0 Act 3 boss 30%+, then toward 80% | 3-4 weeks of training, then continuous |
-| v12 | Search at the hard fights | Information-set search at elites and bosses (hidden draws resampled), using the v11 value head; layer 1 chance-node lookahead in the planner, layer 2 engine rollouts as play boost and teacher (docs/specs/v12_search.md). | Act 3 boss 50%+ at A0 | 1 week |
+| v11 | One learned agent, distilled | Our entity transformer, OSC-ready (portability.md), **initialised by distillation**: teacher = SpireNet Ironclad (0.114.0, ROG only) plus Spire Codex top-player macro and our planner's combat. Then PPO with failure-driven restarts and hard-case replay from our archive, on 0.115.0. Gated on the SpireNet trial (decision D1). | Student within 5 points of teacher on A0; A0 Act 3 boss 30%+ then 80% | 3-4 weeks, ROG first, OSC when granted |
+| v12 | Search at the hard fights | Information-set search at elites and bosses (hidden draws resampled) on the v11 value head (docs/specs/v12_search.md). Expectation +0 to +3 points (SpireNet's own ExIt: +2.6 on one character, about 0 on another); kept only if it passes D4. | +2 points on the bench at equal time | 1 week |
+| v13 | Combine the winners | Best of v11 and v12 (plus planner rules that still add on top), larger network and more OSC compute, ascension curriculum to A10. See "v11 to v13 roadmap" below. | A10 win rate 85%+ (stretch 90%) | open |
 | (sprint) | **Summit sprint** | Go-Explore search for a first verified Act 3 boss kill | one hop-verified kill (Tier A), then a continuous kill (Tier B) | target 3-7 days, in parallel with v9 |
 | App | Advisor | Screen reading into the same state format; the v11/v12 policy recommends moves. | | after v11 |
 
@@ -468,3 +469,35 @@ hard-case replay, exploration mixing) and a host that runs the real game headles
 **Route scorer (Henry, Dec 15; docs/specs/route_scorer.md):** v10 gate 4b after elite readiness (4a): enumerate routes to the next rest or boss, score each by matchup-model HP cost, room values and a risk term, replan at every fork; 512 seeds. Today's path choice is greedy by room type plus the elite-avoid rule; the full-map DP (`plan_path`) is off. Learned whole-route planning stays in v11.
 
 **Build migration (Henry, Dec 15; docs/specs/build_migration.md):** target 0.115.0 (beta, Dec 11, last planned patch before the year-end break). Step 0 now: turn off Steam auto-update on both machines and pin a copy of the current build (version, dll SHA). Then, after the first paired-label round, install on the ROG then the Mac, rebuild the runner, re-run the fast-runner equivalence, determinism and audit, re-extract the books, rebuild bench_set_v2, re-baseline the champion at 512 seeds. Every artifact carries the dll SHA; builds are never mixed. SpireNet v2.1 needs a pinned 0.114.0.
+
+
+## v11 to v13 roadmap (Henry, Dec 15: "v11 on OSC first, then v12, then distill and combine at v13"; docs/SUGGESTIONS.md)
+**Recommendation: pull distillation forward into v11, keep search as v12, combine at v13.** Reason: the distillation is the cheapest way to a strong start (their 15 B samples are out of reach, their weights are not), and v12 search is the weakest bet (+0 to +3), so it should not sit before the strongest one. OSC training is worth starting on v11 only if the student exists; nothing needs OSC to begin the BC stage (a few hours on the RTX 4060).
+
+### Can v13 beat the existing models? (honest, guesses marked)
+- AlphaDefect (68% greedy, 73% with search, A10): likely yes (about 75% chance, guess) once v11 matches its teacher.
+- SpireNet (87.6% A10 greedy): a distilled student normally lands at or a little under its teacher. To pass it we need something it lacks: search at hard fights (+0 to +3), our hard-case archive and failure-driven restarts on 0.115.0, the monster and game books as inputs, and far more compute than our one GPU. Chance of beating 87.6% at A10 by v13: about 25-35% (guess); of reaching 80%+: about 60%. Their stack is MIT, so our own advantage is mainly the combination, not the recipe. Weights have no stated licence: private use only; no publishing of distilled weights and no contact with the author without Henry's OK.
+- The target of 90% is human-top level; the ceiling gap (87.6 to 90) is the part we should not promise.
+
+### Build issue (the main technical risk)
+SpireNet runs only on 0.114.0 (dll SHA ddceb879...); our target is 0.115.0 (build_migration.md). Teacher games are therefore played on a pinned 0.114.0 copy on the ROG. Distillation data (state, action probabilities, value) is re-encoded into our format: usable on 0.115.0 only where card, relic, power and monster rows match, which is checked by the build diff (no Ironclad changes were listed for 0.115.0, so most should carry). Student training and all self-play then run on 0.115.0. If the diff shows Ironclad-relevant changes, the student trains on 0.114.0 data only and we migrate later.
+
+### Compute (planning estimates, not measurements)
+- Teacher data: 100k decisions per 100 games of ~1,000 decisions; 20-50k teacher games (20-50M decisions) is enough for BC. ROG does ~110M decisions/day of our own play; teacher games cost more per decision (19.4M net, GPU), so about 1-2 days.
+- Student size: AD (6x256, 4.7M, ~4.2k train samples/s on the 4060) for BC and early PPO; a SpireNet-sized 19M net needs ~4x more.
+- RL stage: SpireNet used ~15 B samples (4x RTX 5090). Our ROG: ~110M decisions/day, so 15 B would take ~136 days. Fine-tuning from the distilled start should need 1-5% of that (150-750M, i.e. 1.5-7 days on the ROG, guess).
+- OSC: the bottleneck is CPU actors running the game, not GPU. About 1,000 cores would be roughly 25-40x the ROG, so 15 B samples in about 4-6 days (very rough); GPUs: 4-8 for the learner. Request GPU-hours and CPU-core-hours, not a GPU count.
+
+### What we need from OSC (Henry's part)
+Account and project allocation; whether the Ascend partition is still available (a page said it was decommissioned: recheck); Slurm, Apptainer, 7-day maximum walltime (resumable checkpoints, rule 6 of portability.md); a place for the game files (his licensed copy mounted, never in the repo or image: check OSC's rules on game files) and outbound access for GitHub; CPU nodes for actors. A first-day plan is in `docs/specs/portability.md`; the Linux runner equivalence gate must pass before any run.
+
+### Risks
+1. SpireNet trial fails or does not reproduce (build, host refusal, numbers). 2. Build mismatch makes teacher data partly invalid. 3. Student stalls under the teacher. 4. OSC access late or restricted. 5. Search adds nothing. 6. Overfitting to their action distribution (fixed by hard-case replay and our own PPO). 7. Licence/ethics limits.
+
+### Decision points
+- **D1 (SpireNet trial on the ROG; 100 games A0 + 100 games A10, replay equivalence of 20 wins).** Reproduces within 3 points (A10 >= 84.6%) -> distillation plan above. 80-84%: still distil, but v11 also trains the independent BC+PPO branch and compares. Below 80%, or the host cannot run on our machine in two days: **fallback = v11 from our own BC (Codex top players + planner combat) then PPO**, SpireNet kept as a design reference (recipe items as ablations); the roadmap is v10 -> own v11 -> v12 -> v13 without the teacher.
+- **D2 (after BC distillation, held-out A0 fights and 512 games):** student within 5 points of the teacher's win rate -> start PPO; else fix features (draw pile, books) first, up to two rounds.
+- **D3 (OSC):** allocation granted and Linux gate passed -> move the RL stage there; not granted within two weeks -> continue on the ROG with the small student and the Mac as second worker.
+- **D4 (v12):** search must give +2 points on the bench at equal wall time within one week, else dropped and the week goes to more PPO.
+- **D5 (v13):** combine only components that each passed their gate; compare against the plain longer-trained v11 as a control.
+Time-boxes and stopping rule follow Cadence rules 7-11 (efficiency report, turning-point rule).

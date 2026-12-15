@@ -535,6 +535,9 @@ class Agent:
             death, _ = model.predict(np.stack(X))
             weights = np.asarray([freq for _, _, freq in pool])
             self.last_elite_death = float(np.dot(weights, death) / weights.sum())
+            if os.environ.get("ELITE_LOG"):
+                with open(os.environ["ELITE_LOG"], "a") as fh:
+                    fh.write(f"{state['context'].get('act')} {player['hp'] / player['max_hp']:.2f} {self.last_elite_death:.4f}\n")
             return self.last_elite_death <= p["elite_ready_T"]
         except Exception:
             return False

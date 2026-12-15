@@ -1,0 +1,138 @@
+{
+ "gate": "4a elite readiness",
+ "seeds": 512,
+ "baseline": "avoid_elites=1 (rule a)",
+ "stamp": "2bf829d893ab-3fb1fa1b",
+ "verdict": "keep avoid_elites; no readiness arm beat it",
+ "arms": {
+  "T05_f40": {
+   "score_a": 2.249,
+   "score_b": 2.125,
+   "mean_diff": -0.125,
+   "t": -3.23,
+   "act1_a": 402,
+   "act1_b": 357,
+   "act2_a": 3,
+   "act2_b": 5,
+   "pairs": 500,
+   "b": {
+    "avoid_elites": 1,
+    "elite_ready_T": 0.05,
+    "elite_ready_floor": 0.4
+   }
+  },
+  "T10_f40": {
+   "score_a": 2.25,
+   "score_b": 2.129,
+   "mean_diff": -0.121,
+   "t": -3.05,
+   "act1_a": 399,
+   "act1_b": 354,
+   "act2_a": 3,
+   "act2_b": 4,
+   "pairs": 496,
+   "b": {
+    "avoid_elites": 1,
+    "elite_ready_T": 0.1,
+    "elite_ready_floor": 0.4
+   }
+  },
+  "T15_f40": {
+   "score_a": 2.253,
+   "score_b": 2.13,
+   "mean_diff": -0.123,
+   "t": -3.06,
+   "act1_a": 401,
+   "act1_b": 357,
+   "act2_a": 3,
+   "act2_b": 4,
+   "pairs": 497,
+   "b": {
+    "avoid_elites": 1,
+    "elite_ready_T": 0.15,
+    "elite_ready_floor": 0.4
+   }
+  },
+  "T0.5_f40": {
+   "score_a": 2.242,
+   "score_b": 2.226,
+   "mean_diff": -0.016,
+   "t": -0.65,
+   "act1_a": 399,
+   "act1_b": 385,
+   "act2_a": 5,
+   "act2_b": 6,
+   "pairs": 501,
+   "b": {
+    "avoid_elites": 1,
+    "elite_ready_T": 0.005,
+    "elite_ready_floor": 0.4
+   }
+  },
+  "T1_f40": {
+   "score_a": 2.236,
+   "score_b": 2.206,
+   "mean_diff": -0.03,
+   "t": -1.0,
+   "act1_a": 397,
+   "act1_b": 375,
+   "act2_a": 4,
+   "act2_b": 7,
+   "pairs": 499,
+   "b": {
+    "avoid_elites": 1,
+    "elite_ready_T": 0.01,
+    "elite_ready_floor": 0.4
+   }
+  },
+  "T2_f40": {
+   "score_a": 2.239,
+   "score_b": 2.193,
+   "mean_diff": -0.046,
+   "t": -1.44,
+   "act1_a": 399,
+   "act1_b": 371,
+   "act2_a": 4,
+   "act2_b": 8,
+   "pairs": 501,
+   "b": {
+    "avoid_elites": 1,
+    "elite_ready_T": 0.02,
+    "elite_ready_floor": 0.4
+   }
+  },
+  "T4_f40": {
+   "score_a": 2.237,
+   "score_b": 2.142,
+   "mean_diff": -0.096,
+   "t": -2.59,
+   "act1_a": 397,
+   "act1_b": 357,
+   "act2_a": 4,
+   "act2_b": 6,
+   "pairs": 499,
+   "b": {
+    "avoid_elites": 1,
+    "elite_ready_T": 0.04,
+    "elite_ready_floor": 0.4
+   }
+  },
+  "T2_f70": {
+   "score_a": 2.244,
+   "score_b": 2.197,
+   "mean_diff": -0.047,
+   "t": -1.49,
+   "act1_a": 399,
+   "act1_b": 376,
+   "act2_a": 5,
+   "act2_b": 7,
+   "pairs": 501,
+   "b": {
+    "avoid_elites": 1,
+    "elite_ready_T": 0.02,
+    "elite_ready_floor": 0.7
+   }
+  }
+ },
+ "note": "Matchup-model elite death chance (mean over the act's elite pool): act 1 median 1.2% (p95 43%), act 2 median 42%. T 5-15% = fight nearly every act-1 elite = same as no avoidance (2.13); the lower T the closer to the rule; none above it."
+}

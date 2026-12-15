@@ -34,6 +34,11 @@ Thermal: `Note: No thermal warning level has been recorded ; Note: No performanc
 - paired labels `mac_20261215T0549Z.jsonl`: 1251 decisions (pending-equivalence, local)
 - docs: monster book patch, move-order check, top-player fight lengths, bloxodes potions/relics (see git log)
 
+## Pools and tags (equivalence CONFIRMED: ROG bench_dump identical on all 76 valid pairs; same build 0.111.1, dll 0dba5816 only)
+- Seed-search batches: branch `mac-results`, `seedsearch/<tag>_summary.jsonl.gz` (+ `seedsearch_<tag>.jsonl.gz`), tag `machenrysma00NN`, seeds `SSmachenrysma00NN000xx` (24 per batch, disjoint from ROG tags and the fixed gate seeds). Champion net `3c133258bb89` from batch 0030 on (earlier batches: v5 deck policy, `none`). Per batch `<tag>.net`, and from 0036 `<tag>.build.json`.
+- Paired labels: `mac-results:labels/mac_<stamp>.jsonl.gz` + `.meta.json` (pair_labels.py format, reranker=1 untrained = planner, `--seed 71`).
+- Codex macro shards: `docs/data/codex_macro_bc/` on main and `mac-results:codex_macro_bc/`.
+
 ## Waiting on the ROG
 - bench_dump diff (equivalence gate) for publishing the labels
 - `docs/data/game_book/*.json` for the cards/relics/potions cross-check

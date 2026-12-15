@@ -100,6 +100,15 @@ class Agent(agent_v5.Agent):
 
     # ----- card rewards -----
     def card_reward(self, state, rng):
+        if self.p.get("macro_student", 0) >= 0.5 and state.get("cards"):
+            try:
+                import macro_student
+                k = macro_student.pick_card_reward(state, skip_bias=self.p.get("macro_skip_bias", 0.0))
+                if k < 0:
+                    return action("skip_card_reward")
+                return action("select_card_reward", card_index=state["cards"][k]["index"])
+            except Exception:
+                pass
         if self.net is None:
             return super().card_reward(state, rng)
         cards = state.get("cards") or []

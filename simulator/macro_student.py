@@ -1,0 +1,53 @@
+"""Runtime use of the macro student (macro_bc.py) for card rewards: returns the option index to pick, or -1 to skip."""
+import pathlib
+import re
+
+import numpy as np
+
+import macro_bc
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+_cache = {}
+
+
+def _model(path=None):
+    import torch
+    key = str(path or ROOT / ".data" / "macro_bc.pt")
+    if key not in _cache:
+        net = macro_bc.make_net()
+        net.load_state_dict(torch.load(key, map_location="cpu"))
+        net.eval()
+        _cache[key] = net
+    return _cache[key]
+
+
+def relic_id(name):
+    return "RELIC." + re.sub(r"[^A-Z0-9]+", "_", name.upper().replace("'", "")).strip("_")
+
+
+def pick_card_reward(state, path=None, skip_bias=0.0):
+    import torch
+    p = state["player"]
+    ctx = state["context"]
+    counts = {}
+    for c in p.get("deck") or []:
+        e = counts.setdefault(c["id"], [0, 0])
+        e[0] += 1
+        e[1] += int(bool(c.get("upgraded")))
+    row = {"type": "card_reward", "act": ctx.get("act", 1), "floor": ctx.get("floor", 0), "hp": p["hp"], "max_hp": p["max_hp"],
+           "gold": p.get("gold", 0), "deck": [[k, v[0], v[1]] for k, v in counts.items()],
+           "relics": [relic_id(r["name"]) for r in p.get("relics") or []]}
+    ids = [c["id"] for c in state["cards"]] + (["SKIP"] if state.get("can_skip", True) else [])
+    x = torch.as_tensor(macro_bc.state_vec(row)).unsqueeze(0)
+    oid = torch.zeros(1, 12, dtype=torch.long)
+    om = torch.zeros(1, 12, dtype=torch.bool)
+    for k, o in enumerate(ids[:12]):
+        oid[0, k] = macro_bc.h("o", o, 4096)
+        om[0, k] = True
+    ty = torch.tensor([macro_bc.TYPES.index("card_reward")])
+    with torch.no_grad():
+        logits = _model(path)(x, oid, om, ty)[0]
+    if state.get("can_skip", True):
+        logits[len(ids) - 1] += skip_bias
+    k = int(logits.argmax())
+    return -1 if ids[k] == "SKIP" else k

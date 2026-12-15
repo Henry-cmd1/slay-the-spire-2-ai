@@ -74,6 +74,27 @@ def load(kind):
     return rows
 
 
+def make_net(d=256):
+    import torch
+    nn = torch.nn
+
+    class Net(nn.Module):
+        def __init__(self, d=d):
+            super().__init__()
+            self.state = nn.Sequential(nn.Linear(STATE, d), nn.GELU(), nn.Dropout(0.1), nn.Linear(d, d))
+            self.opt = nn.Embedding(4096, d)
+            self.ty_emb = nn.Embedding(len(TYPES), d)
+            self.head = nn.Sequential(nn.Linear(2 * d, d), nn.GELU(), nn.Linear(d, 1))
+
+        def forward(self, x, oid, om, ty):
+            s = self.state(x) + self.ty_emb(ty)
+            o = self.opt(oid)
+            z = torch.cat([s.unsqueeze(1).expand(-1, oid.shape[1], -1) * o, o], -1)
+            return self.head(z).squeeze(-1).masked_fill(~om, -1e9)
+
+    return Net()
+
+
 def main():
     import torch
     nn = torch.nn
@@ -99,21 +120,7 @@ def main():
     T = lambda v: torch.as_tensor(v).to(dev)
     X_, OID_, OM_, TY_, Y_ = map(T, (X, OID, OM, TY, Y))
 
-    class Net(nn.Module):
-        def __init__(self, d=256):
-            super().__init__()
-            self.state = nn.Sequential(nn.Linear(STATE, d), nn.GELU(), nn.Dropout(0.1), nn.Linear(d, d))
-            self.opt = nn.Embedding(4096, d)
-            self.ty_emb = nn.Embedding(len(TYPES), d)
-            self.head = nn.Sequential(nn.Linear(2 * d, d), nn.GELU(), nn.Linear(d, 1))
-
-        def forward(self, x, oid, om, ty):
-            s = self.state(x) + self.ty_emb(ty)
-            o = self.opt(oid)
-            z = torch.cat([s.unsqueeze(1).expand(-1, oid.shape[1], -1) * o, o], -1)
-            return self.head(z).squeeze(-1).masked_fill(~om, -1e9)
-
-    net = Net().to(dev)
+    net = make_net().to(dev)
     opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-2)
     tr = np.where(~HO)[0]
     te = np.where(HO)[0]

@@ -37,7 +37,7 @@ def one(seed):
                         "deck": [c["id"].split(".", 1)[-1] for c in p["deck"]],
                         "deck_upgraded": [int(bool(c.get("upgraded"))) for c in p["deck"]],
                         "relics": [relic_id(r["name"]) for r in p["relics"]],
-                        "potions": [], "hp": p["hp"], "max_hp": p["max_hp"], "gold": p.get("gold", 0),
+                        "potions": [relic_id(x["name"]) for x in (p.get("potions") or [])], "hp": p["hp"], "max_hp": p["max_hp"], "gold": p.get("gold", 0),
                         "encounter": ctx["boss"]["id"], "act": 2, "source": "champion avoid_elites=1, " + seed})
             raise Done()
 

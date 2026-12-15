@@ -1,5 +1,5 @@
 # Mac overnight report (MacBook Air M3, 6 runners, AC)
-_updated 2026-12-14 23:48 local_
+_updated 2026-12-14 23:49 local_
 
 All Mac data is a separate pool (`mac-results` branch, `pending-equivalence` labels); not mixed with ROG results until the bench diff passes.
 
@@ -18,6 +18,7 @@ Thermal: `Note: No thermal warning level has been recorded ; Note: No performanc
 
 ## Health log (last 12)
 ```
+23:48 last batch 3 min ago, AC=True, seed_search=True, labels=False
 23:48 last batch 3 min ago, AC=True, seed_search=True, labels=False
 ```
 

@@ -735,3 +735,10 @@ Reflection: I read AlphaDefect's paper two weeks ago but never searched GitHub f
 - Reading: (1) Act 1 elites are cheap in deaths (0-7.5%) except the Wriggler (27.5%, 35 HP), but each costs HP (average of the four about 21.6 HP and 8.75% death if the elite is unknown until entered): that is the attrition that hurt the Act 1 boss in E1. (2) Act 2 elites cost about 35 HP and 42-58% death: keep avoiding them until the combat improves. (3) **Kin Priest at 68% death is the single biggest Act 1 leak** (other Act 1 bosses 15-22%): boss-rule audit next (same method as the Insatiable and Kaiser Crab: boss log, then the rule).
 - E1h rule, concrete: fight an Act 1 elite only if (HP - 22) >= 60% of max HP and a rest site remains before the boss, so at 80 max HP the entry HP must be at least 70; use the encounter name only if the map shows it (do not use hidden information: the advisor app cannot see it); if the map does reveal it, whitelist Byrdonis, Phrog Parasite, Bygone Effigy and skip Wriggler. Act 2 and 3 elites stay avoided.
 - Grade as before: Act 1 clear >= E0 - 3 points, Act 2 boss clears up, 512 paired seeds on MEX and MEV.
+
+## Entry 37 (Dec 15, 14:00Z): whole-game check of boss rules, R1 result
+
+- Boss rules on (sandpit floor 5 + Rocket-first), MEV 512 seeds, 508 valid: Act 2 clear 1.38% -> 2.56%; given Act 2 boss entry 8.0% -> 15.9%. Score 2.239 -> 2.244, Act 1 clear flat. Rules stay default.
+- Transplant OUR arm 6.5% -> 15.9% (Insatiable 24.2%, Knowledge Demon 16.9%, Kaiser Crab 4.6%).
+- R1 (relic before cards): shop relics per run 0.37 -> 0.39, score -0.031, OUR arm 13.5%. Not adopted. Reading: the bottleneck is gold at shop entry, not purchase order.
+- Next: R2 (gold saving) running, then R3 (ancient relic preference) and E1h. Grade R2 on non-combat relics at boss (5.1 -> 8+), OUR arm, Act 2 clear, score guard -0.05.

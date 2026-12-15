@@ -1,0 +1,37 @@
+# Plan: move to the newest game build (0.115.0) and keep older builds pinned
+
+Henry (Dec 15): train our model on the newest game version too. Facts found: the newest public build is **0.115.0 (beta branch, published Dec 11)** and the studio calls it the last planned patch before the year-end break, so it should stay current for weeks.
+Its listed changes touch Necrobinder, The Fool, one monster (Fossil Stalker) and Dread unlocks; nothing listed for Ironclad cards or relics, but monster, relic and event numbers must be re-extracted anyway.
+Our machines: the Mac is on 0.111.1, the ROG's `sts2.dll` is on some other build (to be read), SpireNet's v2.1 weights need 0.114.0 (its host refuses other dll hashes), SpireAdvisor supports 0.115.0 and 0.114.0, Spire Codex pro replays are 0.109-0.115 and their build label must match ours to replay (PRO_DATA.md).
+Everything build-specific (saves, bench sets, archives, tables, labels) must carry the dll SHA-256 and the version label from now on; mixing builds is an error.
+
+## Step 0 (do now, minutes, before anything updates): freeze and pin
+1. **Turn off automatic updates for the game on both machines** (Steam, game Properties, Updates: only update when launched) so nothing changes under a running job.
+2. **Copy the current game folder** (the assemblies the runner reads) to `pinned/<version>-<sha8>/`, outside the repo and git, with a text file of version label, `sts2.dll` SHA-256, date. Keep one pinned copy per build we have used. These copies replay old games and old saves exactly; they are also the only way to run SpireNet v2.1 (0.114.0) later: if no machine has 0.114.0, obtain it by Steam's beta branch selector or a depot download of that manifest (Henry's decision; this uses his own account and game).
+3. Record the build (version, dll SHA) in `docs/STATUS.md` and in every `runner_stamp` (already stamped; confirm it includes the dll hash).
+
+## Step 1: choose and install the target
+- Target = **0.115.0** (latest; matches the newest pro data and SpireAdvisor). The beta branch must be selected in Steam (Properties, Betas). Install on the ROG first, then the Mac (the Mac should end on the same build as the ROG so their results mix).
+- The runner builds from the installed assemblies (`setup_headless.py`, sts2-cli): rebuild it; check the engine patches still apply (event wait patch, the CanvasItem and Vector2I stubs, load_save); fix what broke.
+
+## Step 2: re-establish trust (gates, in order; each a pass/fail)
+1. Runner smoke: 10 games finish; the audit's check 1-3, 5, 6, 9 pass.
+2. **Fast runner equivalence:** the old gate again (200 saved fights, then bench A-vs-A) on the new build; the fast runner stays off until it passes.
+3. Determinism: whole-game replay pairs (audit check 8) and the event probe rerun; the replay-unsafe event list is rebuilt (it is build-specific).
+4. **Re-extract the monster book and the game book** (`monster_book.json`, `game_book/*.json`) from the new assemblies; diff against the old tables and list every changed row in `docs/data/build_diff_0.114_to_0.115.md`; verify rows against the live engine (the game book harness).
+5. **Rebuild bench_set_v2 saves** on the new build (quota collection; old saves are valid only on the old build and stay with it); re-run bench A-vs-A (0 difference).
+6. **Re-baseline** the champion planner (and the elite rule and the reranker checkpoint) on 512 seeds, quiet runner: this is the new reference row; the old build's numbers stay as history, not as baselines.
+7. Audit full run; FAIL blocks training as usual.
+
+## Step 3: what moves and what does not
+- **Models:** the planner is rules; its weights carry over. The value nets (deck, matchup) and the reranker are trained on build-specific data: they keep working as warm starts (Cadence 10) but must be **re-fitted on new-build data**; check how far the old fit is off with a held-out set from the new build before retraining.
+- **Labels and archives:** old-build data stays in the archive with its build stamp and is used for training only if its row/tables match the new build for the cards and monsters involved (a build-diff filter), or down-weighted; never used for exact replay on the new build.
+- **Pro data:** replay verification works only when the replay's build label equals ours (v0.115.0 now); this is a benefit of the move.
+- **SpireNet:** its host and weights need 0.114.0. Keep a second install or pinned copy of 0.114.0 for teacher games; check the releases page for a 0.115 weight set; our own games run on 0.115.0. Teacher data from 0.114.0 is usable as demonstrations only at the level of actions and values for states we can re-encode, so prefer a 0.115 weight set if one appears.
+
+## Timing (clean boundary)
+Migrating discards build-bound saves and labels, so do it early. Order: Step 0 immediately (it costs nothing); finish the **first paired-label round** of the reranker to confirm direction (about 2 hours); then freeze rounds, do Steps 1-2 (estimate 6-10 hours: install, rebuild, quota saves, 512-seed re-baseline), and resume rounds on 0.115.0 with a short refit. If the first round shows the reranker does not move the bench, migrate at once.
+Do not run a long training job across a build switch. Each job records the build; the monitor shows the build on every result.
+
+## Open items for Henry
+Steam beta branch opt-in (needed for 0.114/0.115); whether to keep a second machine or folder on 0.114.0 for SpireNet; disk space for pinned copies (a few GB each).

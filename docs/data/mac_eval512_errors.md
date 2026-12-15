@@ -28,3 +28,14 @@ Mac rebuilt the runner from main d616d1a: new runner stamp **aff3656f548d** (old
 - `bench_dump` 50 fights x 2 on the new runner: **100/100 rows identical to the old Mac runner's output** (and so to the ROG's old output); the ROG's new bench output was not on origin to diff.
 - The 20 eval512 error seeds on the new runner: **18 now complete** (defeats at later floors, scores mostly 2.94), **2 still error** ("Repeated unchanged state: combat_play": MEV0302 at the Act 2 boss, MEV0328 at the Act 1 boss; MEV0328 failed before too).
 - The worker now runs the new runner: seed batches `...0100` and later, eval seed prefix `MEW`, labels in `pending-equivalence-newrunner` (not published until the ROG's new-runner diff passes). Old-runner data stays as is.
+
+## 4. Same seeds on the new runner, paired with the ROG (docs/data/mev512_rog_fixed_runner.json)
+Mac runner aff3656f548d, dll 0dba5816, net 3c133258bb89, `ab_test` arm A `{}`, seeds MEV0000-0511, load 4.0-4.8 at 6 workers; ROG runner 454e88d72dfa-3fb1fa1b.
+| | n valid / errors | mean score (se) | Act 1 cleared | Act 2 cleared |
+|---|---|---|---|---|
+| Mac old runner (first run) | 492 / 20 | 1.970 (0.038) | 67.1% | 3 |
+| **Mac new runner** | **510 / 2** (MEV0328 Act 1 boss, MEV0302 Act 2 boss) | **2.024 (0.037)** | 69.2% | 5 |
+| ROG fixed runner | 508 / 4 | 2.226 (0.035) | 77.2% | 8 |
+Paired per seed: Mac new vs Mac old +0.025 (se 0.013), 456 of 492 games identical (the fix only changes the games that stalled); **Mac new vs ROG -0.195 (se 0.043), only 20 of 507 pairs identical**; Mac old vs ROG -0.240 (se 0.044).
+Death per visit on the Mac new runner: A1 hallway 1.3%, elite 7.0%, boss 20.0%; A2 hallway 17.3%, elite 36.7%, boss 92.1%.
+**The Mac and ROG do not play the same policy.** Bench fights match exactly (bench_dump 100/100 on both runners), but whole games share almost no seeds' outcomes: `train_v6.base_policy()` reads `records/v5/champion.json` (in git) **plus `records/v6/params_override.json`, which is not in git** (the v7-deck-builder retune adopted after a paired test). The Mac has no `params_override.json`, so it plays the v5 parameters without the override; the Mac's seed-search "champion" and all its eval numbers are for that weaker policy. Fix: the ROG publishes `records/v6/params_override.json` (small) to the repo or `live`, the Mac copies it into `records/v6/`, and eval/seed batches are rerun and stamped with its hash. Until then do not compare Mac whole-game numbers with the ROG's, and do not treat Mac seed-search batches as champion-policy data.

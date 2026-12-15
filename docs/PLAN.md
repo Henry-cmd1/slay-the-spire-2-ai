@@ -501,3 +501,6 @@ Account and project allocation; whether the Ascend partition is still available 
 - **D4 (v12):** search must give +2 points on the bench at equal wall time within one week, else dropped and the week goes to more PPO.
 - **D5 (v13):** combine only components that each passed their gate; compare against the plain longer-trained v11 as a control.
 Time-boxes and stopping rule follow Cadence rules 7-11 (efficiency report, turning-point rule).
+
+
+**v11 prep in parallel with v10 (Henry, Dec 15; docs/specs/v11_prep.md):** packages A-E (teacher wrapper, student architecture, distillation trainer, OSC container and Slurm workflow, ROG/OSC dual-machine rule); first gate is D1 (SpireNet trial) and the Linux runner equivalence gate.

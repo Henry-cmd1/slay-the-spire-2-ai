@@ -20,7 +20,7 @@ ARMS = {
     "E0": {"avoid_elites": 1},
     "E1": {"avoid_elites": 1, "avoid_from_act": 2, "map_elite_a1": 9.0},
     "E2": {"avoid_elites": 1, "avoid_from_act": 2, "map_elite_a1": 9.0, "elite_ready_T": 0.15, "elite_ready_floor": 0.7},
-    "E1h": {"avoid_elites": 1, "elite_ready_T": 1.0, "elite_ready_hp_after": 0.6, "elite_ready_priority": 9.0},
+    "E1h": {"avoid_elites": 1, "elite_ready_T": 1.0, "elite_ready_hp_after": 0.6, "elite_ready_fixed_loss": 22, "elite_ready_priority": 9.0},
     "R1": {"avoid_elites": 1, "shop_relic_first": 1},
     "R2": {"avoid_elites": 1, "shop_relic_first": 1, "shop_save_bar": 7.0, "shop_gold": 200},
     "R3": {"avoid_elites": 1, "ancient_prior": 1},

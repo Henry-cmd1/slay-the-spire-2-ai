@@ -642,6 +642,8 @@ class Agent:
                 if state["context"].get("act", 1) != 1:
                     return False
                 loss = float(np.dot(weights, np.where(death > 0.5, player["hp"], _loss)) / weights.sum())
+                if p.get("elite_ready_fixed_loss", 0) > 0:
+                    loss = float(p["elite_ready_fixed_loss"])
                 self.last_elite_loss = loss
                 return player["hp"] - loss > p["elite_ready_hp_after"] * player["max_hp"]
             if os.environ.get("ELITE_LOG"):

@@ -1,31 +1,37 @@
 # Project status
 
-Updated: 2026-12-14 04:20 UTC by the ROG thread. Read this first when picking the work back up.
+Updated: 2026-12-15 (setup and results flow rewritten by the cleanup thread; experiment log below is dated). Read this first when picking the work back up.
 
 ## Goal
 
 An agent that beats the Act 3 boss as Ironclad (Ascension 0) in the headless
 game runner, and later an app that reads the screen and recommends moves.
 
-## Where training runs
+## Where training runs (updated 2026-12-15)
 
 - **ROG (Windows, i7-13650HX 14C/20T, 32 GB, RTX 4060 8 GB): development and training.**
-  Code is edited, committed and pushed on the ROG (`gh` is signed in as Henry-cmd1).
-  `simulator/worker.py` runs under `~/spireai_supervisor.pyw` (task "SpireAI Worker",
-  `conhost --headless`, `--no-pull`), picks up job files from the shared Drive folder,
-  and starts `train_v6.py --generations 1` per generation, so code changes on the ROG
-  take effect at the next generation. Training writes to `records-local/` and a mirror
-  step copies results to Drive every 30 s.
-- **Speed:** games run in a process pool (`workers` in config.json, 48). Windows 11
-  throttles windowless processes (EcoQoS); `paths.unthrottle()` opts runners and pool
-  workers out. About 4.3 games/s in quiet mode (was ~1).
-- **Noise and power (Henry's rule): fans below 3000 RPM.** GHelper stays running in
-  Silent mode with a capped fan curve and a 45 W limit. Task "SpireAI Power Guard"
-  keeps lid-close = do nothing and no sleep on AC, and keeps the "SpireAI Max" plan.
-  Never switch GHelper to Turbo.
-- **GPU:** CUDA PyTorch fits the v7 value model on the 4060 in each generation's fit
-  phase. Game-time inference stays numpy in the game processes.
-- **Mac:** only shows results (monitor at http://127.0.0.1:8765, reading the Drive mirror).
+  Repo clone at `C:\Users\jiang\slay-the-spire-2-ai`; code is edited, committed and pushed there
+  (`gh` signed in as Henry-cmd1). Task "SpireAI Worker" runs `simulator/v8_loop.py` (continuous loop)
+  under `~/spireai_supervisor.pyw`; a power-guard task keeps lid-close = do nothing. After a reboot the
+  ROG needs a login. Henry sometimes pauses it for gaming: then disable the task, do not flag a stall.
+- **MacBook Air M3 (8 GB): second worker** (6 runners, ~5,500 games/h, needs lid open and AC power; see
+  [MAC_WORKER.md](MAC_WORKER.md)). Results go to the `mac-results` branch. It also runs the monitor
+  (`python3 dashboard/serve.py`, http://127.0.0.1:8765).
+- **OSC (Ohio Supercomputer Center, Pitzer V100s): GPU training only**, from data shards; no game files
+  there. Prepared, not submitted: [`osc/README.md`](../osc/README.md), [specs/osc_account.md](specs/osc_account.md).
+- **Fast runner:** `sts2-fastsim` (separate private repo) serves many games per runner process
+  (`FASTSIM=1`); adoption is gated on step-equality and a bench A-vs-A. Moving whole games onto it:
+  [specs/build_migration.md](specs/build_migration.md).
+- **GPU:** CUDA PyTorch fits on the 4060; game-time inference stays numpy in the game processes.
+- **Setup of a new training PC:** install Steam and the game (run it once), Git, Python 3.12, then
+  `scripts/setup_rog.ps1` (builds the runner, smoke test, registers the worker task) or
+  `scripts/setup_mac_worker.sh` on a Mac. `setup_headless.py --allow-unverified` accepts a game
+  assembly that differs from the verified one.
+- **Results flow:** the training PC force-pushes a ~1-2 MB snapshot to the `live` branch every few
+  minutes (`simulator/publish_live.py`); the monitor reads it from GitHub. Google Drive is no longer used.
+- **Current model work:** v10, a learned combat net (behaviour cloning on planner choices, then paired-label
+  improvement and a residual reranker). Plan: [PLAN.md](PLAN.md), [specs/reranker.md](specs/reranker.md).
+  The v7/v8 self-play loop is stopped (flat at 2.128 since gen 60).
 - Henry wants training continuous. Never stop it unprompted.
 
 ## Models
@@ -288,14 +294,6 @@ HP-loss error 65 vs variance 189). Fast runner (sts2-fastsim) is 3.5x faster per
 warm process diverges from step 0 of the second game, so it is not used yet. Self-play now logs
 25% of planner combat decisions to `.data/bc/` and `combat_bc.py` fits an imitation net on the
 GPU each loop cycle (v10 groundwork; target 85% top-1).
-
-## Results without Google Drive
-
-Since 2026-12-14 the training PC force-pushes a ~1 MB snapshot (worker heartbeat, v6 champion,
-progress, checkpoints, log tail, run summaries, bench and seed-search results) to the `live`
-branch every 5 minutes (`simulator/publish_live.py`, called by `v8_loop.py`). The dashboard
-follows it with config `"records_git": true` (see README). Drive sync keeps running until the
-Mac reads from GitHub.
 
 ## Next steps
 

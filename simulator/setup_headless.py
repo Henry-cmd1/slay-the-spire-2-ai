@@ -1,7 +1,7 @@
 """Build the headless game runner against the installed Steam game.
 
 Supports macOS on Apple Silicon (verified) and Windows x64 (for a compute-only
-machine; see docs/REMOTE_COMPUTE.md). Pass --allow-unverified to build against a
+machine; see docs/STATUS.md). Pass --allow-unverified to build against a
 game assembly whose hash differs from the verified Mac build.
 """
 import argparse

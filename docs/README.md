@@ -3,7 +3,7 @@
 Read in this order when picking the work back up.
 
 **1. Where we are**
-- [STATUS.md](STATUS.md): current state, training machine setup, experiment log, efficiency table (ROG thread).
+- [STATUS.md](STATUS.md): current state, machines (ROG, Mac, OSC), results flow, experiment log, efficiency table.
 - [AUDIT.md](AUDIT.md): latest pre-training audit report (appears when `simulator/audit.py` first runs).
 
 **2. What we plan**
@@ -19,7 +19,8 @@ Read in this order when picking the work back up.
 **4. Designs**
 - [PRO_DATA.md](PRO_DATA.md): pro-play dataset from Spire Codex.
 - [ARCHIVE.md](ARCHIVE.md): what the learners need from the play archive.
-- [REMOTE_COMPUTE.md](REMOTE_COMPUTE.md): how remote compute is used.
+- [MAC_WORKER.md](MAC_WORKER.md): the MacBook as a second training worker.
+- [RESEARCH_MODELS.md](RESEARCH_MODELS.md), [RESEARCH_SPIRENET.md](RESEARCH_SPIRENET.md): model research and the SpireNet distillation notes.
 - [specs/](specs/): ready-to-build specs (macro heads, audit).
 - [data/](data/): human reference profiles used by checks.
 

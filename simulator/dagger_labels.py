@@ -48,26 +48,70 @@ def collect(seed, max_reward):
     return run, screens
 
 
+class Stop(Exception):
+    pass
+
+
+def cont(seed, forced, k, horizon_act):
+    """Continue `seed` with the screen's forced pick; continuation seed k>0 re-shuffles every fight's draw order (later RNG only).
+    Stops at the horizon act's boss fight. Outcome: readiness at that boss entry, or how far we got if we died first."""
+    from gym import shuffled_ids
+    import random
+    agent = seed_search.make_agent()
+    st = {"reward": -1, "fight": None, "floor": 0, "res": None}
+
+    def decide(state, rng):
+        ctx = state.get("context") or {}
+        if ctx.get("floor") is not None:
+            st["floor"] = max(st["floor"], ctx["floor"] + 17 * (ctx.get("act", 1) - 1))
+        dec = state.get("decision")
+        if dec == "combat_play" and ctx.get("room_type") == "Boss" and ctx.get("act") == horizon_act:
+            p = state["player"]
+            st["res"] = {"reached": True, "hp": p["hp"], "max_hp": p["max_hp"], "upg": sum(1 for c in p.get("deck") or [] if c.get("upgraded")),
+                         "relics": len(p.get("relics") or []), "deck": len(p.get("deck") or [])}
+            raise Stop()
+        if dec == "combat_play" and k > 0 and state.get("round") == 1 and st["fight"] != (ctx.get("act"), ctx.get("floor")):
+            st["fight"] = (ctx.get("act"), ctx.get("floor"))
+            ids = shuffled_ids(state, random.Random(f"{seed}-{k}-{st['fight']}"))
+            pre = [{"cmd": "set_draw_order", "cards": ids}]
+            request = agent.decide(state, rng)
+            return {**request, "_pre": pre}
+        request = agent.decide(state, rng)
+        if dec == "card_reward" and not state.get("from_event"):
+            st["reward"] += 1
+            if st["reward"] in forced:
+                request = forced[st["reward"]]
+        return request
+
+    try:
+        run = practice(seed, 6000, policy="dagger", decide=decide, persist=False, keep_trace=False, fetch_map=True)
+    except Stop:
+        return st["res"]
+    return {"reached": False, "floor": st["floor"], "status": run.get("status")}
+
+
+def readiness(res, screen_floor, boss_floor):
+    if res is None:
+        return None
+    if res.get("reached"):
+        return round(1.0 + res["hp"] / max(1, res["max_hp"]), 4)
+    return round(0.5 * max(0, res["floor"] - screen_floor) / max(1, boss_floor - screen_floor), 4)
+
+
 def label_seed(job):
-    seed, max_reward = job
+    seed, max_reward, K = job
     base, screens = collect(seed, max_reward)
     if base.get("status") not in ("defeat", "victory"):
         return []
     out = []
-    base_res = {"score": round(game_score(base), 4), "acts": base.get("acts_cleared", 0), "status": base.get("status"), "entry": base.get("act2_entry")}
     for sc in screens:
+        boss_floor = 17 if sc["act"] == 1 else 34
         res = []
-        for k, req in enumerate(sc["requests"]):
-            if k == sc["default"]:
-                res.append(base_res)
-                continue
-            run, _ = seed_search.run_with(seed, {sc["index"]: req})
-            if run.get("status") not in ("defeat", "victory"):
-                res.append(None)
-                continue
-            res.append({"score": round(game_score(run), 4), "acts": run.get("acts_cleared", 0), "status": run.get("status"), "entry": run.get("act2_entry")})
+        for kk, req in enumerate(sc["requests"]):
+            outs = [cont(seed, {sc["index"]: req}, c, sc["act"]) for c in range(1, K + 1)]
+            res.append({"outcomes": outs, "readiness": [readiness(o, sc["row"]["floor"], boss_floor) for o in outs]})
         out.append({"seed": seed, "index": sc["index"], "act": sc["act"], "floor": sc["floor"], "row": sc["row"], "options": sc["options"],
-                    "default": sc["default"], "results": res})
+                    "default": sc["default"], "K": K, "results": res})
     return out
 
 
@@ -77,6 +121,7 @@ def main():
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--count", type=int, default=256)
     ap.add_argument("--max-reward", type=int, default=8)
+    ap.add_argument("--K", type=int, default=4)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--mod", type=int, default=1)
     ap.add_argument("--rems", default="0", help="keep seed indexes i with i%mod in this comma list (ROG 0,1,2 / Mac 3 with --mod 4)")
@@ -90,7 +135,7 @@ def main():
     done = set()
     if out.exists():
         done = {json.loads(l)["seed"] for l in out.open(encoding="utf-8") if l.strip()}
-    todo = [(s, a.max_reward) for s in seeds if s not in done]
+    todo = [(s, a.max_reward, a.K) for s in seeds if s not in done]
     with ProcessPoolExecutor(a.workers, initializer=ab_test.init, initargs=(train_v6.base_policy(), str(champion))) as ex, out.open("a", encoding="utf-8") as fh:
         for rows in ex.map(label_seed, todo, chunksize=1):
             for r in rows:

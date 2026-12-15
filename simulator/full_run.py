@@ -238,6 +238,13 @@ def practice(seed, max_steps, *, policy=POLICY, decide=choose, boss_only=False, 
             act_floors = {}  # deepest floor seen in each act, for whole-game progress
             recorded_map_act = None
             for step in range(max_steps + 1):
+                if isinstance(request, dict) and "_pre" in request:
+                    # decide() may ask for side requests (e.g. set_draw_order) to be sent first; their responses are not states
+                    request = dict(request)
+                    for side in request.pop("_pre"):
+                        child.stdin.write(json.dumps(side) + "\n")
+                        child.stdin.flush()
+                        read_response(messages, log)
                 record(log, request=request)
                 child.stdin.write(json.dumps(request) + "\n")
                 child.stdin.flush()

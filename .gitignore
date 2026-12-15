@@ -45,3 +45,4 @@ records/**/samples.json
 .scratch/
 .data/
 records-local/
+pinned/

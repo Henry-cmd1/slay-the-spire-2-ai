@@ -30,6 +30,18 @@ def load_stamp():
 _stamp_file = ROOT / ".headless" / "setup.sha256"
 RUNNER_STAMP = _stamp_file.read_text(encoding="utf-8").strip()[:12] if _stamp_file.exists() else "unknown"
 
+
+def _dll_sha8():
+    """First 8 hex of the sts2.dll the runner was built against (the build the data was played on)."""
+    import hashlib
+    try:
+        return hashlib.sha256((ROOT / ".headless" / "lib" / "sts2.dll").read_bytes()).hexdigest()[:8]
+    except OSError:
+        return "nodll"
+
+
+RUNNER_STAMP = f"{RUNNER_STAMP}-{_dll_sha8()}"
+
 POLICY = "ironclad-heuristic-v1"
 RECORDS = RECORDS_ROOT / "training"
 # One trainer at a time: every trainer and the dashboard share this lock.

@@ -35,7 +35,7 @@ def main():
     net = train_v6.DIRECTORY / "champion_net.json"
     stamp = {"sts2_dll_sha256": sha(ROOT / ".headless/lib/sts2.dll"), "game_version": "0.111.1", "net_sha12": sha(net, 12),
              "runner_stamp": (ROOT / ".headless/setup.sha256").read_text().strip()[:12], "runner": "standard headless runner (NOT sts2-fastsim; not built/validated on the Mac)",
-             "policy": "ab_test arm A = {} (train_v6.base_policy + champion net), no search overrides", "machine": "MacBook Air M3, 6 workers, AC", "arm_overrides": json.loads(a.arm), "arm_param_sha256_16": hashlib.sha256(a.arm.encode()).hexdigest()[:16], "params_override_sha256_16": sha(ROOT / "records/v6/params_override.json", 16), "champion_json_sha256_16": sha(ROOT / "records/v5/champion.json", 16),
+             "policy": "ab_test arm A = {} (train_v6.base_policy + champion net), no search overrides", "machine": "MacBook Air M3, 6 workers, AC", "arm_overrides": json.loads(a.arm), "arm_param_sha256_16": hashlib.sha256(a.arm.encode()).hexdigest()[:16], "agent_v6_sha256_16": sha(ROOT / "simulator/agent_v6.py", 16), "agent_v5_sha256_16": sha(ROOT / "simulator/agent_v5.py", 16), "sandpit_floor_default": 5, "params_override_sha256_16": sha(ROOT / "records/v6/params_override.json", 16), "champion_json_sha256_16": sha(ROOT / "records/v5/champion.json", 16),
              "repo_commit": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()}
     with ProcessPoolExecutor(a.workers, initializer=ab_test.init, initargs=(train_v6.base_policy(), str(net) if net.exists() else None)) as ex:
         if a.seedlist:  # rerun exactly these seeds, with error text

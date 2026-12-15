@@ -92,6 +92,15 @@ def one(job):
                 for t in {c.get("type") for c in state.get("choices", [])}:
                     audit.setdefault("offered", {})
                     audit["offered"][t] = audit["offered"].get(t, 0) + 1
+            if dec == "rest_site" and req.get("action") == "choose_option":
+                idx = (req.get("args") or {}).get("option_index")
+                opt = next((o for o in state.get("options", []) if o.get("index") == idx), {})
+                audit.setdefault("rests", []).append({"act": ctx.get("act"), "hp_frac": round(p.get("hp", 0) / max(1, p.get("max_hp", 1)), 2),
+                                                      "choice": (opt.get("option_id") or "").upper()})
+            if dec == "card_select" and rt == "RestSite" and req.get("action") == "select_cards":
+                cards = state.get("cards") or []
+                picked = [c for c in cards if str(c.get("index")) in str((req.get("args") or {}).get("indices", "")).split(",")]
+                audit.setdefault("upgraded", []).append({"act": ctx.get("act"), "cards": [c.get("id") for c in picked]})
             if dec == "shop":
                 if not audit["shops"] or audit["shops"][-1]["key"] != list(key):
                     audit["shops"].append({"key": list(key), "gold_entry": p.get("gold"), "removal_cost": state.get("card_removal_cost"),

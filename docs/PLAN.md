@@ -510,3 +510,5 @@ Time-boxes and stopping rule follow Cadence rules 7-11 (efficiency report, turni
 **Dec 15 03:20Z decisions:** reranker round 1 worse on held-out (+2.18 HP, 714 pairs) from noisy single-rollout labels; SpireNet 0.114.0 unobtainable. See PLANNING_LOG entry 24 and build_migration.md update. D1 now reads: reproduce on 0.115.0 weights or a verified host port; otherwise fallback (own BC then PPO).
 
 **Model survey (Dec 15, Henry; docs/RESEARCH_MODELS.md):** AlphaDefect-Public is MIT with weights, seeds and records (Ironclad A10 67.9%/73.1% greedy/search on 0.113.1); StS-Apotheosis (StS1, A20 Heart 93.6/97.1) shows regret-augmented loss and a combat-exit term. SpireNet parked. v10 round 2 adds a regret term to the reranker loss; combat-exit term queued as an ablation.
+
+**Overnight asks (Dec 15 04:48Z):** v10 full evaluation protocol `docs/specs/v10_full_eval.md`, v11 evaluation design `docs/specs/v11_eval.md`; morning report due 12:00Z in `docs/reports/`.

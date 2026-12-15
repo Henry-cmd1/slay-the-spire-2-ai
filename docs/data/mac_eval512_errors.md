@@ -22,3 +22,9 @@ Effect on the numbers: 17 of 512 games (3.3%) are cut at an Act 2 elite, so Act 
 | deaths Act 2 elite / boss | 6/16, 11/13 | 7/17, 10/12 |
 **96 of 100 games are identical** (score and status); the 4 that differ (MEV0000, 0009, 0061, 0080) move in both directions, within the known whole-game nondeterminism. **No sign of a load artifact** that cuts bosses short or raises the error rate at 6 runners on this machine (runners 6 on 8 threads); the mean differs by 0.03, a third of one standard error.
 Data: `mac-results:eval512/rerun_errseeds_6w.json`, `eval512/rerun_3w/MEV_0000_0099.json` and `compare.json`, `error_seeds.json`.
+
+## 3. After the ROG's runner fix (Kaiser Crab audio NRE, Decimillipede Node.GetIndex stub)
+Mac rebuilt the runner from main d616d1a: new runner stamp **aff3656f548d** (old f938cf9c3d02; the ROG's is fddecd80de21-3fb1fa1b, stamps differ by platform). Two-fight smoke test passes.
+- `bench_dump` 50 fights x 2 on the new runner: **100/100 rows identical to the old Mac runner's output** (and so to the ROG's old output); the ROG's new bench output was not on origin to diff.
+- The 20 eval512 error seeds on the new runner: **18 now complete** (defeats at later floors, scores mostly 2.94), **2 still error** ("Repeated unchanged state: combat_play": MEV0302 at the Act 2 boss, MEV0328 at the Act 1 boss; MEV0328 failed before too).
+- The worker now runs the new runner: seed batches `...0100` and later, eval seed prefix `MEW`, labels in `pending-equivalence-newrunner` (not published until the ROG's new-runner diff passes). Old-runner data stays as is.

@@ -20,3 +20,6 @@ If the BC student fails D2 twice, stay on the planner for combat and train only 
 
 ## Guard rails
 Quiet-runner rule; audit gate before any training; log check for bugs before each training start (Henry's rule); no outside posting; no author contact; no game files to OSC.
+
+## Update (Henry, Dec 15 04:44Z): OSC frozen until he is back
+**Nothing runs on OSC until Henry returns: no job, no upload, no login.** v11 starts on the ROG and Mac only. The compute splits into separable steps, each runnable on its own machine: (1) data generation (ROG, Mac: planner combat labels, Codex macro shards); (2) student BC training (ROG 4060, 15-40 GPU-hours); (3) PPO actors (ROG, Mac) and learner (ROG); (4) later, optional GPU-only training cycles on OSC (osc/README.md), only after PI approval and Henry's login. Overnight v11 order, if v10 wraps: steps 1 and 2, then 3. Mac contributes data generation only (separate pool until the bench diff passes).

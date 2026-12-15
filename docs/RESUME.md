@@ -25,7 +25,7 @@ Read this first when work restarts. Everything below is committed on `main`; lar
 ## Closed (do not rerun without a new idea; numbers in docs/PLANNING_LOG.md and docs/data)
 - Macro imitation of human picks (card/rest/ancient BC, lambda prior 0.25-2.0 on 128 seeds): every weight loses; DAgger card labels: split-half corr 0.355, champion's pick already beats alternatives (+0.058 readiness), closed.
 - Elite policies E1/E2/E3/E1h, relic arms R1-R3, gold arms G1a/G1b, smith/rest arms W1-W3, B1 (heal before Act 1 boss <95%: neutral), UP1/UP2 (route to rest sites for upgrades: no gain in count, -0.02/-0.04 score).
-- Boss rollout search with graded value (Insatiable -0.. gain 2.5 loss, deaths unchanged 43/43; Knowledge Demon 36/36; Kaiser needs --delta 0.3, see docs/data/rollout_graded_KAISER_CRAB_BOSS_d03.json): below the +8 pts / -6 HP bar; dropped where death > 85%.
+- Boss rollout search with graded value (Insatiable graded loss 66.7 -> 64.2, deaths 43/43; Knowledge Demon 78.3 -> 76.6, deaths 36/36; Kaiser Crab with --delta 0.3: loss 87.8 -> 84.2, deaths 47 -> 45 of 48; the default target-rate calibration searched nothing on Kaiser): below the +8 pts / -6 HP bar; dropped where death > 85%.
 - Elite graded search (gym specs): Decimillipede 31->26%, Prism 35->30%, Entomancer 38->37% deaths (bar 8 pts): small but real, below bar.
 - Two-turn lookahead (Decimillipede): -5.2 and 0.0 pts: closed. Horizon cut mode (h3 agreement 82%, step ratio 0.57): fails the 85%/0.5 bar.
 - Kin Priest "alone" deaths (69.7%) are an entry-HP effect (100% below 40 HP, 11% above 60), not a play bug.

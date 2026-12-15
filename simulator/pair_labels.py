@@ -21,6 +21,7 @@ from fight_search import AFTER_FIGHT, replay_to
 from gym import GYM, SAVES, shuffled_ids
 
 DEATH_EXTRA = 15.0
+DRAWS = 3     # different future draw orders per candidate (same set for every candidate)
 WORST = ("Byrdonis", "Leaf Slime", "Twig Slime", "Strangler", "Axe Raider", "Tracker Raider")
 
 
@@ -31,18 +32,18 @@ def make_agent(overrides):
     return agent_v6.Agent({**params, **overrides}, learned, 0.0, net=ab_test._state["net"])
 
 
-def run(save, seed, agent, rng, prefix, first=None):
+def run(save, seed, agent, rng, prefix, first=None, draw_seed=None):
     """Fresh engine: load, shuffle, replay prefix (+ first action), then let the agent finish."""
     engine = Engine()
     try:
-        return _run(engine, save, seed, agent, rng, prefix, first)
+        return _run(engine, save, seed, agent, rng, prefix, first, draw_seed)
     except (RuntimeError, OSError):
         return None
     finally:
         engine.close()
 
 
-def _run(engine, save, seed, agent, rng, prefix, first):
+def _run(engine, save, seed, agent, rng, prefix, first, draw_seed=None):
     state = replay_to(engine, str(SAVES / save), [])
     if state.get("decision") != "combat_play":
         return None
@@ -59,6 +60,9 @@ def _run(engine, save, seed, agent, rng, prefix, first):
             hp = state["player"]["hp"]
         if step < len(script):
             request = script[step]
+            if draw_seed is not None and first is not None and step == len(prefix) and decision == "combat_play":
+                # same future draws for every candidate, different across draw_seed: reshuffle what is left to draw
+                engine.send({"cmd": "set_draw_order", "cards": shuffled_ids(state, random.Random(draw_seed))})
             if decision == "combat_play":      # keep the pile tracker in step with the scripted plays
                 try:
                     agent._pl = agent._observe_piles(state)
@@ -79,7 +83,8 @@ def _run(engine, save, seed, agent, rng, prefix, first):
 
 
 def unit(job):
-    save, seed, overrides, points, topk = job
+    save, seed, overrides, points, topk = job[:5]
+    offset = job[5] if len(job) > 5 else 0
     out = []
     try:
         rng = random.Random(seed)
@@ -100,18 +105,50 @@ def unit(job):
         for r, idx in cands[:points]:
             labels = []
             for i in idx:
-                res = run(save, seed, make_agent(overrides), random.Random(seed), r["prefix"], r["options"][i])
-                labels.append(None if res is None else res[0])
+                vals = []
+                for j in range(DRAWS):
+                    res = run(save, seed, make_agent(overrides), random.Random(seed), r["prefix"], r["options"][i],
+                              draw_seed=seed * 10 + j + offset)
+                    vals.append(None if res is None else res[0])
+                labels.append(None if any(v is None for v in vals) else mean(vals))
             if any(x is None for x in labels):
                 continue
             m = mean(labels)
-            out.append({"save": save, "seed": seed, "s": r["s"],
+            out.append({"save": save, "seed": seed, "t": len(r["prefix"]), "s": r["s"],
                         "a": [combat_v8.compact_action(r["options"][i]) for i in idx],
                         "q": [round(r["scores"][i], 4) for i in idx],
                         "label": [round(x, 2) for x in labels], "adv": [round(m - x, 2) for x in labels]})
     except (RuntimeError, OSError, KeyError, ValueError, TypeError):
         pass
     return out
+
+
+def retest(n_units=150, workers=18):
+    """Label test-retest: the same decisions labelled twice with different future draws; reports the correlation
+    of the paired advantages (a good label is above 0.5)."""
+    import collect_bc2
+    import train_v6
+    import numpy as np
+    rows = [json.loads(l) for l in (GYM / "index.jsonl").read_text(encoding="utf-8").splitlines() if l]
+    rows = [r for r in rows if not collect_bc2.held_out(r["save"]) and r["room"] != "Monster"][:]
+    rng = random.Random(3)
+    chosen = rng.sample(rows, min(n_units, len(rows)))
+    champion = train_v6.DIRECTORY / "champion_net.json"
+    with ProcessPoolExecutor(workers, initializer=init,
+                             initargs=(train_v6.base_policy(), str(champion) if champion.exists() else None)) as ex:
+        a = list(ex.map(unit, [(f["save"], 900000 + i, {}, 3, 3, 0) for i, f in enumerate(chosen)]))
+        b = list(ex.map(unit, [(f["save"], 900000 + i, {}, 3, 3, 500) for i, f in enumerate(chosen)]))
+    xa, xb = [], []
+    for ra, rb in zip(a, b):
+        mb = {x["t"]: x for x in rb}
+        for x in ra:
+            y = mb.get(x["t"])
+            if y and len(x["adv"]) == len(y["adv"]):
+                # the first candidate is the planner's top choice; compare each alternative's gap to it
+                xa += [v - x["adv"][0] for v in x["adv"][1:]]
+                xb += [v - y["adv"][0] for v in y["adv"][1:]]
+    print(json.dumps({"matched_pairs": len(xa), "corr": round(float(np.corrcoef(xa, xb)[0, 1]), 3) if len(xa) > 2 else None,
+                      "sd_a": round(float(np.std(xa)), 2), "sd_b": round(float(np.std(xb)), 2)}))
 
 
 def init(policy, net):
@@ -128,9 +165,13 @@ def main():
     parser.add_argument("--workers", type=int, default=18)
     parser.add_argument("--points", type=int, default=3)
     parser.add_argument("--topk", type=int, default=3)
-    parser.add_argument("--out", required=True)
+    parser.add_argument("--out", default="")
     parser.add_argument("--seed", type=int, default=11)
+    parser.add_argument("--retest", action="store_true")
     args = parser.parse_args()
+    if args.retest:
+        retest(workers=args.workers)
+        return
     import collect_bc2
     import train_v6
     overrides = json.loads(args.policy)

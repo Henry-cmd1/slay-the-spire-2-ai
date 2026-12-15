@@ -37,6 +37,9 @@ def main():
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--cap", type=float, default=None)
+    parser.add_argument("--lam", type=float, default=LAMBDA)
+    parser.add_argument("--mu", type=float, default=0.5, help="weight of the expected-regret term")
     parser.add_argument("--fresh", action="store_true", help="start from a zero-initialised net, not the current file")
     args = parser.parse_args()
     rows = load(args.labels)
@@ -75,7 +78,7 @@ def main():
         net[k].bias.data = torch.tensor(b, device=dev)
     T = lambda v: torch.tensor(v, device=dev)
     St, At, Mt, Advt, Qt, Wt = T(S), T(A), T(M), T(ADV), T(Q), T(W)
-    cap = float(data.get("cap", reranker.CAP))
+    cap = float(args.cap if args.cap is not None else data.get("cap", reranker.CAP))
 
     def delta(idx):
         h = torch.relu(net["s2"](torch.relu(net["s1"](St[idx]))))
@@ -89,7 +92,10 @@ def main():
         target = torch.softmax((Advt[idx] / T_HP).masked_fill(~Mt[idx], -1e9), 1)
         ce = -(target * torch.log_softmax(logits, 1)).sum(1)
         reg = ((d ** 2) * Mt[idx]).sum(1) / Mt[idx].sum(1)
-        return ((ce + LAMBDA * reg) * Wt[idx]).mean(), (ce * Wt[idx]).mean()
+        # expected regret in HP of sampling from the model's softmax (StS-Apotheosis: listwise + regret beats either alone)
+        adv = Advt[idx].masked_fill(~Mt[idx], -1e9)
+        regret = (torch.softmax(logits, 1) * (adv.max(1, keepdim=True).values - Advt[idx]).clamp(min=0) * Mt[idx]).sum(1) / T_HP
+        return ((ce + args.mu * regret + args.lam * reg) * Wt[idx]).mean(), (ce * Wt[idx]).mean()
 
     tr = T(np.flatnonzero(keep))
     te = T(np.flatnonzero(~keep)) if (~keep).any() else tr

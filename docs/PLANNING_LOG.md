@@ -800,3 +800,17 @@ Cheap test first, no whole game: take our 85 Act 2 boss decks and re-assign whic
 - Human control: HUM arm with the same 5.2-upgrade count dropped to ours at random, to see whether count or choice carries the 24 pts.
 Grade: transplant OUR win rate; an arm that gains >= +8 pts (CI excludes 0) moves to a whole-game rule. Whole-game arms then: W1 smith priority (rest vs smith by HP, smith the highest-priority card, never smith below 60% HP before boss unless HP-safe), W2 more rests spent on smithing in Act 1/2 when HP >= 75%. Guards: score -0.05, Act 1 clear within 3 pts, Act 2 clear > 2.56%, 512 paired seeds.
 Also check in logs: our upgrades per run by act, smith vs rest counts, and which cards upgraded vs human rates.
+
+## Entry 44 (Dec 15, 16:00Z): lambda prior closed, upgrade transplant, v11 now rests on DAgger
+
+- (A) ROG 128 paired seeds, floor fix in, vs E0: lambda 0.25 -0.179 (Act 1 -7.8), 0.5 -0.165 (-3.9), 1.0 -0.319, 2.0 -0.311, se ~0.08. Human-pick BC is closed for card rewards and rest; M3 ancient was not rerun, treat as neutral and unused.
+- (B) Upgrade transplant on our 82 boss entries: U0 15.9%, U1 human priority 18.6%, U3 eight upgrades 23.8% (CI overlaps; +7.9, bar +8 not passed). HR control (human decks, 5 random upgrades) 27.5% vs 39.0% real vs 14.8% none. Reading: count matters most (about 12 pts per 5 upgrades on human decks), placement adds about 11 pts there but only +2.7 on ours. For us, more upgrades before the boss is the lever, so W2 (smith at HP >= 75%) is the right whole-game arm. Confirmed.
+- v11 plan update: macro heads now depend on DAgger on our own states (docs/specs/v11_final.md stage 1 replaced). Specification below.
+
+### DAgger macro labels (replaces human BC)
+- States: card rewards (then shops, rests) taken from champion whole games on fast runner, Act 1-2, stratified by act and by deck size.
+- Label: for each option (each card, skip) run N paired continuations with common random numbers (same seeds for all options), planner plays, champion rules otherwise, horizon = Act boss entry. Label value = boss-readiness score: deck-based measure first (HP at entry, upgrades, relics) and final win/Act clear when cheap. N = 8 branches per option to start; extend to 16 only for close calls (gap < 1 se).
+- Use paired differences, not absolute values. Keep decision only when the best option beats the champion's own pick by > 1 se (as in the reranker, where only 22% of decisions had a significant better action), use soft labels otherwise.
+- Student = the macro head from v11 (entity tokens, deck counts), trained on these labels, used as lambda prior over our own value score; sweep lambda 0/0.5/1 on 128 seeds, best at 512 paired. Iterate DAgger: play with the student, relabel the states it visits, round 2.
+- Budget: labels about 20k card-reward states x ~4 options x 8 branches = 640k continuations to Act boss entry; estimate from fast runner rate, cap 2 days ROG + Mac; stop if round 1 student at best lambda is not >= E0 on 128 seeds (se 0.08) and Act 1 within 3 pts.
+- Risk: the reranker lesson (round 1 worse, round 2 about 0). Card pick may have little marginal signal in single-pick branches; then PPO with whole-game reward is the fallback. Pass bar unchanged: 512 paired, score >= E0 -0.05, Act 1 clear within 3 pts, then Act 2 clear above 2.56%.

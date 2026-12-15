@@ -757,3 +757,10 @@ Reflection: I read AlphaDefect's paper two weeks ago but never searched GitHub f
 - Mac matches ROG on shared seeds (paired within +-0.015).
 - Reading: relics are bought only if gold reaches ~175 at entry, and we spend it on cards. The lever is gold income and what we spend on, not order or routing to shops.
 - Next ideas for the gold-target arm (G1): (a) skip card buys below pick value 7 and keep gold until a relic is affordable; R2 only did a weak form of this, so check what it actually changed; (b) gold sources: fight more hallway/event gold, take gold relics, avoid gold-losing events; (c) card removal priority vs relic. Grade on gold at entry, relics at boss entry, OUR arm, Act 2 clear, score guard -0.05. E1h still running.
+
+## Entry 40 (Dec 15, 15:15Z): E1h and gold arms closed, relic target corrected
+
+- ROG 512 paired seeds vs E0 (2.244, Act 1 clear 77.6%, Act 2 clear 2.56%, OUR 15.9%): E1h 2.159, Act 1 72.3%, OUR 12.6%, fails both guards although relics at entry +0.66. G1a 2.261, no relic gain, OUR 13.8%. G1b 2.248, Act 2 clear 1.97%, OUR 11.2%. All closed; gold saving closed.
+- Correction (ROG map audit): the human 17.96 relics in my relic_sources.md and entry 29/30 are per complete run, not at Act 2 boss entry. At entry humans probably hold ~7-8, so our real gap is ~2-3 relics, not 12. Earlier statements that relics are the dominant deck gap are overstated; the deck gap needs another split (card quality, upgrades, removals).
+- Remaining hole: shops, 0.11 relics per visit while 48% of visits can afford one. ROG lists unbought affordable relics to find what blocks purchases; M1-M4 next.
+- Action: Mac cuts the Codex relic-by-source table at Act 2 boss entry (relic_sources.md target to be reset from it). Until then relic targets ">= 8 at boss" are void.

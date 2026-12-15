@@ -132,6 +132,12 @@ def stage_runner():
         "    public static Vector2I Zero { get; } = new(0, 0);\n"
         "    public static Vector2I One { get; } = new(1, 1);\n",
     )])
+    # Node.GetIndex is called when the last Decimillipede segment dies (ReattachPower.DoFadeOutOnAllSegments);
+    # the missing stub made the method fail to compile and left the fight unfinished (2026-12-15).
+    patch_source(BUILD / "src/GodotStubs/Core.cs", [(
+        "    public Node? GetParent() => _parent;\n",
+        "    public Node? GetParent() => _parent;\n    public int GetIndex(bool includeInternal = false) => _parent == null ? 0 : _parent._children.IndexOf(this);\n",
+    )])
     simulator = BUILD / "src/Sts2Headless/RunSimulator.cs"
     # Stopgap for a timing race under full CPU load (found by the optimization thread): bounded
     # waits for background game steps (100 x 10 ms and similar) gave up after 1-3 s and returned a
@@ -161,6 +167,52 @@ def stage_runner():
     if loops < 3 or stuck_count < 3:
         raise RuntimeError(f"end_turn patch does not fit: {loops} loops, {stuck_count} stuck checks")
     simulator.write_text(text[:start] + body + text[end:], encoding="utf-8")
+    # Kaiser Crab (Crusher / Rocket) death hooks only play audio and background animations, and
+    # NAudioManager.Instance is null in the headless runner: killing a part threw a
+    # NullReferenceException inside the card's damage action and left the combat stuck, so the same
+    # state came back for every action ("Repeated unchanged state: combat_play"; 17 of 512 games on
+    # the Mac, 2-3 % of ROG gate pairs; found 2026-12-15).
+    patch_source(simulator, [
+        ("        PatchTalkCmd();\n", "        PatchTalkCmd();\n        PatchSkipVisualDeathHooks();\n"),
+        ("    private static void PatchTalkCmd()\n",
+         "    private static void PatchSkipVisualDeathHooks()\n"
+         "    {\n"
+         "        try\n"
+         "        {\n"
+         "            var harmony = new Harmony(\"sts2headless.deathfx\");\n"
+         "            var prefix = typeof(YieldPatches).GetMethod(nameof(YieldPatches.SkipBeforeDeathPrefix),\n"
+         "                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);\n"
+         "            foreach (var name in new[] { \"Crusher\", \"Rocket\" })\n"
+         "            {\n"
+         "                var type = typeof(CombatManager).Assembly.GetType(\"MegaCrit.Sts2.Core.Models.Monsters.\" + name);\n"
+         "                var method = type?.GetMethod(\"BeforeDeath\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.DeclaredOnly);\n"
+         "                if (method != null) harmony.Patch(method, new HarmonyMethod(prefix));\n"
+         "                else Console.Error.WriteLine($\"[WARN] Could not find {name}.BeforeDeath to patch\");\n"
+         "            }\n"
+         "            // Decimillipede: killing the last segment fades the whole group out with Godot node calls the\n"
+         "            // stubs lack (MissingMethodException Node.GetIndex), which left the combat unfinished.\n"
+         "            var reattach = typeof(CombatManager).Assembly.GetType(\"MegaCrit.Sts2.Core.Models.Powers.ReattachPower\");\n"
+         "            var fade = reattach?.GetMethod(\"DoFadeOutOnAllSegments\", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);\n"
+         "            var skip = typeof(YieldPatches).GetMethod(nameof(YieldPatches.SkipVoidPrefix),\n"
+         "                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);\n"
+         "            if (fade != null) harmony.Patch(fade, new HarmonyMethod(skip));\n"
+         "            else Console.Error.WriteLine(\"[WARN] Could not find ReattachPower.DoFadeOutOnAllSegments to patch\");\n"
+         "        }\n"
+         "        catch (Exception ex)\n"
+         "        {\n"
+         "            Console.Error.WriteLine($\"[WARN] Failed to patch BeforeDeath hooks: {ex.Message}\");\n"
+         "        }\n"
+         "    }\n\n"
+         "    private static void PatchTalkCmd()\n"),
+        ("        public static bool TalkCmdPlayPrefix(",
+         "        public static bool SkipVoidPrefix() => false;\n\n"
+         "        public static bool SkipBeforeDeathPrefix(ref System.Threading.Tasks.Task __result)\n"
+         "        {\n"
+         "            __result = System.Threading.Tasks.Task.CompletedTask;\n"
+         "            return false;\n"
+         "        }\n\n"
+         "        public static bool TalkCmdPlayPrefix("),
+    ])
     patch_source(simulator, [
         (
             "                        if (!task.IsCompleted) task.Wait(2000);\n"

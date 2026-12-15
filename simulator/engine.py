@@ -8,6 +8,7 @@ import time
 from first_fight import read_output
 from paths import NO_WINDOW, unthrottle
 import os
+import pathlib
 from setup_headless import DOTNET, OUTPUT, ROOT
 
 if os.environ.get("SPIRE_RUNNER") == "exp":
@@ -16,8 +17,11 @@ if os.environ.get("SPIRE_RUNNER") == "exp":
 
 class Engine:
     def __init__(self):
+        err = subprocess.DEVNULL
+        if os.environ.get("ENGINE_STDERR_DIR"):      # debugging: keep the runner's [SIM] log per engine
+            err = open(pathlib.Path(os.environ["ENGINE_STDERR_DIR"]) / f"engine_{os.getpid()}_{id(self)}.log", "ab")
         self.child = subprocess.Popen([DOTNET, OUTPUT / "Sts2Headless.dll"], stdin=subprocess.PIPE,
-                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+                                      stdout=subprocess.PIPE, stderr=err, text=True,
                                       encoding="utf-8", bufsize=1, **NO_WINDOW)
         unthrottle(self.child.pid)
         self.messages = queue.Queue()

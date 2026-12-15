@@ -29,13 +29,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prefix", default="MEV"); ap.add_argument("--games", type=int, default=512)
     ap.add_argument("--chunk", type=int, default=64); ap.add_argument("--workers", type=int, default=6)
-    ap.add_argument("--out", required=True); ap.add_argument("--seedlist"); ap.add_argument("--tag", default=""); ap.add_argument("--start", type=int, default=0)
+    ap.add_argument("--out", required=True); ap.add_argument("--arm", default="{}", help="JSON param overrides for ab_test arm A"); ap.add_argument("--seedlist"); ap.add_argument("--tag", default=""); ap.add_argument("--start", type=int, default=0)
     a = ap.parse_args()
     out = pathlib.Path(a.out).expanduser(); out.mkdir(parents=True, exist_ok=True)
     net = train_v6.DIRECTORY / "champion_net.json"
     stamp = {"sts2_dll_sha256": sha(ROOT / ".headless/lib/sts2.dll"), "game_version": "0.111.1", "net_sha12": sha(net, 12),
              "runner_stamp": (ROOT / ".headless/setup.sha256").read_text().strip()[:12], "runner": "standard headless runner (NOT sts2-fastsim; not built/validated on the Mac)",
-             "policy": "ab_test arm A = {} (train_v6.base_policy + champion net), no search overrides", "machine": "MacBook Air M3, 6 workers, AC", "params_override_sha256_16": sha(ROOT / "records/v6/params_override.json", 16), "champion_json_sha256_16": sha(ROOT / "records/v5/champion.json", 16),
+             "policy": "ab_test arm A = {} (train_v6.base_policy + champion net), no search overrides", "machine": "MacBook Air M3, 6 workers, AC", "arm_overrides": json.loads(a.arm), "arm_param_sha256_16": hashlib.sha256(a.arm.encode()).hexdigest()[:16], "params_override_sha256_16": sha(ROOT / "records/v6/params_override.json", 16), "champion_json_sha256_16": sha(ROOT / "records/v5/champion.json", 16),
              "repo_commit": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()}
     with ProcessPoolExecutor(a.workers, initializer=ab_test.init, initargs=(train_v6.base_policy(), str(net) if net.exists() else None)) as ex:
         if a.seedlist:  # rerun exactly these seeds, with error text
@@ -48,7 +48,7 @@ def main():
         for lo in range(a.start, a.games, a.chunk):
             seeds = [f"{a.prefix}{i:04d}" for i in range(lo, min(lo + a.chunk, a.games))]
             t0 = time.time(); l0 = load()
-            res = list(ex.map(ab_test.play, seeds, [{}] * len(seeds)))
+            res = list(ex.map(ab_test.play, seeds, [json.loads(a.arm)] * len(seeds)))
             rows = [{"seed": s, "score": r[0], "acts_cleared": r[1], "status": r[2], "visits": r[3], "act2_entry": r[4]} for s, r in zip(seeds, res)]
             f = out / f"{a.prefix}_{lo:04d}_{lo + len(seeds) - 1:04d}.json"
             f.write_text(json.dumps({"stamp": {**stamp, "load_start": l0, "load_end": load(), "wall_seconds": round(time.time() - t0)}, "games": rows}))

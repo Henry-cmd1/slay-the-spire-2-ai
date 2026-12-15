@@ -1,0 +1,107 @@
+{
+ "note": "Insatiable, planner with sandpit_floor F (0 = old), 8 shuffles/spec, upgrades, potions in OUR specs (E0)",
+ "results": {
+  "hum": {
+   "0": {
+    "wins": 34,
+    "fights": 128,
+    "win_rate": 0.266,
+    "timer_deaths_share": 0.96,
+    "frantic_played": 1.03
+   },
+   "2": {
+    "wins": 63,
+    "fights": 128,
+    "win_rate": 0.492,
+    "timer_deaths_share": 0.83,
+    "frantic_played": 2.17
+   },
+   "3": {
+    "wins": 74,
+    "fights": 128,
+    "win_rate": 0.578,
+    "timer_deaths_share": 0.72,
+    "frantic_played": 3.24
+   },
+   "4": {
+    "wins": 79,
+    "fights": 128,
+    "win_rate": 0.617,
+    "timer_deaths_share": 0.43,
+    "frantic_played": 4.39
+   },
+   "5": {
+    "wins": 86,
+    "fights": 128,
+    "win_rate": 0.672,
+    "timer_deaths_share": 0.12,
+    "frantic_played": 5.48
+   },
+   "6": {
+    "wins": 83,
+    "fights": 128,
+    "win_rate": 0.648,
+    "timer_deaths_share": 0.09,
+    "frantic_played": 5.82
+   },
+   "8": {
+    "wins": 81,
+    "fights": 128,
+    "win_rate": 0.633,
+    "timer_deaths_share": 0.09,
+    "frantic_played": 6.33
+   }
+  },
+  "our": {
+   "0": {
+    "wins": 11,
+    "fights": 272,
+    "win_rate": 0.04,
+    "timer_deaths_share": 0.92,
+    "frantic_played": 0.31
+   },
+   "2": {
+    "wins": 22,
+    "fights": 272,
+    "win_rate": 0.081,
+    "timer_deaths_share": 0.79,
+    "frantic_played": 0.88
+   },
+   "3": {
+    "wins": 38,
+    "fights": 272,
+    "win_rate": 0.14,
+    "timer_deaths_share": 0.57,
+    "frantic_played": 1.75
+   },
+   "4": {
+    "wins": 56,
+    "fights": 272,
+    "win_rate": 0.206,
+    "timer_deaths_share": 0.31,
+    "frantic_played": 3.04
+   },
+   "5": {
+    "wins": 62,
+    "fights": 272,
+    "win_rate": 0.228,
+    "timer_deaths_share": 0.15,
+    "frantic_played": 3.82
+   },
+   "6": {
+    "wins": 62,
+    "fights": 272,
+    "win_rate": 0.228,
+    "timer_deaths_share": 0.14,
+    "frantic_played": 3.87
+   },
+   "8": {
+    "wins": 62,
+    "fights": 272,
+    "win_rate": 0.228,
+    "timer_deaths_share": 0.14,
+    "frantic_played": 3.87
+   }
+  }
+ }
+}

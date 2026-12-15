@@ -260,9 +260,29 @@ class Agent(agent_v5.Agent):
         self.purpose = None
         return action("select_cards", indices=str(best["index"]))
 
+    def sandpit_play(self, state):
+        """The Insatiable's Sand Pit kills the player when it reaches 0 (it drops 1 on each enemy turn). A Frantic Escape (1 energy)
+        raises it by 1. Play Frantic Escapes while the counter is below `sandpit_floor` (2 is the minimum that survives the turn)."""
+        counter = None
+        for e in state.get("enemies") or []:
+            for pw in e.get("powers") or []:
+                if (pw.get("name") or pw.get("id")) == "Sandpit":
+                    counter = pw.get("amount")
+        if counter is None or counter >= self.p["sandpit_floor"]:
+            return None
+        energy = state.get("energy") or 0
+        for c in state.get("hand") or []:
+            if c.get("id") == "CARD.FRANTIC_ESCAPE" and c.get("can_play") and c.get("cost", 1) <= energy:
+                return action("play_card", card_index=c["index"])
+        return None
+
     def decide(self, state, rng):
         if self.record and state.get("decision") == "map_select" and state.get("player"):
             self.snapshots.append(snapshot(state))
+        if state.get("decision") == "combat_play" and self.p.get("sandpit_floor", 0) > 0:
+            forced = self.sandpit_play(state)
+            if forced is not None:
+                return forced
         request = super().decide(state, rng)
         if self.p.get("replay_safe") and state.get("decision") == "event_choice":
             request = replay_safe_event(state, request)

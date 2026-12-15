@@ -1,0 +1,106 @@
+"""Plays whole games for a policy arm and records, per game: score, acts cleared, relics gained by source, and the
+Act 2 boss-entry spec (deck, relics, potions, HP) for the transplant OUR arm. Elite-policy experiment (docs/specs/elite_policy.md).
+
+    python simulator/arm_eval.py --arm E1 --seeds 512 --prefix MEV --workers 18 --out .data/elite/E1.json
+Arms are parameter overrides on the champion policy (E0 = avoid_elites)."""
+import argparse
+import json
+import pathlib
+import re
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+import ab_test
+import agent_v6
+import train_v6
+from full_run import RUNNER_STAMP, practice
+from transplant_record import relic_id
+
+ARMS = {
+    "E0": {"avoid_elites": 1},
+    "E1": {"avoid_elites": 1, "avoid_from_act": 2, "map_elite_a1": 9.0},
+    "E2": {"avoid_elites": 1, "avoid_from_act": 2, "map_elite_a1": 9.0, "elite_ready_T": 0.15, "elite_ready_floor": 0.7},
+    "E3": {"avoid_elites": 0, "map_elite": -4.0, "elite_bonus": 13.0, "elite_hp_fraction": 0.6},
+}
+
+
+def one(job):
+    seed, overrides = job
+    params, learned = ab_test._state["policy"]
+    agent = agent_v6.Agent({**params, **overrides}, learned, 0.0, net=ab_test._state["net"])
+    st = {"relics": None, "where": ("start", "start"), "gained": [], "spec": None, "elites": [0, 0]}
+
+    def observe(state):
+        ctx = state.get("context") or {}
+        p = state.get("player") or {}
+        names = sorted(r["name"] for r in p.get("relics") or [])
+        if st["relics"] is not None and len(names) > len(st["relics"]):
+            new = [n for n in names if n not in st["relics"]] or names[-1:]
+            for n in new:
+                st["gained"].append({"relic": n, "act": ctx.get("act"), "from": st["where"][0], "room": st["where"][1]})
+        if p:
+            st["relics"] = names
+        if state.get("decision") == "combat_play":
+            if st["where"][0] != "combat" or st["where"][2:] != (ctx.get("floor"),):
+                pass
+            st["where"] = ("combat:" + str(ctx.get("room_type")), ctx.get("room_type"), ctx.get("floor"))
+            if ctx.get("act") == 2 and ctx.get("room_type") == "Boss" and st["spec"] is None:
+                st["spec"] = {"seed": "ARM" + seed, "ascension": 0, "character": "Ironclad",
+                              "deck": [c["id"].split(".", 1)[-1] for c in p["deck"]],
+                              "deck_upgraded": [int(bool(c.get("upgraded"))) for c in p["deck"]],
+                              "relics": [relic_id(r["name"]) for r in p["relics"]],
+                              "potions": [relic_id(x["name"]) for x in (p.get("potions") or [])],
+                              "hp": p["hp"], "max_hp": p["max_hp"], "gold": p.get("gold", 0),
+                              "encounter": ctx["boss"]["id"], "act": 2, "source": seed}
+        elif state.get("decision") in ("shop", "event_choice", "treasure", "rest_site", "rewards", "card_reward", "map_select"):
+            st["where"] = (state["decision"], ctx.get("room_type"), ctx.get("floor"))
+
+    run = practice(seed, 6000, policy="arm-eval", decide=agent.decide, persist=False, keep_trace=False, fetch_map=True, observe=observe)
+    fights = run.get("fights") or []
+    elites = [f for f in fights if f.get("room") == "Elite"]
+    return {"seed": seed, "score": ab_test.game_score(run),
+            "acts": run.get("acts_cleared", 0), "status": run.get("status"), "error": run.get("error"),
+            "gained": st["gained"], "spec": st["spec"], "elite_fights": [(f["at"][0]) for f in elites],
+            "died_at": (fights[-1].get("room"), fights[-1]["at"][0]) if run.get("status") == "defeat" and fights else None}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arm", required=True)
+    ap.add_argument("--seeds", type=int, default=512)
+    ap.add_argument("--prefix", default="MEV")
+    ap.add_argument("--workers", type=int, default=18)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    champion = train_v6.DIRECTORY / "champion_net.json"
+    seeds = [f"{a.prefix}{i:04d}" for i in range(a.seeds)]
+    with ProcessPoolExecutor(a.workers, initializer=ab_test.init, initargs=(train_v6.base_policy(), str(champion))) as ex:
+        rows = list(ex.map(one, [(s, ARMS[a.arm]) for s in seeds], chunksize=1))
+    ok = [r for r in rows if r["status"] in ("defeat", "victory")]
+    n = max(1, len(ok))
+    specs = [r["spec"] for r in ok if r["spec"]]
+    by_src = {}
+    for r in ok:
+        if r["spec"] is None:
+            continue
+        for g in r["gained"]:
+            by_src.setdefault(g["from"].split(":")[-1] if g["from"].startswith("combat") else g["from"], 0)
+            by_src[g["from"].split(":")[-1] if g["from"].startswith("combat") else g["from"]] += 1
+    summary = {"arm": a.arm, "overrides": ARMS[a.arm], "stamp": RUNNER_STAMP, "valid_over_run": [len(ok), len(rows)],
+               "score": round(sum(r["score"] for r in ok if r["score"] is not None) / n, 3),
+               "act1_clear": round(sum(r["acts"] >= 1 for r in ok) / n, 3),
+               "boss_entries_act2": len(specs), "act2_clear": round(sum(r["acts"] >= 2 for r in ok) / n, 4),
+               "act2_boss_clear_given_entry": round(sum(r["acts"] >= 2 for r in ok if r["spec"]) / max(1, len(specs)), 3),
+               "relics_at_entry_mean": round(sum(len(s["relics"]) for s in specs) / max(1, len(specs)), 2),
+               "potions_at_entry_mean": round(sum(len(s["potions"]) for s in specs) / max(1, len(specs)), 2),
+               "relics_gained_by_source_per_entry": {k: round(v / max(1, len(specs)), 2) for k, v in sorted(by_src.items(), key=lambda kv: -kv[1])},
+               "elite_fights_per_game": round(sum(len(r["elite_fights"]) for r in ok) / n, 2)}
+    out = pathlib.Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"summary": summary, "rows": rows}), encoding="utf-8")
+    (out.with_suffix(".specs.jsonl")).write_text("\n".join(json.dumps(s) for s in specs) + "\n", encoding="utf-8")
+    print(json.dumps(summary))
+
+
+if __name__ == "__main__":
+    main()

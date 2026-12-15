@@ -31,14 +31,50 @@ def init(template, params_json):
     champion = train_v6.DIRECTORY / "champion_net.json"
     ab_test.init(train_v6.base_policy(), str(champion))
     params, learned = ab_test._state["policy"]
-    _w["agent"] = agent_v6.Agent({**params, "avoid_elites": 1}, learned, 0.0, net=ab_test._state["net"])
+    _w["agent"] = agent_v6.Agent({**params, "avoid_elites": 1, **(params_json or {})}, learned, 0.0, net=ab_test._state["net"])
     _w["template"] = pathlib.Path(template).read_text(encoding="utf-8")
+
+
+def _ids(folder):
+    root = pathlib.Path(__file__).resolve().parent.parent / ".data" / "decomp" / folder
+    import re
+    return {re.sub(r"(?<!^)(?=[A-Z])", "_", f.stem).upper() for f in root.glob("*.cs")}
+
+
+def normalise(spec):
+    """Names -> ModelDb ids: fall back to dropping a leading THE_; unmappable relics/potions are dropped and listed."""
+    if "relic_ids" not in _w:
+        _w["relic_ids"] = _ids("MegaCrit.Sts2.Core.Models.Relics")
+        _w["potion_ids"] = _ids("MegaCrit.Sts2.Core.Models.Potions")
+    spec = dict(spec)
+    unmapped = []
+    for key, ids in (("relics", _w["relic_ids"]), ("potions", _w["potion_ids"])):
+        out = []
+        for r in spec.get(key) or []:
+            if r in ids:
+                out.append(r)
+            elif r.replace("THE_", "", 1) in ids:
+                out.append(r.replace("THE_", "", 1))
+            elif r + "_POTION" in ids:
+                out.append(r + "_POTION")
+            elif r.replace("_POTION", "") in ids:
+                out.append(r.replace("_POTION", ""))
+            else:
+                toks = r.split("_")
+                hit = next(("_".join(toks[:k]) for k in range(len(toks) - 1, 0, -1) if "_".join(toks[:k]) in ids), None) if key == "potions" else None
+                if hit:
+                    out.append(hit)
+                else:
+                    unmapped.append(r)
+        spec[key] = out
+    spec["unmapped"] = unmapped
+    return spec
 
 
 def play(job):
     from archive.fightspec import build_requests
     spec, shuffle, upgrades = job
-    spec = dict(spec)
+    spec = normalise(spec)
     if not upgrades:
         spec.pop("deck_upgraded", None)
     runner = _w["runner"]

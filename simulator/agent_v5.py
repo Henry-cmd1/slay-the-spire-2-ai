@@ -109,12 +109,13 @@ DEFAULTS = {
     "path_boss_hp": 8.0,
     # Henry's rule (2026-12-14): route around elites, through ? rooms and shops. Looks ahead on
     # the whole act map: each elite on the best remaining path costs avoid_elite_cost.
-    "avoid_elites": 0.0, "avoid_elite_cost": 6.0, "avoid_unknown_gain": 1.0, "avoid_shop_gain": 1.0,
+    "avoid_elites": 0.0, "sandpit_floor": 5, "avoid_elite_cost": 6.0, "avoid_unknown_gain": 1.0, "avoid_shop_gain": 1.0,
     "avoid_from_act": 1,
     # elite readiness (v10 gate 4a): fight elites when the matchup model says the death chance is under T and HP is above the floor
     # route scorer (v10 gate 4b): enumerate routes to the next rest/boss, score by matchup-model HP cost, room value and risk
     "route_scorer": 0.0, "route_risk": 1.0, "route_D": 0.08, "route_use_model": 1.0, "route_const_loss": 6.0,
     "route_v_rest": 7.0, "route_v_shop": 5.0, "route_v_treasure": 6.0, "route_v_elite": 9.0, "route_v_monster": 2.5, "route_v_unknown": 2.0,
+    "map_elite_a1": None,       # elite priority in Act 1 only (elite policy arms E1/E2)
     "elite_ready_T": 0.0, "elite_ready_floor": 0.0, "elite_ready_priority": 3.0,
 }
 
@@ -518,6 +519,8 @@ class Agent:
                     return action("select_map_node", col=choice["col"], row=choice["row"])
             except Exception:
                 pass
+        if p.get("map_elite_a1") is not None and state["context"].get("act", 1) == 1:
+            priority["Elite"] = p["map_elite_a1"]
         avoid = p["avoid_elites"] >= 0.5 and state["context"].get("act", 1) >= p["avoid_from_act"]
         self._elite_ok = self.elite_ready(state) if avoid and p["elite_ready_T"] > 0 else False
         if self._elite_ok:

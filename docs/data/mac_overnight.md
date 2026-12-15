@@ -40,6 +40,7 @@ Thermal: `Note: No thermal warning level has been recorded ; Note: No performanc
 - paired labels `mac_20261215T0235Z.jsonl`: 6712 decisions (pending-equivalence, local)
 - paired labels `mac_20261215T0549Z.jsonl`: 1251 decisions (pending-equivalence, local)
 - paired labels `mac_20261215T0745Z.jsonl`: 318 decisions (pending-equivalence, local)
+- paired labels `mac_20261215T0916Z.jsonl`: 0 decisions (pending-equivalence, local)
 - docs: monster book patch, move-order check, top-player fight lengths, bloxodes potions/relics (see git log)
 
 ## Pools and tags (equivalence CONFIRMED: ROG bench_dump identical on all 76 valid pairs; same build 0.111.1, dll 0dba5816 only)

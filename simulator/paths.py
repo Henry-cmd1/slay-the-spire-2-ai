@@ -2,7 +2,7 @@
 
 Results go to records/ in the project unless config.json (or the SPIRE_RECORDS
 environment variable) points somewhere else, such as a Google Drive folder that a
-second computer also syncs. See docs/REMOTE_COMPUTE.md.
+second computer also syncs. See docs/STATUS.md (Where training runs).
 """
 import json
 import os

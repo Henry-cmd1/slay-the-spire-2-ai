@@ -4,7 +4,7 @@ Run this on the compute machine. It watches the shared records folder for jobs t
 the monitor's Start training button leaves there, runs the trainer, and writes its
 heartbeat and the training log back to the same folder. Before each generation it
 pulls the latest code from GitHub, so pushed changes take effect without touching
-the machine. See docs/REMOTE_COMPUTE.md.
+the machine. See docs/STATUS.md (Where training runs).
 """
 import argparse
 from datetime import datetime, timezone

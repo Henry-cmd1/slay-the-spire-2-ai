@@ -6,22 +6,20 @@ against the real game engine running headless, built from the game files of your
 
 ## Documents
 
+Start at **[docs/README.md](docs/README.md)** (index and reading order). Main ones:
+
 | File | What it is |
 |---|---|
-| [docs/README.md](docs/README.md) | **Index of all documents; start here** |
-| [docs/PRINCIPLES.md](docs/PRINCIPLES.md) | Human decision principles mapped to features and checks |
-| [docs/specs/repo_layout.md](docs/specs/repo_layout.md) | Branch cleanup and proposed code layout |
-| [docs/STATUS.md](docs/STATUS.md) | Experiment log and current state (ROG thread) |
-| [docs/PLAN.md](docs/PLAN.md) | The plan: roadmap, v9, summit sprint, seed ladder, cadence rules, ranked idea queue |
+| [docs/STATUS.md](docs/STATUS.md) | Current state: machines (ROG, Mac, OSC), results flow, experiment log |
+| [docs/PLAN.md](docs/PLAN.md) | The plan: roadmap v10 to v13 and the app, cadence rules, idea queue |
 | [docs/PLANNING_LOG.md](docs/PLANNING_LOG.md) | Dated research and decisions, each graded later |
-| [docs/RESEARCH.md](docs/RESEARCH.md) | First survey of other Slay the Spire AIs |
+| [docs/PRINCIPLES.md](docs/PRINCIPLES.md) | Human decision principles mapped to features and checks |
+| [docs/RESEARCH.md](docs/RESEARCH.md) | Survey of other Slay the Spire AIs and papers (also RESEARCH_MODELS, RESEARCH_SPIRENET) |
 | [docs/SUGGESTIONS.md](docs/SUGGESTIONS.md) | Henry's suggestions and how each was handled |
-| [docs/PRO_DATA.md](docs/PRO_DATA.md) | Design of the pro-play dataset from Spire Codex |
-| [docs/ARCHIVE.md](docs/ARCHIVE.md) | What the learners need from the play archive |
-| [docs/BACKLOG.md](docs/BACKLOG.md) | Low-priority work done between ROG results |
-| [docs/specs/](docs/specs/) | Ready-to-build specs for queued ideas |
+| [docs/specs/](docs/specs/) | Specs for queued work (reranker, route scorer, build migration, v11 prep, ...) |
+| [osc/README.md](osc/README.md) | GPU-only training path on the Ohio Supercomputer Center (prepared, not submitted) |
 
-## Where it stands (2026-12-14)
+## Where it stands (2026-12-15)
 
 Measured on the fixed runner (512 seeds, after the Kaiser Crab fix; earlier Act 2 numbers were inflated):
 
@@ -30,9 +28,10 @@ Measured on the fixed runner (512 seeds, after the Kaiser Crab fix; earlier Act 
 | v4 | Turn planner with ~20 tuned weights | Act 1 boss 7/64 |
 | v5/v6 | Card values, shop/rest rules, small value network for card choices | score 1.86 |
 | v7 | Deep ensemble value network (GPU) for card rewards and shops | score 1.899, Act 1 boss 63%, Act 2 boss 0/496 |
-| v7 + elite avoidance (current default) | Path rule: avoid elites, prefer ? rooms and shops | score **2.118**, Act 1 boss 73%, Act 2 boss 2/496 |
-| v9 (in progress) | Rewind Doctor death analysis, pick/skip/shop/rest heads, HP budget | target: Act 2 hallway death 18% to 12% |
-| Summit sprint | Search for a first verified Act 3 boss kill (Go-Explore on saved states) | target within about a week |
+| v7 + elite avoidance (champion) | Path rule: avoid elites, prefer ? rooms and shops | score **2.118-2.128**, Act 1 boss 73%, Act 2 boss 2/496; flat since gen 60, self-play loop stopped |
+| v8/v9 tooling | Fight gym and bench, matchup model, seed search, Rewind Doctor death analysis | measurement and data tools |
+| v10 (in progress) | Learned combat net: behaviour cloning of the planner (87.4% top-1), then paired-label improvement and a residual reranker | gated on the fight bench, then 512 seeds |
+| v11 to v13 (planned) | v11 distill SpireNet plus Spire Codex player data (GPU training on OSC), v12 search, v13 combine | see docs/PLAN.md |
 
 Reference: average human Ironclad A0 players die in 2.8% of Act 2 hallway fights (we: 18%); the best
 human players win about 90% at Ascension 10. Long-term target: 90% at Ascension 10.
@@ -40,6 +39,9 @@ human players win about 90% at Ascension 10. Long-term target: 90% at Ascension 
 Rules: one unproven change at a time, gated on 512 paired seeds or the fight bench; a change is
 adopted or dropped within a day; no training on an unchanged design; each version changes
 something structural.
+
+Compute: the ROG laptop trains (RTX 4060); a MacBook Air is a second game-playing worker (`scripts/mac_worker.py`,
+results on the `mac-results` branch); the `sts2-fastsim` runner pool speeds up games; OSC is for GPU-only training.
 
 ## How it works
 
@@ -107,9 +109,13 @@ python simulator/bench.py --fights 600 --b '{"q_net": 1}'            # per-fight
 | `simulator/turn_planner.py`, `agent_v5.py`, `agent_v6.py` | Combat planner and the full-game agent. |
 | `simulator/deep_net.py`, `train_v6.py` | Value ensemble and the self-play trainer with the champion gate. |
 | `simulator/matchup.py`, `seed_search.py`, `gym.py`, `bench.py`, `fight_search.py` | v8 pieces (see above). |
-| `simulator/v8_loop.py`, `publish_live.py`, `worker.py` | Continuous loop, GitHub publishing, older job worker. |
+| `simulator/v8_loop.py`, `publish_live.py`, `worker.py` | Continuous loop, GitHub publishing, job worker. |
+| `simulator/combat_bc.py`, `combat_v8.py`, `reranker.py`, `fit_rerank.py`, `pair_labels.py`, `pile_features.py` | v10 learned combat net: behaviour cloning, features, residual reranker, paired labels. |
+| `simulator/rewind.py`, `summit.py`, `audit.py`, `monster_book.py` | Death analysis, Act 3 search, pre-training audit, monster data. |
+| `scripts/` | Worker setup and health (`setup_rog.ps1`, `setup_mac_worker.sh`, `mac_worker.py`, `health_sampler.py`, `sync_monitor_files.sh`). |
+| `osc/` | Slurm scripts, container recipe and notes for GPU-only training on OSC. |
 | `dashboard/`, `simulator/monitor_data.py`, `scripts/health_sampler.py` | Web monitor (GitHub Pages), its data files and the machine-health sampler. |
-| `docs/STATUS.md`, `docs/RESEARCH.md` | Status, experiment log, next steps. |
+| `docs/` | Status, plan, logs, research, specs and reference data (`docs/data/`). |
 
 Game assemblies, the .NET SDK, the built runner, traces, networks and raw training data are never
 committed.

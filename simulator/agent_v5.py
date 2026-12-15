@@ -273,6 +273,11 @@ class Agent:
                 self.purpose = "worst" if base_name(card) in DISCARDING else "best"
             return choice
         scores = turn_planner.rank_turn(state, options, p)
+        if getattr(self, "trace", None) is not None:
+            import combat_v8
+            cs = combat_v8.compact(state)
+            cs["pl"] = getattr(self, "_pl", None)
+            self.trace.append({"s": cs, "options": options, "scores": list(scores)})
         if p.get("q_net", 0) >= 0.5:
             scores = self.q_blend(state, options, scores)
         if p.get("reranker", 0) >= 0.5:

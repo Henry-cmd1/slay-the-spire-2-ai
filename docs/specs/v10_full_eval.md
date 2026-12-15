@@ -18,3 +18,8 @@ Mac: 512 fresh seeds MEV0000-0511, standard runner, 492 valid (20 runner errors)
 4. **Champion identity:** same net hash, same elite-avoid rule, same code commit; same dll caveat (platform hashes differ: ROG 3fb1fa1b, Mac 0dba5816); bench_dump already matched 76/76 on saved fights, so a whole-game gap would come from event-page handling or load, not fight engines.
 5. **Runner:** Mac used the standard runner, ROG's baseline used the standard runner before the switch; the fast runner has its own baseline row.
 Decision: if paired difference is within 2 SE, pool the two machines' games; if not, keep separate rows and find the cause before pooling.
+
+### Part 0 update (08:16Z, docs/data/mac_eval512_errors.md)
+- Load is excluded: 3 vs 6 runners gave 96 of 100 identical games, means 2.066 vs 2.096. Whole games are not fully bit-repeatable (2 of 20 diverged), consistent with the event-page race.
+- The 20 runner errors are one deterministic combat stall, 17 of 20 on **Decimillipede**, sent to the ROG to fix. Those games are dropped from the 1.970, so the mean is conditioned on not meeting that fight: **score the errors as censored games at the floor reached (a lower bound), report the mean both ways**, and check whether the ROG's 512-seed baseline (2.118) had the same stall rate (if it dropped or retried them, the two numbers are not comparable). After the fix, rerun the 20 seeds.
+- Rule for the full evaluation: error rate above 1% invalidates the row until fixed; every table states games valid / games run.

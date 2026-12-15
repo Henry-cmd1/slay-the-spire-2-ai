@@ -12,3 +12,9 @@ now **shuffled with a fixed per-row seed** (crc32 of run|floor|type) and `choice
 2948 / 3074 / 2920 (uniform over 3 options), relic_choice: mostly single-option rows (forced pickups, 7,247 of 7,756), ancient: 585 / 663 / 611.
 Alternatives are unknown for `rest` (choice = what was done; HEAL/SMITH offered set not exported) and `event` (the chosen option titles only, no offered list): these are action labels, not choice-among-options rows.
 `card_choices` can hold several reward screens or more than 3 cards (n options up to 25): treat rows with more than 3 options as multi-screen.
+
+## Fields added 2026-12-15 (second version, same rows, same shuffle and held-out rule)
+`ascension` (all 10), `build` (game build of the run, 0.106-0.115 mixed: filter or embed), `acts` (act names, e.g. OVERGROWTH/UNDERDOCKS, HIVE, GLORY), `modifiers`, `potion_slots`,
+`potions` (potions held at the decision, rebuilt from picks, purchases, uses and discards; approximate), `floor_in_act`, `elites_act` / `fights_act` / `rests_act` / `shops_act` / `unknowns_act`
+(rooms already visited in this act, no future information), `hp_lost_last_fight`, `boss_relic` (relic choice in a boss room; skips are `choice = -1`). Gold and hp are at decision time; deck triples carry the upgraded count.
+Still not in the export: map options at forks, the offered set for rest sites and events, reward screen order.

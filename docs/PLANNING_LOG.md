@@ -749,3 +749,11 @@ Reflection: I read AlphaDefect's paper two weeks ago but never searched GitHub f
 - Post-rule elite bench: only Crusher+Rocket moved (92.5% to 97.5%), noise.
 - Reading: shop and ancient tweaks cannot close the relic gap (humans 17.96 relics, 40% from elites). The lever is gold and visit counts (more shops, treasure, elites survived), i.e. routing and HP, not purchase order. Small arms at 128 seeds cannot see +0.05, so do not adopt or reject any of them on this data; merge with ROG 512 results before grading.
 - Next: wait for ROG R2/R3/E1h at 512; design one bigger arm (route toward shops/treasure with a gold target, plus E1h) rather than more shop-order tweaks. Kin Priest audit stays queued.
+
+## Entry 39 (Dec 15, 14:20Z): ROG relic arms closed, gold is the limit
+
+- ROG 512 paired seeds vs E0 (score 2.244, Act 2 clear 2.56%, OUR arm 15.9%): R1 2.213 / 1.77% / 13.5%; R2 2.248 / 2.56% / boss entries 94 vs 82, non-combat relics 6.14 vs 6.11; R3 2.233 / 2.17%. R1-R3 closed, none adopted.
+- Shop audit, 935 visits: 2.79 shop visits per run (humans 2.99), so routing is fine. Gold at entry median 167, cheapest relic median 175. Per visit 1.95 cards and 0.11 relics bought, median gold at exit 18.
+- Mac matches ROG on shared seeds (paired within +-0.015).
+- Reading: relics are bought only if gold reaches ~175 at entry, and we spend it on cards. The lever is gold income and what we spend on, not order or routing to shops.
+- Next ideas for the gold-target arm (G1): (a) skip card buys below pick value 7 and keep gold until a relic is affordable; R2 only did a weak form of this, so check what it actually changed; (b) gold sources: fight more hallway/event gold, take gold relics, avoid gold-losing events; (c) card removal priority vs relic. Grade on gold at entry, relics at boss entry, OUR arm, Act 2 clear, score guard -0.05. E1h still running.

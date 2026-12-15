@@ -666,3 +666,8 @@ Reflection: I read AlphaDefect's paper two weeks ago but never searched GitHub f
 - Cross-machine equivalence passed (76 of 100 valid, identical to the Mac on all 76; 24 nulls the same): Mac pool can join the 512-seed evaluation and round-3 labels.
 
 - Efficiency (entry 25 addendum): reranker rounds 1-2 cost about 9 h of ROG time for no gain (round 1 +2.18/+2.2 HP worse, round 2 -0.22 HP). Lesson recorded: a learned correction needs a signal above the planner regret floor; check the share of decisions with a significant alternative (22%) before building the net. Gate 4a (512 seeds, avoid_elites baseline, 6 arms) running; macro student and rollout search start as workers free up.
+
+## Entry 26 (2026-12-15 08:15Z): gate 4a graded, avoid_elites stays
+- Result (docs/data/gate_4a.json, 512 seeds): no readiness arm beat avoid_elites (about 2.24 on this seed set). Matchup-model arms: T5/10/15% about -0.12 (t -3.1), T4% -0.096, T2% -0.046, T1% -0.030. Monotone: fewer elites fought is better, although Act 2 clears rose.
+- Reading: our elite fights cost more than the relic and card gains they bring (Mac evaluation: Act 2 elite death 46.9%, Act 1 elite 7.7%). Humans fight 2+ elites per act because their elite win rate is 99%+; the lever is elite combat strength (search at elites, deck-aware readiness), not a smarter threshold. The readiness gate is closed as a failed hypothesis; revisit only after rollout search shows an HP gain at elites (elite fights are where search should pay most): rerun 4a with search enabled at elite fights as arm 7.
+- Lesson: grade readiness arms with the death-per-visit table, not clears alone: Act 2 clears up but the score fell.

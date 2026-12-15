@@ -260,6 +260,14 @@ class Agent:
                 cs["pl"] = self._pl
             lg = combat_bc.load_net(v2=v2).logits(cs, [combat_v8.compact_action(o) for o in options[:48]])
             choice = options[int(lg.argmax())]
+            if p.get("dagger", 0) >= 0.5 and COMBAT_LOG:
+                # on-policy data: the net plays, the planner labels the states the net reaches
+                pp = {k: v for k, v in p.items() if k not in ("bc_net", "dagger")}
+                if pp["fight_model"] >= 0.5:
+                    pp = {**pp, **self.fight_estimates(state)}
+                planner_scores = turn_planner.rank_turn(state, options, pp)
+                planner_choice = options[max(range(len(options)), key=planner_scores.__getitem__)]
+                log_decision(state, options, planner_scores, planner_choice, getattr(self, "_pl", None))
             if choice["action"] == "play_card":
                 card = next(c for c in state["hand"] if c["index"] == choice["args"]["card_index"])
                 self.purpose = "worst" if base_name(card) in DISCARDING else "best"

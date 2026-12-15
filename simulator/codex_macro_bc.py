@@ -13,6 +13,14 @@ STARTER = ["CARD.STRIKE_IRONCLAD"] * 5 + ["CARD.DEFEND_IRONCLAD"] * 4 + ["CARD.B
 
 def split(run_id): return "heldout" if zlib.crc32(run_id.encode("utf-8")) % 10 == 0 else "train"  # same rule as student_bc.held_out
 
+import random
+def shuffled(options, choice, run, floor, kind):
+    """The export lists the picked option first (index 0 in 100% of relic rows, 68% of card rows): the screen order is lost, so
+    shuffle with a fixed per-row seed and move the choice index with it; never train on the raw order."""
+    order = list(range(len(options))); random.Random(zlib.crc32(f"{run}|{floor}|{kind}".encode())).shuffle(order)
+    new = [options[i] for i in order]
+    return new, (order.index(choice) if choice >= 0 else -1)
+
 def title(x): return (x.get("title") or {}).get("key", "").split(".")[0] if isinstance(x, dict) else str(x)
 
 rows = []; counts = collections.Counter()
@@ -33,19 +41,22 @@ for f in sorted(cache.glob("*.json")):
             cc = ps.get("card_choices")
             if cc and ty != "shop":
                 ids = [x["card"]["id"] for x in cc]; picked = [i for i, x in enumerate(cc) if x.get("was_picked")]
-                rows.append({**base, "type": "card_reward", "options": ids, "choice": picked[0] if picked else -1})
+                ids, ch = shuffled(ids, picked[0] if picked else -1, run, floor, "card_reward")
+                rows.append({**base, "type": "card_reward", "options": ids, "choice": ch})
             if ps.get("rest_site_choices"):
                 rows.append({**base, "type": "rest", "choice": ps["rest_site_choices"]})
             if ty == "shop":
-                rows.append({**base, "type": "shop", "offered_cards": [x["card"]["id"] for x in (cc or [])],
-                             "offered_relics": [x["choice"] for x in ps.get("relic_choices", [])], "offered_potions": [x["choice"] for x in ps.get("potion_choices", [])],
+                rows.append({**base, "type": "shop", "offered_cards": shuffled([x["card"]["id"] for x in (cc or [])], -1, run, floor, "shop_c")[0],
+                             "offered_relics": shuffled([x["choice"] for x in ps.get("relic_choices", [])], -1, run, floor, "shop_r")[0], "offered_potions": shuffled([x["choice"] for x in ps.get("potion_choices", [])], -1, run, floor, "shop_p")[0],
                              "bought": {"cards": [c["id"] for c in ps.get("cards_gained", [])], "relics": ps.get("bought_relics", []), "potions": ps.get("bought_potions", []),
                                         "colorless": ps.get("bought_colorless", []), "removed": [c.get("id") if isinstance(c, dict) else c for c in ps.get("cards_removed", [])]}})
             rc = ps.get("relic_choices")
             if rc and ty not in ("shop", "ancient"):
-                rows.append({**base, "type": "relic_choice", "options": [x["choice"] for x in rc], "choice": next((i for i, x in enumerate(rc) if x.get("was_picked")), -1)})
+                ro, ch = shuffled([x["choice"] for x in rc], next((i for i, x in enumerate(rc) if x.get("was_picked")), -1), run, floor, "relic")
+                rows.append({**base, "type": "relic_choice", "options": ro, "choice": ch})
             if ty == "ancient" and ps.get("ancient_choice"):
-                ac = ps["ancient_choice"]; rows.append({**base, "type": "ancient", "options": [x.get("TextKey") for x in ac], "choice": next((i for i, x in enumerate(ac) if x.get("was_chosen")), -1)})
+                ac = ps["ancient_choice"]; ao, ch = shuffled([x.get("TextKey") for x in ac], next((i for i, x in enumerate(ac) if x.get("was_chosen")), -1), run, floor, "ancient")
+                rows.append({**base, "type": "ancient", "options": ao, "choice": ch})
             elif ty == "unknown" and ps.get("event_choices"):
                 rows.append({**base, "type": "event", "event": (pt.get("rooms") or [{}])[0].get("model_id"), "choice": [title(x) for x in ps["event_choices"]]})
             # update deck / relics after the decision

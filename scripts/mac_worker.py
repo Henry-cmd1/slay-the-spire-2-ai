@@ -57,6 +57,11 @@ def net_stamp():
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12] if path.exists() else "none"
 
 
+def _h(path):
+    import hashlib
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16] if path.exists() else "none"
+
+
 def build_stamp():
     """Game build the runner linked against: sts2.dll sha256 (full), version label, runner setup hash."""
     import hashlib
@@ -64,7 +69,8 @@ def build_stamp():
     dll = hashlib.sha256(lib.read_bytes()).hexdigest() if lib.exists() else "unknown"
     stamp = REPO / ".headless" / "setup.sha256"
     return json.dumps({"sts2_dll_sha256": dll, "game_version": "0.111.1" if dll.startswith("0dba5816") else "unknown",
-                       "runner_stamp": stamp.read_text().strip()[:12] if stamp.exists() else "unknown", "machine": HOST})
+                       "runner_stamp": stamp.read_text().strip()[:12] if stamp.exists() else "unknown", "machine": HOST,
+                       "params_override_sha256_16": _h(REPO / "records/v6/params_override.json"), "champion_json_sha256_16": _h(REPO / "records/v5/champion.json")})
 
 
 def publish(tag):

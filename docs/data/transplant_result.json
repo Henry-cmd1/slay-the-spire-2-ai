@@ -1,0 +1,155 @@
+{
+ "stamp": "454e88d72dfa-3fb1fa1b + fast runner (sts2-fastsim) + set_player relic/upgrade patches",
+ "policy": "champion (avoid_elites=1, planner combat), A0",
+ "shuffles": 20,
+ "arms": {
+  "starter": {
+   "arm": "starter",
+   "upgrades": false,
+   "specs": 3,
+   "shuffles": 20,
+   "fights": 60,
+   "built_valid": 60,
+   "build_failures": 0,
+   "win_rate": 0.0,
+   "win_rate_ci95_over_specs": [
+    0.0,
+    0.0
+   ],
+   "mean_hp_lost_in_wins": null,
+   "by_boss": {
+    "KAISER_CRAB_BOSS": {
+     "n": 20,
+     "wins": 0,
+     "win_rate": 0.0
+    },
+    "KNOWLEDGE_DEMON_BOSS": {
+     "n": 20,
+     "wins": 0,
+     "win_rate": 0.0
+    },
+    "THE_INSATIABLE_BOSS": {
+     "n": 20,
+     "wins": 0,
+     "win_rate": 0.0
+    }
+   },
+   "ascension_note": "engine runs A0 (spec ascension ignored); enchantments never applied",
+   "template": "../.data/gym/saves/GY516690492_2_16.json"
+  },
+  "hum_noupg": {
+   "arm": "hum",
+   "upgrades": false,
+   "specs": 50,
+   "shuffles": 20,
+   "fights": 1000,
+   "built_valid": 965,
+   "build_failures": 0,
+   "win_rate": 0.409,
+   "win_rate_ci95_over_specs": [
+    0.303,
+    0.516
+   ],
+   "mean_hp_lost_in_wins": 37.6,
+   "by_boss": {
+    "KNOWLEDGE_DEMON_BOSS": {
+     "n": 413,
+     "wins": 259,
+     "win_rate": 0.627
+    },
+    "THE_INSATIABLE_BOSS": {
+     "n": 320,
+     "wins": 59,
+     "win_rate": 0.184
+    },
+    "KAISER_CRAB_BOSS": {
+     "n": 232,
+     "wins": 78,
+     "win_rate": 0.336
+    }
+   },
+   "ascension_note": "engine runs A0 (spec ascension ignored); enchantments never applied",
+   "template": "../.data/gym/saves/GY516690492_2_16.json"
+  },
+  "hum_upg": {
+   "arm": "hum",
+   "upgrades": true,
+   "specs": 50,
+   "shuffles": 20,
+   "fights": 1000,
+   "built_valid": 957,
+   "build_failures": 0,
+   "win_rate": 0.509,
+   "win_rate_ci95_over_specs": [
+    0.395,
+    0.621
+   ],
+   "mean_hp_lost_in_wins": 33.6,
+   "by_boss": {
+    "KNOWLEDGE_DEMON_BOSS": {
+     "n": 410,
+     "wins": 294,
+     "win_rate": 0.717
+    },
+    "THE_INSATIABLE_BOSS": {
+     "n": 319,
+     "wins": 72,
+     "win_rate": 0.226
+    },
+    "KAISER_CRAB_BOSS": {
+     "n": 228,
+     "wins": 121,
+     "win_rate": 0.531
+    }
+   },
+   "ascension_note": "engine runs A0 (spec ascension ignored); enchantments never applied",
+   "template": "../.data/gym/saves/GY516690492_2_16.json"
+  },
+  "our_upg": {
+   "arm": "our",
+   "upgrades": true,
+   "specs": 85,
+   "shuffles": 20,
+   "fights": 1700,
+   "built_valid": 1700,
+   "build_failures": 0,
+   "win_rate": 0.023,
+   "win_rate_ci95_over_specs": [
+    0.005,
+    0.049
+   ],
+   "mean_hp_lost_in_wins": 52.6,
+   "by_boss": {
+    "THE_INSATIABLE_BOSS": {
+     "n": 620,
+     "wins": 3,
+     "win_rate": 0.005
+    },
+    "KAISER_CRAB_BOSS": {
+     "n": 520,
+     "wins": 0,
+     "win_rate": 0.0
+    },
+    "KNOWLEDGE_DEMON_BOSS": {
+     "n": 560,
+     "wins": 36,
+     "win_rate": 0.064
+    }
+   },
+   "ascension_note": "engine runs A0 (spec ascension ignored); enchantments never applied",
+   "template": "../.data/gym/saves/GY516690492_2_16.json"
+  }
+ },
+ "W_HUM_no_upgrades": 0.409,
+ "W_HUM_with_upgrades": 0.509,
+ "W_OUR": 0.023,
+ "W_STARTER": 0.0,
+ "decision_rule_reading": "mixed",
+ "biases": [
+  "A0 engine (spec ascension 10 ignored): flatters the planner",
+  "enchantments never applied (31 of 50 HUM specs)",
+  "potions not given (planner has no potions in HUM/OUR specs)",
+  "one Act 2 template save for all bosses; fights with runner errors dropped (valid/run per arm in arms[*].built_valid/fights)"
+ ],
+ "OUR_specs": "85 Act 2 boss entries from 512 champion games on MEV0000-0511 (relic ids mapped from names, THE_ prefix fallback)"
+}

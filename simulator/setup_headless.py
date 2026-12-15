@@ -178,6 +178,13 @@ def stage_runner():
         "                        if (model != null) list.Add(model.ToMutable());\n",
         "                        if (model != null) player.AddRelicInternal(model.ToMutable(), -1, true);\n",
     )])
+    # set_player: optional deck_upgraded (0/1 per deck entry) upgrades the created cards (transplant test, 2026-12-15).
+    patch_source(simulator, [
+        ('                foreach (var cEl in deckEl.EnumerateArray())\n',
+         '                int deckPos = -1;\n                System.Text.Json.JsonElement upEl = default;\n                bool hasUp = args.TryGetValue("deck_upgraded", out upEl) && upEl.ValueKind == System.Text.Json.JsonValueKind.Array;\n                var ups = hasUp ? upEl.EnumerateArray().Select(u => u.GetInt32()).ToList() : new List<int>();\n                foreach (var cEl in deckEl.EnumerateArray())\n'),
+        ('                        player.Deck.AddInternal(card, silent: true);\n',
+         '                        player.Deck.AddInternal(card, silent: true);\n                        deckPos++;\n                        if (deckPos < ups.Count && ups[deckPos] > 0 && card.IsUpgradable)\n                        {\n                            card.UpgradeInternal();\n                            card.FinalizeUpgradeInternal();\n                        }\n'),
+    ])
     patch_source(simulator, [
         ("        PatchTalkCmd();\n", "        PatchTalkCmd();\n        PatchSkipVisualDeathHooks();\n"),
         ("    private static void PatchTalkCmd()\n",

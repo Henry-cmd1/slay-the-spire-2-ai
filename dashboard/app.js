@@ -123,6 +123,7 @@ async function fallbackIndex() {
   return {
     generated: null, fallback: true,
     status: {state: worker?.state, step: worker?.step, loop: worker?.model, heartbeat: worker?.updated,
+      extra: Object.fromEntries(Object.entries(worker || {}).filter(([k, v]) => !["state", "updated", "sync", "model", "step", "host", "platform"].includes(k) && ["number", "string", "boolean"].includes(typeof v))),
       phase: progress?.phase, generation: progress?.generation, games_done: progress?.attempts,
       batch_start: progress?.batch_start, batch_target: progress?.batch_target, progress_updated: progress?.updated},
     checkpoints: rows, champion: champion?.result || null,
@@ -161,7 +162,7 @@ function versionOf(generation) {
 
 async function render() {
   await artReady;
-  const sections = [renderNow, renderHealth, renderBest, renderModels, renderGenerations, renderHistogram, renderReplays, renderDeaths];
+  const sections = [renderNow, renderNext, renderHealth, renderBest, renderModels, renderGenerations, renderHistogram, renderReplays, renderDeaths];
   for (const section of sections) {
     try { section(); } catch (error) { console.error(section.name, error); }
   }
@@ -217,8 +218,34 @@ function renderNow() {
     bar.hidden = true;
     $("now-bar-label").textContent = s.generation != null ? `Last finished round: ${s.generation}.` : "";
   }
+  $("cycle").hidden = !STEPS.some(([key]) => key === s.step);
   $("cycle").innerHTML = STEPS.map(([key, name, what]) =>
     `<li class="${key === s.step ? "on" : ""}"><b>${esc(name)}</b> · ${esc(what)}</li>`).join("");
+}
+
+// ---------- new model progress (v10/v11 fields published by the training computer) ----------
+// Every field is optional: tiles appear only for fields that exist, so older data just hides the panel.
+const NEXT_FIELDS = {
+  round: ["Round", v => v, "How many learn-and-label rounds the new model has finished or is in."],
+  pairs_labelled: ["Labelled pairs", v => Number(v).toLocaleString(), "Choices where the planner replayed both options and found which was better. More pairs means better teaching data."],
+  heldout_hp_delta: ["Held-out HP gain", v => (v > 0 ? "+" : "") + Number(v).toFixed(1), "Average HP saved per fight versus the old model on fights it never trained on. Above 0 means better."],
+  bc_top1: ["Copies planner", v => (v <= 1 ? Math.round(v * 100) : Math.round(v)) + "%", "How often the combat net picks the same move as the planner."],
+  bc_top1_heldout: ["Copies planner (unseen)", v => (v <= 1 ? Math.round(v * 100) : Math.round(v)) + "%", "Same, measured on fights it did not train on."],
+  design: ["Design", v => String(v), "The kind of model being tried."],
+};
+function renderNext() {
+  const s = data.status || {}, extra = s.extra || {}, keys = Object.keys(extra);
+  const section = $("next");
+  const isNew = /^v1\d/.test(s.loop || "") || keys.some(k => k in NEXT_FIELDS);
+  section.hidden = !isNew || (!keys.length && !s.step);
+  if (section.hidden) return;
+  $("next-name").textContent = s.loop || "";
+  $("next-step").textContent = s.step ? `Doing now: ${s.step}.` : "";
+  const known = Object.keys(NEXT_FIELDS).filter(k => extra[k] != null);
+  const other = keys.filter(k => !(k in NEXT_FIELDS));
+  const tile = (name, value, tip) => `<div class="tile" title="${esc(tip || "")}"><span>${esc(name)}</span><b>${esc(value)}</b><small>${esc(tip || "")}</small></div>`;
+  $("next-tiles").innerHTML = known.map(k => { const [n, f, tip] = NEXT_FIELDS[k]; return tile(n, f(extra[k]), tip); }).join("")
+    + other.map(k => tile(k.replace(/_/g, " ").replace(/^\w/, c => c.toUpperCase()), extra[k], "")).join("");
 }
 
 // ---------- machine health ----------

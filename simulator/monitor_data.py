@@ -310,6 +310,9 @@ def build_index(local, live_jobs=None, health=None):
     latest = max((r.get("checkpoint") or -1 for r in runs), default=None)
     latest_runs = sorted((run_row(r) for r in runs if r.get("checkpoint") == latest), key=lambda r: -r["score"])
     sync = worker.get("sync") or {}
+    known = {"state", "updated", "sync", "model", "step", "host", "platform"}
+    extra = {k: v for k, v in worker.items()
+             if k not in known and isinstance(v, (int, float, str, bool)) and len(str(v)) < 120}
     return {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "status": {"state": worker.get("state"), "step": worker.get("step"), "loop": worker.get("model"),
@@ -317,7 +320,7 @@ def build_index(local, live_jobs=None, health=None):
                    "generation": progress.get("generation"), "games_done": progress.get("attempts"),
                    "batch_start": progress.get("batch_start"), "batch_target": progress.get("batch_target"),
                    "progress_updated": progress.get("updated"),
-                   "sync_failing_since": sync.get("failing_since")},
+                   "sync_failing_since": sync.get("failing_since"), "extra": extra},
         "checkpoints": rows, "champion": champion, "self_play": self_play,
         "latest_runs": latest_runs, "health": health,
     }, runs

@@ -18,3 +18,8 @@ Stages: S1 BC parity on bench (stop if death rate > planner + 5 pts); S2 PPO 3 d
 
 ## Cost and risk
 Build about 3 days. Training 12+ days before a verdict on beating the planner (guess). Risks: v10 parity failures (encoder lacked consequence features), sparse reward at bosses (use restarts and HP term), non-bit-repeatable games (use paired seeds within one machine only). Fallback: keep planner; use the net as value leaf in the planner (value distillation), which needs no parity.
+
+## Serving constraints (speed thread, sts2-fastsim docs/FIGHT_GYM.md; estimates, not yet measured)
+- RTX 4060 serves about 18k rows/s, so the fight net must score all legal candidates in one forward pass (pointer or attention head over the candidate set), not one row per candidate.
+- Inference server: batch 256, 2-5 ms wait, fp16, 8 environments per worker. Estimate about 100k gym fights per hour on 16 idle workers.
+- The speed thread's r20 throughput run is deferred until resume (pause); measure it first on resume, then fix the combat-only decision rate used in the budget above.

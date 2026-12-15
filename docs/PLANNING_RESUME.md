@@ -13,3 +13,4 @@ Machine/ops resume steps are in docs/RESUME.md (ROG thread). This sheet is the p
 2. Ask the coordinator to restart the ROG queue in this order: ES1 and HS1 (512 paired each), then the Act 2 elite and Knowledge Demon log rules, then the grading gate.
 3. When those report: if Act 2 clear is still < 4%, put the learned combat go/no-go to Henry (cost: 3 days build, 12+ days training, displaces the queue).
 4. Keep SUGGESTIONS.md current and end each report to Henry with "how your suggestions were handled".
+5. Speed thread: re-run the deferred r20 throughput run (fight gym serving, estimates in specs/learned_combat.md "Serving constraints") before sizing the learned-combat budget.

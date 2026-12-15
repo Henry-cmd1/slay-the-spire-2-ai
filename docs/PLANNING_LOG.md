@@ -742,3 +742,10 @@ Reflection: I read AlphaDefect's paper two weeks ago but never searched GitHub f
 - Transplant OUR arm 6.5% -> 15.9% (Insatiable 24.2%, Knowledge Demon 16.9%, Kaiser Crab 4.6%).
 - R1 (relic before cards): shop relics per run 0.37 -> 0.39, score -0.031, OUR arm 13.5%. Not adopted. Reading: the bottleneck is gold at shop entry, not purchase order.
 - Next: R2 (gold saving) running, then R3 (ancient relic preference) and E1h. Grade R2 on non-combat relics at boss (5.1 -> 8+), OUR arm, Act 2 clear, score guard -0.05.
+
+## Entry 38 (Dec 15, 14:20Z): Mac quarter of five arms, relic levers weak
+
+- Mac, 128 MEV seeds, arms: E0 2.273, R1 2.242, R2 2.248, R3 2.258, E1h 2.264. All within noise (se about 0.07). No arm raised relics at boss entry by more than 0.2 (5.96 to 6.18). Gate 50/50.
+- Post-rule elite bench: only Crusher+Rocket moved (92.5% to 97.5%), noise.
+- Reading: shop and ancient tweaks cannot close the relic gap (humans 17.96 relics, 40% from elites). The lever is gold and visit counts (more shops, treasure, elites survived), i.e. routing and HP, not purchase order. Small arms at 128 seeds cannot see +0.05, so do not adopt or reject any of them on this data; merge with ROG 512 results before grading.
+- Next: wait for ROG R2/R3/E1h at 512; design one bigger arm (route toward shops/treasure with a gold target, plus E1h) rather than more shop-order tweaks. Kin Priest audit stays queued.

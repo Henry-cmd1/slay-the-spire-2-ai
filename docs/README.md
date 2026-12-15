@@ -2,6 +2,8 @@
 
 Read in this order when picking the work back up.
 
+**Entry points after the Dec 15 pause:** [RESUME.md](RESUME.md) (ROG restart), [PLANNING_RESUME.md](PLANNING_RESUME.md) (planning), [PLAN.md](PLAN.md), [PLANNING_LOG.md](PLANNING_LOG.md), [SUGGESTIONS.md](SUGGESTIONS.md), [specs/learned_combat.md](specs/learned_combat.md), and [EXPERIMENTS.md](EXPERIMENTS.md) (closed experiments and where their data is).
+
 **1. Where we are**
 - [STATUS.md](STATUS.md): current state, machines (ROG, Mac, OSC), results flow, experiment log, efficiency table.
 - [AUDIT.md](AUDIT.md): latest pre-training audit report (appears when `simulator/audit.py` first runs).
@@ -22,7 +24,8 @@ Read in this order when picking the work back up.
 - [MAC_WORKER.md](MAC_WORKER.md): the MacBook as a second training worker.
 - [RESEARCH_MODELS.md](RESEARCH_MODELS.md), [RESEARCH_SPIRENET.md](RESEARCH_SPIRENET.md): model research and the SpireNet distillation notes.
 - [specs/](specs/): ready-to-build specs (macro heads, audit).
-- [data/](data/): human reference profiles used by checks.
+- [data/](data/): reference data used by scripts; `data/experiments/` holds experiment outputs (see EXPERIMENTS.md).
+- [archive/](archive/): superseded reports and plans, kept for history.
 
 Rules: one document per subject; dated entries go in the logs, current truth goes in PLAN and STATUS;
 a document that is replaced is marked at its top rather than deleted.

@@ -29,7 +29,7 @@ Mac rebuilt the runner from main d616d1a: new runner stamp **aff3656f548d** (old
 - The 20 eval512 error seeds on the new runner: **18 now complete** (defeats at later floors, scores mostly 2.94), **2 still error** ("Repeated unchanged state: combat_play": MEV0302 at the Act 2 boss, MEV0328 at the Act 1 boss; MEV0328 failed before too).
 - The worker now runs the new runner: seed batches `...0100` and later, eval seed prefix `MEW`, labels in `pending-equivalence-newrunner` (not published until the ROG's new-runner diff passes). Old-runner data stays as is.
 
-## 4. Same seeds on the new runner, paired with the ROG (docs/data/mev512_rog_fixed_runner.json)
+## 4. Same seeds on the new runner, paired with the ROG (docs/data/experiments/mac/mev512_rog_fixed_runner.json)
 Mac runner aff3656f548d, dll 0dba5816, net 3c133258bb89, `ab_test` arm A `{}`, seeds MEV0000-0511, load 4.0-4.8 at 6 workers; ROG runner 454e88d72dfa-3fb1fa1b.
 | | n valid / errors | mean score (se) | Act 1 cleared | Act 2 cleared |
 |---|---|---|---|---|

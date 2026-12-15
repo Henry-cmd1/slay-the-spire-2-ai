@@ -6,11 +6,14 @@ against the real game engine running headless, built from the game files of your
 
 ## Documents
 
-Start at **[docs/README.md](docs/README.md)** (index and reading order). Main ones:
+Start at **[docs/README.md](docs/README.md)** (index and reading order). **Training is paused (Dec 15); to resume read [docs/RESUME.md](docs/RESUME.md) (ROG) and [docs/PLANNING_RESUME.md](docs/PLANNING_RESUME.md) (planning).** Main ones:
 
 | File | What it is |
 |---|---|
 | [docs/STATUS.md](docs/STATUS.md) | Current state: machines (ROG, Mac, OSC), results flow, experiment log |
+| [docs/RESUME.md](docs/RESUME.md), [docs/PLANNING_RESUME.md](docs/PLANNING_RESUME.md) | Restart sheets: what is closed, what was in progress, exact commands |
+| [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) | Index of closed, kept and invalid experiments with data locations |
+| [docs/specs/learned_combat.md](docs/specs/learned_combat.md) | Learned combat route, pending Henry's go |
 | [docs/PLAN.md](docs/PLAN.md) | The plan: roadmap v10 to v13 and the app, cadence rules, idea queue |
 | [docs/PLANNING_LOG.md](docs/PLANNING_LOG.md) | Dated research and decisions, each graded later |
 | [docs/PRINCIPLES.md](docs/PRINCIPLES.md) | Human decision principles mapped to features and checks |

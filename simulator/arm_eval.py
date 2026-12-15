@@ -37,6 +37,8 @@ ARMS = {
     "W1": {"avoid_elites": 1, "heal_fraction": 0.4},
     "W2": {"avoid_elites": 1, "boss_heal_fraction": 0.65},
     "B1": {"avoid_elites": 1, "boss_heal_fraction": 0.95},
+    "UP1": {"avoid_elites": 1, "path_gain_smith": 3.0},
+    "UP2": {"avoid_elites": 1, "path_gain_smith": 5.0, "path_rest_heal": 1.0},
     "W3": {"avoid_elites": 1, "heal_fraction": 0.4, "boss_heal_fraction": 0.65},
     "E3": {"avoid_elites": 0, "map_elite": -4.0, "elite_bonus": 13.0, "elite_hp_fraction": 0.6},
 }

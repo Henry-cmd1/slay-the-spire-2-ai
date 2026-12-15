@@ -20,6 +20,7 @@ ARMS = {
     "E0": {"avoid_elites": 1},
     "E1": {"avoid_elites": 1, "avoid_from_act": 2, "map_elite_a1": 9.0},
     "E2": {"avoid_elites": 1, "avoid_from_act": 2, "map_elite_a1": 9.0, "elite_ready_T": 0.15, "elite_ready_floor": 0.7},
+    "E1h": {"avoid_elites": 1, "elite_ready_T": 1.0, "elite_ready_hp_after": 0.6, "elite_ready_priority": 9.0},
     "E3": {"avoid_elites": 0, "map_elite": -4.0, "elite_bonus": 13.0, "elite_hp_fraction": 0.6},
 }
 

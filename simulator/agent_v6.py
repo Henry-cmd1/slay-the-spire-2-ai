@@ -276,6 +276,19 @@ class Agent(agent_v5.Agent):
                 return action("play_card", card_index=c["index"])
         return None
 
+    def rocket_first(self, state, request):
+        """Kaiser Crab (docs/specs/boss_rules.md): Rocket has less HP; kill it first. Retarget attacks from Crusher to a live Rocket."""
+        enemies = state.get("enemies") or []
+        rocket = next((e for e in enemies if e.get("name") == "Rocket" and e.get("hp", 0) > 0), None)
+        if rocket is None or not any(e.get("name") == "Crusher" for e in enemies):
+            return request
+        args = request.get("args") or {}
+        if request.get("action") == "play_card" and args.get("target_index") is not None:
+            crusher = next((e for e in enemies if e.get("name") == "Crusher"), None)
+            if crusher is not None and args["target_index"] == crusher["index"]:
+                return action("play_card", **{**args, "target_index": rocket["index"]})
+        return request
+
     def decide(self, state, rng):
         if self.record and state.get("decision") == "map_select" and state.get("player"):
             self.snapshots.append(snapshot(state))
@@ -284,6 +297,8 @@ class Agent(agent_v5.Agent):
             if forced is not None:
                 return forced
         request = super().decide(state, rng)
+        if state.get("decision") == "combat_play" and self.p.get("kaiser_rocket_first", 0) >= 0.5:
+            request = self.rocket_first(state, request)
         if self.p.get("replay_safe") and state.get("decision") == "event_choice":
             request = replay_safe_event(state, request)
         return request

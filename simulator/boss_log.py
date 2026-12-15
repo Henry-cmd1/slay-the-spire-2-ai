@@ -21,7 +21,7 @@ def snap(state):
     mine = {x.get("name") or x.get("id"): x.get("amount") for x in (state.get("player_powers") or [])}
     return {"round": state.get("round"), "hp": p.get("hp"), "energy": state.get("energy"), "block": p.get("block"), "intent": [i.get("type") or i for i in (boss.get("intents") or [])] if isinstance(boss.get("intents"), list) else boss.get("intents"),
             "boss_hp": boss.get("hp"), "boss_block": boss.get("block"), "boss_powers": pw, "my_powers": mine,
-            "hand": [c.get("id") for c in state.get("hand") or []], "n_enemies": len(en), "potions": [x.get("name") for x in p.get("potions") or []]}
+            "hand": [c.get("id") for c in state.get("hand") or []], "n_enemies": len(en), "enemies": [{"i": e.get("index"), "name": e.get("name"), "hp": e.get("hp"), "block": e.get("block"), "powers": {(x.get("name") or x.get("id")): x.get("amount") for x in (e.get("powers") or [])}, "intents": [i.get("type") for i in (e.get("intents") or []) if isinstance(i, dict)]} for e in en], "potions": [x.get("name") for x in p.get("potions") or []]}
 
 
 def play(job):
@@ -93,11 +93,12 @@ def main():
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--out", required=True)
     ap.add_argument("--floor", type=float, default=0)
+    ap.add_argument("--extra", default="{}")
     a = ap.parse_args()
     specs = [json.loads(l) for l in pathlib.Path(a.specs).read_text(encoding="utf-8").splitlines() if l.strip()]
     specs = [s for s in specs if s["encounter"] == a.encounter][: a.limit]
     jobs = [(s, k, a.upgrades) for s in specs for k in range(a.shuffles)]
-    with ProcessPoolExecutor(a.workers, initializer=T.init, initargs=(a.template, {"sandpit_floor": a.floor} if a.floor else None)) as ex:
+    with ProcessPoolExecutor(a.workers, initializer=T.init, initargs=(a.template, {**({"sandpit_floor": a.floor} if a.floor else {}), **json.loads(a.extra)})) as ex:
         rows = [r for r in ex.map(play, jobs, chunksize=1) if r.get("built") and r.get("valid")]
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)

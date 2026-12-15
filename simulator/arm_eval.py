@@ -34,6 +34,9 @@ ARMS = {
     "L50": {"avoid_elites": 1, "macro_lambda": 0.5},
     "L100": {"avoid_elites": 1, "macro_lambda": 1.0},
     "L200": {"avoid_elites": 1, "macro_lambda": 2.0},
+    "W1": {"avoid_elites": 1, "heal_fraction": 0.4},
+    "W2": {"avoid_elites": 1, "boss_heal_fraction": 0.65},
+    "W3": {"avoid_elites": 1, "heal_fraction": 0.4, "boss_heal_fraction": 0.65},
     "E3": {"avoid_elites": 0, "map_elite": -4.0, "elite_bonus": 13.0, "elite_hp_fraction": 0.6},
 }
 

@@ -514,3 +514,5 @@ Time-boxes and stopping rule follow Cadence rules 7-11 (efficiency report, turni
 **Overnight asks (Dec 15 04:48Z):** v10 full evaluation protocol `docs/specs/v10_full_eval.md`, v11 evaluation design `docs/specs/v11_eval.md`; morning report due 12:00Z in `docs/reports/`.
 
 **v11 design notes (Dec 15):** `docs/specs/v11_design_notes.md` (AlphaDefect architecture, PPO settings, practice-from-saves weighting, BC-to-PPO transition with value warm-up and kickstarting KL, v12 search notes).
+
+**Dec 15 06:50Z (PLANNING_LOG entry 25):** reranker stopped (round 2 -0.22 HP, bar -0.3); planner stays combat player; v11 starts macro-first (Codex BC) with a selective rollout-search experiment at play; combat net distillation shelved pending the full evaluation. Mac pool cleared to join evaluations.

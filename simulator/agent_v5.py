@@ -112,6 +112,9 @@ DEFAULTS = {
     "avoid_elites": 0.0, "avoid_elite_cost": 6.0, "avoid_unknown_gain": 1.0, "avoid_shop_gain": 1.0,
     "avoid_from_act": 1,
     # elite readiness (v10 gate 4a): fight elites when the matchup model says the death chance is under T and HP is above the floor
+    # route scorer (v10 gate 4b): enumerate routes to the next rest/boss, score by matchup-model HP cost, room value and risk
+    "route_scorer": 0.0, "route_risk": 1.0, "route_D": 0.08, "route_use_model": 1.0, "route_const_loss": 6.0,
+    "route_v_rest": 7.0, "route_v_shop": 5.0, "route_v_treasure": 6.0, "route_v_elite": 9.0, "route_v_monster": 2.5, "route_v_unknown": 2.0,
     "elite_ready_T": 0.0, "elite_ready_floor": 0.0, "elite_ready_priority": 3.0,
 }
 
@@ -508,6 +511,13 @@ class Agent:
                     "Shop": p["map_shop"] if player["gold"] >= p["shop_gold"] else 0,
                     "Monster": p["map_monster"], "Unknown": p["map_unknown"],
                     "Elite": p["map_elite"] + (p["elite_bonus"] if healthy else 0)}
+        if p["route_scorer"] >= 0.5 and state.get("map"):
+            try:
+                choice = self.route_choice(state)
+                if choice is not None:
+                    return action("select_map_node", col=choice["col"], row=choice["row"])
+            except Exception:
+                pass
         avoid = p["avoid_elites"] >= 0.5 and state["context"].get("act", 1) >= p["avoid_from_act"]
         self._elite_ok = self.elite_ready(state) if avoid and p["elite_ready_T"] > 0 else False
         if self._elite_ok:
@@ -516,6 +526,82 @@ class Agent:
         node = max(state["choices"], key=lambda row: (priority.get(row["type"], 0) + ahead.get((row["col"], row["row"]), 0),
                                                       rng.random()))
         return action("select_map_node", col=node["col"], row=node["row"])
+
+    def room_costs(self, state):
+        """(death chance, HP lost if surviving) for a hallway and an elite fight this act, from the matchup model."""
+        p = self.p
+        if p["route_use_model"] < 0.5:
+            return {"Monster": (0.01, p["route_const_loss"]), "Elite": (0.08, 2.2 * p["route_const_loss"])}
+        import matchup
+        from features import snapshot
+        model = matchup.load()
+        act = str(state["context"].get("act", 1))
+        snap = snapshot(state)
+        out = {}
+        for room in ("Monster", "Elite"):
+            pool = (model.pools.get(act) or {}).get(room) if model else None
+            if not pool:
+                out[room] = (0.02, p["route_const_loss"] * (2 if room == "Elite" else 1))
+                continue
+            X = np.stack([matchup.encode(snap, e, hp, room) for e, hp, _ in pool])
+            d, lost = model.predict(X)
+            w = np.asarray([f for _, _, f in pool])
+            out[room] = (float(np.dot(w, d) / w.sum()), float(np.dot(w, lost) / w.sum()))
+        return out
+
+    def route_choice(self, state):
+        """Best route from the current fork to the next rest site or the end of the map; returns the first node to enter."""
+        p = self.p
+        nodes = {(n["col"], n["row"]): n for row in state["map"]["rows"] for n in row}
+        player = state["player"]
+        costs = self.room_costs(state)
+        value = {"RestSite": p["route_v_rest"], "Shop": p["route_v_shop"] if player["gold"] >= p["shop_gold"] else 0.0,
+                 "Treasure": p["route_v_treasure"], "Elite": p["route_v_elite"], "Monster": p["route_v_monster"],
+                 "Unknown": p["route_v_unknown"]}
+        max_hp = max(1, player["max_hp"])
+        floor_hp = 0.3 * max_hp
+        best = {}                                    # first-node key -> (score, death)
+
+        def walk(key, hp, alive, total, first, depth):
+            node = nodes.get(key)
+            if node is None:
+                return
+            kind = node["type"]
+            v = value.get(kind, 0.0)
+            death, lost = 0.0, 0.0
+            if kind in ("Monster", "Elite"):
+                death, lost = costs[kind]
+            elif kind == "Unknown":
+                d, l = costs["Monster"]
+                death, lost = 0.3 * d, 0.3 * l
+            if kind == "RestSite":
+                hp = min(max_hp, hp + 0.3 * max_hp) if hp < 0.7 * max_hp else hp
+            hp_next = hp - (1 - death) * lost
+            alive_next = alive * (1 - death)
+            risk = 60.0 * (1 - alive_next) + (10.0 * max(0.0, floor_hp - hp_next) / max_hp * 5 if hp_next < floor_hp else 0.0)
+            total_next = total + v - (1 - death) * lost
+            children = [(c["col"], c["row"]) for c in node.get("children", [])]
+            if kind == "RestSite" or not children or depth >= 8:
+                score = total_next - p["route_risk"] * risk + 0.5 * hp_next
+                cur = best.get(first)
+                if cur is None or score > cur[0]:
+                    best[first] = (score, 1 - alive_next)
+                return
+            for child in children:
+                walk(child, hp_next, alive_next, total_next, first, depth + 1)
+
+        for c in state["choices"]:
+            key = (c["col"], c["row"])
+            walk(key, float(player["hp"]), 1.0, 0.0, key, 0)
+        if not best:
+            return None
+        safe = {k: v for k, v in best.items() if v[1] <= p["route_D"]} or best
+        if len(safe) < len(best) and len(safe) == len(best):
+            safe = best
+        key = max(safe, key=lambda k: safe[k][0] if safe is best else safe[k][0])
+        if best and not any(v[1] <= p["route_D"] for v in best.values()):
+            key = min(best, key=lambda k: best[k][1])
+        return {"col": key[0], "row": key[1]}
 
     def elite_ready(self, state):
         """Matchup-model readiness: mean death chance against this act's elite pool is under T and HP is over the floor."""

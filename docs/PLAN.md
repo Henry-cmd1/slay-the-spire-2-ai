@@ -398,3 +398,64 @@ Agreement is not parity (Cadence rule 10), and it is a necessary check only. Ord
    hour; gate each round on the bench, then 512 seeds.
 5. **Use at play time** only after parity: first as a prior and leaf value inside the planner's search (net-guided planner), then alone.
 Data filter: exclude fight-skipped, over-load and tainted games from all of these.
+
+## Plateau response, 2026-12-14 night (24-hour alarm, Cadence rule 4)
+
+Champion gen 60 is flat at 2.128 on the gate; about 62,000 self-play games of the same design did not beat it. By Cadence 8 that run is over
+(late gain per hour = 0): the v7/v8 self-play loop stays **stopped** and its row in the STATUS efficiency table reads "stopped: flat for 18 h". The next
+structural change is **v10: the learned combat player**, fed by every verified line we have. Order, with the compute each part uses:
+
+| # | Work | Compute | Gate / output | Time |
+|---|---|---|---|---|
+| 1 | **Combat net parity** on `bench_set_v2`, split by seed into train fights and **held-out fights** (all numbers on held-out only) | CPU bench, GPU idle ok | HP lost and death rate within the A-vs-A interval of the planner; list the worst encounters | hours |
+| 2 | **Paired-label rounds** on the hard fights (Act 2 hallway, elites, bosses): top-3 net actions, same shuffles, finish with the net, label = HP difference; advantage-weighted update, start from the BC net | CPU rollouts (most of the machine), GPU fit | each round: held-out bench, then 512 seeds when the bench moves | rounds of 3-4 h, first result today |
+| 3 | **Use Summit and Rewind verified lines as labels:** (a) winning boss/elite hops are demonstrations (weighted BC for the net); (b) every lost attempt from the same pre-fight save is a paired negative, giving win-vs-loss labels from the **same state** on boss fights; (c) the decks that won the Act 2 boss are positives for the matchup and deck heads | no new compute; archive reads | boss-fight held-out loss and bench | with 2 |
+| 4 | **Elite readiness replaces the avoid rule** (PRINCIPLES P3; top players take 2x the elites): take an elite when the matchup model's predicted death chance for this deck vs the elite is under a threshold T and HP is above a floor; sweep T in 5, 10, 15, 25% and HP floor 60/70% | CPU gate on a quiet slot, matchup model already fitted | 512 seeds vs rule (a): score, elite death, relics gained | 1 day |
+| 5 | **Macro heads from checkpoint-based seed search** (gold-spending shop head, skip head, rest head; specs/macro_heads.md): labels from branches started at saved pre-reward checkpoints, not whole-game replays | CPU labels | each head alone at 512 seeds | 1 day each, after 2 has the machine's mornings |
+| 6 | **Draw-pile modelling is part of v10 (Henry, Dec 14), not an optional ablation.** BC net v2 = current inputs + draw/discard/exhaust counts per card, exact `p_in_next_hand` per card (hypergeometric, with the reshuffle when the draw pile is shorter than the draw), `p_reshuffle_next_turn`, and a **next-turn potential** feature: sample K = 8 next hands from the real pile composition and average the planner's best-play value (a small simulation, about 10 ms). The same potential is the planner's leaf term for plays that spend or keep draw cards. Train v2 now (BC takes hours), run parity beside v1, and use v2 for the paired-label rounds if it matches parity (expected: it should beat v1 on turns whose best play depends on draws). Keep v1 as the ablation baseline; the size sweep follows | GPU only | held-out agreement, bench parity, and a draw-dependent subset (turns where a key card's p is between 20% and 80%) | parallel, GPU |
+
+Cutover rule (one champion at a time): the net replaces the planner as the champion only after a 512-seed paired win at the gate on a quiet machine; until then it is a
+bench-only candidate. New champion = new row in the efficiency table, and the old champion's checkpoint and code tag are kept (Cadence 10).
+
+Compute split until the first cutover: GPU 100% on the net (steps 1, 6, fits of 2); CPU 70% on step 2 rollouts and Summit's boss-fight attempts (they feed step 3), 30% on gates
+(steps 4 and 5, alternating) so the quiet-runner cap holds. The idle self-play share is gone, which is why the plateau does not return.
+
+Speed thread: switch to the fast runner **only after** its equivalence gate (200 saved fights replayed with the same actions and shuffles, identical states at every step, and bench A-vs-A = 0
+against the old runner). The warm pool for in-process fight reset is the first thing to switch because step 2 is mostly saved-fight rollouts, where exactness is checkable today.
+MacBook: see the work list sent with this plan; it takes work that does not need exactness against the ROG, and any rollout work only after a 50-fight equivalence check against ROG results.
+
+### Human-coverage additions to v10 (2026-12-14, Henry: "is that all a human considers?"; docs/specs/human_coverage.md)
+The coverage audit found six gaps. Scheduled into v10 as inputs and heads on the same BC-then-paired-labels recipe, each its own ablation: (1) monster history and patterns (enemy
+id embedding, last 4 moves seen, deterministic-cycle table, never the hidden roll), (2) deck-need features and the per-boss matchup (the deck's win condition), (3) potion inputs and
+actions, (4) event option head from same-seed branches, (5) HP-fraction and risk inputs with the style selector, (6) boss id of the current act as a feature. v11: relic/deck attention,
+learned multi-turn value head, risk-sensitive objective, run-level macro value. The first job: extract the enemy move tables from the assemblies (also audit check 11).
+
+**Monster book (Henry, Dec 14; docs/specs/monster_book.md):** the model must know every monster's move table and transition rules (not the hidden roll), so it plans for the next 2-3 turns,
+bosses first. Built from the assemblies, checked against our logs' observed intent sequences and the wiki/tutorials. First ROG job together with the enemy-table extraction; inputs go into the
+net as ablations, the planner's enemy side uses the book's expected damage over the next 2-3 turns. Exact probabilities (at-least-one-of-a-set, next-turn best play) are computed, not estimated.
+
+**Game book (Henry, Dec 14; docs/specs/game_book.md):** the monster book generalises to every game table (cards x upgraded, relics, potions, powers/statuses, events, rooms, ascension
+rules), extracted from the assemblies, verified row by row against the live engine, cross-checked with the wiki, and fed to the nets as numeric row vectors plus id embeddings (v10), relic/power/card
+attention (v11). One extraction job and one verification harness serve the monster book, engine-exact numbers (idea 6), audit check 11, and later the app.
+
+### Parity result and the fix (2026-12-14 night; v1 net on bench_set_v2, 946 paired fights)
+v1 (no pile features) **fails parity**: planner 18.93 HP lost per fight and 147 deaths (15.5%), net 24.87 HP and 224 deaths (23.7%), gap +5.94 HP (t 16.9, so the paired standard error is about 0.35);
+worst encounters Slithering Strangler+Twig Slime M +19.8, Globe Head +14.9, The Obscura +13.6, Spiny Toad +12.3, Brute Raider +11.4. Reading: compounding errors, since the net saw only planner-visited states.
+Planning review of the ROG's DAgger fix (planner and net play half each, planner labels, held-out excluded, then v2 with pile features and a re-run of parity): **approved with five changes**.
+1. **Split held-out by game (seed), not by fight**, and stratify so every encounter has held-out fights; fights from one game share a deck and must not be on both sides.
+2. **More than one DAgger round:** round 1 as planned (mixture 50/50), round 2 with the round-1 net only (mixture 25% planner), dedupe states, up to 3 rounds; stop when the held-out gap is under +1.0 HP with deaths within 2 points (the pass rule; the noise interval is about 0.7 HP).
+3. **Loss weighting by regret:** weight each decision by the planner's score gap between its best and second-best action (near-ties are cheap, big gaps are costly), or train on the softmax of the planner's scores as soft targets; add the worst five encounters at 3x weight.
+4. **Plan B in parallel (GPU is idle anyway): the residual reranker.** The net does not choose actions from scratch; it takes the planner's top-5 candidate plays with the planner's score as an input and outputs a score adjustment, initialised to zero. At initialisation it **equals the planner exactly (parity by construction)**, and the paired-label rounds improve it from there. This also fits Cadence rule 10 and the net-guided planner (step 5 in the combat-net plan). If parity is not reached after DAgger round 2 (gap over +1.5 HP), the reranker becomes the v10 path and pure imitation is dropped.
+5. **Time box: 6 hours.** The imitation net's only value is as a base; the improvement comes from the paired-label rounds, so do not tune imitation further than needed.
+
+**Ascension note (final target A10):** the monster and game books are A0 values. Before any A1+ work, extract per-ascension columns (HP, damage, move changes and the ascension that triggers each) and add `ascension` as an input; never reuse A0 numbers for A10. Doormaker is not in this build; Act 3 bosses are Aeonglass, Queen, Test Subject.
+
+**Portability (Henry, Dec 14; docs/specs/portability.md):** v11 and later are designed so they can move to a Linux GPU cluster (Ohio Supercomputer Center, if access comes): config-driven runs, container recipe, game files mounted not bundled, a Linux-runner equivalence gate (50 saved fights identical to the ROG), actor/learner split through columnar shards, checkpoints and resume that fit batch walltimes. Nothing is ported now. The cluster would lift both game rate and training throughput 10-50x, which matters from v11.
+
+### Paired-label budget with the fast runner (2026-12-14 night)
+Fast runner passed bench A-vs-A (405 of 405 pairs identical; sts2-fastsim d933c23): about 20x rollout throughput without timeouts, 1.63x wall time under full load; saved fights only, whole games stay on the old runner.
+Earlier estimate: about 2 s per rollout, 20 rollouts per labelled decision, 20 workers = about 3,000 labelled decisions per hour. Plan with a conservative **10x** (not 20x, since load and fit time eat part): about **30,000 labelled decisions per hour**.
+Round design: 1 hour of labelling (about 30,000 decisions on the hard encounters, train/held-out split by game) + 20-30 minutes of GPU fit + 15 minutes of bench = about **2 hours per round, up to 8-10 rounds a day** (was 3-4 hours). Turning-point rule (Cadence 8) per round: stop a design when two rounds in a row give under 0.3 HP per fight on the held-out bench.
+Spend it on breadth first: all five worst encounters from the parity report at 3x, then Act 2 hallways, elites, bosses. Keep the top-3 candidates at 8 rollouts each for the first rounds (low variance on large gaps), 16 for near-ties. Check each round's labels for the audit's quiet-runner condition; rollout results must carry the fast-runner stamp so datasets can be separated from old-runner data.
+
+Residual reranker: full design in `docs/specs/reranker.md` (hook next to `agent_v5.q_blend`, top-5 planner candidates, zero-initialised bounded correction, paired-label listwise loss with an L2 pull to the planner, on-policy rounds). The ROG resumes with: (1) rerun the killed held-out parity of the v2 net, (2) build the reranker from the spec beside it, (3) start paired-label rounds with whichever has parity (the reranker has it by construction).

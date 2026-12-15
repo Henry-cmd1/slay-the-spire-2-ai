@@ -17,11 +17,12 @@ import numpy as np
 import combat_v8
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / ".data" / "bc"
+DATA2 = DATA.parent / "bc2"   # v10 rows carry the draw-pile features (s["pl"])
 
 
-def load(limit=600_000, seed=0):
+def load(limit=600_000, seed=0, folder=None):
     rows = []
-    for path in sorted(DATA.glob("*.jsonl")):
+    for path in sorted((folder or DATA).glob("*.jsonl")):
         with open(path, encoding="utf-8") as handle:
             for line in handle:
                 try:
@@ -32,15 +33,16 @@ def load(limit=600_000, seed=0):
     return rows[:limit]
 
 
-def fit(hidden=512, epochs=12, lr=5e-4, max_actions=48, log=print):
+def fit(hidden=512, epochs=12, lr=5e-4, max_actions=48, log=print, v2=False):
     import torch
-    rows = load()
+    rows = load(folder=DATA2 if v2 else None)
+    enc = combat_v8.encode_state2 if v2 else combat_v8.encode_state
     S, A, M, Y = [], [], [], []
     for r in rows:
         acts = r["a"][:max_actions]
         if r["c"] >= len(acts):
             continue
-        S.append(combat_v8.encode_state(r["s"]))
+        S.append(enc(r["s"]))
         a = np.zeros((max_actions, combat_v8.A_DIM), dtype=np.float32)
         for i, act in enumerate(acts):
             a[i] = combat_v8.encode_action(r["s"], act)
@@ -94,11 +96,46 @@ def fit(hidden=512, epochs=12, lr=5e-4, max_actions=48, log=print):
     report = {"decisions": int(n), "held_out": int(test.sum()), "top1": round(best[0], 4), "epoch": best[2],
               "mean_actions": round(float(M.sum(1).mean()), 2)}
     import train_v6
-    (train_v6.DIRECTORY / "combat_bc.json").write_text(json.dumps({"layers": best[1], "report": report}),
+    (train_v6.DIRECTORY / ("combat_bc2.json" if v2 else "combat_bc.json")).write_text(json.dumps({"layers": best[1], "report": report}),
                                                        encoding="utf-8")
     log(json.dumps(report))
     return report
 
 
+class BCNet:
+    """Numpy forward pass of the imitation net (policy head: logits per legal action)."""
+
+    def __init__(self, data, v2=False):
+        self.v2 = v2
+        self.layers = {k: (np.asarray(w, dtype=np.float32), np.asarray(b, dtype=np.float32))
+                       for k, (w, b) in data["layers"].items()}
+
+    def logits(self, compact_state, compact_actions):
+        h = (combat_v8.encode_state2 if self.v2 else combat_v8.encode_state)(compact_state)
+        for name in ("s1", "s2"):
+            w, b = self.layers[name]
+            h = np.maximum(h @ w + b, 0)
+        w, b = self.layers["a1"]
+        g = np.maximum(np.stack([combat_v8.encode_action(compact_state, a) for a in compact_actions]) @ w + b, 0)
+        z = np.concatenate([np.repeat(h[None, :], len(g), 0), g], axis=1)
+        w, b = self.layers["q1"]
+        z = np.maximum(z @ w + b, 0)
+        w, b = self.layers["q2"]
+        return (z @ w + b)[:, 0]
+
+
+_net = {}
+
+
+def load_net(path=None, v2=False):
+    import train_v6
+    path = pathlib.Path(path) if path else train_v6.DIRECTORY / ("combat_bc2.json" if v2 else "combat_bc.json")
+    key = str(path)
+    if key not in _net:
+        _net[key] = BCNet(json.loads(path.read_text(encoding="utf-8")), v2)
+    return _net[key]
+
+
 if __name__ == "__main__":
-    fit()
+    import sys
+    fit(v2="--v2" in sys.argv)

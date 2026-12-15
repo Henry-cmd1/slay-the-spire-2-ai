@@ -59,7 +59,7 @@ def play_audited(job):
     agent = agent_v6.Agent({**params, "replay_safe": 1} if safe else params, learned, 0.0, net=ab_test._state["net"])
     record = {"seed": seed, "mode": mode, "hashes": [], "kinds": [], "raw": [], "anomalies": [], "reward_sizes": [],
               "fights": {}, "status": None, "error": None}
-    last = {"act": 1, "floor": 0}
+    last = {"act": 1, "floor": 0, "hp": 0}
 
     def observe(state):
         context = state.get("context") or {}
@@ -84,6 +84,12 @@ def play_audited(job):
                 record["anomalies"].append(f"deck size {len(player['deck'])}")
         if state.get("decision") == "card_reward" and not state.get("from_event"):
             record["reward_sizes"].append(len(state.get("cards") or []))
+        if player.get("hp") is not None and state.get("decision") == "combat_play":
+            last["hp"] = player.get("hp")
+            last["foes"] = [e.get("name") for e in state.get("enemies") or []]
+        if state.get("decision") == "game_over" and not state.get("victory") and last.get("hp", 0) > 0 \
+                and "The Insatiable" not in last.get("foes", []):  # Sandpit countdown is a real instant death
+            record["false_defeat"] = f"{last['act']}.{last['floor']} hp {last['hp']}"
         if state.get("decision") == "combat_play" and state.get("enemies"):
             where = f"{context.get('act')}.{context.get('floor')}"
             fight = record["fights"].setdefault(where, {"room": context.get("room_type"), "act": context.get("act"),
@@ -249,6 +255,15 @@ def run_checks(records, human):
         verdict(skips, bool(over or hot)),
         f"{len(over)} of {len(records)} games started with more than {cap} runners; {len(hot)} saw CPU above 97%; "
         f"fight-skipped games: {len(skips)}", skips + over[:3])
+
+    # 14: a defeat is only real if our HP was low at the last decision (Knowledge Demon false game_over: hp 0
+    # forced while we still had HP). The last combat decision can show high HP when one big hit kills, so the
+    # bar is "HP above 40% of max at the last decision and no enemy turn could have done that much".
+    false_def = [f"{r['seed']} @ {r['false_defeat']}" for r in main if r.get("false_defeat")
+                 and int(r["false_defeat"].split("hp ")[1]) > 45]
+    add(14, "Defeat with HP still above 45 at the last decision (false game_over, e.g. Knowledge Demon)",
+        verdict(len(false_def) > 0.01 * max(1, len(main)), bool(false_def)),
+        f"{len(false_def)} of {len(main)} games ended in defeat from a last-decision HP above 45", false_def)
 
     endturn = [r for r in records if r["mode"] == "endturn"]
     cleared = [r for r in endturn if r["acts_cleared"] >= 1]

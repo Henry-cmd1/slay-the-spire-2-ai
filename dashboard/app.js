@@ -131,7 +131,7 @@ async function fallbackIndex() {
   };
 }
 
-let data = null, versions = [];
+let data = null, versions = [], versionsNote = null;
 
 async function load() {
   $("updated").textContent = "Loading…";
@@ -139,6 +139,7 @@ async function load() {
   try {
     const versionFile = await getJSON("versions.json", false).catch(() => getJSON(`${RAW}/main/dashboard/versions.json`));
     versions = versionFile.versions || [];
+    versionsNote = versionFile.status_note || null;
   } catch { versions = []; }
   try {
     data = (await projectFiles())
@@ -194,6 +195,12 @@ function renderNow() {
     detail = s.heartbeat ? `Last report ${agoText(age)}.` : "";
   }
   if (s.sync_failing_since) detail += ` Copying results has been failing since ${new Date(s.sync_failing_since).toLocaleTimeString()}.`;
+  const note = versionsNote;
+  if (note && s.state !== "training") {
+    light.className = "light warn";
+    text = note.text.split(". ")[0] + ".";
+    detail = note.text.split(". ").slice(1).join(". ");
+  }
   $("now-text").textContent = text;
   $("now-detail").textContent = detail;
 

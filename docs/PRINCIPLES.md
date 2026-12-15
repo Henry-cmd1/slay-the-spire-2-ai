@@ -27,7 +27,7 @@ logged games or the fight bench, not a score gate; score gates only decide wheth
 | C8 | **Use potions proactively** when overflow is likely or before a fight that threatens death, not at 5 HP. | `potion_slots_full`, `fight_risk` | Potions unused at death, per death (target 0 for attack/block potions) | v9 |
 | C9 | **Accept chip damage before a boss; HP is spent on purpose.** | `hp_floor_target` for the fight | Mean HP at boss entry vs deaths | v9 HP budget |
 
-Combat-net input spec (v10, to be merged into the entity table): state tokens for hand cards, one
+Combat-net input spec (v10, **required in v10 net v2, Henry Dec 14**; plus `next_turn_potential`, the mean planner value over 8 sampled next hands): state tokens for hand cards, one
 token per distinct card type in the draw, discard and exhaust piles (with counts), enemy tokens
 with displayed intent, relics, powers, potions, and scalar features `draw_pile_size`,
 `discard_size`, `turn`, `energy`, `p_reshuffle_next_turn`, plus per-card `p_in_next_hand`. Draw

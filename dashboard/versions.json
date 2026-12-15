@@ -1,45 +1,64 @@
 {
- "_about": "Model versions shown on the monitor. Archived versions keep a fixed summary here. A version with 'generations' gets its numbers from the live test results of those generations (first, last; null = still running). Edit this when a version changes state.",
- "versions": [
-  {
-   "name": "v4",
-   "status": "archived",
-   "what": "Act 1 only. A turn planner whose ~20 weights were tuned by trial and error.",
-   "limit": "Card picks, shops and the map were fixed rules, and it only ever played Act 1.",
-   "summary": {"note": "Act 1 only, so its score is not on the same scale", "act1_boss": "7 of 64"}
-  },
-  {
-   "name": "v5",
-   "status": "archived",
-   "what": "First full-game agent: the turn planner plus one learned value per card.",
-   "limit": "A card's value never depended on the rest of the deck, so it could not plan a deck.",
-   "summary": {"best": 1.71, "average": 1.41, "mean_floor": 19.9, "act1_boss": "68 of 128", "act2_boss": "1 of 128"}
-  },
-  {
-   "name": "v6",
-   "status": "archived",
-   "what": "A small neural network looks at the whole run (deck, relics, HP, gold) and picks the card, shop item or rest option it expects to go furthest.",
-   "limit": "Learned only from final results, which are noisy, and saw card names but not what cards do.",
-   "generations": [0, 2]
-  },
-  {
-   "name": "v7",
-   "status": "champion",
-   "what": "Five bigger networks trained on the RTX 4060 vote on card rewards and shop buys. An option only wins if all five agree it is good, so one network's mistake cannot be exploited.",
-   "limit": "Fighting and map choice are still v5's hand-tuned rules, which is now what kills runs in Act 2.",
-   "generations": [3, null]
-  },
-  {
-   "name": "v8",
-   "status": "building",
-   "what": "Tools that run beside v7's training: a fight gym of saved hard fights, a fight bench that compares two versions on the same fights, a deck-vs-monster matchup model, and per-seed card search.",
-   "limit": "No test score of its own yet: its parts are measured on the fight bench first."
-  },
-  {
-   "name": "v9",
-   "status": "planned",
-   "what": "Survive Act 2. Rewind every death to the decisions before it (path, rest, shop, removal, picks), replay each alternative, and learn from the one that would have saved the run. Treat HP like money when choosing paths and rests.",
-   "limit": "Target: Act 1 boss 85%, Act 2 boss 20%, score 2.5."
+  "_about": "Model versions shown on the monitor. Archived versions keep a fixed summary here. A version with 'generations' gets its numbers from the live test results of those generations (first, last; null = still running). Edit this when a version changes state.",
+  "versions": [
+    {
+      "name": "v4",
+      "status": "archived",
+      "what": "Act 1 only. A turn planner whose ~20 weights were tuned by trial and error.",
+      "limit": "Card picks, shops and the map were fixed rules, and it only ever played Act 1.",
+      "summary": {
+        "note": "Act 1 only, so its score is not on the same scale",
+        "act1_boss": "7 of 64"
+      }
+    },
+    {
+      "name": "v5",
+      "status": "archived",
+      "what": "First full-game agent: the turn planner plus one learned value per card.",
+      "limit": "A card's value never depended on the rest of the deck, so it could not plan a deck.",
+      "summary": {
+        "best": 1.71,
+        "average": 1.41,
+        "mean_floor": 19.9,
+        "act1_boss": "68 of 128",
+        "act2_boss": "1 of 128"
+      }
+    },
+    {
+      "name": "v6",
+      "status": "archived",
+      "what": "A small neural network looks at the whole run (deck, relics, HP, gold) and picks the card, shop item or rest option it expects to go furthest.",
+      "limit": "Learned only from final results, which are noisy, and saw card names but not what cards do.",
+      "generations": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "v7",
+      "status": "champion",
+      "what": "Five bigger networks trained on the RTX 4060 vote on card rewards and shop buys. An option only wins if all five agree it is good, so one network's mistake cannot be exploited.",
+      "limit": "Fighting and map choice are still v5's hand-tuned rules, which is now what kills runs in Act 2.",
+      "generations": [
+        3,
+        null
+      ]
+    },
+    {
+      "name": "v8",
+      "status": "building",
+      "what": "Tools that run beside v7's training: a fight gym of saved hard fights, a fight bench that compares two versions on the same fights, a deck-vs-monster matchup model, and per-seed card search.",
+      "limit": "No test score of its own yet: its parts are measured on the fight bench first."
+    },
+    {
+      "name": "v9",
+      "status": "planned",
+      "what": "Survive Act 2. Rewind every death to the decisions before it (path, rest, shop, removal, picks), replay each alternative, and learn from the one that would have saved the run. Treat HP like money when choosing paths and rests.",
+      "limit": "Target: Act 1 boss 85%, Act 2 boss 20%, score 2.5."
+    }
+  ],
+  "status_note": {
+    "updated": "2026-12-15T00:00:00Z",
+    "text": "Paused. Training is paused on purpose while the ROG is being used for gaming. It resumes afterward, with the new fight-learning model (v10) next."
   }
- ]
 }

@@ -112,6 +112,13 @@ def encode_state(s):
     return x
 
 
+def encode_state2(s):
+    """v10: encode_state plus the draw-pile features stored under s["pl"] (pile_features)."""
+    import pile_features
+    extra = np.asarray(s.get("pl") or [0.0] * pile_features.PILE_DIM, dtype=np.float32)
+    return np.concatenate([encode_state(s), extra])
+
+
 def encode_action(s, a):
     y = np.zeros(A_DIM, dtype=np.float32)
     kind, card_index, target_index = a

@@ -540,3 +540,5 @@ Where runs die (Mac 512 seeds, 492 valid): Act 1 boss death 22.4% per visit, Act
 - Day 4+: if macro gives at least +0.15 score over 2.12 on 512 seeds, start PPO with failure-driven restarts on the macro/deck decisions; else boss-play branch with search and a fight gym on Act 2 bosses (target: Act 2 boss death from 93.6% to 75%).
 - Targets: Act 2 hallway death 18% to 8%, Act 2 elite 46.9% to 25%, Act 2 boss clear 0.6% to 10% within this phase; first Act 3 boss win as the next milestone.
 - Stop rule: any idea that misses its grade after two tries is closed (as the reranker was); at most 9 h per idea.
+
+**Transplant test grading rule (Dec 15 10:30Z):** `docs/specs/transplant_test.md` (arms HUM / OUR / STARTER, bootstrap over specs, thresholds: deck-limited if W_HUM >= 60% and gap to OUR >= 30 pts, play-limited if W_HUM <= 30%, mixed in between, harness-suspect rules). Gate 4b (route scorer, 3 arms, 512 seeds) was within noise and is not adopted.

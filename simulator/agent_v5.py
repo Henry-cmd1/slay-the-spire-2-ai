@@ -7,6 +7,7 @@ cards and buys relics, cards and potions at shops, upgrades its best cards at re
 sites, uses potions in hard fights, and resolves card selections by purpose.
 """
 import json
+import numpy as np
 import os
 import pathlib
 import re
@@ -110,6 +111,8 @@ DEFAULTS = {
     # the whole act map: each elite on the best remaining path costs avoid_elite_cost.
     "avoid_elites": 0.0, "avoid_elite_cost": 6.0, "avoid_unknown_gain": 1.0, "avoid_shop_gain": 1.0,
     "avoid_from_act": 1,
+    # elite readiness (v10 gate 4a): fight elites when the matchup model says the death chance is under T and HP is above the floor
+    "elite_ready_T": 0.0, "elite_ready_floor": 0.0, "elite_ready_priority": 3.0,
 }
 
 
@@ -506,10 +509,35 @@ class Agent:
                     "Monster": p["map_monster"], "Unknown": p["map_unknown"],
                     "Elite": p["map_elite"] + (p["elite_bonus"] if healthy else 0)}
         avoid = p["avoid_elites"] >= 0.5 and state["context"].get("act", 1) >= p["avoid_from_act"]
+        self._elite_ok = self.elite_ready(state) if avoid and p["elite_ready_T"] > 0 else False
+        if self._elite_ok:
+            priority["Elite"] = p["elite_ready_priority"]
         ahead = self.elite_free_paths(state) if avoid and state.get("map") else {}
         node = max(state["choices"], key=lambda row: (priority.get(row["type"], 0) + ahead.get((row["col"], row["row"]), 0),
                                                       rng.random()))
         return action("select_map_node", col=node["col"], row=node["row"])
+
+    def elite_ready(self, state):
+        """Matchup-model readiness: mean death chance against this act's elite pool is under T and HP is over the floor."""
+        p = self.p
+        player = state["player"]
+        if player["hp"] < p["elite_ready_floor"] * player["max_hp"]:
+            return False
+        try:
+            import matchup
+            from features import snapshot
+            model = matchup.load()
+            pool = (model.pools.get(str(state["context"].get("act", 1))) or {}).get("Elite") if model else None
+            if not pool:
+                return False
+            snap = snapshot(state)
+            X = [matchup.encode(snap, enemies, enemy_hp, "Elite") for enemies, enemy_hp, _ in pool]
+            death, _ = model.predict(np.stack(X))
+            weights = np.asarray([freq for _, _, freq in pool])
+            self.last_elite_death = float(np.dot(weights, death) / weights.sum())
+            return self.last_elite_death <= p["elite_ready_T"]
+        except Exception:
+            return False
 
     def elite_free_paths(self, state):
         """Best remaining-path value from each choice: elites cost, ? rooms and shops gain."""
@@ -519,7 +547,8 @@ class Agent:
         except (KeyError, TypeError):
             return {}
         gold = (state.get("player") or {}).get("gold", 0)
-        worth = {"Elite": -p["avoid_elite_cost"], "Unknown": p["avoid_unknown_gain"],
+        elite_cost = 0.0 if getattr(self, "_elite_ok", False) else p["avoid_elite_cost"]
+        worth = {"Elite": -elite_cost, "Unknown": p["avoid_unknown_gain"],
                  "Shop": p["avoid_shop_gain"] * min(2.0, gold / 100)}
         memo = {}
 
@@ -537,7 +566,7 @@ class Agent:
         for c in state["choices"]:
             key = (c["col"], c["row"])
             # The choice's own room is already scored by the greedy priority; add only elites there.
-            own = -p["avoid_elite_cost"] if c["type"] == "Elite" else 0.0
+            own = -elite_cost if c["type"] == "Elite" else 0.0
             out[key] = best(key) - worth.get(c["type"], 0.0) + own
         return out
 

@@ -19,7 +19,7 @@ for f in sorted(pathlib.Path(a.cache).expanduser().glob("*.json")):
     if boss is None or boss == 0: continue
     runs.append((f.stem, d, boss))
 def build_spec(run, d, boss):
-    mph = d["map_point_history"]; floor_before = sum(len(x) for x in mph[0]) + boss  # global floor index of the point before the boss
+    mph = d["map_point_history"]; floor_before = len(mph[0]) + boss  # global floor index of the point before the boss
     boss_floor = floor_before + 1; pre = mph[1][boss - 1]["player_stats"][0]
     upg = collections.Counter(); potions = []; slots = d["players"][0].get("max_potion_slot_count") or 3
     for act in mph:

@@ -1,31 +1,31 @@
 # Relic sources before the Act 2 boss (top-player Codex cohort)
 
 597 runs that reached the Act 2 boss (A10 Ironclad, 6 players). Only relics added before the Act 2 boss floor; the starter relic (Burning Blood) is counted separately.
-**Total relics at the Act 2 boss: mean 18.94, median 19, p10 15, p90 23** (starter 0.97 + gained 17.96).
+**Total relics at the Act 2 boss: mean 12.79, median 13, p10 10, p90 16** (starter 0.97 + gained 11.82).
 
 ## By source (all runs)
 | source | relics | per run | share of gained | Act 1 per run | Act 2 per run | room visits per run | relics per visit |
 |---|---|---|---|---|---|---|---|
-| elite | 4279 | 7.17 | 39.9% | 2.6 | 2.55 | 7.07 | 1.01 |
-| ancient | 2027 | 3.4 | 18.9% | 1.29 | 1.11 | 2.97 | 1.14 |
-| treasure | 1716 | 2.87 | 16.0% | 0.91 | 1.0 | 2.98 | 0.96 |
-| shop | 1251 | 2.1 | 11.7% | 0.23 | 0.78 | 2.99 | 0.7 |
-| event | 1034 | 1.73 | 9.6% | 0.26 | 0.61 | 5.71 | 0.3 |
-| unknown->treasure | 204 | 0.34 | 1.9% | 0.14 | 0.1 | 0.35 | 0.98 |
-| unknown->shop | 69 | 0.12 | 0.6% | 0.02 | 0.04 | 0.38 | 0.31 |
-| rest | 54 | 0.09 | 0.5% | 0.04 | 0.03 | 8.77 | 0.01 |
-| monster | 47 | 0.08 | 0.4% | 0.0 | 0.04 | 12.09 | 0.01 |
-| boss | 43 | 0.07 | 0.4% | 0.06 | 0.01 | 3.91 | 0.02 |
+| elite | 3077 | 5.15 | 43.6% | 2.6 | 2.55 | 5.15 | 1.0 |
+| ancient | 1431 | 2.4 | 20.3% | 1.29 | 1.11 | 2.0 | 1.2 |
+| treasure | 1140 | 1.91 | 16.2% | 0.91 | 1.0 | 2.02 | 0.95 |
+| shop | 602 | 1.01 | 8.5% | 0.23 | 0.78 | 1.75 | 0.57 |
+| event | 520 | 0.87 | 7.4% | 0.26 | 0.61 | 3.87 | 0.23 |
+| unknown->treasure | 147 | 0.25 | 2.1% | 0.14 | 0.1 | 0.25 | 0.97 |
+| rest | 40 | 0.07 | 0.6% | 0.04 | 0.03 | 6.24 | 0.01 |
+| boss | 37 | 0.06 | 0.5% | 0.06 | 0.0 | 1.0 | 0.06 |
+| unknown->shop | 35 | 0.06 | 0.5% | 0.02 | 0.04 | 0.27 | 0.22 |
+| monster | 25 | 0.04 | 0.4% | 0.0 | 0.04 | 8.54 | 0.0 |
 
 ## By player (skill split: ordered by win rate of the run)
 | player | runs | win rate | total mean (median) | gained | ancient | elite | treasure | shop | event | boss |
 |---|---|---|---|---|---|---|---|---|---|---|
-| tall_strong_guy2014 | 135 | 97% | 20.49 (20) | 19.53 | 3.3 | 8.49 | 2.87 | 2.58 | 1.52 | 0.07 |
-| saenn | 138 | 93% | 19.31 (19.0) | 18.36 | 3.52 | 7.21 | 2.93 | 2.06 | 1.9 | 0.08 |
-| An | 119 | 92% | 18.98 (19) | 17.98 | 3.55 | 6.65 | 2.87 | 2.42 | 1.89 | 0.04 |
-| D_1 | 51 | 92% | 16.61 (17) | 15.61 | 3.24 | 5.88 | 2.75 | 1.43 | 1.75 | 0.04 |
-| SphyXius | 90 | 88% | 19.6 (20.0) | 18.6 | 3.3 | 7.77 | 2.92 | 2.24 | 1.72 | 0.13 |
-| Buswangc | 64 | 84% | 15.7 (16.0) | 14.75 | 3.31 | 5.44 | 2.81 | 0.88 | 1.53 | 0.06 |
+| tall_strong_guy2014 | 135 | 97% | 13.32 (13) | 12.36 | 2.31 | 5.76 | 1.89 | 1.18 | 0.76 | 0.04 |
+| saenn | 138 | 93% | 13.02 (13.0) | 12.07 | 2.5 | 5.07 | 1.96 | 1.06 | 0.97 | 0.07 |
+| An | 119 | 92% | 13.2 (13) | 12.2 | 2.55 | 5.33 | 1.91 | 1.08 | 0.97 | 0.03 |
+| D_1 | 51 | 92% | 11.06 (11) | 10.06 | 2.18 | 4.29 | 1.76 | 0.57 | 0.8 | 0.04 |
+| SphyXius | 90 | 88% | 13.82 (14.0) | 12.82 | 2.33 | 5.71 | 1.96 | 1.36 | 0.97 | 0.13 |
+| Buswangc | 64 | 84% | 10.34 (10.0) | 9.39 | 2.34 | 3.64 | 1.89 | 0.28 | 0.61 | 0.06 |
 
 ## Notes
 - Source = room kind of the floor in `floor_added_to_deck`; `unknown` rooms are resolved through the room's own type (event, or a monster/shop/treasure/elite hiding behind the ? room).

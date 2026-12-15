@@ -18,7 +18,7 @@ for f in sorted(cache.glob("*.json")):
     floors = {}; g = 0
     for act, pts in enumerate(mph, 1):
         for pt in pts: g += 1; floors[g] = (act, room_kind(pt))
-    boss_floor = sum(len(x) for x in mph[0]) + bi + 1
+    boss_floor = len(mph[0]) + bi + 1
     rel = collections.Counter(); per_act = collections.defaultdict(collections.Counter); visits = collections.Counter(); starters = 0; gained = 0
     for fl, (act, k) in floors.items():
         if fl < boss_floor: visits[k] += 1
